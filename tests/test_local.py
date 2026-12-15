@@ -3,6 +3,8 @@ import pytest
 from behavior.memory import LIMIT,assign
 from behavior.core import play
 from behavior.screens import chart,LOCAL_SEEDS
+from behavior.screens import packed
+from behavior.verify import replay_local
 
 
 def test_unsupervised_patterns_and_exact_nearest():
@@ -67,3 +69,21 @@ def test_transfer_rates_are_new_and_yokes_have_separate_schedules():
         _,t,v,_ = chart(seed,"train")
         assert not set(v)&set(chart(seed,"transfer")[2])
         assert (t==chart(donor,"train")[1]).mean()<.05
+
+
+def test_audit_reconstructs_memory_and_rejects_tampering():
+    x = np.zeros((300,2),np.float32)
+    codes = np.arange(300,dtype=np.int32)%5
+    log = play(x,[400,850],task=2,draws=np.zeros(300),trace_mode=2,
+               rate=.7,cost=.01,codes=codes)
+    # Match the portable file layout for 147 outputs and two memory arrays.
+    ticks = np.flatnonzero(log["pulses"])
+    log.update(pulse_ms=(ticks+1)*5,pulse=log["pulses"][ticks],
+               checkpoints=np.pad(log["weights"],((0,0),(145,0))),
+               checkpoint_at=np.arange(3),final=np.pad(log["final"],(145,0)))
+    cfg = dict(codes_sha256=packed(codes),initial=log["checkpoints"][0].tolist(),
+               rate=.7,cost=.01)
+    replay_local(log,cfg,codes)
+    log["checkpoints"][1,147] += .01
+    with pytest.raises(AssertionError):
+        replay_local(log,cfg,codes)
