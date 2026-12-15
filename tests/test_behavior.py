@@ -88,3 +88,18 @@ def test_action_trace_does_not_collapse_when_waiting_is_certain():
     assert result["final"][0] > -8
     press = play(x,[25],task=2,trace_mode=1,draws=np.zeros(80))
     assert press["traces"][0,0] == pytest.approx(np.exp(-.2))
+
+
+def test_prediction_attenuates_updates_and_motor_feedback_decays():
+    x=np.ones((100,1),np.float32)
+    draws=np.ones(len(x))
+    draws[55]=0.
+    common=dict(task=1,trace_mode=2,draws=draws,rate=.7)
+    result=play(x,[20],[0],**common)
+    z=sum((1-np.exp(-.05))*np.exp(-.05*i) for i in range(1,64))
+    assert result["traces"][0,0]==pytest.approx(z)
+    assert result["final"][0]==pytest.approx(.7*z)
+    high=play(x,[20],[0],initial=np.array([4.]),**common)
+    assert high["final"][0]-4==pytest.approx(.7*z*(1-z))
+    wait=play(x,[20],[1],task=1,trace_mode=2,draws=np.ones(100),rate=.7)
+    assert wait["final"][0]==pytest.approx(-.7*z)

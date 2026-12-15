@@ -110,7 +110,7 @@ def check(seed, stage, kind="combined"):
     return np.load(path(seed,stage,kind),mmap_mode="r"), targets, extra
 
 
-def prepare():
+def prepare(diagnostic=False):
     from .stream import Optics, SHA256, PROJECTION_SHA
     ROOT.mkdir(parents=True,exist_ok=True)
     optics = Optics()
@@ -118,9 +118,9 @@ def prepare():
                   git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                   validation=optics.validate())
     print(driver,flush=True)
-    for seed in [*MIXES,*SEEDS]:
-        stages = ("cue","yoke") if seed in MIXES else STAGES
-        mix = seed if seed in MIXES else MIXES[(seed-1201)%3]
+    for seed in ([1818,1819,1820] if diagnostic else [*MIXES,*SEEDS]):
+        stages = ("cue","yoke") if diagnostic or seed in MIXES else STAGES
+        mix = seed-1000 if diagnostic else seed if seed in MIXES else MIXES[(seed-1201)%3]
         for stage in stages:
             meta = ROOT/f"{seed}_{stage}.json"
             kinds = ("combined","shuffled","random") if stage in STAGES[:3] else ("combined",)
@@ -144,4 +144,4 @@ def prepare():
 
 
 if __name__ == "__main__":
-    prepare()
+    prepare("--diagnostic" in sys.argv)

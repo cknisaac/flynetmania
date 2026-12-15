@@ -58,9 +58,11 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
     first = -1
     free = 0
     pending = -1
+    motor = 0.
     for f in range(n):
         t = (f+1)*5
         e *= decay
+        motor *= decay
         event = t == pending
         emitted = 0.
         resolved = False
@@ -94,22 +96,35 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
                     resolved = True
         pulse = donor[f] if len(donor) else emitted
         pulses[f] = pulse
-        if event:
-            pulse -= cost
-        if rate and pulse:
-            change(w,e,pulse,rate)
+        if trace_mode == 2:
+            if rate and pulse:
+                signed = e if motor > .1 else -e
+                prediction = 0.
+                for u in range(units):
+                    prediction += w[u]*signed[u]/4
+                change(w,signed,pulse-prediction,rate)
+            if rate and event and cost:
+                change(w,e,-cost,rate)
+        else:
+            if event:
+                pulse -= cost
+            if rate and pulse:
+                change(w,e,pulse,rate)
         if resolved:
             snapshots[j+1] = w
-            eligibility[j] = e
+            eligibility[j] = -e if trace_mode==2 and motor <= .1 else e
             j += 1
+        if trace_mode == 2:
+            e += (1-decay)*x[f]
         if t >= free and t+latency+10 <= n*5:
             p, tap = decide(x[f],w,draws[f])
             prob[f] = p
             if trace_mode == 0:
                 e += ((1. if tap else 0.)-p)*x[f]
-            else:
+            elif trace_mode == 1:
                 e += (1. if tap else -.015)*x[f]
             if tap:
+                motor = 1.
                 taps[count] = t
                 count += 1
                 pending = t+latency

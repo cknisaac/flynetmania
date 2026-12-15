@@ -18,15 +18,15 @@ def score(data, labels):
                 final_norm=float(np.linalg.norm(data["final"])))
 
 
-def run(name="reversal-001", rate=.7, mode=0, synthetic=False):
+def run(name="reversal-001", rate=.7, mode=0, synthetic=False, seeds=MIXES):
     conditions = [(100,0),(100,25),(100,150),(30,0),(300,0)]
     if synthetic:
         conditions = conditions[:1]
-    out = begin(name,dict(seeds=MIXES,conditions=conditions,rate=rate,mode=mode,
+    out = begin(name,dict(seeds=seeds,conditions=conditions,rate=rate,mode=mode,
                           synthetic=synthetic,trials=400,reversal_after=200,
                           response_ms=300,weights="zero",stimuli="split field"))
     scores = {}
-    for seed in MIXES:
+    for seed in seeds:
         streams = {k:check(seed,k) for k in ("cue","yoke")}
         np.testing.assert_array_equal(streams["cue"][1],streams["yoke"][1])
         for tau,delay in conditions:
@@ -57,7 +57,7 @@ def run(name="reversal-001", rate=.7, mode=0, synthetic=False):
             results["passed"] = bool(np.all((learn>=.7)&(learn-control>=.15-1e-10)))
             scores[key] = results
             print(key,learn,control,results["passed"],flush=True)
-    scores["gate"] = sum(scores[f"{seed}_100_0"]["passed"] for seed in MIXES)>=2
+    scores["gate"] = sum(scores[f"{seed}_100_0"]["passed"] for seed in seeds)>=2
     write(out/"results.json",scores)
     print("Stage 3 criterion",scores["gate"])
 
