@@ -1,0 +1,16 @@
+# Stage 1 follow-up · Checkpoint variation and visibility
+
+The [first recording](../results/vision-001/README.md) failed T4d contrast. Keep 000 unchanged and retain that failure. No game feedback, key logic or training enters these sensory tests. All thresholds below describe engineering checks on this screen.
+
+## Prior work
+
+- [Lappalainen et al.](https://www.nature.com/articles/s41586-024-07939-3) evaluated an ensemble of 50 networks learned under common constraints. [FlyVis moving-edge analysis](https://turagalab.github.io/flyvis/examples/04_flyvision_moving_edge_responses/) compares motion responses across models. The local verified archive contains all 50 distinct slots with a common configuration. Reuse the original 721-receptor movies, channel order and contrasts. A model count is not a population of animals.
+- [Non-preferred contrast responses](https://www.sciencedirect.com/science/article/pii/S0960982221013403) depend on bar width and speed. A finite bright object has two contrast transitions. A failing bright-edge channel alone cannot establish blindness to a square. We have no measured angular calibration or animal noise distribution for this screen.
+
+## Locked comparisons
+
+1. Replay the eight original edges, both flashes and grey through every checkpoint at both integration steps. Recompute the original seven-center comparisons and report the same margins after subtracting the time-matched blank. Check flash peak stability within 5 ms. Report all failures. For one independent comparison against 000 take the lowest numbered other checkpoint passing every original and blank-corrected sign check and flash stability. If none qualifies, test 000 alone. This choice uses neutral calibration only. No averaged mega-network or weight edits.
+2. For each of these individual models sweep bright squares of 2, 4, 8, 13, 26 and 52 px at 200, 500, 1000, 2000, 4000 and 8000 px/s. Hold the screen at 200 Hz. Render up and down sweeps across the central field with six offsets, crossing at the same frame. Measure response strength and direction information separately. Use the first three offsets as reference and the other three for testing. Compare the motion-channel activity at crossing to nearest direction centroids on the same size/speed. Require all six held-out decisions correct and peak change over blank above 0.01 activity units for each held-out movie to flag a grid cell. Report all cells and avoid extrapolation beyond the grid. This is a noiseless visibility screen with a small sample.
+3. Run a separate [paired probe](ASSUMPTIONS.md) on the original and comparison networks. Split 200 whole pairs into 100 calibration and 100 unseen pairs per test. Decode up/down and slower/faster downward movement at an identical final image within each pair. Decode two nearby vertical positions separately. Include an instantaneous retina control. Linear diagnostics stay outside the fly. A 70% criterion applies to position and direction. Report speed separately. Preserve the trial generator, exact inputs by recipe and hashes, responses, model identities and viewing replay.
+
+The new comparison is conditioned on the calibration tests. Repeat the independent geometry, continuity and perturbation checks before recommending it. Stop at the sensory evidence if the signal fails. No switching checkpoints by game outcome.
