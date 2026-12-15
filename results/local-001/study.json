@@ -1,0 +1,1921 @@
+{
+  "git": "e945f09e4cc031b856e3cfc5c0c5bbf74aaad00d",
+  "config": {
+    "seeds": [
+      2201,
+      2202,
+      2203,
+      2204,
+      2205,
+      2206,
+      2207,
+      2208,
+      2209,
+      2210,
+      2211,
+      2212
+    ],
+    "donors": [
+      2202,
+      2203,
+      2204,
+      2205,
+      2206,
+      2207,
+      2208,
+      2209,
+      2210,
+      2211,
+      2212,
+      2201
+    ],
+    "arms": [
+      "plastic",
+      "frozen",
+      "binary",
+      "free",
+      "yoked",
+      "shuffled",
+      "random"
+    ],
+    "sensors": [
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2201,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "095492983c1b73d9d48772ab9276d0821ec27d277f9a6ea1b25aacc004f6dd96"
+        ],
+        "files": {
+          "combined": "be4895a651c57c10e3e2483ed4376678b90b5ca9dc75f84b2291d3093589e114",
+          "shuffled": "8f989e1415b69ddb7581716e9d989715f24a65b6d295342702852b7437259399",
+          "random": "d31ce6534a4b5c79cd62f79110d746bffb3cab1b920bee9760a5ee54137b6aa9"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2201,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "91b64feccc3fa0704c8834996aec8713fcc4546ea58c4ee26e4e8a1b3b89932f",
+          "34cc6d01769868e451197bfe13436a26340439908ae23896f90cdd7f9ba9c234"
+        ],
+        "files": {
+          "combined": "637f3cd4e73044fb4908aa0e860e78a118cc5d26a1510e3979d73cc08ed8b6ad",
+          "shuffled": "44b5b356e28382e2b933c12c0f4fd25a35e3b37e86bcba44f09246c9fb781441",
+          "random": "cee24549f84e60e995f28caf950dafe0a7631e2a6d99d3e4d885bc0be623f2d5"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2201,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "dce841c215a8e70c6c4794d487847e8b5debb1f14782fd5eec5ffc25b1616472",
+          "084e711e0f99f1624522307d0c9d39f22840bcca5d6d6c30fc791a5d95c7871a"
+        ],
+        "files": {
+          "combined": "d720161b2e158410ca8229c2898a89418f0bbfd7b6fc8337111e747f9a3e5f23",
+          "shuffled": "124b000408bf5bb4feef27433d0d20eb5f34c12f13d2430205e4ec8bb439e059",
+          "random": "588e154fdaa3766cc572c69a7483042decc747aa1809bee47c55da9956d34c02"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2201,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "5183b617cd5e84266f1f6ea97ad2d004f3a306869d38522bbefd64c13c3d4fa5",
+          "bb32b9c54e1633a45f9086df4563143e139304686ff765ec22eb9b409f442080"
+        ],
+        "files": {
+          "combined": "5aa4e6ca50ba492b99d821ae979a58c7e84055f46267ca038acc3762367bf73e"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2201,
+        "stage": "dense",
+        "frames": 9260,
+        "pixels": [
+          "222818baa9837d47d6046249a596dee711f157ca28a9baf9230f9086ac936d3b",
+          "a2c19de00997d97e69a6dea395de2b60039f7ce2e2aaccfd53d2fb428ddb2cca"
+        ],
+        "files": {
+          "combined": "b4248469e38d74fdbf986474886fca034b68f19d6d62d1412ebd9232d4c382e7"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2201,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "87be7f90e9cb6ae14d94827b435e9804ef019f0d49a768f36a96259a0584bc8e"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2201,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "ab701a6f48b227ff557c98330eb8589b2eb196b943f2fd3de15391d13cf85944"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2202,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "4f2ae30c837c3c2c11abeff9ceec1b7445f0879abcce400377b647094ce0ad70"
+        ],
+        "files": {
+          "combined": "8653360d8cd24d2aa39ec95b25720d05e39cc9e509e55ed1371e00149e52f53c",
+          "shuffled": "6f1c904aef880f69942ee1e464b6d9b71d68bfe59a02ab58560d69ff5eb15f4e",
+          "random": "2d6b034c7477f55ef4c572de86feaf24d374883d270d54357693efd48a4ada16"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2202,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "86c78bc8a9dfde00d04786760a964ec17ecd0df728204e4f6784b656d85ba6f4",
+          "a205fb2783b362aeeb8414bc33f7d6ca11ce7c204f3b4ea3fcea88d7dc1884b9"
+        ],
+        "files": {
+          "combined": "54186fc151e1d1268c5e7693630ac571e9ed8e8e296d88560d7126694e5f9306",
+          "shuffled": "5bb37cf8be902e2d08d68dfd89c84bc32b33ccb71710120754027f0d8cd50b2d",
+          "random": "e8e10e7482509a94af3515a9894ae2dcb2bd93ee0b745f0fa40eb785fa1923ee"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2202,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "dea4b5a22e10e264ca7162203778b05d00d6402c97dc20f4a409d11e2f52acbe",
+          "82704a1eecad7e9a9100aa4887dc822623ae0bcfe213a0412efb19a59a68ee3a"
+        ],
+        "files": {
+          "combined": "f2c24b32d12df2488c163595bd99bb37a05317ec06d24203c7bfe1d4af59ca5e",
+          "shuffled": "5ac25114dd9cbbff8f851598e23edfc478634d4af2032b0100aa0ed9a8fe3251",
+          "random": "5977fdbfa029974a44a38d5e1445fbfcaeb5c34192f65564bce37aa70b41f12b"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2202,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "62dba04bc9f5c054ef0cb2ccb97a3048ec631675a267a3af4afac1afe4782b1a",
+          "4f005a4aa50fa0c54275f2464eb78a47c0b332d6dbdc4bedc1ade95c5f0fd065"
+        ],
+        "files": {
+          "combined": "e88fcbbb6a7349ca0d533b9172cecf980050e042c190d92f0e367424dbabbdfa"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2202,
+        "stage": "dense",
+        "frames": 9470,
+        "pixels": [
+          "222818baa9837d47d6046249a596dee711f157ca28a9baf9230f9086ac936d3b",
+          "1d50661074308a8f0fad8e699b83b0f3c91f86195f5a059fc9541bb41853137f"
+        ],
+        "files": {
+          "combined": "0df7859cf8817ea909e1f130e461e4fbd4cd82129e434e506c8d15e965d34ea0"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2202,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "1f0bea8d3ce20f188f2ce27d3ef76a7bc3e562aad896363c5c382a9a2bb8e550"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2202,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "74ec0b0d6af8e3bce6e455cde3211204fd8464fecdb72b038db5168c783f8dc4"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2203,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "a0069df6e73a4f3b8e1a40ca6aa3531f41378787849b4716ab59b83c93bf88da"
+        ],
+        "files": {
+          "combined": "ca30c1a31445deaf1eb6472580d7a45cef1e343f308afe07c3565c8e9bb38582",
+          "shuffled": "bc7ab846d110e6a85ec915fd1db497f44439e8a1ac1c8fe579981bed7d421702",
+          "random": "3834c8c178c5167abd61be38d34c0a11d2fa6460791b2d42a9de2c868092517a"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2203,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "bf0f11052d9966d28a42a5fd29a1cb6e48153c910a04df53fb409d9d9f9e5b27"
+        ],
+        "files": {
+          "combined": "1be608c8ba6bcbbdae402f6ebc87642774e48a39fa8bf9c90c26081c2d80e8f6",
+          "shuffled": "90380dd73ef91c6aab5fa17bbe9c51364856845a243169f36d4d181630805f5b",
+          "random": "0a69f6d8391c1d181c4e70ec8a9b242153e3756d55c28a3005ed1978f3ee75d8"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2203,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "33cfa5d421a8730bab0f7106bc1fc0750dee87a752240e956ee653fedfb936d6",
+          "6902fff75214a7ab5ee4425aab4acb45929a92e8bb2860e516955017d3e0e11f"
+        ],
+        "files": {
+          "combined": "636e2691bfc66dff2df72348f832aa92fcb2d45b0f960ad7f97844b480a6de2a",
+          "shuffled": "708dc8d5abebf14f4414e31e2f79ca173b7dba1f4ff824a93133202ca5d83f89",
+          "random": "5978d5d1719f6cb5daf4450b1a05706deed23ea3e2c46bec5da5c17f6a15791a"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2203,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "11e7c143faf3cd8001819e61300623f7a1bdccce5e82c9c9aa4844373f7dafff",
+          "fdde2212efd1f3db1d2e18082d8bcf19279980cdd87262615b5b4a6693d903b4"
+        ],
+        "files": {
+          "combined": "65ff3644c060100db1a84dbcfab6251301ec3dfde1ecf417ac8c8ed5630adf40"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2203,
+        "stage": "dense",
+        "frames": 9170,
+        "pixels": [
+          "b9ed50d21788260843abe55d9c7555517f6907b4d1bdeda56687d89f7b1362dc",
+          "d76fc716e459522909b445d19373a5c9ff020cfdff70d29e5629914a1fde2226"
+        ],
+        "files": {
+          "combined": "836aa455140b237a84f0b84eb33ff5f33f13d12abe40b78343cccae4fffe37dc"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2203,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "b4f81e5f133a55093253809b83c700662fcd12d580b9da79a35f44c42ceee698"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2203,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "f725349ce9e45bceb6325a287765176cb3c03608ca309c2c24fab73055897561"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2204,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "d52ee84b65068b1853cc9e1e2f6c80d5969dcdcdf23a9031e3a79f83b3669f95"
+        ],
+        "files": {
+          "combined": "cd723b05dab8ad21e3be11a5e14053b0a0a42949c4ab3b7f58ac06304a1ea0fc",
+          "shuffled": "dad3707976e04eb460910a5aa0a8a8214742bcdc15a8a1cc96ae98ae04b62241",
+          "random": "e68edcfd3058c86bbb958f985c1d471a550ad4aac05e7fbd7408184c15da65a5"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2204,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "a34a9539d7906a5b15f5496adb0d9c1a2d1552a6d507ebdaa3d7c40fd2673049",
+          "c365954150ded80f8581cae364b172d5f978643baff710e1ecf1774f4ead2bfa"
+        ],
+        "files": {
+          "combined": "badd965fc135ccda332d4aefb4fdd6936b3e439c7092bd6b1ebf54ef4820eb9d",
+          "shuffled": "5e490a712dca3b7135d20d637233d36c237e0b496dfb5ebdb897fe5c0aad9b80",
+          "random": "71ddb7b4825d732ccfd1fd238f4a424b37dc24a04f81f5313f72608d02139dbc"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2204,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "dce841c215a8e70c6c4794d487847e8b5debb1f14782fd5eec5ffc25b1616472",
+          "dee857e274e21c84dea0a503d05b81d76075a78da3a82b144e6f32dca2530ba6"
+        ],
+        "files": {
+          "combined": "101173557853b397c39b87f8184d73f5c1505dbcb4b6d26e8cf3dc9e7d985869",
+          "shuffled": "0751255ebfd400438b65237757a65227092905ecedc98c5b49a68a8ad1327438",
+          "random": "e8b36d2f0d9c34c152427d0045831952132a85b35587b187f1e8a878b12d9366"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2204,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "db6598354bf92c8f956df562f8b5d6a56ef796b5cde66e79775ca47650abca18",
+          "95c346a4608e1361395cec4560223fc48df142599e6578fed6fc62fcb52ec9d5"
+        ],
+        "files": {
+          "combined": "ea4d511433626db9a622ce2161f3f48521d5852cc30bab77d6a4da7682b8a3cf"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2204,
+        "stage": "dense",
+        "frames": 9285,
+        "pixels": [
+          "222818baa9837d47d6046249a596dee711f157ca28a9baf9230f9086ac936d3b",
+          "b34dcf371c7ad90a7f5283d95caebb8256bf18d472d6f2f253a4f5e058ac2345"
+        ],
+        "files": {
+          "combined": "0d963ffadba5a3697fbd530ab953454c8a99043201c01442c9488c2ed510267e"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2204,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "868c39464dd26ae390d3211ce67ed872993b642e6b01ca5515420c6f103ca6ad"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2204,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "91342e69a43455628a568b20f03f8ce5876866d11a6ab8547b3b42506b30d0fe"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2205,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "e7b05209e261c0aa252b30149efc923da9a68274a36c62e0c695c8ce44a3a6ad"
+        ],
+        "files": {
+          "combined": "7a4a55d60e5811f9daf974f9addf2115653addc658325f2b04367e009c8d9069",
+          "shuffled": "20f6642f1ace89917bf96189b2ef1aec65f680b38bd2059d9d51a6b3fbcf8708",
+          "random": "86d3abb5c8d1b2dcedf7d3f116d3109e873552ffdc41a770a649b0b57b59648a"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2205,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "2b1142e2783c32b60c74af513d340733e83c47a72fa961a622f4bce50142438c",
+          "242918f4cf4d7c536cd214e85d04430af5bbd34930d549b2733a1ce17cb0f8ff"
+        ],
+        "files": {
+          "combined": "d9b1ce3ddb5abb4e143c6f39103e7d967b8db3328385cd6fff0ce9c4478afa78",
+          "shuffled": "d6a873c96732c813e82c915b9bee537e680dbf99f4f0cc4655667ab4a85ab36a",
+          "random": "2ca64ba5544e46fa559dd9305f503de9a11c02d196e653ae5e881459b885cc32"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2205,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "dce841c215a8e70c6c4794d487847e8b5debb1f14782fd5eec5ffc25b1616472",
+          "0f3b08fdefaa3500bed68b56eec282dfe1c6d5c62cda04552c58c2a1c1ed9ae8"
+        ],
+        "files": {
+          "combined": "4babb86431ec15bc6b88b9caa3d7e57dc6370515cc5d36b73db7dabf26bbb36e",
+          "shuffled": "3a30a9f93f8a0bd80d0b55916ce780793a45cf0ece5efa245d7ce9979794d6b2",
+          "random": "7d917add034fd939df626d33a95e90f9eb27bd8fa356222900d615078de4c9d5"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2205,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "a9a3f77747db46124166f4084730fefb3a7a3e9b676d973a851ab3d9335e5930",
+          "2781a5ab6fc5d87cea62c65b6f911e280c24212b80ccfaecc49cc109643536da"
+        ],
+        "files": {
+          "combined": "f838586a2a6cbd35cb047e382bcb26114631500e75f4ef66408e8e047f297920"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2205,
+        "stage": "dense",
+        "frames": 9515,
+        "pixels": [
+          "697a591c9c13071c3f85dff81f0ec21b3bbaff1c3e5d67787b08fcfbdfc291cc",
+          "fc593867105a57a01067ea44181a1c03fff428d7fa6866eb02aa2168a69ec66f"
+        ],
+        "files": {
+          "combined": "7edcb2ad923ced9be05eeba6e13a4689ce96db7b144c6adc99b3d3a806ccc3d4"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2205,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "e983214b5973d8a7e8ec38bd5a6f240b2b50e243602eed43707a0662b56093e6"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2205,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "8353c1ba2c121f3ba3f4588e4e5f85e96bb181483121b32a6bde7024ad0a57dc"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2206,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "1653f09cb09278842927df3cd7a9149db8fa187c3c00831ca3213d58ab557db6"
+        ],
+        "files": {
+          "combined": "e161bb8adcd2ef69c83cbcdfabbc004d1106b639a7634fac40bcee587e5cc7a9",
+          "shuffled": "354ea18d722860df0d37a7471343f9d66a6692ea9d4cf21819ddd0ba8df25e18",
+          "random": "61dcfa0c09ee7538dbd39f088169b752dec68c65c29f2a03431ad13dee4c0732"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2206,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "a34a9539d7906a5b15f5496adb0d9c1a2d1552a6d507ebdaa3d7c40fd2673049",
+          "8f7e8e1522a3ad9d4bf417a5895dffc10d27bd9e9174ae508eda78e83cf155d9"
+        ],
+        "files": {
+          "combined": "6bbe88b8ddf1d735cee80f1291c16b050535e012c890087e3eebd3c427dd8119",
+          "shuffled": "68d88b814732f272e462587878a9f3b9025c8bd134ba21819cb817277b96ed9f",
+          "random": "af4bc1e87ba9c03bf38b9341a3e666a71dc6aaed506142a20caf0141a5253b98"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2206,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "8723052dca8c30ceb93c089452bf485567858125dda33c0c1b5431d68f65e63b",
+          "322e55d3f8c3720926457056ac673b12d5464141b195e7bd37f0c42321b15c91"
+        ],
+        "files": {
+          "combined": "3baf23aab1048be0c6a74c42afef54022b1e26ceb655d836ba37a7237da5b353",
+          "shuffled": "39e2072aed0cff64f7d79c18f5138c285f64efb957f250bf5f6f99da27487051",
+          "random": "292d0e7e5eba679f0e04e1646f3495a732193ca6be7a637d32ad08c7ddf886df"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2206,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "db6598354bf92c8f956df562f8b5d6a56ef796b5cde66e79775ca47650abca18",
+          "ba5f0bcf696cad333c3412ad61ea04f986a16e3ce06484071cb7279aa175b3d4"
+        ],
+        "files": {
+          "combined": "2f064eedfe1754bfe0b8824f8f22634145790a16f4145638ce176653437a883e"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2206,
+        "stage": "dense",
+        "frames": 9380,
+        "pixels": [
+          "8a7e643f5bb0a89473235121ca1a3d789121748d9736a28d8a94b3c1fa67515b",
+          "df2b51dc35aa681c5f0e90dfc5ea1030479958aa339b808d7a7e54112938bdc9"
+        ],
+        "files": {
+          "combined": "e4069dfa71052f66c42679b0b93a9ec21763197bba15aac4163795b4b373829e"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2206,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "e104eb67485f974a302dbd3f75ccb833c8b6166854e5db95dff245b171611a6b"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2206,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "dfa372c8a400586aaadb6bc7a9989928db3c6c54828ef082e4185e6285cf1b46"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2207,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "8b3f8ae843b181fc504e857edf50810944ebf4f960ae9b20da074a0eb28392f0",
+          "f8769c9457fb5adb89f90ae07b3b58bc92cf4dff644aa7bd6c8bea85e3cc6a99"
+        ],
+        "files": {
+          "combined": "8ddf8dec9fd42e411224da10a0ab6fdfca9364fa35325f28d0dc0b6a98c822f1",
+          "shuffled": "f28841114b58617c15a1ccc946bc2559fb585e8f1a8489e7ec4748decd40727b",
+          "random": "8c333f9e5e1641c8af1aca651437cf5c67031d44ac402f0cb62942dbcef1987f"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2207,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "a34a9539d7906a5b15f5496adb0d9c1a2d1552a6d507ebdaa3d7c40fd2673049",
+          "c185476e3e2c95f1221c403b9e458185124c652c11651e32472d39443853d953"
+        ],
+        "files": {
+          "combined": "4719b0dbb83bc85f013caa1bb5473050a8b956b20a6f822e037d1dde4f66f3e7",
+          "shuffled": "cc743ee91b0f581998c0c80b2906503f5b72155022997bd98b2173e1c30802a1",
+          "random": "5fe8472d571d3685e45e350bf3b3771bf5d8dedbd319c7901acabbc5678a5dac"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2207,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "8d03ce664ddb4284f8add0ef8821dc9c5304a09ada0cf353fc49b6c08a11f086",
+          "9a7ff255a23b8e6c34968627e427a15b5b815140d37ae7a20e2d7de01cdf917f"
+        ],
+        "files": {
+          "combined": "9c7557c2571cd1fd86a7080a2b025dfaa50dcb100805cf10b17d68c287b88a6e",
+          "shuffled": "072d349da86a9b291ef09421a84adb172f3931a709f3568b2a9c6cad2d7bc800",
+          "random": "557c7612caaf16d73a3b28deebd19fd949954760ffee54dde703de134fc0eee9"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2207,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "db6598354bf92c8f956df562f8b5d6a56ef796b5cde66e79775ca47650abca18",
+          "503212e6994aecab4968e481b5210ae37fc2fe4cb54689564fa143d032b614e2"
+        ],
+        "files": {
+          "combined": "8fee3f59d3f9ff64555800a66239d1e7908ef0f9b3ac9d89b4bf6181febf9910"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2207,
+        "stage": "dense",
+        "frames": 9490,
+        "pixels": [
+          "400a80389e78c3e183ac58b0ed2c3936925357a91607ee6e8243a520cd15573f",
+          "88ae3bed4550e22ee3f2fc276e6a9c115c469f52912ffa203a96e436a77b841d"
+        ],
+        "files": {
+          "combined": "3011c4cdd79c0d6927b0d9818490f0aeaf2f4d72c3ee98682f833ac051c303e0"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2207,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "4710612f87f0da01d9bad88f0f0422f1edebef4dc94b1ba4bc6ee069d7b6c11a"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2207,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "2d35e525364b878df606eb23180f5c3738bbb86e6e6669aebe03351dba735774"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2208,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "b43bf67dc02a4d29d675862df0e38b706a2420bc241705ce644cf0a79bda3ef2"
+        ],
+        "files": {
+          "combined": "a464a0f88b7532ec9b7d0caedb176809a1edf4c705e4fd04db952c891c15800f",
+          "shuffled": "9b405d4a323d35bcfd4f4e30480fb6cd95af94d1bd9af8234e9306beb100d875",
+          "random": "5c7f3228e3fd7b492bbe5fabffc8d2be6286cbbde07d26ec419e8231d16ae83d"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2208,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "8b3f8ae843b181fc504e857edf50810944ebf4f960ae9b20da074a0eb28392f0",
+          "1aeb44460b18f6a470883265d63f07613e606c74783d0b2ba68380fd0d4cf8d4"
+        ],
+        "files": {
+          "combined": "9d5f46eb7549cf58fe877415283c114b55a470bd6b1b6888f41a76fdb15a78ba",
+          "shuffled": "e617f99459477d544239fe480f4e7ee3c98f2ffe5e197628943e8e426b20c0d5",
+          "random": "4f583c06874a990b710f0aee68b0cc9aa8caa882632e5c135256670216d0a3e7"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2208,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "dea4b5a22e10e264ca7162203778b05d00d6402c97dc20f4a409d11e2f52acbe",
+          "56263e0043b655146232de7f41194f1715fa70da5ea50769c84cf4f7df4a015c"
+        ],
+        "files": {
+          "combined": "cb787bb1448b6ae632561bb89d77699a42eae4fd0a8d83f15756e0e320bc34f0",
+          "shuffled": "bfac6ffb31d9156701dec39cf59281e421516445d6f93f455e3680c539b403d1",
+          "random": "6bf10d4c874e9c2848366d0733eadfcc474cc25da029f4338cffa263abb593cc"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2208,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "495ef1c29b5d615779c7cb33d1abef352b78c9d478704c56eba9bec05e8eec86",
+          "7aca32b63b423a5756e5e67020ccc5fb2ca601be5378868cf7fb09ffeade2d2c"
+        ],
+        "files": {
+          "combined": "830eccc8aae393e41647ffa93f32222e4644cbf8126f3d9f2ccac25e6e229f61"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2208,
+        "stage": "dense",
+        "frames": 9435,
+        "pixels": [
+          "8a7e643f5bb0a89473235121ca1a3d789121748d9736a28d8a94b3c1fa67515b",
+          "9ed4336307f01bcb1972b450132c5af1c56b8212fc445ff36d8f0b0ca92492e7"
+        ],
+        "files": {
+          "combined": "f032ffe9e55a106ad831d1f0b03861075cb5b3a6aa6d92120e1dda4106af4361"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2208,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "42867e976738c6197f3095259efe06076c3c0ccba6ecf0a3dea37bbf2e0f674d"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2208,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "ec6f788b4227777ee31d4e822523c996894fd125362bf6b02e5a5e8ff2d56871"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2209,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "04816b951c194dfd126c7c091f39593abf0a55ff6fc06208fe36b19fbc806459"
+        ],
+        "files": {
+          "combined": "7ea147fc0f18c6bc085a30d5c9b547048222ed5906e2222b993c30c9eae6732b",
+          "shuffled": "f84a8b35f38fc93b2944ce9ab2f99515ba76a8ece90e98d7dd4fff912bc51283",
+          "random": "a8d1997f13579c91080aa4309cd00fcf3485b30ea7a9b9a2829f8631cc41ab61"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2209,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "8b3f8ae843b181fc504e857edf50810944ebf4f960ae9b20da074a0eb28392f0",
+          "9a038e337c59a5c9a6ec15dc691d748cb2f8cbe3820d5c4def8672573a04a3ef"
+        ],
+        "files": {
+          "combined": "1c3b950be8ba6e81bfc63195cd1d62d3ecc076368f7a83924089d126b78f7755",
+          "shuffled": "39fb5a385d61e1d090ce296b4b744c5f5fc702dc4f962c2062fbac0134329ab8",
+          "random": "11ea36d373f0bb0982ac270f31145d9c519b7a978bc0407decc802dc49d69b4a"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2209,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "dce841c215a8e70c6c4794d487847e8b5debb1f14782fd5eec5ffc25b1616472",
+          "5d25c30fa66b669631824d16549b27f313241ff8df6b60ccd9689a0543a2acdf"
+        ],
+        "files": {
+          "combined": "ffb9de308525cd93e58a96a72237265fe971f391439ee0ef672a5072512895a3",
+          "shuffled": "eb714eef10053138802e73e6ceadf3d4f0fff45ab5ab60a3da49a529d4a716d7",
+          "random": "a5e3218950f60e7ab51a168f50af1d7ef65236680ab50513645ad8022f6ffd04"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2209,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "495ef1c29b5d615779c7cb33d1abef352b78c9d478704c56eba9bec05e8eec86",
+          "3240f22289e7d542991a16f9ae4a64dad3ca6cb7e32c43dd786f2d09f0ec02d7"
+        ],
+        "files": {
+          "combined": "e3ee3dd796824ca026dde5725f1bc99374aa28dd17a03f7f9f294a0ef470bad1"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2209,
+        "stage": "dense",
+        "frames": 9600,
+        "pixels": [
+          "697a591c9c13071c3f85dff81f0ec21b3bbaff1c3e5d67787b08fcfbdfc291cc",
+          "98c176640a67d068f1daca969ad9033609126c27e6cac8249398742fec42ed65"
+        ],
+        "files": {
+          "combined": "aade9b2c0ccbae661743955d5afcbfabe104cac899a7b536b21aa9e917088b7e"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2209,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "d9385ad3044a881af961f3dd05dd4c946107879f23e059a2a9b91a443b42f873"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2209,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "bb725496450c836257ff6e1b4325358f0e0247285b60b12967bf01550d877da1"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2210,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "8b3f8ae843b181fc504e857edf50810944ebf4f960ae9b20da074a0eb28392f0",
+          "3361eb2741bce0b94326e3efce59d720c5b0003d56e9da2a07a84d0d2191bee7"
+        ],
+        "files": {
+          "combined": "3cf670810df6adc6911162c0abb66c1a6abdf5f7d95705ff28464383855939e1",
+          "shuffled": "060fd551737f061db963e190e21a764053d765cdb2af71ab5b0c88cc8089ccf2",
+          "random": "3196bda250af30fd252fff702e11481f808c2e8901d8d035f7792a8bc348c279"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2210,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "2b1142e2783c32b60c74af513d340733e83c47a72fa961a622f4bce50142438c",
+          "75e4917168145a5a8920a365358671531c287c198173cb6b456cd74cd7217ddd"
+        ],
+        "files": {
+          "combined": "409ec7a348f1d90bf2ee12eccded435266aa8585959007631a8b05ca6883db70",
+          "shuffled": "3f34d3ba98a670ca18157ee79e66ec9ae7bb9c601444dc07371b74e43f1e7311",
+          "random": "e1d50c5ef4c057ce458b9b2a6430e2db03fbdffecc006913025bff7673e54735"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2210,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "dea4b5a22e10e264ca7162203778b05d00d6402c97dc20f4a409d11e2f52acbe",
+          "70c051774dd2ac82a4a82380f4e6e1e49395f93ea3eb36538711fadf9b54e519"
+        ],
+        "files": {
+          "combined": "7b374d6bfc8b14ed8f17e6bd90c1fcdc46e58f8c9a0a1aafaff586b110dc3c58",
+          "shuffled": "afc4edad194a24fd89f886fe5a470974c93ede8d20b2bc0e73d24393507b9b55",
+          "random": "1a00dd282a29b3133204f7a17de3bb327dca611dcff654947ad243a9a4acfdce"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2210,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "a9a3f77747db46124166f4084730fefb3a7a3e9b676d973a851ab3d9335e5930",
+          "567a32ca24563cf89a5363121a89cf5a62811e470da13867fc75644acbcb47cb"
+        ],
+        "files": {
+          "combined": "ff3463d11d76716e9f2e91fbda8aa93c57d084185eec382e4e08360c3a4d2fd9"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2210,
+        "stage": "dense",
+        "frames": 9185,
+        "pixels": [
+          "222818baa9837d47d6046249a596dee711f157ca28a9baf9230f9086ac936d3b",
+          "1f7d624824320dcd996a1f7f06e66c079c660150584dabe06960c9f0d206571c"
+        ],
+        "files": {
+          "combined": "3e806212e02bc74bfbbda350e937edd085b2c68fc29a299eb00c1e9bf723d088"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2210,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "791d8216c3bff324e10f8184ad2f39124ee3602fb8a1313b0dbd84e2893d7d21"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 818,
+        "seed": 2210,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "19a70bc6ea841cae895a04ef6ddbbd500dd354883074edde20fcab61b53768e2"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2211,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "593f021c4a6cc8c04a5fcd6ff18adc8a8c077571527882ecf2d93d4937fe69b5"
+        ],
+        "files": {
+          "combined": "c422b698b2435715565587d4242e0dd230b754e907d5cc0b76e6deea3757c349",
+          "shuffled": "4963532f71bbc1262062d370d6caac7174347cdf6b2c3acb8ba137aa3a6fd2f4",
+          "random": "41954498064db29b75aa8e3a653c6954cb13823864fae5361a00c9aaec0ae3ff"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2211,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "91b64feccc3fa0704c8834996aec8713fcc4546ea58c4ee26e4e8a1b3b89932f",
+          "de18c1b1e4b8ad84ba43f8156e8271c29e2268c5357065251ad8a75ca6697a8d"
+        ],
+        "files": {
+          "combined": "e5487445881c07e48bd09a0c6875a0adf112d781b7bab806989ec3ee9d0f6783",
+          "shuffled": "9d661082a69389109b4349abf16e4bb843a9bc38f0a698c4b7ec46083048602d",
+          "random": "a54202d3bae14b3dde1c783725e04ab9d38f998e64a9937d7207930f92ecb102"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2211,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "8723052dca8c30ceb93c089452bf485567858125dda33c0c1b5431d68f65e63b",
+          "34f26d72fb29e02a3bda3ab4a5c506002852aedce08fe88b7ac15920aa4a9524"
+        ],
+        "files": {
+          "combined": "3292de1cf0effe66d2772d47c011530060edcd29b2c3597bd4c138ab427ad447",
+          "shuffled": "18d41c4d551f8b3109d4b5d4a420844b1029c6a121db34e1ec59cd48889c4a50",
+          "random": "aeefc58566ed67021dbb5e5ed28d5b0c8238bd5e1af6e140a19c46acbc17cb2d"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2211,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "5183b617cd5e84266f1f6ea97ad2d004f3a306869d38522bbefd64c13c3d4fa5",
+          "f1a92ae67398edf5af4cdae50e1490fb08043ddc79d1beccfd9338bb8b4fd949"
+        ],
+        "files": {
+          "combined": "ce2b893374b5e3acf9ccabb8cc77f9a637581fadb50841b404aa7f05d7bf74c9"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2211,
+        "stage": "dense",
+        "frames": 9545,
+        "pixels": [
+          "a86928883505dd354f29c881a85b13776fae91be616780f17fdfa22ce375f3f7",
+          "b01508e3a819dff95fe318927bf702b159f7eae5d5491021a5dbf00c642c4ae6"
+        ],
+        "files": {
+          "combined": "e98564955ca9f8d7a78231e305f5adfd12cd8269b52c3915ecd9e01bc4661192"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2211,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "e2c1cd783ab8e0c0197dc75d21bb9e59447139a3ac238a3773b8740b524328f5"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 819,
+        "seed": 2211,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "9c2955da2414dc7804cfae897098c5fc6b7fdac0548c6069603e9ad8513ba513"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2212,
+        "stage": "train",
+        "frames": 374190,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "dcf5098ed9682b58a4d968ff1da5ae605db425353ab4f5ad20f31582dda1d659"
+        ],
+        "files": {
+          "combined": "3478a6e69cf2007835415b614150691eab6beb171082713ec6bedbaf0b730eeb",
+          "shuffled": "ea7abecf778e3a011da9c610ada657b756f56bd457ab58dbc07ba6d5ac58b876",
+          "random": "33ad8340b2e0898baba8b43f11c9abf7289f768102791d0a360c18e169ce0033"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2212,
+        "stage": "familiar",
+        "frames": 74990,
+        "pixels": [
+          "db31b5628cbc68524b05e4641c01c61e060aa56c792691e30740581cd5881b39",
+          "9b77250a74e87034a1e1305e5f17587a5ee84a07bca3008a00d214edd3a6fae1"
+        ],
+        "files": {
+          "combined": "c0d126950b642ca0dd381402840330e60f07f401452de7209a4f7675dcb506c3",
+          "shuffled": "b61e4cd5d4377b7d8a081cb1901acdc1709e792f1b08daab940d77dddb330959",
+          "random": "815549729eafb65d81a12a1eee8343a5fdc895643d184cc33cd02fdb7beef045"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2212,
+        "stage": "transfer",
+        "frames": 83710,
+        "pixels": [
+          "dea4b5a22e10e264ca7162203778b05d00d6402c97dc20f4a409d11e2f52acbe",
+          "8fef979a49b3750f278f10c653637bfeaac8292d891f56e28e0763cf83cafe5f"
+        ],
+        "files": {
+          "combined": "a7d95997771abe478fc3faf23ac59f4542e743c290f81d662f3e4d35d92c5336",
+          "shuffled": "ebdd54393d187e43b46a6b1c45d095541ddf7ae0d851888b667bad807eb8522b",
+          "random": "975a2e8b1c1aa22c1af71897edc06310625ef549f8b6be704903c2ce82cf61ae"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2212,
+        "stage": "shift",
+        "frames": 74990,
+        "pixels": [
+          "11e7c143faf3cd8001819e61300623f7a1bdccce5e82c9c9aa4844373f7dafff",
+          "e0ce02de30aa1bd5eb9f8e2dfa9d9e9c769f9649b56033f3bd74a79f7bf0960e"
+        ],
+        "files": {
+          "combined": "b52e8c9dbd8af50830f9c842d3fa950a2456fc63cb4db473b8dc8c52a8688ca8"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2212,
+        "stage": "dense",
+        "frames": 9280,
+        "pixels": [
+          "400a80389e78c3e183ac58b0ed2c3936925357a91607ee6e8243a520cd15573f",
+          "094220d018a29b9cd1d23839f64f1737b5c9cd3a7f3b815daf6fdd4e1790b2c5"
+        ],
+        "files": {
+          "combined": "e763e0021ba865be34041d9ab8734352119e816bb00bef3b9c549ee4a8ffc1c2"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2212,
+        "stage": "omit",
+        "frames": 19390,
+        "pixels": [
+          "cd3a1583c9cc29123b08c41c09f6663dad3dd3476b8f935d822aed658b03cb8a",
+          "33a4119edca22fddb7fde72fce42c492234178eb18c65fb78d29c1b24a7886e1"
+        ],
+        "files": {
+          "combined": "f2419e9c05d8a28f700386133cff759a28247c26b620d731053bdb585033732c"
+        }
+      },
+      {
+        "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+        "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+        "git": "6124a17567092ae9839238b48ffd6d788ccf8ef4",
+        "validation": {
+          "max_channel_error": 5.364418029785156e-07,
+          "max_input_error": 8.933623776297139e-07,
+          "frames_per_second": 19844.855479026995
+        },
+        "mix": 820,
+        "seed": 2212,
+        "stage": "blank",
+        "frames": 74990,
+        "pixels": [
+          "7f3e36a2022b34d21c654159ea0f1ee511b498001ceed26bfd5221521e2c3380",
+          "2e0e299f2669ada18747e7b16715ebc876771e7be952fd1aacaae31186779df6"
+        ],
+        "files": {
+          "combined": "07fb90698a31f52cd57e9a09fe3ef06f652651e8b9dceca457b299dc2a3fc56d"
+        }
+      }
+    ],
+    "memory": {
+      "2201_codes.npz": "d8c9ec56657797beda0853f1acc40ee2892c87bfd7f3eb6fba19e1b8b5e3990b",
+      "2202_codes.npz": "3f8b288ff20a405edfb703ec25496d82bcb9a2568e4bf3683d34ab838ec2d14d",
+      "2203_codes.npz": "43c29a7b56c6d6cd832476ace53913ffc4ea83966e6dfc2d1e4a8be3236662c1",
+      "2204_codes.npz": "3fc68b70e094f8a6a497609075d985dda66e3aa8c1f4c6ad689eadf8dba1ed29",
+      "2205_codes.npz": "fbe715b78f780de4b4a62c7968dbbad4549851724d1282c64b5242749a44278f",
+      "2206_codes.npz": "3d4d209754f3684f011e973625caf783750ae3eb425ffe919143e5b83987c31a",
+      "2207_codes.npz": "dd3fade745e8abd5224dc4a1b8a0755abe8a294e5aa81c6c074370c2092d8e42",
+      "2208_codes.npz": "558462b8868bc3d9375fd100624cf7f75b602babb5ed2ba213d6885da5f1be78",
+      "2209_codes.npz": "f3a809dea01cb55c965dadab739740105a8b2327ecb740cd7b11d87f54044904",
+      "2210_codes.npz": "356815b89b6b915ac35ebaf955cbab4dd20a8cda797b63e43e6c9dee3164d8b3",
+      "2211_codes.npz": "d094cbd3118acfaad4e11cf15c9291286ef194ae3f1147f1de02a613c515ca52",
+      "2212_codes.npz": "8300b43a959baf5513dc420fffd4420141270ac95f681da0146a012c14bca62e"
+    },
+    "local": true,
+    "stages": [
+      "train",
+      "familiar",
+      "transfer",
+      "shift",
+      "dense",
+      "omit",
+      "blank"
+    ],
+    "trace_mode": 2,
+    "rate": 0.7,
+    "tau": 100,
+    "cost": 0.01,
+    "latency_ms": [
+      20,
+      10,
+      40
+    ],
+    "weights": "zero",
+    "training_notes": 2000,
+    "bootstrap_seed": 39451,
+    "resamples": 10000
+  },
+  "simulation_ms": 5,
+  "input": "visual only",
+  "projected_cells": 147,
+  "calibrated_inputs": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340"
+}
