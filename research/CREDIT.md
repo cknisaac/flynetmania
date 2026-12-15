@@ -1,0 +1,5 @@
+# Pilot revision 1 · A trace of actions
+
+The [first reversal](../results/reversal-001/README.md) failed with visual inputs and isolated cues. [Three-factor plasticity](https://pmc.ncbi.nlm.nih.gov/articles/PMC4717313/) motivates associating recent pre/post activity with reinforcement. [Forgetting studies](https://pubmed.ncbi.nlm.nih.gov/26627257/) support multiple possible mechanisms. We have no evidence for exact parameters in this keyboard task.
+
+Replace only the local eligibility increment. Use +x for a command and −0.015 x for each available wait step, where x is the same normalized projection. At 100 ms decay, uninterrupted waiting approaches roughly −0.30 x. This fixed scale keeps the trace of waiting identifiable even if the model almost never taps. A confident press contributes in full. This engineered rule is biased and can reinforce excess tapping, a risk tracked by the existing first-attempt and excess-press tests. No change to sensory input, exploration, decay times, reward, intervention times, learning rate or scoring. Apply the same 45-run screen, with fresh policy state. Retain all results. No per-seed selection or further reversal adjustment.
