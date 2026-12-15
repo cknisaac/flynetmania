@@ -56,7 +56,11 @@ def capture(out, tag, seed, stage, x, targets, labels, /, *, kind="combined",
     """Persist settings and initial state first. Reopen logs and rerun on identical inputs."""
     raw = ROOT/out.name
     meta = json.loads((ROOT/f"{seed}_{stage}.json").read_text())
-    cfg = {k:v for k,v in params.items() if k not in ("donor","initial")}
+    cfg = {k:v for k,v in params.items() if k not in ("donor","initial","draws")}
+    if "draws" in params:
+        # Only for the random rate comparator. Its command indices recover every draw.
+        assert np.isin(params["draws"],[0.,1.]).all() and not params["rate"]
+        cfg["random_comparator_commands"] = (np.flatnonzero(params["draws"]==0)+1).tolist()
     cfg["initial"] = np.asarray(params.get("initial",np.zeros(x.shape[1]))).tolist()
     cfg["donor_name"] = donor_name
     cfg.update(sensor=meta,kind=kind,actual_input=packed(x),n_frames=len(x))
