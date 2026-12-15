@@ -1,0 +1,14 @@
+# Visual projection feasibility · pre-analysis choices
+
+This is a descriptive information audit after [Vision 002](../results/vision-002/README.md). The fast-edge biological check remains failed. No game controller or reward will run. Reuse the recorded final visual state for the three previously defined paired tests. The same scenes allow a paired comparison with optic lobe performance. Their results are already known, so this is exploratory.
+
+## Evidence and limits
+
+[Ganguly, Heckman et al.](https://www.nature.com/articles/s41467-024-49616-z) estimated fields from anatomy. Their [Figure 4 code](https://github.com/ishanigan/visual-inputs-to-mushroom-body/blob/f4e95eebfc08d03ebad913ee0eb19bcd9788fa04/Code/Fig4_ReceptiveFields.ipynb) reports the negated horizontal centroid and the vertical centroid. The [eye-map code](https://github.com/ishanigan/visual-inputs-to-mushroom-body/blob/f4e95eebfc08d03ebad913ee0eb19bcd9788fa04/Code/Generate%20Eyemaps.ipynb) uses viewing directions. [Visual column maps](https://www.nature.com/articles/s41586-025-08746-0) supply additional geometry, but I found no validated correspondence to this specific BoxEye view. **Stop the registration claim here.** Use the published final connectivity and an explicitly synthetic interface. Never optimize alignment against task outcomes.
+
+## Fixed diagnostic
+
+- Map the approximate left field x in [−2, 0], y in [−1, 1] to the square view with y positive up. Pool 721 receptor positions within a disk of radius 13 × sqrt(RF_size/π) px with tapered weights. Preserve uncovered inputs. Check directions, centroid placement and missingness on synthetic spots. These checks verify the assumed transform only.
+- Use the saved ten channels minus a matching blank. Give each visual projection neuron a fixed random unit mixture of channels and rectify. Compare seeds 818, 819 and 820. Model the indirect route as a single instantaneous linear relay. This omits extra synaptic delays, transmitter identity and intrinsic dynamics. No neural response times may be inferred from this spatial audit.
+- Keep exact-ID links used by the [previous audit](check_visual_inputs.py), normalize square-root contact counts at the recipient and apply half-mean global inhibition and rectification at the KC layer. Silent columns stay silent. Compare direct alone, indirect alone, both, shuffled final contacts preserving both degrees, and a random input subset per KC of equal size drawn from covered input neurons. Retain the missingness mask for every model.
+- Use the original linear probe and splits. Report held-out accuracy for position, direction and speed at each stage and the number of active cells. Check the existing 70% position/direction targets for each seed. A comparator matching the wiring precludes attributing success to its specific arrangement. No retuning on these scenes. Do not feed probes back into any future policy.
