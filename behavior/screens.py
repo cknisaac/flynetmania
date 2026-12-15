@@ -10,6 +10,7 @@ import numpy as np
 ROOT = Path("runs/behavior-001")
 MIXES = (818,819,820)
 SEEDS = range(1201,1213)
+LOCAL_SEEDS = range(2201,2213)
 STAGES = ("train","familiar","transfer","shift","dense","omit","blank")
 
 
@@ -46,8 +47,10 @@ def chart(seed, stage):
     rng = np.random.default_rng(seed*100+STAGES.index(key))
     count = dict(train=2000, familiar=400, transfer=400, dense=120, omit=120)[key]
     if key == "transfer":
-        gaps = np.concatenate([rng.permutation([131,156,197,245,315]) for _ in range(count//5)])
-        velocities = rng.choice([725,875,1100],count)
+        fresh = seed in LOCAL_SEEDS
+        pattern = [133,159,193,251,308] if fresh else [131,156,197,245,315]
+        gaps = np.concatenate([rng.permutation(pattern) for _ in range(count//5)])
+        velocities = rng.choice([700,900,1050] if fresh else [725,875,1100],count)
     elif key in ("dense","omit"):
         gaps = rng.choice([65,75,90],count) if key == "dense" else np.full(count,160)
         velocities = np.full(count,800)
@@ -110,7 +113,7 @@ def check(seed, stage, kind="combined"):
     return np.load(path(seed,stage,kind),mmap_mode="r"), targets, extra
 
 
-def prepare(diagnostic=False):
+def prepare(diagnostic=False, local=False):
     from .stream import Optics, SHA256, PROJECTION_SHA
     ROOT.mkdir(parents=True,exist_ok=True)
     optics = Optics()
@@ -118,9 +121,12 @@ def prepare(diagnostic=False):
                   git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                   validation=optics.validate())
     print(driver,flush=True)
-    for seed in ([1818,1819,1820] if diagnostic else [*MIXES,*SEEDS]):
+    seeds = LOCAL_SEEDS if local else [1818,1819,1820] if diagnostic else [*MIXES,*SEEDS]
+    for seed in seeds:
         stages = ("cue","yoke") if diagnostic or seed in MIXES else STAGES
         mix = seed-1000 if diagnostic else seed if seed in MIXES else MIXES[(seed-1201)%3]
+        if local:
+            mix = MIXES[(seed-2201)%3]
         for stage in stages:
             meta = ROOT/f"{seed}_{stage}.json"
             kinds = ("combined","shuffled","random") if stage in STAGES[:3] else ("combined",)
@@ -144,4 +150,4 @@ def prepare(diagnostic=False):
 
 
 if __name__ == "__main__":
-    prepare("--diagnostic" in sys.argv)
+    prepare("--diagnostic" in sys.argv, "--local" in sys.argv)
