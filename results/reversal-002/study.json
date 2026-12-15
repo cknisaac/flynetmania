@@ -1,0 +1,44 @@
+{
+  "git": "e60286ce3b5526fe1c88f3fe9108195632027c2c",
+  "config": {
+    "seeds": [
+      818,
+      819,
+      820
+    ],
+    "conditions": [
+      [
+        100,
+        0
+      ],
+      [
+        100,
+        25
+      ],
+      [
+        100,
+        150
+      ],
+      [
+        30,
+        0
+      ],
+      [
+        300,
+        0
+      ]
+    ],
+    "rate": 0.7,
+    "mode": 1,
+    "synthetic": false,
+    "trials": 400,
+    "reversal_after": 200,
+    "response_ms": 300,
+    "weights": "zero",
+    "stimuli": "split field"
+  },
+  "simulation_ms": 5,
+  "input": "visual only",
+  "projected_cells": 147,
+  "calibrated_inputs": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340"
+}
