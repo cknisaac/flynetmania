@@ -1,0 +1,28 @@
+{
+  "git": "61bbf06e1bd2511e402f62c7a4abd78fe4351f2c",
+  "config": {
+    "seeds": [
+      818,
+      819,
+      820
+    ],
+    "lengths_ms": 20000,
+    "weight_differences": [
+      -1,
+      0,
+      1
+    ],
+    "latencies": [
+      10,
+      20,
+      40
+    ],
+    "closure": 10,
+    "recovery": 40,
+    "rate": 0
+  },
+  "simulation_ms": 5,
+  "input": "visual only",
+  "projected_cells": 147,
+  "calibrated_inputs": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340"
+}

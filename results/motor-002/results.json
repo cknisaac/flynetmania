@@ -1,0 +1,80 @@
+{
+  "818": {
+    "naive": {
+      "presses": 14,
+      "mean_available_p": 0.004987520807317689
+    },
+    "wait": {
+      "presses": 1,
+      "mean_available_p": 0.00020565222314768833
+    },
+    "tap": {
+      "presses": 263,
+      "mean_available_p": 0.5655407176937906
+    },
+    "cut": {
+      "presses": 14,
+      "mean_available_p": 0.004987520807317689
+    },
+    "fast": {
+      "presses": 305,
+      "mean_available_p": 0.5655407176937906
+    },
+    "slow": {
+      "presses": 206,
+      "mean_available_p": 0.5655407176937906
+    }
+  },
+  "819": {
+    "naive": {
+      "presses": 12,
+      "mean_available_p": 0.004987520807317689
+    },
+    "wait": {
+      "presses": 1,
+      "mean_available_p": 0.000245530230808014
+    },
+    "tap": {
+      "presses": 247,
+      "mean_available_p": 0.4611633546035265
+    },
+    "cut": {
+      "presses": 12,
+      "mean_available_p": 0.004987520807317689
+    },
+    "fast": {
+      "presses": 284,
+      "mean_available_p": 0.4611633546035265
+    },
+    "slow": {
+      "presses": 195,
+      "mean_available_p": 0.4611633546035265
+    }
+  },
+  "820": {
+    "naive": {
+      "presses": 20,
+      "mean_available_p": 0.004987520807317689
+    },
+    "wait": {
+      "presses": 0,
+      "mean_available_p": 0.00020235306138067778
+    },
+    "tap": {
+      "presses": 262,
+      "mean_available_p": 0.6189894891782918
+    },
+    "cut": {
+      "presses": 20,
+      "mean_available_p": 0.004987520807317689
+    },
+    "fast": {
+      "presses": 305,
+      "mean_available_p": 0.6189894891782918
+    },
+    "slow": {
+      "presses": 207,
+      "mean_available_p": 0.6189894891782918
+    }
+  }
+}
