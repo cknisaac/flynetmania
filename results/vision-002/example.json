@@ -1,0 +1,28 @@
+[
+  {
+    "task": "direction",
+    "group": 100,
+    "label": 0,
+    "test": true,
+    "args": {
+      "width": 26,
+      "x": -17,
+      "y": -3,
+      "speed": -1218,
+      "value": 0.7974149088538323
+    }
+  },
+  {
+    "task": "direction",
+    "group": 100,
+    "label": 1,
+    "test": true,
+    "args": {
+      "width": 26,
+      "x": -17,
+      "y": -3,
+      "speed": 1218,
+      "value": 0.7974149088538323
+    }
+  }
+]

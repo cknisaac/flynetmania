@@ -1,0 +1,249 @@
+{
+  "steps": {
+    "1000_5": {
+      "T4a": {
+        "direction": 0.7175857722759247,
+        "contrast": 1.2141196690499783
+      },
+      "T4b": {
+        "direction": 0.5732489228248596,
+        "contrast": 0.9592106463387609
+      },
+      "T4c": {
+        "direction": 0.6141600161790848,
+        "contrast": 0.8143102526664734
+      },
+      "T4d": {
+        "direction": 7.767230272293091e-07,
+        "contrast": -0.13713758811354637
+      },
+      "T5a": {
+        "direction": 0.7075161361135542,
+        "contrast": 0.6575945541262627
+      },
+      "T5b": {
+        "direction": 0.39045722782611847,
+        "contrast": 0.4344570990651846
+      },
+      "T5c": {
+        "direction": 0.6639242321252823,
+        "contrast": 0.8111906796693802
+      },
+      "T5d": {
+        "direction": 0.7618883848190308,
+        "contrast": 1.2911903039494064
+      }
+    },
+    "1000_2.5": {
+      "T4a": {
+        "direction": 0.6622021496295929,
+        "contrast": 1.1453538350760937
+      },
+      "T4b": {
+        "direction": 0.5341686904430389,
+        "contrast": 0.897255468997173
+      },
+      "T4c": {
+        "direction": 0.5753540545701981,
+        "contrast": 0.7626514974981546
+      },
+      "T4d": {
+        "direction": 1.4472752809524536e-06,
+        "contrast": -0.1335007417947054
+      },
+      "T5a": {
+        "direction": 0.66336536151357,
+        "contrast": 0.6225178651511669
+      },
+      "T5b": {
+        "direction": 0.35911424458026886,
+        "contrast": 0.3971768505871296
+      },
+      "T5c": {
+        "direction": 0.6262245774269104,
+        "contrast": 0.7651984877884388
+      },
+      "T5d": {
+        "direction": 0.693314790725708,
+        "contrast": 1.230865096571506
+      }
+    },
+    "325_5": {
+      "T4a": {
+        "direction": 0.802726686000824,
+        "contrast": 1.086637070402503
+      },
+      "T4b": {
+        "direction": 0.9343891143798828,
+        "contrast": 0.9870503135025501
+      },
+      "T4c": {
+        "direction": 0.8248216174542904,
+        "contrast": 0.7747526615858078
+      },
+      "T4d": {
+        "direction": 0.028365958482027054,
+        "contrast": -0.0816061906516552
+      },
+      "T5a": {
+        "direction": 0.780479371547699,
+        "contrast": 0.7436339668929577
+      },
+      "T5b": {
+        "direction": 0.42234170995652676,
+        "contrast": 0.43742572888731956
+      },
+      "T5c": {
+        "direction": 0.7151877880096436,
+        "contrast": 0.764746081084013
+      },
+      "T5d": {
+        "direction": 1.155972182750702,
+        "contrast": 1.496442158240825
+      }
+    },
+    "325_2.5": {
+      "T4a": {
+        "direction": 0.7789936661720276,
+        "contrast": 1.05854557082057
+      },
+      "T4b": {
+        "direction": 0.9070559367537498,
+        "contrast": 0.9697622109670192
+      },
+      "T4c": {
+        "direction": 0.8016865979880095,
+        "contrast": 0.7630201056599617
+      },
+      "T4d": {
+        "direction": 0.02767796255648136,
+        "contrast": -0.07843808829784393
+      },
+      "T5a": {
+        "direction": 0.7657798081636429,
+        "contrast": 0.728554792702198
+      },
+      "T5b": {
+        "direction": 0.4093620441854,
+        "contrast": 0.42402237094938755
+      },
+      "T5c": {
+        "direction": 0.693490631878376,
+        "contrast": 0.741926884278655
+      },
+      "T5d": {
+        "direction": 1.1282832026481628,
+        "contrast": 1.4607212645933032
+      }
+    },
+    "169_5": {
+      "T4a": {
+        "direction": 0.7080434411764145,
+        "contrast": 0.883247796446085
+      },
+      "T4b": {
+        "direction": 0.8225559233687818,
+        "contrast": 0.8681197911500931
+      },
+      "T4c": {
+        "direction": 0.7585114231333137,
+        "contrast": 0.7839219123125076
+      },
+      "T4d": {
+        "direction": 0.08539464510977268,
+        "contrast": 0.049474455416202545
+      },
+      "T5a": {
+        "direction": 0.84477299451828,
+        "contrast": 0.7286764830350876
+      },
+      "T5b": {
+        "direction": 0.4811803549528122,
+        "contrast": 0.4352107644081116
+      },
+      "T5c": {
+        "direction": 0.6044809203594923,
+        "contrast": 0.6742867231369019
+      },
+      "T5d": {
+        "direction": 1.205719143152237,
+        "contrast": 1.4464193060994148
+      }
+    },
+    "169_2.5": {
+      "T4a": {
+        "direction": 0.701276883482933,
+        "contrast": 0.8742787279188633
+      },
+      "T4b": {
+        "direction": 0.8131982791237533,
+        "contrast": 0.8656493425369263
+      },
+      "T4c": {
+        "direction": 0.7495364435017109,
+        "contrast": 0.7833234891295433
+      },
+      "T4d": {
+        "direction": 0.08451108075678349,
+        "contrast": 0.04982581362128258
+      },
+      "T5a": {
+        "direction": 0.843377485871315,
+        "contrast": 0.7224220782518387
+      },
+      "T5b": {
+        "direction": 0.4772952049970627,
+        "contrast": 0.43207142502069473
+      },
+      "T5c": {
+        "direction": 0.6008332669734955,
+        "contrast": 0.6664264388382435
+      },
+      "T5d": {
+        "direction": 1.197525292634964,
+        "contrast": 1.43078051507473
+      }
+    }
+  },
+  "pixels": {
+    "blank_1000": "d4266c6c2c9d20c6769d04c9fb9159c1bc7efe26e7ed1a13da36de1e71a25e08",
+    "on_left_1000": "854b9a8c63155bfc12f6ceb2bb2ace362a2ecbae703531d5fffac48c3dafb1b2",
+    "on_right_1000": "fcbc40d6481472bf3147fdcac176402fc83c8215db8f8a20a614da1a87695dbf",
+    "on_up_1000": "97962d54e41695e270e828a07c7c4416de69f7ec2a6007446e3a64c7e7f6f0b3",
+    "on_down_1000": "a08f3f3ee950adcb98d101247aabcdcc3015a25fbb53d3c32ad693226e9c9a2f",
+    "off_left_1000": "ab9c2fd9b8e9908fb06424898582af235a83542aaa22af7116eb7a6d1393d366",
+    "off_right_1000": "c10ce0329338c9e7bcab0fde763700d00070e9ee456c04041e0e94532e8afb1e",
+    "off_up_1000": "91494f44d0cfc587fa6ea62b330ea284ec2572b8fc3d0b2bf555e8f8f619934f",
+    "off_down_1000": "74ae63ed8c9dcf32f1c433ce10e49f32506301eb2d8a93c581dcb967099dbb11",
+    "blank_325": "0ca8ac20087ecaebe3931e9ebec649579dfbbfcf82bed7bcaf6246f392d1fc4e",
+    "on_left_325": "82348811f16b1941ecf2aabf53ee5e3e7a90d47d44e97030dc5d0788da403e7c",
+    "on_right_325": "f6adb0ff2f4f5bd097bc153c31fc12d4e20c31f8cea4c1e58f200697752e530b",
+    "on_up_325": "16c86d9abf909e0d222c2d39683234757f67615bfbf5a2ac8fdf58dd58a0aeb6",
+    "on_down_325": "39962ff8dd07f596da033b91200a59630a8740e4ccc6d65b2c5271a60399e3dd",
+    "off_left_325": "fd8416f8412de69b1e0cbe1a1aed7a3a37c8fb6642343034b56eccf5340a2b46",
+    "off_right_325": "303a2d43f7f51548867010083a93b16d499888aa3c4231e735e41592d046de32",
+    "off_up_325": "fdf32e29783fa59e5caba26994b3b5d04adb5a2e4a6c3c08fb89819fa4d934b1",
+    "off_down_325": "e16bda86e0b94e4f03aefc498ba3a684f717840a4f80357d884cc5e50bfc5e8e",
+    "blank_169": "a91f580033bf1762ecebf04633c6b647f57c02d38702f63e5d0b005fac437248",
+    "on_left_169": "1f051a7d52a33d9ec4c1b5b5ec5e97c70606589605bd245dbe00f1eb49a9e7b7",
+    "on_right_169": "7c93528ba5de48aee4bf28327de4be718d5a7fc2908631ef6bdfd7059028946c",
+    "on_up_169": "5792e8d7863dc0e9111e38a0682e0815b1f3879e288f86dec8b91606aab16fce",
+    "on_down_169": "9bfde73520cf5d9982ad5086448ca6c9df5013a441b946e776f0664c4d8e3053",
+    "off_left_169": "d6fc0f10c133484dbfa6f42309059c87b5076c368a2ec1eb2ed62abaa9b11063",
+    "off_right_169": "5ad0c0efef12089d0971769e228e09778409e91abcab3212e43df0f30cae3caa",
+    "off_up_169": "9d8a2162d06e50e3cc283c380268be555588d16b19af9c0d247bb0f11819c151",
+    "off_down_169": "13025eeab4c1a96e99deae292c8213c240f22f3ffd9f6123047b1fcd16d6d5bd"
+  },
+  "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+  "direct_reload_max_error": {
+    "blank": 7.152557373046875e-07,
+    "on_left": 5.066394805908203e-07,
+    "on_right": 5.960464477539062e-07,
+    "on_up": 7.152557373046875e-07,
+    "on_down": 6.6426582634449e-07,
+    "off_left": 4.76837158203125e-07,
+    "off_right": 5.743931978940964e-07,
+    "off_up": 4.76837158203125e-07,
+    "off_down": 4.76837158203125e-07
+  }
+}

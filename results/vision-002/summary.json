@@ -1,0 +1,11 @@
+{
+  "original_edge_pass": [],
+  "both_edges_and_flash_pass": [],
+  "T4d_contrast_failed_either_step": [
+    0,
+    25,
+    33,
+    37
+  ],
+  "comparison": null
+}
