@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 
 import numpy as np
-from .core import UTILITY, play
+from .core import LIMIT, play
 from .screens import ROOT, write, sha, packed, recipe
 
 
@@ -56,12 +56,16 @@ def capture(out, tag, seed, stage, x, targets, labels, /, *, kind="combined",
     """Persist settings and initial state first. Reopen logs and rerun on identical inputs."""
     raw = ROOT/out.name
     meta = json.loads((ROOT/f"{seed}_{stage}.json").read_text())
-    cfg = {k:v for k,v in params.items() if k not in ("donor","initial","draws")}
+    cfg = {k:v for k,v in params.items() if k not in ("donor","initial","draws","codes")}
+    width = x.shape[1]
+    if "codes" in params:
+        width += 2*LIMIT
+        cfg["codes_sha256"] = packed(params["codes"])
     if "draws" in params:
         # Only for the random rate comparator. Its command indices recover every draw.
         assert np.isin(params["draws"],[0.,1.]).all() and not params["rate"]
         cfg["random_comparator_commands"] = (np.flatnonzero(params["draws"]==0)+1).tolist()
-    cfg["initial"] = np.asarray(params.get("initial",np.zeros(x.shape[1]))).tolist()
+    cfg["initial"] = np.asarray(params.get("initial",np.zeros(width))).tolist()
     cfg["donor_name"] = donor_name
     cfg.update(sensor=meta,kind=kind,actual_input=packed(x),n_frames=len(x))
     write(raw/f"{tag}.json",cfg)

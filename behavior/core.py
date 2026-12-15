@@ -3,6 +3,7 @@ import math
 
 import numpy as np
 from numba import njit
+from .memory import LIMIT
 
 WINDOWS = (15.5,37.5,70.5,100.5,124.5,161.5)
 NAMES = ("Perfect","Great","Good","Ok","Meh","Miss")
@@ -36,21 +37,25 @@ def change(weights, eligibility, pulse, rate):
 
 @njit(cache=True)
 def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
-             rate, tau, cost, binary, donor, trace_mode):
+             rate, tau, cost, binary, donor, trace_mode, codes):
     """Event order at each 5 ms tick: decay, actuator, judge, scalar feedback, decision.
 
     task 0 is motor only, 1 is conditioning, 2 is OD9. The 5 ms loop is exact
     for these 5 ms aligned charts because a missed tap expires at +125 ms.
     """
     n, units = x.shape
-    w = initial.copy()
+    state = initial.copy()
+    w = state[:units]
+    value = state[units:units+LIMIT]
+    familiarity = state[units+LIMIT:]
+    latch = 0
     e = np.zeros(units)
     decay = math.exp(-5/tau)
     prob = np.full(n, -1., dtype=np.float32)
     taps = np.empty(n, dtype=np.int32)
     outcomes = np.full((len(targets),3),-1,np.int32)  # time, result, attributed DOWN
-    snapshots = np.empty((len(targets)+1,units),np.float32)
-    snapshots[0] = w
+    snapshots = np.empty((len(targets)+1,len(state)),np.float32)
+    snapshots[0] = state
     pulses = np.zeros(n)
     eligibility = np.empty((len(targets),units),np.float32)
     j = 0
@@ -96,6 +101,9 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
                     resolved = True
         pulse = donor[f] if len(donor) else emitted
         pulses[f] = pulse
+        if len(codes) and event and rate:
+            value[latch] += rate*(pulse-cost-value[latch])
+            familiarity[latch] += rate*(1-familiarity[latch])
         if trace_mode == 2:
             if rate and pulse:
                 signed = e if motor > .1 else -e
@@ -111,13 +119,25 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
             if rate and pulse:
                 change(w,e,pulse,rate)
         if resolved:
-            snapshots[j+1] = w
+            snapshots[j+1] = state
             eligibility[j] = -e if trace_mode==2 and motor <= .1 else e
             j += 1
         if trace_mode == 2:
             e += (1-decay)*x[f]
         if t >= free and t+latency+10 <= n*5:
-            p, tap = decide(x[f],w,draws[f])
+            if len(codes):
+                code = codes[f]
+                known = familiarity[code]
+                broad = 0.
+                for u in range(units):
+                    broad += w[u]*x[f,u]
+                logit = BIAS+(1-known)*broad+14*value[code]-5*known
+                p = 1/(1+math.exp(-logit))
+                tap = draws[f]<p
+                if tap:
+                    latch = code
+            else:
+                p, tap = decide(x[f],w,draws[f])
             prob[f] = p
             if trace_mode == 0:
                 e += ((1. if tap else 0.)-p)*x[f]
@@ -131,14 +151,22 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
                 free = pending+10+40
     if j != len(targets):
         raise ValueError("Stream ends before final judgment")
-    return taps[:count],prob,outcomes,pulses,snapshots,eligibility,w
+    return taps[:count],prob,outcomes,pulses,snapshots,eligibility,state
 
 
 def play(x, targets=(), labels=(), *, task=0, seed=0, initial=None, latency=20,
          delay=0, rate=0., tau=100., cost=0., binary=False, donor=None,
-         trace_mode=0, draws=None):
+         trace_mode=0, draws=None, codes=None):
+    width = x.shape[1]
+    if codes is not None:
+        if (trace_mode!=2 or len(codes)!=len(x) or codes.dtype.kind not in "iu"
+                or codes.min()<0 or codes.max()>=LIMIT):
+            raise ValueError("Invalid visual memory")
+        width += 2*LIMIT
+    else:
+        codes = np.empty(0,np.int32)
     if initial is None:
-        initial = np.zeros(x.shape[1])
+        initial = np.zeros(width)
     if draws is None:
         draws = np.random.default_rng(seed).random(len(x))
     targets = np.asarray(targets,dtype=np.int64)
@@ -151,11 +179,11 @@ def play(x, targets=(), labels=(), *, task=0, seed=0, initial=None, latency=20,
         raise ValueError("Invalid input lengths")
     if donor is not None and len(donor)!=len(x):
         raise ValueError("Yoked stream length mismatch")
-    if len(initial) != x.shape[1]:
+    if len(initial) != width:
         raise ValueError("Invalid policy size")
     out = simulate(x,draws,np.asarray(initial,dtype=float),targets,labels,task,
                    latency,delay,rate,tau,cost,binary,
-                   np.empty(0) if donor is None else donor,trace_mode)
+                   np.empty(0) if donor is None else donor,trace_mode,codes)
     result = dict(zip(("commands","prob","judgments","pulses","weights","traces","final"),out))
     result["down"] = result["commands"]+latency
     result["up"] = result["down"]+10
