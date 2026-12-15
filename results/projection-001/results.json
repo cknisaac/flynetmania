@@ -1,0 +1,141 @@
+{
+  "visual_sources": 250,
+  "covered": 249,
+  "input_rows": 51,
+  "reachable": 142,
+  "median_peak_error_px": 5.192893278601751,
+  "runs": {
+    "818": {
+      "projection": {
+        "active": 234,
+        "position": 0.97,
+        "direction": 0.99,
+        "speed": 0.97
+      },
+      "pre_kc": {
+        "active": 49,
+        "position": 0.96,
+        "direction": 1.0,
+        "speed": 0.945
+      },
+      "direct": {
+        "active": 91,
+        "position": 0.925,
+        "direction": 0.99,
+        "speed": 0.93
+      },
+      "relay": {
+        "active": 98,
+        "position": 0.975,
+        "direction": 1.0,
+        "speed": 0.98
+      },
+      "combined": {
+        "active": 129,
+        "position": 0.965,
+        "direction": 1.0,
+        "speed": 0.965
+      },
+      "shuffled": {
+        "active": 130,
+        "position": 0.96,
+        "direction": 1.0,
+        "speed": 0.965
+      },
+      "random": {
+        "active": 135,
+        "position": 0.955,
+        "direction": 1.0,
+        "speed": 0.96
+      }
+    },
+    "819": {
+      "projection": {
+        "active": 227,
+        "position": 0.97,
+        "direction": 1.0,
+        "speed": 0.97
+      },
+      "pre_kc": {
+        "active": 46,
+        "position": 0.98,
+        "direction": 1.0,
+        "speed": 0.98
+      },
+      "direct": {
+        "active": 106,
+        "position": 0.945,
+        "direction": 1.0,
+        "speed": 0.985
+      },
+      "relay": {
+        "active": 97,
+        "position": 0.92,
+        "direction": 1.0,
+        "speed": 0.965
+      },
+      "combined": {
+        "active": 130,
+        "position": 0.975,
+        "direction": 1.0,
+        "speed": 0.975
+      },
+      "shuffled": {
+        "active": 133,
+        "position": 0.965,
+        "direction": 1.0,
+        "speed": 0.98
+      },
+      "random": {
+        "active": 140,
+        "position": 0.98,
+        "direction": 1.0,
+        "speed": 0.98
+      }
+    },
+    "820": {
+      "projection": {
+        "active": 236,
+        "position": 0.965,
+        "direction": 1.0,
+        "speed": 0.96
+      },
+      "pre_kc": {
+        "active": 47,
+        "position": 0.97,
+        "direction": 1.0,
+        "speed": 0.975
+      },
+      "direct": {
+        "active": 115,
+        "position": 0.945,
+        "direction": 0.985,
+        "speed": 0.955
+      },
+      "relay": {
+        "active": 100,
+        "position": 0.935,
+        "direction": 1.0,
+        "speed": 0.96
+      },
+      "combined": {
+        "active": 138,
+        "position": 0.97,
+        "direction": 0.985,
+        "speed": 0.96
+      },
+      "shuffled": {
+        "active": 141,
+        "position": 0.955,
+        "direction": 1.0,
+        "speed": 0.965
+      },
+      "random": {
+        "active": 138,
+        "position": 0.96,
+        "direction": 1.0,
+        "speed": 0.965
+      }
+    }
+  }
+}
