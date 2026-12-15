@@ -1,0 +1,275 @@
+{
+  "central_receptors": 7,
+  "steps": {
+    "5": {
+      "subtypes": {
+        "T4a": {
+          "expected": "left",
+          "strongest": "left",
+          "peaks": {
+            "left": 1.2156009674072266,
+            "right": 0.49802130460739136,
+            "up": 0.8007941842079163,
+            "down": 0.6146811842918396
+          },
+          "direction_margin": 0.7175796627998352,
+          "polarity_margin": 1.2142939809709787,
+          "passed": true
+        },
+        "T4b": {
+          "expected": "right",
+          "strongest": "right",
+          "peaks": {
+            "left": 0.3876132667064667,
+            "right": 0.9608632326126099,
+            "up": 0.5667794942855835,
+            "down": 0.6981311440467834
+          },
+          "direction_margin": 0.5732499659061432,
+          "polarity_margin": 0.9592228876426816,
+          "passed": true
+        },
+        "T4c": {
+          "expected": "up",
+          "strongest": "up",
+          "peaks": {
+            "left": 0.3113083839416504,
+            "right": 0.8014906644821167,
+            "up": 0.8167063593864441,
+            "down": 0.2025652527809143
+          },
+          "direction_margin": 0.6141411066055298,
+          "polarity_margin": 0.8146889507770538,
+          "passed": true
+        },
+        "T4d": {
+          "expected": "down",
+          "strongest": "down",
+          "peaks": {
+            "left": 1.4038756489753723e-05,
+            "right": 1.8050894141197205e-05,
+            "up": 4.7050416469573975e-06,
+            "down": 2.1712854504585266e-05
+          },
+          "direction_margin": 1.700781285762787e-05,
+          "polarity_margin": -0.13724873773753643,
+          "passed": false
+        },
+        "T5a": {
+          "expected": "left",
+          "strongest": "left",
+          "peaks": {
+            "left": 0.707775890827179,
+            "right": 0.00015986664220690727,
+            "up": 0.06574040651321411,
+            "down": 0.3026634752750397
+          },
+          "direction_margin": 0.707616024184972,
+          "polarity_margin": 0.657546404749155,
+          "passed": true
+        },
+        "T5b": {
+          "expected": "right",
+          "strongest": "right",
+          "peaks": {
+            "left": 0.044097356498241425,
+            "right": 0.43459439277648926,
+            "up": 0.09500536322593689,
+            "down": 0.29102468490600586
+          },
+          "direction_margin": 0.39049703627824783,
+          "polarity_margin": 0.43454229459166527,
+          "passed": true
+        },
+        "T5c": {
+          "expected": "up",
+          "strongest": "up",
+          "peaks": {
+            "left": 0.5300506353378296,
+            "right": 0.2992904782295227,
+            "up": 0.8123939037322998,
+            "down": 0.14846216142177582
+          },
+          "direction_margin": 0.663931742310524,
+          "polarity_margin": 0.8113110847771168,
+          "passed": true
+        },
+        "T5d": {
+          "expected": "down",
+          "strongest": "down",
+          "peaks": {
+            "left": 1.0769344568252563,
+            "right": 0.5011900663375854,
+            "up": 0.5296934843063354,
+            "down": 1.2915525436401367
+          },
+          "direction_margin": 0.7618590593338013,
+          "polarity_margin": 1.2913499550777487,
+          "passed": true
+        }
+      },
+      "flashes": {
+        "on_L1": {
+          "latency_ms": 100,
+          "amplitude": 0.6588122844696045
+        },
+        "on_L2": {
+          "latency_ms": 100,
+          "amplitude": 0.7278743982315063
+        },
+        "off_L1": {
+          "latency_ms": 100,
+          "amplitude": 0.6591652631759644
+        },
+        "off_L2": {
+          "latency_ms": 100,
+          "amplitude": 0.7283746004104614
+        }
+      },
+      "blank_max_drift": 0.002916492521762848,
+      "still_peak": 0.879034161567688,
+      "still_sustained": 0.879034161567688,
+      "matched_frame_motion_rms_vs_down": {
+        "spot_up": 0.11012637615203857,
+        "speed_0.5": 0.08601699024438858,
+        "speed_1.5": 0.0597277469933033
+      }
+    },
+    "2.5": {
+      "subtypes": {
+        "T4a": {
+          "expected": "left",
+          "strongest": "left",
+          "peaks": {
+            "left": 1.146894931793213,
+            "right": 0.4846998155117035,
+            "up": 0.7595174312591553,
+            "down": 0.5890249609947205
+          },
+          "direction_margin": 0.6621951162815094,
+          "polarity_margin": 1.1455781422555447,
+          "passed": true
+        },
+        "T4b": {
+          "expected": "right",
+          "strongest": "right",
+          "peaks": {
+            "left": 0.36457687616348267,
+            "right": 0.898745596408844,
+            "up": 0.5307561159133911,
+            "down": 0.6583781838417053
+          },
+          "direction_margin": 0.5341687202453613,
+          "polarity_margin": 0.8972814332228154,
+          "passed": true
+        },
+        "T4c": {
+          "expected": "up",
+          "strongest": "up",
+          "peaks": {
+            "left": 0.29454129934310913,
+            "right": 0.7483040690422058,
+            "up": 0.7650665640830994,
+            "down": 0.18974274396896362
+          },
+          "direction_margin": 0.5753238201141357,
+          "polarity_margin": 0.76305359788239,
+          "passed": true
+        },
+        "T4d": {
+          "expected": "down",
+          "strongest": "down",
+          "peaks": {
+            "left": -3.4578144550323486e-05,
+            "right": -3.166124224662781e-05,
+            "up": -4.168599843978882e-05,
+            "down": -3.0435621738433838e-05
+          },
+          "direction_margin": 1.125037670135498e-05,
+          "polarity_margin": -0.13359703868627548,
+          "passed": false
+        },
+        "T5a": {
+          "expected": "left",
+          "strongest": "left",
+          "peaks": {
+            "left": 0.6635840535163879,
+            "right": 0.00012862402945756912,
+            "up": 0.0524456761777401,
+            "down": 0.2734453082084656
+          },
+          "direction_margin": 0.6634554294869304,
+          "polarity_margin": 0.6224709413945675,
+          "passed": true
+        },
+        "T5b": {
+          "expected": "right",
+          "strongest": "right",
+          "peaks": {
+            "left": 0.038104619830846786,
+            "right": 0.3972546458244324,
+            "up": 0.0799676775932312,
+            "down": 0.2639613151550293
+          },
+          "direction_margin": 0.3591500259935856,
+          "polarity_margin": 0.3972452636808157,
+          "passed": true
+        },
+        "T5c": {
+          "expected": "up",
+          "strongest": "up",
+          "peaks": {
+            "left": 0.5026371479034424,
+            "right": 0.28083404898643494,
+            "up": 0.7664262056350708,
+            "down": 0.14019788801670074
+          },
+          "direction_margin": 0.6262283176183701,
+          "polarity_margin": 0.7653272375464439,
+          "passed": true
+        },
+        "T5d": {
+          "expected": "down",
+          "strongest": "down",
+          "peaks": {
+            "left": 1.0425572395324707,
+            "right": 0.4864135980606079,
+            "up": 0.5378646850585938,
+            "down": 1.2311567068099976
+          },
+          "direction_margin": 0.6932920217514038,
+          "polarity_margin": 1.2310110443650046,
+          "passed": true
+        }
+      },
+      "flashes": {
+        "on_L1": {
+          "latency_ms": 100,
+          "amplitude": 0.6500297784805298
+        },
+        "on_L2": {
+          "latency_ms": 100,
+          "amplitude": 0.7164220809936523
+        },
+        "off_L1": {
+          "latency_ms": 100,
+          "amplitude": 0.6502646207809448
+        },
+        "off_L2": {
+          "latency_ms": 100,
+          "amplitude": 0.7178307771682739
+        }
+      },
+      "blank_max_drift": 0.002951899543404579,
+      "still_peak": 0.8787399530410767,
+      "still_sustained": 0.8787399530410767,
+      "matched_frame_motion_rms_vs_down": {
+        "spot_up": 0.10300981998443604,
+        "speed_0.5": 0.07923419028520584,
+        "speed_1.5": 0.05246913060545921
+      }
+    }
+  },
+  "flash_stable": true,
+  "edge_pass": false
+}

@@ -1,0 +1,334 @@
+{
+  "model": "flow/0000/000",
+  "checkpoint_sha256": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+  "fps": 200,
+  "warmup_ms": 1000,
+  "flyvis": "1.2.0",
+  "torch": "2.8.0+cu128",
+  "seed": 0,
+  "device": "NVIDIA GeForce RTX 3080",
+  "git": "ed255c66a0c8d7b67ee8682dc89a2c7c9f7f53ca",
+  "source": {
+    "frontend.py": "90036b147099a87915de634423a36eea7aa9277acc67374077bf3d806b033d63",
+    "stimuli.py": "5afded62e20a5179b0339f69f085868f48ac70d3f1e0ecbd67adf4641947edee",
+    "validate.py": "02507ad81896d453ac6340f281e21ced866761bed87a20fe643777a648ba86d7"
+  },
+  "channels": [
+    "L1",
+    "L2",
+    "T4a",
+    "T4b",
+    "T4c",
+    "T4d",
+    "T5a",
+    "T5b",
+    "T5c",
+    "T5d"
+  ],
+  "trials": {
+    "blank": {
+      "kind": "blank"
+    },
+    "still": {
+      "kind": "stationary"
+    },
+    "flash_on": {
+      "kind": "flash",
+      "polarity": 1
+    },
+    "on_left": {
+      "kind": "edge",
+      "direction": "left",
+      "polarity": 1
+    },
+    "on_right": {
+      "kind": "edge",
+      "direction": "right",
+      "polarity": 1
+    },
+    "on_up": {
+      "kind": "edge",
+      "direction": "up",
+      "polarity": 1
+    },
+    "on_down": {
+      "kind": "edge",
+      "direction": "down",
+      "polarity": 1
+    },
+    "flash_off": {
+      "kind": "flash",
+      "polarity": -1
+    },
+    "off_left": {
+      "kind": "edge",
+      "direction": "left",
+      "polarity": -1
+    },
+    "off_right": {
+      "kind": "edge",
+      "direction": "right",
+      "polarity": -1
+    },
+    "off_up": {
+      "kind": "edge",
+      "direction": "up",
+      "polarity": -1
+    },
+    "off_down": {
+      "kind": "edge",
+      "direction": "down",
+      "polarity": -1
+    },
+    "spot_left": {
+      "kind": "spot",
+      "direction": "left"
+    },
+    "spot_right": {
+      "kind": "spot",
+      "direction": "right"
+    },
+    "spot_up": {
+      "kind": "spot",
+      "direction": "up"
+    },
+    "spot_down": {
+      "kind": "spot",
+      "direction": "down"
+    },
+    "speed_0.5": {
+      "kind": "spot",
+      "direction": "down",
+      "speed": 0.5
+    },
+    "speed_1.5": {
+      "kind": "spot",
+      "direction": "down",
+      "speed": 1.5
+    }
+  },
+  "frames": 100,
+  "resolution": [
+    416,
+    416
+  ],
+  "learning": false,
+  "recordings": {
+    "blank_5": {
+      "seconds": 0.1662,
+      "pixels": "d4266c6c2c9d20c6769d04c9fb9159c1bc7efe26e7ed1a13da36de1e71a25e08",
+      "retina": "bf5fba936c636329f852551855f87f5f315d888edfb81a03440e8356552563c2",
+      "activity": "08e62ecf492673afda9dfa0aa607a265f30baa39b6fece77669e3f00d28bd61e"
+    },
+    "still_5": {
+      "seconds": 0.0969,
+      "pixels": "fa0308d872f82fcd9de4cbd69236a4f17b02b303caad28f560446569ffef9fb7",
+      "retina": "cc412dad5e0ff1e52780c16d6c38e8fff5dcb0490a89f7a07f5f3f0d80af5d22",
+      "activity": "82cb3822eafb01bc1c3da343a369a388bb49b4da77e4d6067084ecdfc211ed74"
+    },
+    "flash_on_5": {
+      "seconds": 0.0893,
+      "pixels": "0c8e93bb71c754ac6da626c37de5c1280e56b443fada38db26a7b7d805776df6",
+      "retina": "ef5391ba9d6750ce07975f806207d024aae86a19f29078176ba9960fde8e7137",
+      "activity": "2bb23adf33ae6f9b63737492920b1eb5274cb1bd1f0e2bc1d9d29a7b26f29f46"
+    },
+    "on_left_5": {
+      "seconds": 0.0864,
+      "pixels": "854b9a8c63155bfc12f6ceb2bb2ace362a2ecbae703531d5fffac48c3dafb1b2",
+      "retina": "09e2d43eaad8f924afaa8ca25de7dbe376894aabccf71a5ccc2b8fa9aa1a2485",
+      "activity": "9f782d3bfedfa07c78a186ac25592d0318dcabe1a03fd662f8cf30c4c1605f40"
+    },
+    "on_right_5": {
+      "seconds": 0.0968,
+      "pixels": "fcbc40d6481472bf3147fdcac176402fc83c8215db8f8a20a614da1a87695dbf",
+      "retina": "87196eea471909ab164b2ce1658c509934a6893bd6c50c34d7d1e2c8910695eb",
+      "activity": "34c6911ba2e2f5d94c87af931beb7cd1e49d07cfa882f8fcd3f9f47cc7a84a18"
+    },
+    "on_up_5": {
+      "seconds": 0.0832,
+      "pixels": "97962d54e41695e270e828a07c7c4416de69f7ec2a6007446e3a64c7e7f6f0b3",
+      "retina": "8d2d8a52b6e3c0f9f7ee196ecb4de4bd195c606f2625c0a308a841fac5237818",
+      "activity": "3ff2ea49103a8e68344fa27da020a01c0df0ab9d829a9889fcbd613b5190a5dd"
+    },
+    "on_down_5": {
+      "seconds": 0.1033,
+      "pixels": "a08f3f3ee950adcb98d101247aabcdcc3015a25fbb53d3c32ad693226e9c9a2f",
+      "retina": "d773de131d7e7ce5e1be689b6c9a8a050a800a0b0285432079a5c0a4d597d281",
+      "activity": "32603c3374fbb7cc25d264feafb937f3f4af35e37fa2c4d76e9e9550d82cb93d"
+    },
+    "flash_off_5": {
+      "seconds": 0.1005,
+      "pixels": "236181aa98804d092175a7e8322d0ba2706aff158c4f186c07a58ae58b392d1f",
+      "retina": "58726be2ec1fa9301cc8f1d851e1ab2df686e3a262d4735e29d465a11d8513f2",
+      "activity": "34df217f7be7f4d0c274eebb4092a3ed6c73c80664fa965e7989b8264804d78f"
+    },
+    "off_left_5": {
+      "seconds": 0.0982,
+      "pixels": "ab9c2fd9b8e9908fb06424898582af235a83542aaa22af7116eb7a6d1393d366",
+      "retina": "3265b4d5151d9d1caf120adfdb1624feb1a1b438216439fb4fc9af2c9aac509a",
+      "activity": "95f688be53b43a882dc52790130ce45144506e1e79c86a13752b8a5f048998a4"
+    },
+    "off_right_5": {
+      "seconds": 0.0828,
+      "pixels": "c10ce0329338c9e7bcab0fde763700d00070e9ee456c04041e0e94532e8afb1e",
+      "retina": "f0c9ad38ab3d9ea768c5235b62d939061282d0181b37915b5558658148bd2b15",
+      "activity": "6002aa1aa595b0f5289b969124a34dd812ab9554cea2d461c4e3601c41b6ea19"
+    },
+    "off_up_5": {
+      "seconds": 0.0937,
+      "pixels": "91494f44d0cfc587fa6ea62b330ea284ec2572b8fc3d0b2bf555e8f8f619934f",
+      "retina": "7fba689d7500764ea44c3669d6b91ddfc7fbeeb6a100b1693b2218153b69e010",
+      "activity": "8400ff4d61ad49983d522d31efad6127d05f2f394b7c75e0895782cef62ba26e"
+    },
+    "off_down_5": {
+      "seconds": 0.1094,
+      "pixels": "74ae63ed8c9dcf32f1c433ce10e49f32506301eb2d8a93c581dcb967099dbb11",
+      "retina": "25034172b2d3f201df59bd5d3966bf3f5c026c2de3493bed7117c8811c1471ac",
+      "activity": "5ab8a7bcc34e72b35d3e6480d00448b25e9d7079c7bead1da1d97b7468ecd335"
+    },
+    "spot_left_5": {
+      "seconds": 0.0824,
+      "pixels": "0bbf338eb2becf4f8c5a6d820e819f2612105489123fbea3d33f6634fc85aa0e",
+      "retina": "d0f8ec2b4936a8f3c55b8b1e52a2441ff1c241c76846d6960ba012a21d71962a",
+      "activity": "009a93a346700ba7393a1d66785125ae4860097a8579ef578d60a7d6c9b09fa1"
+    },
+    "spot_right_5": {
+      "seconds": 0.0802,
+      "pixels": "c4fdafe607188983e2ad02645055f3376bfa960b9459b1a806ea5c2148e31e89",
+      "retina": "917913f142d1812b31727a73bf587464e3d14dc9082a9be906c046780b029e80",
+      "activity": "a55a0c4caecfe993e805bc4f049c3951e23ce780142c63f3ddacb06a6f8d33c1"
+    },
+    "spot_up_5": {
+      "seconds": 0.0839,
+      "pixels": "d6e92f19da2b06bcafd0b2bff52b266682d896ead34cc38edca6649977dc097c",
+      "retina": "e64a918ff8f3845e0327a433c7c0a84a579763c70884e5023176a9ea4bba96c5",
+      "activity": "674854a11bf47469b1ca9e9d7350f7fde56c0d276a673556529b66ace6d381d8"
+    },
+    "spot_down_5": {
+      "seconds": 0.0829,
+      "pixels": "6511b1c0b586626851beaf736acf15eabb5109837e7c104d22baba66a2eeb2c9",
+      "retina": "cebe3c7e260f3141bb12d0d01fc6a4f3f00571ae92f059d7b809bb0ea88f089f",
+      "activity": "ca5233a1d44b16f82478ea1f734bc591cd37e65bf64e4cda5c4371daba62192d"
+    },
+    "speed_0.5_5": {
+      "seconds": 0.0833,
+      "pixels": "2d504f38e40a7f0ddd4300c87ac71642785200fb0281e10640f0b92f660d7c59",
+      "retina": "fb1f4dbf9b7c6889edae713d605679a6ea4e5f23454e7aeaaf77aebf88dc6d36",
+      "activity": "683487c46e8b0f650b74097da375f5ee587822c42bfc84c81f12dea74295b610"
+    },
+    "speed_1.5_5": {
+      "seconds": 0.0902,
+      "pixels": "4c08055737811546bdc2752c49647731be69a1509abeaed77054b19359adc7f4",
+      "retina": "1c3bc1ac4dbdaae05927e16cb909b906d15cdc58593dedcacfb723fac2250219",
+      "activity": "43ba71523d03e5f1e652fccf4e923400e91c32f939395f9422580257d7ec4823"
+    },
+    "blank_2.5": {
+      "seconds": 0.153,
+      "pixels": "d4266c6c2c9d20c6769d04c9fb9159c1bc7efe26e7ed1a13da36de1e71a25e08",
+      "retina": "bf5fba936c636329f852551855f87f5f315d888edfb81a03440e8356552563c2",
+      "activity": "51bde775763b066b3a29d381755a22d74e0c5403db7a5162f11512cd228ef419"
+    },
+    "still_2.5": {
+      "seconds": 0.1549,
+      "pixels": "fa0308d872f82fcd9de4cbd69236a4f17b02b303caad28f560446569ffef9fb7",
+      "retina": "cc412dad5e0ff1e52780c16d6c38e8fff5dcb0490a89f7a07f5f3f0d80af5d22",
+      "activity": "4bfd4bf6809064d167afd6f2e2f85329084c5ae2f8de3d6fc6cd97ef39784946"
+    },
+    "flash_on_2.5": {
+      "seconds": 0.1423,
+      "pixels": "0c8e93bb71c754ac6da626c37de5c1280e56b443fada38db26a7b7d805776df6",
+      "retina": "ef5391ba9d6750ce07975f806207d024aae86a19f29078176ba9960fde8e7137",
+      "activity": "2c85e1347c2878a72a0ecc0a36407655976facd834320d216b4abe14d71c5fb7"
+    },
+    "on_left_2.5": {
+      "seconds": 0.2076,
+      "pixels": "854b9a8c63155bfc12f6ceb2bb2ace362a2ecbae703531d5fffac48c3dafb1b2",
+      "retina": "09e2d43eaad8f924afaa8ca25de7dbe376894aabccf71a5ccc2b8fa9aa1a2485",
+      "activity": "9fe4bd30ed1688ec8bc701275645605e1595184fd3d7140e0578f738afabfed3"
+    },
+    "on_right_2.5": {
+      "seconds": 0.1256,
+      "pixels": "fcbc40d6481472bf3147fdcac176402fc83c8215db8f8a20a614da1a87695dbf",
+      "retina": "87196eea471909ab164b2ce1658c509934a6893bd6c50c34d7d1e2c8910695eb",
+      "activity": "264b74dbea58910b12d248ab90895e09e47cb160a989099ccc0d7ce146a1ef6e"
+    },
+    "on_up_2.5": {
+      "seconds": 0.124,
+      "pixels": "97962d54e41695e270e828a07c7c4416de69f7ec2a6007446e3a64c7e7f6f0b3",
+      "retina": "8d2d8a52b6e3c0f9f7ee196ecb4de4bd195c606f2625c0a308a841fac5237818",
+      "activity": "25172c0b250bea58b1be4cf7a35c353547384f5cf168194d3398ac5ba0670714"
+    },
+    "on_down_2.5": {
+      "seconds": 0.1291,
+      "pixels": "a08f3f3ee950adcb98d101247aabcdcc3015a25fbb53d3c32ad693226e9c9a2f",
+      "retina": "d773de131d7e7ce5e1be689b6c9a8a050a800a0b0285432079a5c0a4d597d281",
+      "activity": "c1c977f35a99b9366a2f11b837a3904b1707ce86a653bda047d5fee9b267c2f2"
+    },
+    "flash_off_2.5": {
+      "seconds": 0.152,
+      "pixels": "236181aa98804d092175a7e8322d0ba2706aff158c4f186c07a58ae58b392d1f",
+      "retina": "58726be2ec1fa9301cc8f1d851e1ab2df686e3a262d4735e29d465a11d8513f2",
+      "activity": "9750bdb10d6b50ff5dedb791cfc78966562a4e8a4090c27dab7d17adaba3316e"
+    },
+    "off_left_2.5": {
+      "seconds": 0.1433,
+      "pixels": "ab9c2fd9b8e9908fb06424898582af235a83542aaa22af7116eb7a6d1393d366",
+      "retina": "3265b4d5151d9d1caf120adfdb1624feb1a1b438216439fb4fc9af2c9aac509a",
+      "activity": "a1a9b2787d834c15014ac43642322d8db9707409e400967d1d6604a491e5b56d"
+    },
+    "off_right_2.5": {
+      "seconds": 0.153,
+      "pixels": "c10ce0329338c9e7bcab0fde763700d00070e9ee456c04041e0e94532e8afb1e",
+      "retina": "f0c9ad38ab3d9ea768c5235b62d939061282d0181b37915b5558658148bd2b15",
+      "activity": "8f3d9cf23dc719d2b0e0d1b9c6f02333355e9614902bd56dbb615acc60187dfb"
+    },
+    "off_up_2.5": {
+      "seconds": 0.1273,
+      "pixels": "91494f44d0cfc587fa6ea62b330ea284ec2572b8fc3d0b2bf555e8f8f619934f",
+      "retina": "7fba689d7500764ea44c3669d6b91ddfc7fbeeb6a100b1693b2218153b69e010",
+      "activity": "63393d1ca3ae3a969ab17d8d844df4839c061fe8daff15ac6c3143cf36c14a9b"
+    },
+    "off_down_2.5": {
+      "seconds": 0.1248,
+      "pixels": "74ae63ed8c9dcf32f1c433ce10e49f32506301eb2d8a93c581dcb967099dbb11",
+      "retina": "25034172b2d3f201df59bd5d3966bf3f5c026c2de3493bed7117c8811c1471ac",
+      "activity": "24ed41b892929c956e871d2f1b8f6aa9c20fc5d2564efbac049a7654751dff1e"
+    },
+    "spot_left_2.5": {
+      "seconds": 0.1259,
+      "pixels": "0bbf338eb2becf4f8c5a6d820e819f2612105489123fbea3d33f6634fc85aa0e",
+      "retina": "d0f8ec2b4936a8f3c55b8b1e52a2441ff1c241c76846d6960ba012a21d71962a",
+      "activity": "dedb5339e873f35ed7c9b7aa9625ef2a563ff0d01eb68ef238874bb7f5ccde2e"
+    },
+    "spot_right_2.5": {
+      "seconds": 0.1621,
+      "pixels": "c4fdafe607188983e2ad02645055f3376bfa960b9459b1a806ea5c2148e31e89",
+      "retina": "917913f142d1812b31727a73bf587464e3d14dc9082a9be906c046780b029e80",
+      "activity": "996c2d2fc58008bf48c446d1f9d60ca13a1a6d94b0c352e2d18094cc04b143f6"
+    },
+    "spot_up_2.5": {
+      "seconds": 0.1506,
+      "pixels": "d6e92f19da2b06bcafd0b2bff52b266682d896ead34cc38edca6649977dc097c",
+      "retina": "e64a918ff8f3845e0327a433c7c0a84a579763c70884e5023176a9ea4bba96c5",
+      "activity": "666104b19ae74b7aa9994143e2496b0cee4441756182073ab8be489fd573c265"
+    },
+    "spot_down_2.5": {
+      "seconds": 0.1444,
+      "pixels": "6511b1c0b586626851beaf736acf15eabb5109837e7c104d22baba66a2eeb2c9",
+      "retina": "cebe3c7e260f3141bb12d0d01fc6a4f3f00571ae92f059d7b809bb0ea88f089f",
+      "activity": "499ff8bdf0c68a9fdacd9511561c21e1ff51fd4336d07ab2a680d2c297ec34d9"
+    },
+    "speed_0.5_2.5": {
+      "seconds": 0.149,
+      "pixels": "2d504f38e40a7f0ddd4300c87ac71642785200fb0281e10640f0b92f660d7c59",
+      "retina": "fb1f4dbf9b7c6889edae713d605679a6ea4e5f23454e7aeaaf77aebf88dc6d36",
+      "activity": "6ba79e7956309c0d49ca52d6179b0204003e54d03e5a0227cc18cfdab2260527"
+    },
+    "speed_1.5_2.5": {
+      "seconds": 0.1451,
+      "pixels": "4c08055737811546bdc2752c49647731be69a1509abeaed77054b19359adc7f4",
+      "retina": "1c3bc1ac4dbdaae05927e16cb909b906d15cdc58593dedcacfb723fac2250219",
+      "activity": "0b464bf07dbae9f11b713057789814b6560e8a484928b8f515786547cfdf3435"
+    }
+  }
+}
