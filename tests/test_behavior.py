@@ -78,3 +78,13 @@ def test_independent_charts_and_balanced_yoke():
         assert np.min(np.diff(t))>290
         if stage!="blank":
             assert bank[ids[t[0]//5-1],212 if stage=="shift" else 272,208]==1
+
+
+def test_action_trace_does_not_collapse_when_waiting_is_certain():
+    x = np.ones((80,1),np.float32)
+    result = play(x,[25],task=2,initial=np.array([-8.]),trace_mode=1,
+                  rate=.7,draws=np.ones(80))
+    assert result["traces"][0,0] == pytest.approx(-.015*sum(np.exp(-np.arange(1,30)*.05)))
+    assert result["final"][0] > -8
+    press = play(x,[25],task=2,trace_mode=1,draws=np.zeros(80))
+    assert press["traces"][0,0] == pytest.approx(np.exp(-.2))

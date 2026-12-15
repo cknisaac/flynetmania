@@ -107,8 +107,8 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
             prob[f] = p
             if trace_mode == 0:
                 e += ((1. if tap else 0.)-p)*x[f]
-            elif tap:
-                e += (1-p)*x[f]
+            else:
+                e += (1. if tap else -.015)*x[f]
             if tap:
                 taps[count] = t
                 count += 1
