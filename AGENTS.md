@@ -11,3 +11,8 @@ The minimum goal is a plausible simulation of a fly learning to play a rhythm ga
 5. Record and save a training run at **every developmental stage**, starting with the untrained baseline. Preserve earlier recordings. Capture the screen, key presses and judgments in video or a reproducible replay suitable for documentary footage. Save the stage, training step, run configuration, checkpoint and performance data alongside each recording. Keep documentary overlays outside the fly's visual input.
 
 Set up recording before training begins. Verify that each stage's recording is saved and playable before marking that stage complete. Retain failures and plateaus as part of the learning history.
+
+## Research and GitHub workflow
+
+- Before planning a new feature, experiment, model or change of approach, search the existing project, published research, datasets and available implementations for prior work. Check primary sources and relevant code. Record links, what can be reused, and what remains uncertain in the plan. If the search finds no suitable work, document what was searched.
+- Commit each completed step separately with a descriptive message, including research, plans, implementation, tests and experimental findings. Check the changes, push each step to the project's GitHub remote and verify the remote commit. Preserve unrelated work and never force-push. If a push is blocked, keep the local commits and report what remains unpublished.
