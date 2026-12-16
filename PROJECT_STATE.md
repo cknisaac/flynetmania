@@ -6,6 +6,10 @@ The one-key simulation passed the timing and transfer tests at group level. The 
 
 Read [AGENTS.md](AGENTS.md) first. Check the current branch, upstream and other recent branch tips before relying on this snapshot. Git history records each handoff's commit. Keep this file concise and link to the evidence.
 
+## Research direction
+
+First establish a working learner, then gradually replace engineering assumptions with mechanisms supported by fly biology. Preserve [local-001](results/local-001/README.md) as the working reference. Compare one change at a time against the unchanged model on fresh, matched runs from zero decision weights. Report how closely each mechanism matches independent biological evidence separately from how well the player learns and transfers timing. Keep the results even when those outcomes move in opposite directions.
+
 ## Where to resume
 
 | Branch and last research commit | What changed | Open question |
@@ -51,6 +55,10 @@ The [current update](behavior/core.py) can sharply lower a stored value after a 
 
 2026-12-17 · `main` · Checked [local-001](results/local-001/README.md) for model plasticity. In all 12 runs the broad decision weights and local value arrays each changed between every pair of 250-note checkpoints. On both evaluation sets the frozen controls reproduced the exact untrained press sequences with matched inputs and random seeds. The comparison video shows behavior under fixed initial and final states. The training records establish changes in the engineered controller. No new training ran. The next test remains repeat credit.
 
-## Latest session
+## Spacefly comparison
 
 2026-12-17 · `main` · Compared [Spacefly iteration one](https://github.com/cknisaac/spacefly/blob/ea-mvp-engineering-assumption-fly-learner/docs/EA_MVP_ITERATION_1_SUMMARY.md) with the saved [timing](results/timing-001/README.md) and [local memory](results/local-001/README.md) studies. Spacefly restricted adaptive policy state to selected fly contacts. Rhythm Swarm's successful controller also stores engineered pattern values and familiarity. Rechecked transfer first Great+ in the archived summary (31.6% trained, 0.5% unrelated feedback, 63.9% shuffled wiring). Feedback dependence and anatomical specificity are separate claims. No model changes or new runs. The repeat-credit test remains next.
+
+## Latest session
+
+2026-12-17 · `main` · Confirmed the research direction above and checked the remote branches for new work. No model changes or training runs. Stage 6 starts by testing whether unrewarded repeat presses weaken useful memories. That diagnostic can clarify what a biological replacement needs to reproduce.
