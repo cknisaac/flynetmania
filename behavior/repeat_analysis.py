@@ -75,7 +75,8 @@ def subject(out,seed,plan):
                             baseline = log["down"]
                         np.testing.assert_array_equal(baseline,log["down"])
                 record,_ = score(log,ids,stage,seed)
-                record.update(behavior(t,log,codes),replay_local(log,cfg,codes))
+                record.update(behavior(t,log,codes))
+                record.update(replay_local(log,cfg,codes))
                 data[rule] = record
     return rows
 
