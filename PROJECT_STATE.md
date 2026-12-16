@@ -1,0 +1,41 @@
+# Rhythm Swarm · Project state
+
+**Last handoff · 2026-12-17 · main**
+
+The one-key simulation passed the timing and transfer tests at group level. The two OD9 studies are closed. The latest work on the other device is on two separate research branches. Neither audit changed the trained player on `main`. No new training run is in progress in this checkout.
+
+Read [AGENTS.md](AGENTS.md) first. Check the current branch, upstream and other recent branch tips before relying on this snapshot. Git history records each handoff's commit. Keep this file concise and link to the evidence.
+
+## Where to resume
+
+| Branch and last research commit | What changed | Open question |
+|---|---|---|
+| `main` · [25cf387](https://github.com/cknisaac/rhythm-swarm/commit/25cf387e21b895283bc3da69967678215a3b4deb) | [The recorded player](results/local-001/README.md) learned timing. Shuffled wiring performed better. | Which features of the learned behavior survive stronger biological checks? |
+| `research/wiring-audit-001` · [1a36ef3](https://github.com/cknisaac/rhythm-swarm/blob/1a36ef3e3c241de127a6b428e44517b7e3e6aebd/research/WIRING_RESULTS.md) | In the saved transfer runs, exchanges between silence and a first Great+ account for 82.1% of the shuffled advantage. Repeat presses with zero feedback often weakened useful memories. | Would changing credit for repeated presses improve fresh training without increasing early or excess taps? Removing updates from a fixed history was an exploratory calculation only. |
+| `research/visual-kc-002` · [e791c47](https://github.com/cknisaac/rhythm-swarm/blob/e791c47f90cb768f082a7cc88c09f610287e3944/results/visual-kc-002/README.md) | Revised target labels and recovered eye maps support paths to all 144 cells with visual input in the archived matrix. Field coverage rose from 63.8% to 94.3% of final contacts. | Which individual left-eye cells correspond to the simulated FlyVis units? Connectivity alone cannot predict their responses. Use the revised identities for cell-level work. |
+
+**Next decisions are open.** For behavior, the wiring audit proposes testing independent rewires for each visual mixture on a fresh cohort. Any change to credit must rely on the player's own actions and scalar feedback. For anatomy, the visual audit calls for independent left-eye registration and sensory validation before replacing the original projection. Check for newer branch work and review the linked sources before choosing a direction. Keep both closed test sets out of tuning.
+
+## What the simulation establishes
+
+The fly sees a 416 × 416 grayscale monitor at 200 Hz. FlyVis model 000 feeds an approximate projection to 147 Kenyon cell outputs. A stochastic controller drives a virtual switch. The environment judges native osu!mania OD9 taps and returns scalar feedback. During training, that feedback changes the weights. The chart, timestamps, ideal actions and documentary overlays stay outside the visual input. See the [timing reference](research/PIPELINE.md#timing-reference) and [validation rules](research/ASSUMPTIONS.md).
+
+| Stage | Evidence and limits |
+|---|---|
+| 1 · Vision | [Motion tests](results/vision-002/README.md) and [projection checks](results/projection-001/README.md) retain useful visual information. Fast bright-edge T4d polarity remains unresolved. |
+| 2 · Motor control | [Weight interventions](results/motor-002/README.md) altered physical key events. Disconnecting the visual signal restored baseline behavior. |
+| 3 · Association | [Two additive pilots](results/reversal-002/README.md) failed. [Prediction error](results/prediction-001/README.md) enabled reversal in three fresh streams. All three failed with 150 ms extra feedback delay. This test covered the broad predictor alone. |
+| 4 · Timing | [First OD9 study](results/timing-001/README.md) failed through early, repeated tapping. [Local memory](research/LOCAL.md) learned the value of the visual pattern at command time. Familiar first Great+ rose from 5.2% to 32.1%. |
+| 5 · Transfer | [New speeds and rhythms](results/local-001/README.md) improved from 4.1% to 31.6% first Great+. Extra presses fell. The player still missed about half the notes. Shuffled wiring scored 63.9% on transfer. |
+
+The final comparison used 12 paired seeds, 2,000 training notes per arm and 400 notes per evaluation per seed. First-attempt scores count every scheduled note, including misses. The first filmed seed happened to be the strongest. Watch the [paired comparison](results/local-001/comparison.mp4) and [weak familiar run](results/local-001/failure.mp4) together. The projection, local memory and actuator are engineering assumptions. A live fly's ability remains unknown.
+
+## Continuing on another device
+
+- Git carries the code, research, compact replays, model states, study manifests and footage under `results/`. The two OD9 studies each retain 516 episodes. Preserve failed runs and use a fresh output name for every new run.
+- Git ignores `.venv/`, `.flyvis/`, `.cache/` and `runs/`. Dense traces and cached sensory histories stay on the machine that generated them. Follow [environment setup](results/vision-001/README.md#evidence-and-reproduction) and [reproduction instructions](behavior/README.md) before retraining. The documented training environment uses Python 3.12 and CUDA.
+- From the repository root, run `python -m behavior.verify results/local-001` to audit the saved follow-up without regenerating the visual streams. Run `python -m pytest -q` in the configured project environment. The last full suite on the main research baseline passed 58 tests. The research branches have separate checks.
+
+## Latest session
+
+2026-12-17 · Cross-device handoff. Pulled `main` at `25cf387`, fetched both research branches and reviewed their reports. Added this state file and the required session procedure. No experiment, scoring rule or model changed. Next session should check both branch tips before resuming research.
