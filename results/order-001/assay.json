@@ -1,0 +1,98 @@
+{
+  "-1": [
+    {
+      "gap_ms": -2400,
+      "active": 0.09071795328941251,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": -1200,
+      "active": 0.30119421191220214,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": -20,
+      "active": 0.9801986733067553,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": 20,
+      "active": -0.9801986733067553,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": 1200,
+      "active": -0.30119421191220214,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": 2400,
+      "active": -0.09071795328941251,
+      "inactive": 0.0
+    }
+  ],
+  "0": [
+    {
+      "gap_ms": -2400,
+      "active": 0.0,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": -1200,
+      "active": 0.0,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": -20,
+      "active": 0.0,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": 20,
+      "active": 0.0,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": 1200,
+      "active": 0.0,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": 2400,
+      "active": 0.0,
+      "inactive": 0.0
+    }
+  ],
+  "1": [
+    {
+      "gap_ms": -2400,
+      "active": -0.09071795328941251,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": -1200,
+      "active": -0.30119421191220214,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": -20,
+      "active": -0.9801986733067553,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": 20,
+      "active": 0.9801986733067553,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": 1200,
+      "active": 0.30119421191220214,
+      "inactive": 0.0
+    },
+    {
+      "gap_ms": 2400,
+      "active": 0.09071795328941251,
+      "inactive": 0.0
+    }
+  ]
+}

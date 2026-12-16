@@ -28,6 +28,7 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 | 5 · Transfer timing | [Transfer results](results/local-001/transfer.json) · [Paired clip](https://cknisaac.github.io/rhythm-swarm/#watch-comparison) | The same criteria passed on new speeds and syncopations. Results varied sharply across seeds. |
 | 6 · Memory interference | [Repeat study](results/repeat-001/README.md) · [Watch](https://cknisaac.github.io/rhythm-swarm/#watch-repeat) | Reduced updates after repeats improved precision and reduced silence. Early and extra presses exceeded adoption limits. |
 | 7 · Left-eye anatomy | [Registration](results/registration-001/README.md) · [Watch](https://cknisaac.github.io/rhythm-swarm/#watch-fields) | Native visual fields retained position and direction information. Localization missed the one-spacing target. |
+| 8 · Plasticity | [Order sensitivity](results/order-001/README.md) · [Watch](https://cknisaac.github.io/rhythm-swarm/#watch-order) | The local update reversed sign with stimulus order. The transfer utility criterion failed. |
 
 The [first](results/reversal-001/README.md) and [second](results/reversal-002/README.md) reversal attempts also failed. All recordings are retained. See [behavioral playback and reproduction](behavior/README.md) for commands.
 

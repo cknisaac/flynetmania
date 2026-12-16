@@ -1,0 +1,32 @@
+{
+  "git": "a2fee12ee2df8bd8c6c72ce875486099c6ecece3",
+  "config": {
+    "seeds": [
+      4201,
+      4202,
+      4203,
+      4204,
+      4205,
+      4206
+    ],
+    "arms": [
+      "ordered",
+      "original",
+      "yoked"
+    ],
+    "stages": [
+      "train",
+      "familiar",
+      "transfer"
+    ],
+    "trace_ms": 1000,
+    "bootstrap": 8421,
+    "draws": 10000,
+    "step": 250,
+    "stage": 8
+  },
+  "simulation_ms": 5,
+  "input": "visual only",
+  "projected_cells": 147,
+  "calibrated_inputs": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340"
+}

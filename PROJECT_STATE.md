@@ -6,6 +6,8 @@ Stage 6 is closed. [Repeat credit](results/repeat-001/README.md) improved first 
 
 ## Latest session
 
+2026-12-17 · `main` · [Stage 8](results/order-001/README.md) passed controlled pairing and familiar tests but failed transfer utility. Keep the working rule. Verified 66 episodes and 2,000 frames. The [four-key](research/KEYS.md) and [sequence](research/SEQUENCE.md) studies are specified. Pixel generation launched with `python -m behavior.lanes`. Check for a live process and the three 5201–5203 dictionaries under runs/behavior-001 before proceeding to action recording. The 14-video player through Stage 7 passed live byte and seek checks.
+
 2026-12-17 · `main` · [Stage 7](results/registration-001/README.md) preserved motion and position information but missed the one-spacing anatomical target. Keep the working projection unchanged. No experiment jobs remained at resume. Reused the saved visual assay, verified 1,050 video frames and all decoder scores. All 74 tests passed with the visual source cache. Next test a biological plasticity mechanism, then independent keys and full sequences. Check actual jobs and Git before resuming. Never duplicate a running study.
 
 Read [AGENTS.md](AGENTS.md) first. Check the current branch, upstream and other recent branch tips before relying on this snapshot. Git history records each handoff's commit. Keep this file concise and link to the evidence.
