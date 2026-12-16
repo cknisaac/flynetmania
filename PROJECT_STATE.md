@@ -43,6 +43,10 @@ The final comparison used 12 paired seeds, 2,000 training notes per arm and 400 
 
 The [current update](behavior/core.py) can sharply lower a stored value after a zero pulse. [Fly extinction experiments](https://doi.org/10.1038/nature21716) and [a model implementation](https://github.com/NawrotLab/ExtinctionLearningModelDrosophila) motivate retaining learning from omitted rewards. They supply no validated rule for repeated key presses. Before running, specify one causal alternative that reduces the impact of an unrewarded press shortly after a rewarded one. Use only the player's recent actions and scalar pulses. The wiring audit's same-note labels belong solely in offline analysis. Compare both rules under fly-derived and independently shuffled wiring on fresh paired streams. Check first Great+, utility, silence, early and extra presses, and whether the wiring gap shrinks. Keep the visual front end fixed for this test.
 
-## Latest session
+## Playback
 
 2026-12-17 · `main` · Published the [recording player](https://cknisaac.github.io/rhythm-swarm/) from `gh-pages` at `21c4bc3`. All 12 live MP4s matched the originals byte for byte and supported seeking via HTTP byte ranges. GitHub documentation now links to individual clips. When adding footage, update [watch.html](watch.html), the playback branch and the relevant study links together. No training or analysis changed. The repeat-credit question above remains open.
+
+## Latest session
+
+2026-12-17 · `main` · Checked [local-001](results/local-001/README.md) for model plasticity. In all 12 runs the broad decision weights and local value arrays each changed between every pair of 250-note checkpoints. On both evaluation sets the frozen controls reproduced the exact untrained press sequences with matched inputs and random seeds. The comparison video shows behavior under fixed initial and final states. The training records establish changes in the engineered controller. No new training ran. The next test remains repeat credit.
