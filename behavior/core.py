@@ -37,7 +37,7 @@ def change(weights, eligibility, pulse, rate):
 
 @njit(cache=True)
 def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
-             rate, tau, cost, binary, donor, trace_mode, codes):
+             rate, tau, cost, binary, donor, trace_mode, codes, attenuate=False):
     """Event order at each 5 ms tick: decay, actuator, judge, scalar feedback, decision.
 
     task 0 is motor only, 1 is conditioning, 2 is OD9. The 5 ms loop is exact
@@ -63,6 +63,7 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
     first = -1
     free = 0
     pending = -1
+    last_rewarded_down = -1000
     motor = 0.
     for f in range(n):
         t = (f+1)*5
@@ -102,8 +103,14 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
         pulse = donor[f] if len(donor) else emitted
         pulses[f] = pulse
         if len(codes) and event and rate:
-            value[latch] += rate*(pulse-cost-value[latch])
-            familiarity[latch] += rate*(1-familiarity[latch])
+            # Only self-generated DOWNs and scalar outcomes define recency.
+            eta = rate
+            if attenuate and pulse==0. and t-last_rewarded_down<=150:
+                eta *= .1
+            if pulse>0:
+                last_rewarded_down = t
+            value[latch] += eta*(pulse-cost-value[latch])
+            familiarity[latch] += eta*(1-familiarity[latch])
         if trace_mode == 2:
             if rate and pulse:
                 signed = e if motor > .1 else -e
@@ -156,7 +163,7 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
 
 def play(x, targets=(), labels=(), *, task=0, seed=0, initial=None, latency=20,
          delay=0, rate=0., tau=100., cost=0., binary=False, donor=None,
-         trace_mode=0, draws=None, codes=None):
+         trace_mode=0, draws=None, codes=None, attenuate=False):
     width = x.shape[1]
     if codes is not None:
         if (trace_mode!=2 or len(codes)!=len(x) or codes.dtype.kind not in "iu"
@@ -183,7 +190,7 @@ def play(x, targets=(), labels=(), *, task=0, seed=0, initial=None, latency=20,
         raise ValueError("Invalid policy size")
     out = simulate(x,draws,np.asarray(initial,dtype=float),targets,labels,task,
                    latency,delay,rate,tau,cost,binary,
-                   np.empty(0) if donor is None else donor,trace_mode,codes)
+                   np.empty(0) if donor is None else donor,trace_mode,codes,attenuate)
     result = dict(zip(("commands","prob","judgments","pulses","weights","traces","final"),out))
     result["down"] = result["commands"]+latency
     result["up"] = result["down"]+10

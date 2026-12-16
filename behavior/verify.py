@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import sys
 import numpy as np
-from .core import UTILITY
+from .core import BIAS, UTILITY
 from .memory import LIMIT
 from .screens import packed, sha
 from .study import ARMS, wiring
@@ -16,6 +16,9 @@ def replay_local(log,cfg,codes):
     pulses = dict(zip(log["pulse_ms"],log["pulse"]))
     ids = codes[log["commands"]//5-1]
     j = 0
+    rewarded = [t for t in log["down"] if pulses.get(t,0.)>0]
+    recent = {t+delay for t in rewarded for delay in range(5,151,5)}
+    counts = dict(eligible=0,losses=0)
 
     def advance(end):
         nonlocal j
@@ -23,8 +26,15 @@ def replay_local(log,cfg,codes):
             code = ids[j]
             reward = pulses.get(log["down"][j],0.)-cfg["cost"]
             eta = cfg["rate"]
+            eligible = log["down"][j] in recent and log["down"][j] not in pulses
+            strong = BIAS+14*q[code]-5*f[code]>=0
+            if eligible and cfg.get("attenuate"):
+                eta *= .1
             q[code] = (1-eta)*q[code]+eta*reward
             f[code] = (1-eta)*f[code]+eta
+            if eligible:
+                counts["eligible"] += 1
+                counts["losses"] += int(strong and BIAS+14*q[code]-5*f[code]<0)
             j += 1
 
     for n,weights in zip(log["checkpoint_at"],log["checkpoints"]):
@@ -33,6 +43,7 @@ def replay_local(log,cfg,codes):
         np.testing.assert_allclose(weights[147:],np.r_[q,f],atol=1e-7,rtol=1e-7)
     advance(np.inf)
     np.testing.assert_allclose(log["final"][147:],np.r_[q,f],atol=1e-13,rtol=1e-13)
+    return counts
 
 
 def verify(out):
