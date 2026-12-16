@@ -1,0 +1,47 @@
+{
+  "receptors_covered": 711,
+  "fields": 250,
+  "matched": 154,
+  "identified_targets": 144,
+  "disk": {
+    "818": {
+      "active": 129,
+      "position": 0.965,
+      "direction": 1.0,
+      "speed": 0.965
+    },
+    "819": {
+      "active": 130,
+      "position": 0.975,
+      "direction": 1.0,
+      "speed": 0.975
+    },
+    "820": {
+      "active": 138,
+      "position": 0.97,
+      "direction": 0.985,
+      "speed": 0.96
+    }
+  },
+  "native": {
+    "818": {
+      "active": 138,
+      "position": 0.98,
+      "direction": 0.995,
+      "speed": 0.955
+    },
+    "819": {
+      "active": 134,
+      "position": 0.925,
+      "direction": 1.0,
+      "speed": 0.955
+    },
+    "820": {
+      "active": 138,
+      "position": 0.975,
+      "direction": 1.0,
+      "speed": 0.975
+    }
+  },
+  "sensory_pass": true
+}

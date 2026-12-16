@@ -27,6 +27,7 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 | 4 · Acquire timing with local memory | [Fresh OD9 study](results/local-001/README.md) · [Training footage](https://cknisaac.github.io/rhythm-swarm/#watch-training) | The model improved judgment utility and first-attempt precision while reducing excess presses. |
 | 5 · Transfer timing | [Transfer results](results/local-001/transfer.json) · [Paired clip](https://cknisaac.github.io/rhythm-swarm/#watch-comparison) | The same criteria passed on new speeds and syncopations. Results varied sharply across seeds. |
 | 6 · Memory interference | [Repeat study](results/repeat-001/README.md) · [Watch](https://cknisaac.github.io/rhythm-swarm/#watch-repeat) | Reduced updates after repeats improved precision and reduced silence. Early and extra presses exceeded adoption limits. |
+| 7 · Left-eye anatomy | [Registration](results/registration-001/README.md) · [Watch](https://cknisaac.github.io/rhythm-swarm/#watch-fields) | Native visual fields retained position and direction information. Localization missed the one-spacing target. |
 
 The [first](results/reversal-001/README.md) and [second](results/reversal-002/README.md) reversal attempts also failed. All recordings are retained. See [behavioral playback and reproduction](behavior/README.md) for commands.
 

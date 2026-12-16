@@ -2,7 +2,11 @@
 
 **Last handoff · 2026-12-17 · main**
 
-Stage 6 is closed. [Repeat credit](results/repeat-001/README.md) improved first Great+ on fresh transfer runs from 37.27% to 75.58% but failed the early and extra press limits. Keep the original local controller as reference. All 384 episodes passed the audit. Stage 7 uses the merged visual audit and [registration checks](research/REGISTRATION.md). Finish documenting its sensory replay before testing biological plasticity, independent keys and full sequences. Check actual jobs and Git before resuming. Never duplicate a running study.
+Stage 6 is closed. [Repeat credit](results/repeat-001/README.md) improved first Great+ on fresh transfer runs from 37.27% to 75.58% but failed the early and extra press limits. Keep the original local controller as reference. All 384 episodes passed the audit.
+
+## Latest session
+
+2026-12-17 · `main` · [Stage 7](results/registration-001/README.md) preserved motion and position information but missed the one-spacing anatomical target. Keep the working projection unchanged. No experiment jobs remained at resume. Reused the saved visual assay, verified 1,050 video frames and all decoder scores. All 74 tests passed with the visual source cache. Next test a biological plasticity mechanism, then independent keys and full sequences. Check actual jobs and Git before resuming. Never duplicate a running study.
 
 Read [AGENTS.md](AGENTS.md) first. Check the current branch, upstream and other recent branch tips before relying on this snapshot. Git history records each handoff's commit. Keep this file concise and link to the evidence.
 

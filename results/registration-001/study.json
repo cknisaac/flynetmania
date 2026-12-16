@@ -1,0 +1,12 @@
+{
+  "stage": 7,
+  "step": 0,
+  "task": "visual assay",
+  "training": false,
+  "checkpoint": "FlyVis 000",
+  "projection_sha": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+  "columns": "bdf4ce7f62cc63493d53eefad3816ff2dfd08b190e97b35a492e0e453df2f0f6",
+  "input_manifest": "3f33132cdc9fdd76fcc7b638dcd6225a749b06556985364e464d5665594e0b9f",
+  "blank": "8e986bf73e495dc1b11611991719b985bfc9249bd2625bc65adcd63091adb6ac",
+  "git": "5f365fa6d63edfe9d5a9a14c6e6aaaa921f38b5e"
+}
