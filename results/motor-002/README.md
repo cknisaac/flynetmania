@@ -1,6 +1,6 @@
 # Motor control · Stage 2 passed
 
-[Watch the intervention](motor.mp4). On each 20 s cue recording use the same uniform draws and perturb the effective difference between the outputs. Every episode has a portable NPZ event recording. Replay any using `python -m behavior.playback results/motor-002/819_wait.npz my-copy.mp4` with the project environment. Every display frame is shown and overlays are added only at viewing time.
+[Watch the intervention](https://cknisaac.github.io/rhythm-swarm/#watch-motor). On each 20 s cue recording use the same uniform draws and perturb the effective difference between the outputs. Every episode has a portable NPZ event recording. Replay any using `python -m behavior.playback results/motor-002/819_wait.npz my-copy.mp4` with the project environment. Every display frame is shown and overlays are added only at viewing time.
 
 | Projection | Initial | Favor waiting | Favor tapping | Disconnected | Tap, 10 ms delay | Tap, 40 ms delay |
 |---|---:|---:|---:|---:|---:|---:|

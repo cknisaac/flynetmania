@@ -1,6 +1,6 @@
 # Stage 3 • Learning a reversal
 
-[Watch the first seed](reversal.mp4) · [All conditions](results.json) · [Additive reference](../additive-reference/results.json) · [Study design](../../research/PREDICTION.md)
+[Watch the first seed](https://cknisaac.github.io/rhythm-swarm/#watch-prediction) · [All conditions](results.json) · [Additive reference](../additive-reference/results.json) · [Study design](../../research/PREDICTION.md)
 
 Each row gives correct first choices in the last 50 trials of each phase. The bright half rewarding a tap switches from left to right after trial 200. Both cues remain equally frequent.
 

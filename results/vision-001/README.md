@@ -2,7 +2,7 @@
 
 **Hold before learning.** Seven of eight central motion subtypes passed the [planned check](../../research/VISION.md) at both integration rates. T4d failed contrast selectivity on downward edges. This is a result for one published optic-flow model, one field location and the tested stimuli. No model selection, plasticity, key presses or game judgments occurred.
 
-[Watch the 72-second replay](vision.mp4) · [Full metrics](metrics.json) · [Follow-up checks](diagnostics.json) · [Manifest](manifest.json) · [Central traces](central.npz)
+[Watch the 72-second replay](https://cknisaac.github.io/rhythm-swarm/#watch-vision) · [Full metrics](metrics.json) · [Follow-up checks](diagnostics.json) · [Manifest](manifest.json) · [Central traces](central.npz)
 
 ![Downward edge, trial 7](vision.png)
 

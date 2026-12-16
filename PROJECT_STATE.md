@@ -28,7 +28,7 @@ The fly sees a 416 × 416 grayscale monitor at 200 Hz. FlyVis model 000 feeds an
 | 4 · Timing | [First OD9 study](results/timing-001/README.md) failed through early, repeated tapping. [Local memory](research/LOCAL.md) learned the value of the visual pattern at command time. Familiar first Great+ rose from 5.2% to 32.1%. |
 | 5 · Transfer | [New speeds and rhythms](results/local-001/README.md) improved from 4.1% to 31.6% first Great+. Extra presses fell. The player still missed about half the notes. Shuffled wiring scored 63.9% on transfer. |
 
-The final comparison used 12 paired seeds, 2,000 training notes per arm and 400 notes per evaluation per seed. First-attempt scores count every scheduled note, including misses. The first filmed seed happened to be the strongest. Watch the [paired comparison](results/local-001/comparison.mp4) and [weak familiar run](results/local-001/failure.mp4) together. The projection, local memory and actuator are engineering assumptions. A live fly's ability remains unknown.
+The final comparison used 12 paired seeds, 2,000 training notes per arm and 400 notes per evaluation per seed. First-attempt scores count every scheduled note, including misses. The first filmed seed happened to be the strongest. Watch the [paired comparison](https://cknisaac.github.io/rhythm-swarm/#watch-comparison) and [weak familiar run](https://cknisaac.github.io/rhythm-swarm/#watch-failure) together. The projection, local memory and actuator are engineering assumptions. A live fly's ability remains unknown.
 
 ## Continuing on another device
 
@@ -37,8 +37,12 @@ The final comparison used 12 paired seeds, 2,000 training notes per arm and 400 
 - Git ignores `.venv/`, `.flyvis/`, `.cache/` and `runs/`. Dense traces and cached sensory histories stay on the machine that generated them. Follow [environment setup](results/vision-001/README.md#evidence-and-reproduction) and [reproduction instructions](behavior/README.md) before retraining. The documented training environment uses Python 3.12 and CUDA.
 - From the repository root, run `python -m behavior.verify results/local-001` to audit the saved follow-up without regenerating the visual streams. Run `python -m pytest -q` in the configured project environment. The last full suite on the main research baseline passed 58 tests. The research branches have separate checks.
 
-## Latest session
+## Next experiment
 
 2026-12-17 · `main` · **Recommended next question** — Do unrewarded repeat presses weaken a useful visual memory enough to make the player go silent? No new training launched. Fetched both research branches and reviewed the audits above. Recounted the paired `local-001` logs with [the first-attempt audit](behavior/analysis.py). On transfer, 2,352 of 4,800 notes had no press with fly-derived wiring. Silence paired with a shuffled Great+ occurred 1,397 times and the reverse 127 times. The net 1,270 accounts for 82.1% of the 1,546-hit gap.
 
 The [current update](behavior/core.py) can sharply lower a stored value after a zero pulse. [Fly extinction experiments](https://doi.org/10.1038/nature21716) and [a model implementation](https://github.com/NawrotLab/ExtinctionLearningModelDrosophila) motivate retaining learning from omitted rewards. They supply no validated rule for repeated key presses. Before running, specify one causal alternative that reduces the impact of an unrewarded press shortly after a rewarded one. Use only the player's recent actions and scalar pulses. The wiring audit's same-note labels belong solely in offline analysis. Compare both rules under fly-derived and independently shuffled wiring on fresh paired streams. Check first Great+, utility, silence, early and extra presses, and whether the wiring gap shrinks. Keep the visual front end fixed for this test.
+
+## Latest session
+
+2026-12-17 · `main` · Published the [recording player](https://cknisaac.github.io/rhythm-swarm/) from `gh-pages` at `21c4bc3`. All 12 live MP4s matched the originals byte for byte and supported seeking via HTTP byte ranges. GitHub documentation now links to individual clips. When adding footage, update [watch.html](watch.html), the playback branch and the relevant study links together. No training or analysis changed. The repeat-credit question above remains open.

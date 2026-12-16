@@ -1,6 +1,6 @@
 # Timing and transfer • Passed at group level
 
-[Before and after with all 12 learning curves](comparison.mp4) · [Training excerpts](timing.mp4) · [Weakest familiar run](failure.mp4) · [Paired comparisons](summary.json) · [Locked design](../../research/LOCAL.md)
+[Before and after with all 12 learning curves](https://cknisaac.github.io/rhythm-swarm/#watch-comparison) · [Training excerpts](https://cknisaac.github.io/rhythm-swarm/#watch-training) · [Weakest familiar run](https://cknisaac.github.io/rhythm-swarm/#watch-failure) · [Paired comparisons](summary.json) · [Locked design](../../research/LOCAL.md)
 
 The player learned to time one switch from a moving bar on a simulated monitor. It remained inconsistent and missed roughly half the notes. The anatomy comparison favored shuffled wiring. The results support a capability of this hybrid simulation. They cannot establish that the anatomy explains it or that a live animal can do it.
 

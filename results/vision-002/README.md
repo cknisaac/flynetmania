@@ -1,6 +1,6 @@
 # Vision 002 · Which visual cues survive?
 
-[Watch the 40-second replay](followup.mp4) · [Protocol and research](../../research/VISION_FOLLOWUP.md) · [First baseline](../vision-001/README.md)
+[Watch the 40-second replay](https://cknisaac.github.io/rhythm-swarm/#watch-followup) · [Protocol and research](../../research/VISION_FOLLOWUP.md) · [First baseline](../vision-001/README.md)
 
 ![Held-out visual comparisons](comparison.png)
 

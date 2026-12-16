@@ -1,6 +1,6 @@
 # First OD9 experiment • Timing criterion failed
 
-[Compare before and after](comparison.mp4) · [Watch training excerpts](timing.mp4) · [Seed contrasts](summary.json) · [Locked study](../../research/STUDY.md) · [Replay instructions](../../behavior/README.md)
+[Compare before and after](https://cknisaac.github.io/rhythm-swarm/#watch-early-comparison) · [Watch training excerpts](https://cknisaac.github.io/rhythm-swarm/#watch-early-training) · [Seed contrasts](summary.json) · [Locked study](../../research/STUDY.md) · [Replay instructions](../../behavior/README.md)
 
 All 12 seeds completed 2,000 training notes in each of seven arms. The 516 recorded episodes were replayed with identical decision histories, checked against independent scores and verified against regenerated pixels. The clip uses seed 1201 and decoded to 2,125 frames.
 

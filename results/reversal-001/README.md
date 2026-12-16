@@ -1,6 +1,6 @@
 # First reversal attempt · Failed
 
-[Replay the first projection](reversal.mp4) · [All trials in 50-trial blocks](results.json)
+[Replay the first projection](https://cknisaac.github.io/rhythm-swarm/#watch-first-reversal) · [All trials in 50-trial blocks](results.json)
 
 Plastic last-50 accuracy before and after reversal was 92/48%, 90/24% and 94/50% in projections 818/819/820. The primary test passed in zero seeds. Some runs collapsed into waiting, one persisted in tapping the previously rewarded cue. All 45 runs have portable episode files. Replay with `python -m behavior.playback results/reversal-001/818_100_0_plastic.npz local.mp4`.
 

@@ -1,6 +1,6 @@
 # Crossing 001 · A visual diagnostic at 20 ms
 
-[32-second replay](crossing.mp4) · [Protocol](../../research/CROSSING.md) · [Trial recipes and hashes](manifest.json) · [All scores](scores.json) · [KC states](kc.npz)
+[32-second replay](https://cknisaac.github.io/rhythm-swarm/#watch-crossing) · [Protocol](../../research/CROSSING.md) · [Trial recipes and hashes](manifest.json) · [All scores](scores.json) · [KC states](kc.npz)
 
 **This measures how much timing information an offline linear diagnostic can extract.** No virtual action was issued, no OD9 judgment awarded and no policy trained. A 20 ms offset is outside the 15.5 ms Perfect window. Separating two images this far apart is a prerequisite for the proposed timing experiment, not a demonstration of accuracy.
 
