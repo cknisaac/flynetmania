@@ -2,7 +2,7 @@
 
 **Last handoff · 2026-12-17 · main**
 
-The one-key simulation passed the timing and transfer tests at group level. The two OD9 studies are closed. The latest work on the other device is on two separate research branches. Neither audit changed the trained player on `main`. No new training run is in progress in this checkout.
+Stage 6 is closed. [Repeat credit](results/repeat-001/README.md) improved first Great+ on fresh transfer runs from 37.27% to 75.58% but failed the early and extra press limits. Keep the original local controller as reference. All 384 episodes passed the audit. Stage 7 uses the merged visual audit and [registration checks](research/REGISTRATION.md). Finish documenting its sensory replay before testing biological plasticity, independent keys and full sequences. Check actual jobs and Git before resuming. Never duplicate a running study.
 
 Read [AGENTS.md](AGENTS.md) first. Check the current branch, upstream and other recent branch tips before relying on this snapshot. Git history records each handoff's commit. Keep this file concise and link to the evidence.
 
@@ -18,7 +18,7 @@ First establish a working learner, then gradually replace engineering assumption
 | `research/wiring-audit-001` · [1a36ef3](https://github.com/cknisaac/rhythm-swarm/blob/1a36ef3e3c241de127a6b428e44517b7e3e6aebd/research/WIRING_RESULTS.md) | In the saved transfer runs, exchanges between silence and a first Great+ account for 82.1% of the shuffled advantage. Repeat presses with zero feedback often weakened useful memories. | Would changing credit for repeated presses improve fresh training without increasing early or excess taps? Removing updates from a fixed history was an exploratory calculation only. |
 | `research/visual-kc-002` · [e791c47](https://github.com/cknisaac/rhythm-swarm/blob/e791c47f90cb768f082a7cc88c09f610287e3944/results/visual-kc-002/README.md) | Revised target labels and recovered eye maps support paths to all 144 cells with visual input in the archived matrix. Field coverage rose from 63.8% to 94.3% of final contacts. | Which individual left-eye cells correspond to the simulated FlyVis units? Connectivity alone cannot predict their responses. Use the revised identities for cell-level work. |
 
-**Next decisions are open.** For behavior, the wiring audit proposes testing independent rewires for each visual mixture on a fresh cohort. Any change to credit must rely on the player's own actions and scalar feedback. For anatomy, the visual audit calls for independent left-eye registration and sensory validation before replacing the original projection. Check for newer branch work and review the linked sources before choosing a direction. Keep both closed test sets out of tuning.
+Keep all closed test sets out of tuning. The entries below record earlier sessions in chronological order.
 
 ## What the simulation establishes
 
@@ -41,7 +41,7 @@ The final comparison used 12 paired seeds, 2,000 training notes per arm and 400 
 - Git ignores `.venv/`, `.flyvis/`, `.cache/` and `runs/`. Dense traces and cached sensory histories stay on the machine that generated them. Follow [environment setup](results/vision-001/README.md#evidence-and-reproduction) and [reproduction instructions](behavior/README.md) before retraining. The documented training environment uses Python 3.12 and CUDA.
 - From the repository root, run `python -m behavior.verify results/local-001` to audit the saved follow-up without regenerating the visual streams. Run `python -m pytest -q` in the configured project environment. The last full suite on the main research baseline passed 58 tests. The research branches have separate checks.
 
-## Next experiment
+## Earlier sessions · Stage 6 motivation
 
 2026-12-17 · `main` · **Recommended next question** — Do unrewarded repeat presses weaken a useful visual memory enough to make the player go silent? No new training launched. Fetched both research branches and reviewed the audits above. Recounted the paired `local-001` logs with [the first-attempt audit](behavior/analysis.py). On transfer, 2,352 of 4,800 notes had no press with fly-derived wiring. Silence paired with a shuffled Great+ occurred 1,397 times and the reverse 127 times. The net 1,270 accounts for 82.1% of the 1,546-hit gap.
 
@@ -59,6 +59,6 @@ The [current update](behavior/core.py) can sharply lower a stored value after a 
 
 2026-12-17 · `main` · Compared [Spacefly iteration one](https://github.com/cknisaac/spacefly/blob/ea-mvp-engineering-assumption-fly-learner/docs/EA_MVP_ITERATION_1_SUMMARY.md) with the saved [timing](results/timing-001/README.md) and [local memory](results/local-001/README.md) studies. Spacefly restricted adaptive policy state to selected fly contacts. Rhythm Swarm's successful controller also stores engineered pattern values and familiarity. Rechecked transfer first Great+ in the archived summary (31.6% trained, 0.5% unrelated feedback, 63.9% shuffled wiring). Feedback dependence and anatomical specificity are separate claims. No model changes or new runs. The repeat-credit test remains next.
 
-## Latest session
+## Earlier decision
 
 2026-12-17 · `main` · Confirmed the research direction above and checked the remote branches for new work. No model changes or training runs. Stage 6 starts by testing whether unrewarded repeat presses weaken useful memories. That diagnostic can clarify what a biological replacement needs to reproduce.
