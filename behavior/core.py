@@ -37,7 +37,8 @@ def change(weights, eligibility, pulse, rate):
 
 @njit(cache=True)
 def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
-             rate, tau, cost, binary, donor, trace_mode, codes, attenuate=False):
+             rate, tau, cost, binary, donor, trace_mode, codes, attenuate=False,
+             ordered=False):
     """Event order at each 5 ms tick: decay, actuator, judge, scalar feedback, decision.
 
     task 0 is motor only, 1 is conditioning, 2 is OD9. The 5 ms loop is exact
@@ -64,6 +65,9 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
     free = 0
     pending = -1
     last_rewarded_down = -1000
+    prior_pulse = 0.
+    prior_at = 0
+    backward = 0.
     motor = 0.
     for f in range(n):
         t = (f+1)*5
@@ -102,6 +106,8 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
                     resolved = True
         pulse = donor[f] if len(donor) else emitted
         pulses[f] = pulse
+        if ordered and pulse:
+            prior_pulse, prior_at = pulse,t
         if len(codes) and event and rate:
             # Only self-generated DOWNs and scalar outcomes define recency.
             eta = rate
@@ -109,7 +115,8 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
                 eta *= .1
             if pulse>0:
                 last_rewarded_down = t
-            value[latch] += eta*(pulse-cost-value[latch])
+            target_value = pulse*math.exp(-latency/1000.)-backward if ordered else pulse
+            value[latch] += eta*(target_value-cost-value[latch])
             familiarity[latch] += eta*(1-familiarity[latch])
         if trace_mode == 2:
             if rate and pulse:
@@ -143,6 +150,8 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
                 tap = draws[f]<p
                 if tap:
                     latch = code
+                    if ordered:
+                        backward = prior_pulse*math.exp(-(t-prior_at)/1000.)
             else:
                 p, tap = decide(x[f],w,draws[f])
             prob[f] = p
@@ -163,8 +172,10 @@ def simulate(x, draws, initial, targets, labels, task, latency, feedback_delay,
 
 def play(x, targets=(), labels=(), *, task=0, seed=0, initial=None, latency=20,
          delay=0, rate=0., tau=100., cost=0., binary=False, donor=None,
-         trace_mode=0, draws=None, codes=None, attenuate=False):
+         trace_mode=0, draws=None, codes=None, attenuate=False, ordered=False):
     width = x.shape[1]
+    if ordered and (codes is None or attenuate):
+        raise ValueError("Order assay requires local memory and unchanged repeat credit")
     if codes is not None:
         if (trace_mode!=2 or len(codes)!=len(x) or codes.dtype.kind not in "iu"
                 or codes.min()<0 or codes.max()>=LIMIT):
@@ -190,7 +201,7 @@ def play(x, targets=(), labels=(), *, task=0, seed=0, initial=None, latency=20,
         raise ValueError("Invalid policy size")
     out = simulate(x,draws,np.asarray(initial,dtype=float),targets,labels,task,
                    latency,delay,rate,tau,cost,binary,
-                   np.empty(0) if donor is None else donor,trace_mode,codes,attenuate)
+                   np.empty(0) if donor is None else donor,trace_mode,codes,attenuate,ordered)
     result = dict(zip(("commands","prob","judgments","pulses","weights","traces","final"),out))
     result["down"] = result["commands"]+latency
     result["up"] = result["down"]+10

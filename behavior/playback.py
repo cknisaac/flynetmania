@@ -31,6 +31,8 @@ def render(dest, clips, fps=25):
             stage = ("02   MOTOR CONTROL","03   REVERSAL","04–05   TIMING")[task]
             if "attenuate" in cfg:
                 stage = "06   REPEATED PRESSES"
+            if "ordered" in cfg:
+                stage = "08   ORDER OF REINFORCEMENT"
             text(d,58,42,"RHYTHM SWARM     /     "+stage,20,MINT,True)
             text(d,58,84,title,38,WHITE,True)
             text(d,58,166,"Seen by the fly",22,DIM)

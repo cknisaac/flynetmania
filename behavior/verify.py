@@ -15,6 +15,7 @@ def replay_local(log,cfg,codes):
     q,f = initial[147:].reshape(2,LIMIT).copy()
     pulses = dict(zip(log["pulse_ms"],log["pulse"]))
     ids = codes[log["commands"]//5-1]
+    pulse_ms = log["pulse_ms"]
     j = 0
     rewarded = [t for t in log["down"] if pulses.get(t,0.)>0]
     recent = {t+delay for t in rewarded for delay in range(5,151,5)}
@@ -25,6 +26,13 @@ def replay_local(log,cfg,codes):
         while j<len(ids) and log["down"][j]<=end:
             code = ids[j]
             reward = pulses.get(log["down"][j],0.)-cfg["cost"]
+            if cfg.get("ordered"):
+                command = log["commands"][j]
+                i = pulse_ms.searchsorted(command,side="right")-1
+                past = (pulses[pulse_ms[i]]*np.exp((pulse_ms[i]-command)/1000.)
+                        if i>=0 else 0.)
+                reward = (pulses.get(log["down"][j],0.)*
+                          np.exp((command-log["down"][j])/1000.)-past-cfg["cost"])
             eta = cfg["rate"]
             eligible = log["down"][j] in recent and log["down"][j] not in pulses
             strong = BIAS+14*q[code]-5*f[code]>=0
