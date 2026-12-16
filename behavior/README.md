@@ -1,5 +1,13 @@
 # Replaying and auditing behavior
 
+## Watch recordings in a browser
+
+Open [the player source](../watch.html) from a local checkout in a browser. Each chapter has an address ending in `#watch-<id>`. Keep the original files under `results/` unchanged. The public playback copy on the `gh-pages` branch maps `watch.html` to `index.html` and keeps the same video paths.
+
+The repository's raw file response for the comparison clip used `application/octet-stream`. [GitHub attachments](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files) use a separate upload process. We use [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) to serve the existing H.264 recordings with [native browser controls](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video). Browsers may require pressing Play. When adding recordings, check each live link, video content type, byte ranges and correspondence to the original file before linking from the study.
+
+## Replay from event files
+
 The compact recordings in results are portable. Each contains the sensor configuration and pixel hashes, event times in ms, initial weights, checkpoints, final weights, feedback pulses and judgments. The screen is losslessly encoded by a deterministic render recipe. It stays unchanged after a hit. The playback tool draws annotations after reconstructing the input. No CUDA or model download is needed to watch a recording.
 
 Use the [project environment](../results/vision-001/README.md#evidence-and-reproduction) from the repository root. For example, render two seconds at 8× slow motion.
