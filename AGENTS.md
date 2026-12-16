@@ -1,5 +1,12 @@
 # Rhythm Swarm
 
+## Hard rule for every Codex session
+
+1. **Read [PROJECT_STATE.md](PROJECT_STATE.md) at the start of every session**, before planning or changing the project. Repeat after switching branches or resuming with lost context. Check `git status -sb`, fetch the latest remote branches and compare the current checkout with its upstream. When clean and behind, pull the tracked branch with `git pull --ff-only`, then reread the updated state. Preserve local edits and divergent history.
+2. **Check other devices' work.** Review recent remote branch tips. If another branch has newer handoff information, read its copy with `git show origin/<branch>:PROJECT_STATE.md` and inspect the relevant commits. Keep findings tied to their branch and commit. Never assume a branch's changes are already on `main`.
+3. **Update PROJECT_STATE.md before ending every session**, including investigation-only sessions and interrupted work when possible. Refresh the latest session section with the date, branch, what changed or was checked, decisions, verification actually performed, unresolved issues and the next concrete step. If nothing changed, record what was confirmed. Keep the summary current, preserve other devices' findings, and link to evidence instead of copying logs. Exclude secrets and private conversation content.
+4. **Publish the handoff.** Commit the update on the working branch, push it to GitHub and verify the remote commit as described below. If another device pushed meanwhile, reconcile both handoffs without overwriting either contribution. If access, a conflict or a user instruction prevents reading, writing or publishing, preserve safe local work and clearly report exactly what remains unsynced. Never claim a handoff is published without verification.
+
 ## Hard rule for all future work
 
 The minimum goal is a plausible simulation of a fly learning to play a rhythm game by watching a monitor. Preserve every requirement below unless the user explicitly changes it.
