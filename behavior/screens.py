@@ -11,6 +11,7 @@ ROOT = Path("runs/behavior-001")
 MIXES = (818,819,820)
 SEEDS = range(1201,1213)
 LOCAL_SEEDS = range(2201,2213)
+REPEAT_SEEDS = range(3201,3213)
 STAGES = ("train","familiar","transfer","shift","dense","omit","blank")
 
 
@@ -49,8 +50,11 @@ def chart(seed, stage):
     if key == "transfer":
         fresh = seed in LOCAL_SEEDS
         pattern = [133,159,193,251,308] if fresh else [131,156,197,245,315]
+        speeds = [700,900,1050] if fresh else [725,875,1100]
+        if seed in REPEAT_SEEDS:
+            pattern,speeds = [136,154,199,248,311],[675,925,1075]
         gaps = np.concatenate([rng.permutation(pattern) for _ in range(count//5)])
-        velocities = rng.choice([700,900,1050] if fresh else [725,875,1100],count)
+        velocities = rng.choice(speeds,count)
     elif key in ("dense","omit"):
         gaps = rng.choice([65,75,90],count) if key == "dense" else np.full(count,160)
         velocities = np.full(count,800)
