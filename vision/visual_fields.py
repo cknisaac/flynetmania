@@ -11,6 +11,7 @@ import io
 import json
 import math
 import struct
+from collections import Counter
 from pathlib import Path
 from statistics import median
 from urllib.error import HTTPError
@@ -25,8 +26,10 @@ TABLES = {
     "bank": "Data/updated_id_bank.csv",
     "meta": "Data/KCy-d_Visual_Inputs.csv",
     "lobula_eye_map": "Data/Eyemap_data/eyemap/lobula_eye_map.csv",
+    "revision": "Data/VPN_LVIN_KC_connectivity_revisions.csv",
+    "shape": "Results/SourceData_Figure1Supplement1D.csv",
 }
-TABLE_HASH = "0586c3c167bc10953b692a47d4a5d03592e6bf39ce2ad42623a0f855ca3ce104"
+TABLE_HASH = "53294c670907d2f82f84e0f83b93695fe603e2d3597737db2fd8c21c719e26cd"
 FIELD_HASH = "ab61c2f83481fb05010cda1f92b4c4a8665e18d90b20807e4c6e22cda1c3c908"
 EYE_HASH = "d999ec163093c46b3656b4b74650e9e8593c75281a63f6083e14e14d6f37b34d"
 
@@ -105,6 +108,31 @@ def indexed(rows, key):
 def matrix(rows):
     return {s: {k: int(float(v)) for k, v in row.items() if k != "source" and float(v)}
             for s, row in indexed(rows, "source").items()}
+
+
+def check_identity(data, final, targets, relay_ids):
+    """Distinguish whole-column permutations from changed input partners."""
+    previous = matrix(data["Figure5_VPN_LVIN_KC_connectivity"])
+    if previous.keys() != final.keys() or set(targets) != set(data["Figure5_VPN_LVIN_KC_connectivity"][0]) - {"source"}:
+        raise ValueError("Different cell populations")
+
+    def signatures(rows):
+        return {k: tuple(rows[s].get(k, 0) for s in sorted(rows)) for k in targets}
+
+    old, revised = signatures(previous), signatures(final)
+    if Counter(old.values()) != Counter(revised.values()):
+        raise ValueError("Input signatures have changed")
+    evidence = set()
+    for row in data["shape"]:
+        s, k = row["Presynaptic neuron"], row["Postsynaptic neuron"]
+        if (s in relay_ids) != (row["Presynaptic neuron type"] == "LVIN"):
+            raise ValueError("Source class conflict")
+        if k not in final[s] or (s, k) in evidence:
+            raise ValueError("Inconsistent synapse annotation")
+        evidence.add((s, k))
+    return dict(same_label=sum(old[k] == revised[k] for k in targets),
+                annotated=len(evidence), previous_matches=sum(k in previous[s] for s, k in evidence),
+                revised_matches=len(evidence), unannotated=sum(map(len, final.values()))-len(evidence))
 
 
 def hull_centroid(points):
@@ -214,11 +242,12 @@ def reconstruct(cache, download=False):
     if download:
         cache.mkdir(exist_ok=True, parents=True)
     data = tables(cache, download)
-    final_rows = data["Figure5_VPN_LVIN_KC_connectivity"]
+    final_rows = data["revision"]
     relay_rows = data["SourceData_Figure3A"]
     final, relays = matrix(final_rows), matrix(relay_rows)
     targets = list(final_rows[0])[1:]
     relay_ids = set(relay_rows[0]) - {"source"}
+    identity = check_identity(data, final, targets, relay_ids)
     direct = final.keys() - relay_ids
     sources = direct | relays.keys()
     assert not sources & relay_ids
@@ -264,7 +293,7 @@ def reconstruct(cache, download=False):
     geometry["mapped_to_relay_contacts"] = sum(sum(row.values()) for s, row in relays.items()
                                                if s in fields)
     geometry["all_to_relay_contacts"] = sum(sum(row.values()) for row in relays.values())
-    summary = dict(geometry=geometry, coverage=scores,
+    summary = dict(identity=identity, geometry=geometry, coverage=scores,
                    fields=dict(candidates=len(sources), absent=len(sources)-len(maps),
                                too_small=len(maps)-len(fields), usable=len(fields)),
                    routes=routes, unsupported=[s for s in sorted(sources) if s not in fields],
