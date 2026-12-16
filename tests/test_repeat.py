@@ -51,3 +51,18 @@ def test_no_training_speed_repeated_in_transfer():
         assert set(v)=={675,925,1075}
         assert not set(v)&set(chart(seed,"train")[2])
         assert len(t)==400 and min(np.diff(t))>=136
+
+
+def test_strong_window_boundaries_early_and_silent():
+    from behavior.repeat_analysis import behavior
+    t = np.array([500,1000])
+    codes = np.zeros(250,np.int32)
+    w = np.zeros(2195)
+    w[148] = 1.
+    log = dict(down=np.array([460]),judgments=np.array([[460,2,460],[1125,5,-1]]),final=w)
+    for shift,expected in [(-8,0.),(-7,.5),(7,.5),(8,0.)]:
+        codes.fill(0)
+        codes[95+shift] = 1
+        rec = behavior(t,log,codes)
+        assert rec["coverage"]==expected and rec["strong"]==1
+        assert rec["early_first"]==rec["silent"]==.5
