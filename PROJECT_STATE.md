@@ -32,10 +32,11 @@ The final comparison used 12 paired seeds, 2,000 training notes per arm and 400 
 
 ## Continuing on another device
 
+- To run experiments on the existing GPU, select the Windows PC as the host through [Codex Remote](https://learn.chatgpt.com/docs/remote-connections). Keep the host awake, online and signed in with the desktop app open. [Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud) runs on managed computers. Selecting a cloud environment alone does not give the task access to this PC's GPU or local caches.
 - Git carries the code, research, compact replays, model states, study manifests and footage under `results/`. The two OD9 studies each retain 516 episodes. Preserve failed runs and use a fresh output name for every new run.
 - Git ignores `.venv/`, `.flyvis/`, `.cache/` and `runs/`. Dense traces and cached sensory histories stay on the machine that generated them. Follow [environment setup](results/vision-001/README.md#evidence-and-reproduction) and [reproduction instructions](behavior/README.md) before retraining. The documented training environment uses Python 3.12 and CUDA.
 - From the repository root, run `python -m behavior.verify results/local-001` to audit the saved follow-up without regenerating the visual streams. Run `python -m pytest -q` in the configured project environment. The last full suite on the main research baseline passed 58 tests. The research branches have separate checks.
 
 ## Latest session
 
-2026-12-17 · Cross-device handoff. Pulled `main` at `25cf387`, fetched both research branches and reviewed their reports. Added this state file and the required session procedure. No experiment, scoring rule or model changed. Next session should check both branch tips before resuming research.
+2026-12-17 · `main` · Remote GPU check. Fetched both research branches and confirmed their handoff files matched. A PyTorch 2.8.0 CUDA calculation in the project environment succeeded on the RTX 3080 (10 GiB). No experiment was launched or remote access enabled. To verify remote operation, pair a trusted device and repeat the CUDA check from the PC-hosted project before starting a run.
