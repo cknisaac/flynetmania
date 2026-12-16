@@ -63,13 +63,13 @@ def prepare():
             del hist,x,bank
 
 
-def dictionary(seed):
+def dictionary(seed, kinds=KINDS):
     dest = ROOT/f"{seed}_codes.npz"
     if dest.exists():
         assert sha(dest)==json.loads(dest.with_suffix(".json").read_text())["sha256"]
         return
     tables = {}
-    for kind in KINDS:
+    for kind in kinds:
         prior = np.empty((0,294))
         for stage in STAGES:
             source = path(seed,stage,kind)

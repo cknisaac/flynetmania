@@ -12,6 +12,7 @@ MIXES = (818,819,820)
 SEEDS = range(1201,1213)
 LOCAL_SEEDS = range(2201,2213)
 REPEAT_SEEDS = range(3201,3213)
+ORDER_SEEDS = range(4201,4207)
 STAGES = ("train","familiar","transfer","shift","dense","omit","blank")
 
 
@@ -53,6 +54,8 @@ def chart(seed, stage):
         speeds = [700,900,1050] if fresh else [725,875,1100]
         if seed in REPEAT_SEEDS:
             pattern,speeds = [136,154,199,248,311],[675,925,1075]
+        if seed in ORDER_SEEDS:
+            pattern,speeds = [135,155,196,246,312],[690,910,1090]
         gaps = np.concatenate([rng.permutation(pattern) for _ in range(count//5)])
         velocities = rng.choice(speeds,count)
     elif key in ("dense","omit"):
@@ -117,7 +120,7 @@ def check(seed, stage, kind="combined"):
     return np.load(path(seed,stage,kind),mmap_mode="r"), targets, extra
 
 
-def prepare(diagnostic=False, local=False):
+def prepare(diagnostic=False, local=False, order=False):
     from .stream import Optics, SHA256, PROJECTION_SHA
     ROOT.mkdir(parents=True,exist_ok=True)
     optics = Optics()
@@ -126,14 +129,18 @@ def prepare(diagnostic=False, local=False):
                   validation=optics.validate())
     print(driver,flush=True)
     seeds = LOCAL_SEEDS if local else [1818,1819,1820] if diagnostic else [*MIXES,*SEEDS]
+    if order:
+        seeds = ORDER_SEEDS
     for seed in seeds:
         stages = ("cue","yoke") if diagnostic or seed in MIXES else STAGES
         mix = seed-1000 if diagnostic else seed if seed in MIXES else MIXES[(seed-1201)%3]
         if local:
             mix = MIXES[(seed-2201)%3]
+        if order:
+            mix, stages = MIXES[(seed-ORDER_SEEDS.start)%3], STAGES[:3]
         for stage in stages:
             meta = ROOT/f"{seed}_{stage}.json"
-            kinds = ("combined","shuffled","random") if stage in STAGES[:3] else ("combined",)
+            kinds = ("combined","shuffled","random") if not order and stage in STAGES[:3] else ("combined",)
             if meta.exists():
                 for kind in kinds:
                     check(seed,stage,kind)
@@ -154,4 +161,4 @@ def prepare(diagnostic=False, local=False):
 
 
 if __name__ == "__main__":
-    prepare("--diagnostic" in sys.argv, "--local" in sys.argv)
+    prepare("--diagnostic" in sys.argv, "--local" in sys.argv, "--order" in sys.argv)
