@@ -1,0 +1,95 @@
+{
+  "singles_train": {
+    "plastic": {
+      "first_great": 0.25499999999999995,
+      "utility": -0.15221666666666667,
+      "excess": 0.42691666666666667,
+      "presses": 4338.666666666667,
+      "misses": 2002.0,
+      "exact_keys": 0.42425,
+      "all_great": 0.25499999999999995,
+      "wrong_keys": 686.6666666666666
+    }
+  },
+  "singles": {
+    "zero": {
+      "first_great": 0.017499999999999998,
+      "utility": -0.6955,
+      "excess": 2.108333333333334,
+      "presses": 1227.6666666666667,
+      "misses": 315.0,
+      "exact_keys": 0.10416666666666667,
+      "all_great": 0.017499999999999998,
+      "wrong_keys": 275.6666666666667
+    },
+    "trained": {
+      "first_great": 0.3275,
+      "utility": -0.10216666666666668,
+      "excess": 0.10333333333333333,
+      "presses": 279.6666666666667,
+      "misses": 188.0,
+      "exact_keys": 0.5158333333333334,
+      "all_great": 0.3275,
+      "wrong_keys": 16.666666666666668
+    },
+    "cyclic": {
+      "first_great": 0.0008333333333333334,
+      "utility": -0.9818749999999999,
+      "excess": 0.15833333333333333,
+      "presses": 279.6666666666667,
+      "misses": 395.0,
+      "exact_keys": 0.01,
+      "all_great": 0.0008333333333333334,
+      "wrong_keys": 223.66666666666666
+    },
+    "decision": {
+      "learned": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "chords": {
+    "zero": {
+      "first_great": 0.035833333333333335,
+      "utility": -0.6778333333333334,
+      "excess": 0.715,
+      "presses": 589.6666666666666,
+      "misses": 313.0,
+      "exact_keys": 0.043333333333333335,
+      "all_great": 0.0033333333333333335,
+      "wrong_keys": 75.66666666666667,
+      "chord_great": 0.0033333333333333335
+    },
+    "trained": {
+      "first_great": 0.0825,
+      "utility": -0.6045416666666666,
+      "excess": 0.06083333333333333,
+      "presses": 178.33333333333334,
+      "misses": 296.0,
+      "exact_keys": 0.03,
+      "all_great": 0.0,
+      "wrong_keys": 12.0,
+      "chord_great": 0.0
+    },
+    "cyclic": {
+      "first_great": 0.012500000000000002,
+      "utility": -0.872375,
+      "excess": 0.08416666666666667,
+      "presses": 178.33333333333334,
+      "misses": 365.3333333333333,
+      "exact_keys": 0.0033333333333333335,
+      "all_great": 0.0,
+      "wrong_keys": 82.33333333333333,
+      "chord_great": 0.0
+    },
+    "decision": {
+      "learned": [
+        false,
+        false,
+        false
+      ]
+    }
+  }
+}
