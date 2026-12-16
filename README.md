@@ -4,6 +4,8 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 **Yes, with substantial limits.** Across 12 runs the final model improved first-attempt Great or better from 5.2% to 32.1% on familiar notes and from 4.1% to 31.6% on unfamiliar speeds and rhythms. It missed about half the notes. Shuffled wiring performed better. [Read the evidence](results/local-001/README.md) · [Watch before and after](https://cknisaac.github.io/rhythm-swarm/#watch-comparison) · [Watch a failed run](https://cknisaac.github.io/rhythm-swarm/#watch-failure)
 
+**Four-key update.** All three players learned to select individual keys. Accurate chords and reliable full-piece performance remain out of reach. [Watch a complete piece](https://cknisaac.github.io/rhythm-swarm/#watch-sequence) · [Watch the run that regressed](https://cknisaac.github.io/rhythm-swarm/#watch-regression)
+
 ## Recorded experiments
 
 [▶ Watch all recordings](https://cknisaac.github.io/rhythm-swarm/) · Select a clip to play it in your browser.
@@ -30,9 +32,10 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 | 7 · Left-eye anatomy | [Registration](results/registration-001/README.md) · [Watch](https://cknisaac.github.io/rhythm-swarm/#watch-fields) | Native visual fields retained position and direction information. Localization missed the one-spacing target. |
 | 8 · Plasticity | [Order sensitivity](results/order-001/README.md) · [Watch](https://cknisaac.github.io/rhythm-swarm/#watch-order) | The local update reversed sign with stimulus order. The transfer utility criterion failed. |
 | 9 · Four independent keys | [Key selection](results/keys-001/README.md) · [Watch](https://cknisaac.github.io/rhythm-swarm/#watch-keys) | All three runs learned to select single keys. None transferred that skill to accurate pairs. |
+| 10 · Continuous sequence | [Full results](results/sequence-001/README.md) · [Watch](https://cknisaac.github.io/rhythm-swarm/#watch-sequence) | Two runs improved with sequence practice and one regressed. The practiced players missed 495 of 636 notes. |
 
 The [first](results/reversal-001/README.md) and [second](results/reversal-002/README.md) reversal attempts also failed. All recordings are retained. See [behavioral playback and reproduction](behavior/README.md) for commands.
 
-**Scope.** A fly-inspired simulation combines a pretrained optic lobe, an approximate projection onto published connectivity, synthetic learning rules and one virtual switch. Only rendered screen pixels enter vision. Learning uses scalar feedback. Timestamps and labels stay in the environment and offline audit. These experiments cannot establish how a live fly would play.
+**Scope.** A fly-inspired simulation combines a pretrained optic lobe, an approximate projection onto published connectivity, synthetic learning rules and one or four virtual switches. Only rendered screen pixels enter vision. Learning uses scalar feedback per switch. Timestamps and labels stay in the environment and offline audit. These experiments cannot establish how a live fly would play.
 
 [Environment and reproduction](results/vision-001/README.md#evidence-and-reproduction) · [Pipeline and OD9 reference](research/PIPELINE.md) · [Visual interface assumptions](research/PROJECTION.md)

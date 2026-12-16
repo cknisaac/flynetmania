@@ -1,0 +1,33 @@
+{
+  "git": "8d54faf8b52348076f14898f8e60cf7b3797df52",
+  "config": {
+    "seeds": [
+      5201,
+      5202,
+      5203
+    ],
+    "keys": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "stage": 10,
+    "phases": [
+      "practice",
+      "song"
+    ],
+    "codes": {
+      "5201": "bb08e08a2d1e629b995e08e37a7a7cd0bed7851b75fdecdfeacd011f25013eee",
+      "5202": "73bfb52d69ad16a23e6c1b0b11e2b9e82ec2b03ca7a85b0509d2e2fb259f9ff7",
+      "5203": "f7c678329b5d9d401abc75cd8fcfdba2f5558621bdf8bfb6d23ca6e848c08406"
+    },
+    "parent": "keys-001",
+    "latency_ms": 20,
+    "step": 250
+  },
+  "simulation_ms": 5,
+  "input": "visual only",
+  "projected_cells": 147,
+  "calibrated_inputs": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340"
+}

@@ -26,6 +26,7 @@
     <video controls playsinline muted autoplay preload="metadata" aria-labelledby="title"
       src="results/local-001/comparison.mp4"></video>
     <h1 id="title">Before and after training</h1>
+    <p id="music" hidden>Unmute for the original score. Music starts at 0:16 after practice.</p>
     <footer>
       <a id="report" href="https://github.com/cknisaac/rhythm-swarm/tree/main/results/local-001">View study</a>
       <a id="file" href="results/local-001/comparison.mp4">Open MP4</a>
@@ -38,6 +39,8 @@
     <a id="fields" href="results/registration-001/fields.mp4">Mapping the left eye<time>0:42</time></a>
     <a id="order" href="results/order-001/order.mp4">Order of reinforcement<time>1:20</time></a>
     <a id="keys" href="results/keys-001/keys.mp4">Four keys and the first chords<time>1:12</time></a>
+    <a id="sequence" href="results/sequence-001/sequence.mp4">Full piece · Seed 5201<time>1:22</time></a>
+    <a id="regression" href="results/sequence-001/regression.mp4">Lost accuracy · Seed 5203<time>1:22</time></a>
     <a id="training" href="results/local-001/timing.mp4">Learning to time a tap<time>1:25</time></a>
     <a id="failure" href="results/local-001/failure.mp4">A failed run · Seed 2208<time>0:58</time></a>
     <a id="vision" href="results/vision-001/vision.mp4">Vision · Motion detection<time>1:12</time></a>
@@ -66,6 +69,7 @@
     const title = current.firstChild.textContent;
     document.title = title + ' · Rhythm Swarm';
     document.querySelector('h1').textContent = title;
+    document.querySelector('#music').hidden = !path.startsWith('results/sequence-001/');
     document.querySelector('#file').href = path;
     document.querySelector('#report').href = 'https://github.com/cknisaac/rhythm-swarm/tree/main/' + path.slice(0, path.lastIndexOf('/'));
     if (player.getAttribute('src') !== path) player.src = path;

@@ -1,0 +1,73 @@
+{
+  "practice": {
+    "plastic": {
+      "first_great": 0.11833333333333333,
+      "utility": -0.5618541666666667,
+      "excess": 0.12458333333333334,
+      "presses": 450.3333333333333,
+      "misses": 586.3333333333334,
+      "exact_keys": 0.17926356589147288,
+      "all_great": 0.11627906976744184,
+      "wrong_keys": 69.33333333333333,
+      "chord_great": 0.0
+    }
+  },
+  "song": {
+    "zero": {
+      "first_great": 0.058176100628930826,
+      "utility": -0.676493710691824,
+      "excess": 0.4905660377358491,
+      "presses": 240.33333333333334,
+      "misses": 166.33333333333334,
+      "exact_keys": 0.07427536231884059,
+      "all_great": 0.05072463768115942,
+      "wrong_keys": 59.333333333333336,
+      "chord_great": 0.0
+    },
+    "inherited": {
+      "first_great": 0.09591194968553458,
+      "utility": -0.652122641509434,
+      "excess": 0.08018867924528301,
+      "presses": 95.0,
+      "misses": 165.66666666666666,
+      "exact_keys": 0.16666666666666666,
+      "all_great": 0.09782608695652173,
+      "wrong_keys": 13.0,
+      "chord_great": 0.0
+    },
+    "trained": {
+      "first_great": 0.1147798742138365,
+      "utility": -0.6345125786163522,
+      "excess": 0.07861635220125786,
+      "presses": 108.33333333333333,
+      "misses": 165.0,
+      "exact_keys": 0.13768115942028986,
+      "all_great": 0.09782608695652173,
+      "wrong_keys": 17.0,
+      "chord_great": 0.011904761904761904
+    },
+    "cyclic": {
+      "first_great": 0.029874213836477984,
+      "utility": -0.8492138364779874,
+      "excess": 0.1210691823899371,
+      "presses": 108.33333333333333,
+      "misses": 190.66666666666666,
+      "exact_keys": 0.023550724637681163,
+      "all_great": 0.014492753623188406,
+      "wrong_keys": 43.333333333333336,
+      "chord_great": 0.0
+    },
+    "decision": {
+      "learned": [
+        true,
+        true,
+        false
+      ],
+      "practice_gain": [
+        true,
+        true,
+        false
+      ]
+    }
+  }
+}
