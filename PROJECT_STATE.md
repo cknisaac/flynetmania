@@ -47,6 +47,10 @@ The [current update](behavior/core.py) can sharply lower a stored value after a 
 
 2026-12-17 · `main` · Published the [recording player](https://cknisaac.github.io/rhythm-swarm/) from `gh-pages` at `21c4bc3`. All 12 live MP4s matched the originals byte for byte and supported seeking via HTTP byte ranges. GitHub documentation now links to individual clips. When adding footage, update [watch.html](watch.html), the playback branch and the relevant study links together. No training or analysis changed. The repeat-credit question above remains open.
 
-## Latest session
+## Plasticity check
 
 2026-12-17 · `main` · Checked [local-001](results/local-001/README.md) for model plasticity. In all 12 runs the broad decision weights and local value arrays each changed between every pair of 250-note checkpoints. On both evaluation sets the frozen controls reproduced the exact untrained press sequences with matched inputs and random seeds. The comparison video shows behavior under fixed initial and final states. The training records establish changes in the engineered controller. No new training ran. The next test remains repeat credit.
+
+## Latest session
+
+2026-12-17 · `main` · Compared [Spacefly iteration one](https://github.com/cknisaac/spacefly/blob/ea-mvp-engineering-assumption-fly-learner/docs/EA_MVP_ITERATION_1_SUMMARY.md) with the saved [timing](results/timing-001/README.md) and [local memory](results/local-001/README.md) studies. Spacefly restricted adaptive policy state to selected fly contacts. Rhythm Swarm's successful controller also stores engineered pattern values and familiarity. Rechecked transfer first Great+ in the archived summary (31.6% trained, 0.5% unrelated feedback, 63.9% shuffled wiring). Feedback dependence and anatomical specificity are separate claims. No model changes or new runs. The repeat-credit test remains next.
