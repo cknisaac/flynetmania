@@ -1,0 +1,10 @@
+# Retrospective wiring audit
+
+The [closed study](../results/local-001/README.md) and per-seed transfer outcomes were known before this audit. Reuse only its archived decisions, visual codes and final states at 25cf387. No fitting, checkpoint selection or new game episodes. Keep targets confined to offline scoring.
+
+[Ganguly and Heckman et al.](https://doi.org/10.1038/s41467-024-49616-z) and the [associated data and code](https://github.com/ishanigan/visual-inputs-to-mushroom-body) provide the visual inputs used by [the projection](PROJECTION.md). The registration to our monitor and the [local memory](LOCAL.md) are synthetic. Use the actual saved matrices and assignments to avoid changing the registration. See [control construction](../vision/projection.py), [seed mapping](../behavior/screens.py), [memory](../behavior/memory.py), [command rule](../behavior/core.py) and [first attempt scoring](../behavior/analysis.py).
+
+1. Check edge counts and per-target contact values in the saved matrices. Separate mixes 818–820. Four seeds share each mix and its assigned control matrices, so comparisons apply to these three pairings.
+2. Reconstruct first attempts and distinguish missing presses, failed attempts and precision on shared hits. Compare all three arms. Report whole-seed paired bootstrap intervals for the Great+ differences, conditional on these projections.
+3. Check whether the local dictionary runs out of slots. Reconstruct its final values from commands and pulses. Measure the availability of strongly rewarded patterns in the 15 command frames that could produce an OD9 Great+ after 20 ms. Use zero local-plus-bias logit as the 50% reference with the broad pathway set to zero. This diagnostic omits actuator availability and the broad contribution. It measures stored evidence, not a simulated score.
+4. Measure overlap of training window codes with other times and compare the learned signal across saved checkpoints. A repeated difference in stored evidence would localize a candidate mechanism. Establishing its cause requires independent rewires and new data.
