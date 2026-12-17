@@ -7,6 +7,14 @@
 3. **Update PROJECT_STATE.md before ending every session**, including investigation-only sessions and interrupted work when possible. Refresh the latest session section with the date, branch, what changed or was checked, decisions, verification actually performed, unresolved issues and the next concrete step. If nothing changed, record what was confirmed. Keep the summary current, preserve other devices' findings, and link to evidence instead of copying logs. Exclude secrets and private conversation content.
 4. **Publish the handoff.** Commit the update on the working branch, push it to GitHub and verify the remote commit as described below. If another device pushed meanwhile, reconcile both handoffs without overwriting either contribution. If access, a conflict or a user instruction prevents reading, writing or publishing, preserve safe local work and clearly report exactly what remains unsynced. Never claim a handoff is published without verification.
 
+## When a long chat is close to its context limit
+
+The user wants a fresh Codex conversation each time context approaches capacity. At the first reliable warning, finish a small checkpoint before taking on more work. If automatic compaction happens first, do this immediately on recovery. A usage reset by itself does not require a new chat.
+
+1. Update the top of PROJECT_STATE.md with the goal in the user's terms, verified changes and failures, evidence paths, branch and last experimental commit, live job handles or pending edits, **What to avoid**, and the next concrete action. Preserve other devices' findings. Follow the publication rule above. Never copy private chat history, account details or machine-specific identifiers to GitHub.
+2. Use [the transition checklist](research/CONTINUITY.md) to prepare exactly one fresh conversation in this same project and link it to the user. Check for an existing successor first. Coordinate who owns any active goal or jobs. Never let two sessions independently run or edit the same experiment. If thread creation is unavailable, give the user the ready-to-paste prompt from the checklist.
+3. Check for a local snapshot in `.cache/handoffs/` after automatic compaction. It is a recovery aid only. Check the actual worktree, current instructions, live jobs and remote again. Never infer a job is active from a file. Continue to maintain PROJECT_STATE.md at each meaningful boundary even if the hook is unavailable.
+
 ## Hard rule for all future work
 
 The minimum goal is a plausible simulation of a fly learning to play a rhythm game by watching a monitor. Preserve every requirement below unless the user explicitly changes it.
