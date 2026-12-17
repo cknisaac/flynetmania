@@ -1,6 +1,14 @@
 import numpy as np
 from synapses.recorded import segment,history,endpoints,DT,replay,observations
 from synapses.plasticity import series
+from synapses.influence import omissions
+
+
+def test_delete_all_delays_of_one_fly_before_scoring():
+    data=np.stack([np.eye(3),np.eye(3),np.eye(3)[::-1]*2])
+    result=omissions(data)
+    assert result["both"]==[False,False,True]
+    assert result["times"]==[[15,10,5],[15,10,5],[5,10,15]]
 
 
 def test_segments_exact_and_strictly_causal():
