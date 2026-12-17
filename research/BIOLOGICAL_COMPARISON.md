@@ -68,6 +68,17 @@ At 1.290 seconds in the unseen song the switch was available in both evaluations
 
 The trained command produced a DOWN at 1.310 seconds, 5 ms late, earning Perfect. Both evaluations held their respective weights fixed. The large change here came from the pattern value. This single decision illustrates a mechanism, not its average importance over a run. The probabilities were checked against the local dense recordings. The compact logs preserve commands, judgments, weights and seeds.
 
+### What would the next neuron experience?
+
+In the song player, a pattern indexes a learned number that directly affects the probability of commanding a key. It has no intervening mushroom body output spike to measure. In a fly, the same sensory activity can have a different effect because individual connections onto a mushroom body output neuron change strength. The output integrates many inputs. Even a large change at one synapse can leave firing unchanged. [Handler and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC9012144/) measured opposite changes in the γ4 output response after reversing the order of an odor and dopamine stimulation. Changes in odor tracking accompanied those changes. This is evidence about olfactory conditioning.
+
+We tested two links in that chain separately, without the player's visual dictionary.
+
+* In the [synchronous probe](../results/transmission-001/README.md), presenting identical spikes to MBON05 produced a spike, then silence after forward conditioning, then a spike after reverse conditioning. The effect farther downstream depended on an unresolved neurotransmitter sign.
+* In the [moving-note replay](../results/visual-delay-001/README.md), the activity of 40 visual cells differed substantially 200 ms apart. Their accumulated histories already looked very similar to the learning rule. The transmitted signal changed, but shifting the dopamine pulse consistently shifted the peak in zero of 18 conditions. [Watch the change](https://cknisaac.github.io/rhythm-swarm/#watch-delay).
+
+Neither test drives the four keys. Connecting these observations to a learned press requires evidence about the visual firing rates, reinforcement pathway and motor output.
+
 In a living fly, a useful comparison is a Kenyon cell transmitting to a mushroom body output neuron. In olfactory experiments, [Hige et al.](https://pubmed.ncbi.nlm.nih.gov/26637800/) found stimulus-specific weakening after pairing odors with dopamine-neuron activation. [Stahl et al.](https://pubmed.ncbi.nlm.nih.gov/35285796/) measured increases and decreases in acetylcholine release in different compartments. This can change the downstream neuron's response to the same input. Our controller computes a command probability directly. It has no corresponding model of transmitter release or downstream spiking dynamics.
 
 ## 2 · What do the milliseconds measure?

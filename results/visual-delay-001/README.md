@@ -33,11 +33,15 @@ Yes, in this simulation. The [retrospective comparison](../../research/OVERLAP.m
 | Measurement | Half strength | Maximum strength | Filmed trial |
 |---|---:|---:|---:|
 | Activity of the 40 eligible cells at pulse onset | 0.162 | 0.162 | 0.047 |
+| First change rate across the 40 fast weights | 0.967 | 0.967 | 0.967 |
+| Final changes in the fast weights | 0.990 | 0.918 | 0.992 |
 | Resulting changes across 40 weights | 0.990 | 0.916 | 0.992 |
 | Change in drive across the 2 s replay | 0.997 | 0.971 | 0.989 |
 | Change after stripe subtraction | 0.990 | 0.971 | 0.984 |
 
-The two snapshots differ substantially. Both interventions still encounter the entire movie and integrate over time. The weight changes point in similar directions. This comparison cannot by itself separate the roles of the pulse envelope, the five-second traces, saturation and sustained stripe activity. None of the 18 raw responses passed the timing test either.
+The two snapshots differ substantially. Similarity is already high at the first instant dopamine can change a synapse. In the [model rule](../../synapses/plasticity.py), each visual cell leaves a fading trace. When the first unit pulse begins, the dopamine trace is still zero. The fast weight's initial rate of change is exactly the negative of the visual cell's accumulated trace. A sample from 200 ms earlier retains 96.1% of its original contribution with this model's five-second time constant. Both interventions share most of their visual history.
+
+The [independent trace calculation](onset.json) matched the stepwise simulation using only samples preceding the pulse. Subtracting the stripe-only trace offline gave a median similarity of 0.936. The stripe alone cannot account for the overlap. The pulse envelope, saturation and subsequent activity can still affect the final result. None of the 18 raw responses passed the timing test either. Run `python -m synapses.onset --verify` to repeat the calculation.
 
 Summing the 40 individual contributions recovered every probe response. Omitting a single contribution produced ordered times in 9 of 720 arithmetic checks. No single omission did so in all conditions. We kept all contacts. The [arrays](overlap.json) store pairwise comparisons in 900–1000, 900–1100, 1000–1100 order. Omitted terms follow the slot order in [study.json](study.json). Run `python -m synapses.overlap --verify` to check every entry.
 
