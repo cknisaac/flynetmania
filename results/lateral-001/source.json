@@ -1,0 +1,38 @@
+{
+  "kd": {
+    "values": [
+      0.44285261789674246,
+      0.14933138294910298,
+      2.689771532308481,
+      0.5860621610891081
+    ],
+    "start": [
+      1.6752584720645483,
+      0.2,
+      2.0,
+      1.0
+    ],
+    "objective": 166.15796320604406,
+    "success": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 34
+  },
+  "wt": {
+    "values": [
+      1.0046918843025865,
+      15.533323278171995,
+      1.2824974340626976,
+      0.16795204906012562
+    ],
+    "start": [
+      1.5,
+      15.0,
+      0.5,
+      0.03
+    ],
+    "objective": 1486.4349826171842,
+    "success": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 26
+  }
+}

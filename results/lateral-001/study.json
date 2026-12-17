@@ -1,0 +1,23 @@
+{
+  "revision": "f3c03787f52de8c743b6b5b80c76964b5c31bd0d",
+  "source_sha256": "f92ab807009e2e8160fbc8c6c100731012052843484de6c796c7faf673712a1d",
+  "seed": 666,
+  "penalty": 3.885,
+  "onset_s": 3.6,
+  "offset_s": 8.6,
+  "fit_hz": 30,
+  "train_samples": 259,
+  "rates": [
+    30,
+    100,
+    200,
+    400,
+    1000
+  ],
+  "initial_state": 0,
+  "keys": null,
+  "judgments": null,
+  "numpy": "2.2.6",
+  "scipy": "1.18.1",
+  "git": "b52f9374d31de885d918c04494ef04e165cd6e0a"
+}
