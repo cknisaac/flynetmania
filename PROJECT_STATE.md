@@ -6,6 +6,18 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-17 · `main` · Continue toward a fly that learns key timing from monitor pixels and OD9 feedback. [Olfactory cAMP](results/specificity-001/README.md) retained a mean 0.895 of the dopamine response with odor versus 0.033 without. Five records per group support a population effect. Timing at visual synapses remains unknown. No shared [activity cutoff](results/specificity-001/projection/README.md) passed all nine visual conditions for either waveform.
+
+Two apparent successes peaked before the note appeared. [Testing both screens through both learned states](results/specificity-001/crossed/README.md) at 48a293e isolated the moving cue. Eight of nine immediate coincidence comparisons showed ordered peaks during the note with one 5 ms sample and zero with a 580 ms train. [Recorded reinforcement](results/specificity-001/recorded/README.md) at 9ebeb60 still failed all 108 comparisons. MBON12 received more average input after both feeding and punishment. The latter sign is wrong. No gameplay changes or retraining.
+
+Verified 129 tests with the visual cache before the final recorded-data analysis. Replayed the workbook, threshold partitions, all 28,944 crossed histories and separately verified all 36 recorded archives with the original and crossed controls. Decoded all 900 frames of [clip 23](https://cknisaac.github.io/rhythm-swarm/#watch-specificity) at fd76b21, inspected its three sections, checked live index, bytes and HTTP seeking on Pages e5f45ef. No experiment jobs or pending edits. The prepared successor remains a standby while the active goal owns the work.
+
+**What to avoid** — Do not treat 5 ms as measured reinforcement width, tune on closed movies, use the crossed subtraction as an observation, pick a threshold by score, or remove spontaneous firing to recover a pass. Keep both punishment clocks and the original player. Check Git and live jobs before restarting.
+
+**Next step** — After checking primary sources and existing implementations, isolate what the current order-sensitive update predicts for constant tonic activity alone. Compare the analytic prediction against numerical integration and the measured resting range. Determine how much of the wrong punishment direction occurs without any reinforcement event. Keep this a falsification control. Any change to tonic signaling must have independent physiological support.
+
+## Previous sessions
+
 2026-12-17 · `main` · Continue toward a fly that learns press timing from monitor pixels and OD9 feedback. Test each biological change independently while preserving the original player. [Lateral inhibition](results/lateral-001/README.md) at f89d227 reproduced the published mAChR-B calcium fit and its sampling-rate correction. Inhibition improved the fit during odor exposure. After offset the wild type error rose to 0.1476 versus 0.1317 without inhibition. The published fit also missed the late response. No change to the player or learning rule.
 
 Verified 124 tests with the visual cache, both refits, archived trajectories, five simulation rates and the [2026 workbook](https://zenodo.org/records/18045004) after a successful retry. Figure 2B duplicates the 2022 measured means for both groups. The [reproducible replay](results/lateral-001/README.md#replay) covers this calibration. There was no new gameplay or video. Checked remote tips. No experiment jobs or pending experimental edits remain. The automatic compaction snapshot was absent on this transition. Use the [fresh chat checklist](research/CONTINUITY.md) and keep one active worker.
@@ -13,8 +25,6 @@ Verified 124 tests with the visual cache, both refits, archived trajectories, fi
 **What to avoid** — Do not count Figure 2B as independent data, treat an acetylcholine receptor as a dopamine detector, infer visual firing from normalized calcium, or tune the mechanism to the closed gameplay tests. Keep both punishment clocks, ongoing firing, the original player and all failure recordings. Check ownership and live jobs before resuming.
 
 **Next step** — Check the [paper](https://doi.org/10.1016/j.cub.2026.01.014), workbook and existing code for Figure 6 cAMP responses to dopamine and acetylcholine with and without odor. Verify stimulus alignment, conditions and independent units before choosing a comparison. Use Figures 4 and S4 to check sensory specificity where supported. Decide whether the evidence constrains which active synapses change and when. A receptor effect alone cannot establish a downstream weight change.
-
-## Previous sessions
 
 2026-12-17 · `main` · Continue toward a fly that learns OD9 press timing from monitor pixels through biologically supported plasticity and downstream activity. The original player remains available. The [continuous dopamine experiment](results/clearance-001/README.md) at e085751 tested transporter-limited clearance with all preceding recorded spikes and no baseline subtraction. All 36 archives replayed. No group in 54 comparisons at either checkpoint passed across the measured resting range. Four apparent passes at recording end required an empty starting state. None of 1,224 individual comparisons passed across the range. This is a first-order response per unit coupling, without a calibrated dose or new gameplay.
 
