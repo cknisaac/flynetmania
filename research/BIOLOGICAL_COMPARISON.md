@@ -49,6 +49,27 @@ flowchart TB
 
 One important control comes from the earlier [one-key study](../results/local-001/README.md). Shuffling the final wiring raised first-attempt Great+ on transfer from 31.6% to 63.9%. These are different measurements from weighted game accuracy. That control weakens the case that the specific anatomical wiring explains the learned skill.
 
+### One pattern, two different actions
+
+In run 5201, the [visual dictionary](../behavior/memory.py) grew during single-note training. Each entry contains 147 current output values and 147 recent averages. The 666 entries were identical in the [four-key](../results/keys-001/5201_codes.npz) and [sequence](../results/sequence-001/5201_codes.npz) archives. A new screen can change the activity vector and the nearest entry without changing stored entries.
+
+During [sequence practice on K](../results/sequence-001/5201_practice_plastic_3.npz), seven commands associated with pattern 50 each earned Great. At each DOWN the [controller](../behavior/core.py) moved the pattern's value for K 70% of the way toward the scalar pulse less effort (0.80 − 0.01). The first such update at 247.825 seconds changed the value from 0.15827 to 0.600481. The seventh brought it to 0.789862. A separate familiarity weight increased from 0.973 to 0.999994. Each switch also learned 147 broad input weights using recent activity and prediction error.
+
+At 1.290 seconds in the unseen song the switch was available in both evaluations, with the same input, pattern and random draw. The press probability is the logistic function of the sum below. These contributions are in log-odds units.
+
+| Contribution for key K | [Before practice](../results/sequence-001/5201_song_inherited_3.npz) | [After practice](../results/sequence-001/5201_song_trained_3.npz) |
+|---|---:|---:|
+| Fixed bias | −5.29582 | −5.29582 |
+| Broad input × remaining unfamiliarity | +0.15639 | +0.00003 |
+| Pattern value × 14 | +2.21578 | +11.05807 |
+| Familiarity × −5 | −4.86500 | −4.99997 |
+| Probability of commanding K in this 5 ms step | 0.0414% | 68.1855% |
+| Decision at random draw 0.316804 | Wait | Press |
+
+The trained command produced a DOWN at 1.310 seconds, 5 ms late, earning Perfect. Both evaluations held their respective weights fixed. The large change here came from the pattern value. This single decision illustrates a mechanism, not its average importance over a run. The probabilities were checked against the local dense recordings. The compact logs preserve commands, judgments, weights and seeds.
+
+In a living fly, a useful comparison is a Kenyon cell transmitting to a mushroom body output neuron. In olfactory experiments, [Hige et al.](https://pubmed.ncbi.nlm.nih.gov/26637800/) found stimulus-specific weakening after pairing odors with dopamine-neuron activation. [Stahl et al.](https://pubmed.ncbi.nlm.nih.gov/35285796/) measured increases and decreases in acetylcholine release in different compartments. This can change the downstream neuron's response to the same input. Our controller computes a command probability directly. It has no corresponding model of transmitter release or downstream spiking dynamics.
+
 ## 2 · What do the milliseconds measure?
 
 ```mermaid
