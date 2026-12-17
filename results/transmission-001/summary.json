@@ -1,0 +1,143 @@
+{
+  "timing": {
+    "middle": {
+      "relative": {
+        "-1200": 0.9829098102156595,
+        "0": -0.24873973235792168,
+        "500": -0.9831856081919983,
+        "6000": -0.5878591918074123
+      },
+      "signs": true,
+      "smaller_at_6s": false,
+      "ratio_6s_to_500ms": 0.59791273072888,
+      "serial": [
+        0.025,
+        0.0004203597952000414,
+        0.03963767281417396
+      ],
+      "reversal_increases": true
+    },
+    "ceiling": {
+      "relative": {
+        "-1200": 0.0,
+        "0": -0.15435398398591638,
+        "500": -0.8830133054462179,
+        "6000": -0.29392959590370626
+      },
+      "signs": false,
+      "smaller_at_6s": false,
+      "ratio_6s_to_500ms": 0.33287108369808,
+      "serial": [
+        0.05,
+        0.005849334727689106,
+        0.04399299066581301
+      ],
+      "reversal_increases": true
+    }
+  },
+  "required_contacts": 162,
+  "volley": {
+    "initial": {
+      "outputs": [
+        {
+          "effective_contacts": 24.0,
+          "peak_without_reset_mV": -50.96056513383673,
+          "first_spike_ms": null,
+          "cre_contacts": 0
+        },
+        {
+          "effective_contacts": 47.0,
+          "peak_without_reset_mV": -49.964440053763596,
+          "first_spike_ms": null,
+          "cre_contacts": 0
+        },
+        {
+          "effective_contacts": 182.0,
+          "peak_without_reset_mV": -44.1176189315952,
+          "first_spike_ms": 7.062455590136008,
+          "cre_contacts": 219
+        }
+      ],
+      "recipient": {
+        "-1": {
+          "first_spike_ms": null,
+          "min_unreset_mV": -61.48484222773979,
+          "max_unreset_mV": -52.0
+        },
+        "1": {
+          "first_spike_ms": 12.465595422880169,
+          "min_unreset_mV": -52.0,
+          "max_unreset_mV": -42.51515777226021
+        }
+      }
+    },
+    "paired": {
+      "outputs": [
+        {
+          "effective_contacts": 24.0,
+          "peak_without_reset_mV": -50.96056513383673,
+          "first_spike_ms": null,
+          "cre_contacts": 0
+        },
+        {
+          "effective_contacts": 47.0,
+          "peak_without_reset_mV": -49.964440053763596,
+          "first_spike_ms": null,
+          "cre_contacts": 0
+        },
+        {
+          "effective_contacts": 61.02717715386816,
+          "peak_without_reset_mV": -49.35692601178112,
+          "first_spike_ms": null,
+          "cre_contacts": 0
+        }
+      ],
+      "recipient": {
+        "-1": {
+          "first_spike_ms": null,
+          "min_unreset_mV": -52.0,
+          "max_unreset_mV": -52.0
+        },
+        "1": {
+          "first_spike_ms": null,
+          "min_unreset_mV": -52.0,
+          "max_unreset_mV": -52.0
+        }
+      }
+    },
+    "reversed": {
+      "outputs": [
+        {
+          "effective_contacts": 24.0,
+          "peak_without_reset_mV": -50.96056513383673,
+          "first_spike_ms": null,
+          "cre_contacts": 0
+        },
+        {
+          "effective_contacts": 47.0,
+          "peak_without_reset_mV": -49.964440053763596,
+          "first_spike_ms": null,
+          "cre_contacts": 0
+        },
+        {
+          "effective_contacts": 165.54079442432766,
+          "peak_without_reset_mV": -44.83046360429115,
+          "first_spike_ms": 9.044559976712774,
+          "cre_contacts": 219
+        }
+      ],
+      "recipient": {
+        "-1": {
+          "first_spike_ms": null,
+          "min_unreset_mV": -61.48483454898298,
+          "max_unreset_mV": -52.0
+        },
+        "1": {
+          "first_spike_ms": 14.447699809456935,
+          "min_unreset_mV": -52.0,
+          "max_unreset_mV": -42.51516545101702
+        }
+      }
+    }
+  }
+}

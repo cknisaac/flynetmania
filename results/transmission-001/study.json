@@ -1,0 +1,33 @@
+{
+  "git": "6b9840b24c6cbfd6966ac9a15cd5e7b06c1f95dc",
+  "circuit": "9765d9c254ff457c6ba85e5ba7151b86a147659a6de224b4bd9135344108c1d2",
+  "step_ms": 5,
+  "delays_ms": [
+    -1200,
+    0,
+    500,
+    6000
+  ],
+  "weights": [
+    0.025,
+    0.05
+  ],
+  "kc_ms": 500,
+  "dan_ms": [
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "gap_ms": 20,
+  "followup_ms": 20000,
+  "rest": -52.0,
+  "threshold": -45.0,
+  "unit": 0.275,
+  "membrane_ms": 20.0,
+  "synaptic_ms": 5.0,
+  "conduction_ms": 1.8,
+  "keys": null,
+  "judgments": null
+}
