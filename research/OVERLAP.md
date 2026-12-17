@@ -1,0 +1,9 @@
+# Where did the difference in pulse time go?
+
+Retrospective analysis of the [existing visual interventions](../results/visual-delay-001/README.md). The negative result is known. Keep the original criterion, model and entire dataset fixed.
+
+[Population imaging in flies](https://pmc.ncbi.nlm.nih.gov/articles/PMC3685844/) links overlap between odor representations to generalization. [The adult mushroom body connectome](https://pmc.ncbi.nlm.nih.gov/articles/PMC7909955/) uses cosine similarity for input overlap. These studies concern other stimuli or anatomical vectors. Reuse their idea of comparing directions, without treating similarity as equivalent to behavioral discrimination. [The present projection](../behavior/stream.py) already normalizes the whole vector. Restricting to the eligible inputs can change its magnitude. The [archived model](../synapses/visual_delay.py) stores every quantity needed for an exact decomposition. No outside neural recordings are substituted.
+
+For the same three onsets compare the eligible KC activity in the sample ending at each onset, the final vector of changes in efficacy and the raw and control-adjusted responses over the identical two-second replay. Report all three pairwise cosines, norms and peak times. A zero vector gives undefined direction. Compare the raw peaks with the adjusted peaks to check whether the subtraction created the apparent failure. No decoder or cutoff.
+
+Reconstruct the adjusted response by summing each edge's contribution from its own activity, contact count and change in efficacy in both arms. Repeat the peak calculation omitting each contribution in turn. This arithmetic sensitivity check changes no stored weights and does not rerun conditioning. Similarity cannot locate the molecular cause of a failure. A change in ordering after an omission would flag sensitivity to that term, without justifying pruning it.
