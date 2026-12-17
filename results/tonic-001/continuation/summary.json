@@ -1,0 +1,1244 @@
+{
+  "shock4_0_650_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 114,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 14,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_1_650_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 81,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 10,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_0_650_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 77,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 9,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_1_650_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 87,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_0_650_818": {
+    "corners": {
+      "sign": true,
+      "order": false,
+      "invariant": false,
+      "sign_count": 2,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 153,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": true,
+      "order": false,
+      "invariant": false,
+      "sign_count": 20,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_1_650_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 104,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 14,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_0_650_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 96,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_1_650_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 96,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_0_650_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 80,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 10,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_1_650_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 81,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 10,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_0_650_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 142,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 19,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_1_650_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 142,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 18,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_0_650_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 96,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_1_650_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 88,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_0_650_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 84,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 10,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_1_650_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 85,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 10,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_0_650_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 130,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 17,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_1_650_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 132,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 17,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_0_800_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 114,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 14,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_1_800_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 87,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 11,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_0_800_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 75,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 9,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_1_800_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 87,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_0_800_818": {
+    "corners": {
+      "sign": true,
+      "order": false,
+      "invariant": false,
+      "sign_count": 2,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 153,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": true,
+      "order": false,
+      "invariant": false,
+      "sign_count": 20,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_1_800_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 120,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 16,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_0_800_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 98,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_1_800_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 98,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_0_800_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 80,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 9,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_1_800_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 80,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 9,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_0_800_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 149,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 19,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_1_800_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 148,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 19,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_0_800_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 101,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_1_800_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 91,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_0_800_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 82,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 10,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_1_800_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 83,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 10,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_0_800_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 136,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 17,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_1_800_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 136,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 17,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_0_950_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 116,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 14,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_1_950_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 87,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_0_950_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 72,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 9,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_1_950_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 87,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 12,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_0_950_818": {
+    "corners": {
+      "sign": true,
+      "order": false,
+      "invariant": false,
+      "sign_count": 2,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 155,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": true,
+      "order": false,
+      "invariant": false,
+      "sign_count": 20,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_1_950_818": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 127,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 17,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_0_950_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 102,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_1_950_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 101,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_0_950_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 80,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 9,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_1_950_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 80,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 9,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_0_950_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 151,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 19,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_1_950_819": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 151,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 19,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_0_950_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 105,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock4_1_950_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 96,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 13,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_0_950_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 80,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 10,
+      "timing_and_sign_count": 0
+    }
+  },
+  "shock5_1_950_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 82,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 10,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_0_950_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 141,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 18,
+      "timing_and_sign_count": 0
+    }
+  },
+  "sucrose5_1_950_820": {
+    "corners": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 1,
+      "timing_and_sign_count": 0
+    },
+    "trials": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 141,
+      "timing_and_sign_count": 0
+    },
+    "donors": {
+      "sign": false,
+      "order": false,
+      "invariant": false,
+      "sign_count": 18,
+      "timing_and_sign_count": 0
+    }
+  }
+}
