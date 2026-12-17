@@ -18,6 +18,8 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 **Why a response peaked before the note.** Replaying both screens through each learned state [separated the stripe from the moving cue](results/specificity-001/crossed/README.md). With immediate coincidence, eight of nine conditions showed ordered peaks for a one-frame intervention and none did for the full train. [Watch the comparison](https://cknisaac.github.io/rhythm-swarm/#watch-specificity).
 
+**What happens without feedback?** The [steady dopamine control](results/tonic-001/README.md) produced temporary strengthening. Changing only the assumed firing after the recording could reverse the later result. [Watch both continuations](https://cknisaac.github.io/rhythm-swarm/#watch-tonic).
+
 ## Recorded experiments
 
 [▶ Watch all recordings](https://cknisaac.github.io/rhythm-swarm/) · Select a clip to play it in your browser.

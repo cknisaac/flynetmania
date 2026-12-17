@@ -1,5 +1,7 @@
 # Visual onset temporarily changes weights under steady dopamine
 
+[Watch the 36 s comparison](https://cknisaac.github.io/rhythm-swarm/#watch-tonic) · [Independent continuation tests](continuation/README.md)
+
 [Plan](../../research/TONIC.md) · [Inputs and axes](study.json) · [Per-fly and group results](summary.json) · [Animal data and attribution](../physiology-001/README.md) · [Previous failure](../specificity-001/recorded/README.md)
 
 The order-sensitive model predicts a temporary increase when a visual input starts against steady dopamine. This happens without a feedback event. It is large enough to mask a later punishment-related decrease under one explicit recovery assumption.
