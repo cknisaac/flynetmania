@@ -28,6 +28,21 @@ The coincidence reference is an extrapolation. The other two rows describe diffe
 
 The alignment matters. At 800 px/s, mixture 818 and output index 1, the prior-adjusted coincidence reference gave peaks at 1,085 / 1,150 / 1,155 ms with the 4 s clock and 700 / 700 / 695 ms with the 5 s clock. Only 2 of the 12 recordings passed both checks in the first case. [Independent timing evidence](../physiology-001/README.md#cross-check-of-the-1-s-discrepancy) favors 4 s, but no exact trigger is available. The 2 s movie stops before much of the recorded response to feeding. Avoid interpreting these results as a failure of learning in animals.
 
+## Would the average still pass without one fly?
+
+Removing the single passing fly made the group fail in each filmed row. Other removals could also change the result. For mixtures and speeds in the clip's order, the numbers of deletions that preserved both checks were 6, 6, 3 and 1 out of 10. In the first three rows fly 05 was the single individual pass, and in the fourth it was fly 06.
+
+Across all 486 group comparisons, 27 passed both checks. After [5,508 whole-fly omissions](influence.json), only four of those 27 retained both checks under every single deletion. These results still depend on baseline, stimulus alignment and the proposed mechanism.
+
+| Arm | Baseline | Speed / mixture / output index | Peaks (ms) | Individual passes |
+|---|---|---|---|---:|
+| Feeding, transmitted | Rest | 650 / 818 / 0 | 1240 / 1245 / 1250 | 3 of 10 |
+| Punishment 4 s, coincidence | Prior | 800 / 818 / 1 | 1085 / 1150 / 1155 | 2 of 12 |
+| Punishment 4 s, coincidence | Prior | 950 / 818 / 1 | 975 / 1135 / 1140 | 4 of 12 |
+| Punishment 4 s, coincidence | Rest | 950 / 818 / 1 | 1130 / 1135 / 1140 | 5 of 12 |
+
+The smallest span was 10 ms for a 200 ms shift in stimulation. The criterion tests ordering only. It cannot certify accurate tracking. Run `python -m synapses.influence --verify` to reconstruct the original comparisons and recompute each omission before scoring. Each array follows fly number order starting at 1. All flies remain in the original reports.
+
 ## Replay
 
 The [clip](recorded.mp4) shows the 10 feeding recordings, the first fly's 4–6 s segment applied to the 800 px/s, mixture 818 movie, and every group passing both checks for the transmitted, prior-adjusted feeding condition. Cell numbers 1 and 2 denote output indices 0 and 1. The activity bars give the sensitivity of transmitted weights at each time. Use `python -m synapses.recorded_playback runs/new-recorded.mp4` for a new rendering.
