@@ -1,5 +1,7 @@
 # Active sensory populations retain a reinforcement signal
 
+[Watch the visual test](https://cknisaac.github.io/rhythm-swarm/#watch-specificity) · [Coincidence and thresholds](projection/README.md) · [Crossed replay](crossed/README.md)
+
 [Protocol](../../research/SPECIFICITY.md) · [Recorded configuration](study.json) · [Measurements](observations.json) · [Figure 6](https://doi.org/10.1016/j.cub.2026.01.014) · [Data](https://zenodo.org/records/18045004)
 
 In the presence of odor the group retained more of its dopamine-evoked cAMP signal after acetylcholine was added. This is a population readout in olfactory experiments. It cannot identify a threshold at individual visual synapses, the latency of the switch, or the amount of downstream depression.

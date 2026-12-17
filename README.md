@@ -16,6 +16,8 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 **Dopamine before the note.** When the [release model](results/clearance-001/README.md) carried activity into the movie, none of the timing effects passed across the observed range of resting rates. [Watch the empty-history control](https://cknisaac.github.io/rhythm-swarm/#watch-clearance).
 
+**Why a response peaked before the note.** Replaying both screens through each learned state [separated the stripe from the moving cue](results/specificity-001/crossed/README.md). With immediate coincidence, eight of nine conditions showed ordered peaks for a one-frame intervention and none did for the full train. [Watch the comparison](https://cknisaac.github.io/rhythm-swarm/#watch-specificity).
+
 ## Recorded experiments
 
 [▶ Watch all recordings](https://cknisaac.github.io/rhythm-swarm/) · Select a clip to play it in your browser.
