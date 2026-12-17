@@ -6,6 +6,8 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-17 · `main` · Replayed all four [seed 5201 song logs](results/sequence-001/README.md) and checked the [lazer mania override](https://github.com/ppy/osu/blob/2026.1117.0-lazer/osu.Game.Rulesets.Mania/Scoring/ManiaScoreProcessor.cs) and [accuracy calculation](https://github.com/ppy/osu/blob/2026.1117.0-lazer/osu.Game/Rulesets/Scoring/ScoreProcessor.cs). The featured player scored 18 Perfect, 30 Great, 17 Good, 5 Ok, 2 Meh and 140 Miss. Weighted accuracy rose from 11.63% untrained to 19.53% after singles and 28.60% after sequence practice (18,490 / 64,660). It hit 72 of 212 notes, with 46 first Great+. No retraining. The chord question below remains open.
+
 2026-12-17 · `main` · Resumed after checking live jobs, Git and other device branches. Finished Stages 6–10 and saved the negative results. All training, scoring and playback jobs exited. All 80 tests passed with the visual source cache. Rechecked the saved local action values across all 972 checkpoint intervals from these stages. At least one value changed in every interval. This establishes plasticity in the engineered memory. No real-fly timing claim follows.
 
 [All 18 recordings](https://cknisaac.github.io/rhythm-swarm/) are published on `gh-pages` at e838b06. Verified the live HTML, every MP4 byte for byte and seeking via HTTP 206. The latest clips include [a complete piece](https://cknisaac.github.io/rhythm-swarm/#watch-sequence) and [the regression](https://cknisaac.github.io/rhythm-swarm/#watch-regression). Music begins after 16 seconds of practice. Unmute to hear it.
