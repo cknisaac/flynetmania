@@ -1,0 +1,62 @@
+{
+  "task": "isolated physiology and open-loop sensory replay",
+  "git": "a2315ae9d7a82c1184d1608f6460352337d809ee",
+  "step_s": [
+    0.5,
+    0.05,
+    0.005,
+    0.0025
+  ],
+  "conditions": [
+    "forward",
+    "backward",
+    "both",
+    "no_dan",
+    "no_kc"
+  ],
+  "arms": [
+    "discrete",
+    "continuous"
+  ],
+  "baseline": [
+    0.025,
+    0.05
+  ],
+  "duration_s": 10,
+  "pulses_s": [
+    [
+      1,
+      2
+    ],
+    [
+      2.5,
+      3.5
+    ]
+  ],
+  "circuit": "9765d9c254ff457c6ba85e5ba7151b86a147659a6de224b4bd9135344108c1d2",
+  "kc_sha256": "6105f442f8d1a87934dca3ca164ff16bbefa15fdcde0cae2d1b1ad18f14f5352",
+  "sensor": {
+    "project": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+    "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+    "git": "a19670a3c5546d2429250c3711660008c66e85ab",
+    "validation": {
+      "max_channel_error": 7.152557373046875e-07,
+      "max_input_error": 1.632577206700514e-06,
+      "frames_per_second": 20541.243718104164
+    },
+    "pixels": [
+      "e6968e055fd188848b0c35acea4e88774425d932aaa0387922f56ed61c219108",
+      "1446ee858a264fc9481eeebda8fee0d765e37c20d077b293ea74e4539412249f",
+      "48ee5b3c075985897de2f6035b2d1ab2818dadb5b68d9e231d203c6b6ecf5d0a"
+    ],
+    "seed": 5201,
+    "mix": 818,
+    "stage": "song",
+    "frames": 13120,
+    "files": {
+      "combined": "bd88f94852f233980af34f03f801fd41b1c48d98c902a488fdd9d8d63803f57d"
+    }
+  },
+  "keys": null,
+  "judgments": null
+}

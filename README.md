@@ -8,6 +8,8 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 [Compare the modeled player with a living fruit fly](research/BIOLOGICAL_COMPARISON.md) · Side-by-side diagrams of vision, learning and timing.
 
+**Biological plasticity study.** We traced [visual Kenyon cells to identified outputs](results/synapse-001/README.md) and tested how [the order of two signals changes transmission](results/pairing-001/README.md). [Watch the synapse test](https://cknisaac.github.io/rhythm-swarm/#watch-pairing). The previous player still uses engineered memory.
+
 ## Recorded experiments
 
 [▶ Watch all recordings](https://cknisaac.github.io/rhythm-swarm/) · Select a clip to play it in your browser.
