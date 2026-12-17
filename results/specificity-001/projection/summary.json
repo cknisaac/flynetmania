@@ -1,0 +1,180 @@
+{
+  "instant": {
+    "streams": {
+      "650_818": {
+        "ungated_ms": [
+          865,
+          1050,
+          1180
+        ],
+        "partitions": 152,
+        "passing": 149
+      },
+      "650_819": {
+        "ungated_ms": [
+          5,
+          80,
+          85
+        ],
+        "partitions": 162,
+        "passing": 102
+      },
+      "650_820": {
+        "ungated_ms": [
+          950,
+          1015,
+          1160
+        ],
+        "partitions": 174,
+        "passing": 167
+      },
+      "800_818": {
+        "ungated_ms": [
+          720,
+          1055,
+          1155
+        ],
+        "partitions": 152,
+        "passing": 149
+      },
+      "800_819": {
+        "ungated_ms": [
+          5,
+          80,
+          85
+        ],
+        "partitions": 163,
+        "passing": 62
+      },
+      "800_820": {
+        "ungated_ms": [
+          860,
+          1020,
+          1140
+        ],
+        "partitions": 175,
+        "passing": 171
+      },
+      "950_818": {
+        "ungated_ms": [
+          765,
+          1055,
+          1145
+        ],
+        "partitions": 154,
+        "passing": 151
+      },
+      "950_819": {
+        "ungated_ms": [
+          -1,
+          80,
+          85
+        ],
+        "partitions": 166,
+        "passing": 0
+      },
+      "950_820": {
+        "ungated_ms": [
+          880,
+          1030,
+          1125
+        ],
+        "partitions": 172,
+        "passing": 167
+      }
+    },
+    "partitions": 1002,
+    "passing": 0,
+    "ungated": 8,
+    "most_simultaneous": 8
+  },
+  "train": {
+    "streams": {
+      "650_818": {
+        "ungated_ms": [
+          1245,
+          1245,
+          1255
+        ],
+        "partitions": 8072,
+        "passing": 20
+      },
+      "650_819": {
+        "ungated_ms": [
+          80,
+          80,
+          80
+        ],
+        "partitions": 7723,
+        "passing": 0
+      },
+      "650_820": {
+        "ungated_ms": [
+          1090,
+          1160,
+          1165
+        ],
+        "partitions": 8485,
+        "passing": 6415
+      },
+      "800_818": {
+        "ungated_ms": [
+          1225,
+          1230,
+          1235
+        ],
+        "partitions": 8147,
+        "passing": 6067
+      },
+      "800_819": {
+        "ungated_ms": [
+          80,
+          80,
+          80
+        ],
+        "partitions": 7773,
+        "passing": 0
+      },
+      "800_820": {
+        "ungated_ms": [
+          1140,
+          1145,
+          1145
+        ],
+        "partitions": 8511,
+        "passing": 112
+      },
+      "950_818": {
+        "ungated_ms": [
+          1220,
+          1220,
+          1225
+        ],
+        "partitions": 8203,
+        "passing": 1073
+      },
+      "950_819": {
+        "ungated_ms": [
+          80,
+          80,
+          80
+        ],
+        "partitions": 7830,
+        "passing": 0
+      },
+      "950_820": {
+        "ungated_ms": [
+          1125,
+          1125,
+          1130
+        ],
+        "partitions": 8565,
+        "passing": 15
+      }
+    },
+    "partitions": 49630,
+    "passing": 0,
+    "ungated": 2,
+    "most_simultaneous": 3
+  }
+}
