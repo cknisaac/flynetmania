@@ -6,6 +6,18 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-17 · `main` · **Paused.** Resume only on explicit request. No experiments are running and no experimental edits remain. Preserve the working OD9 player, all recordings and the closed test sets. No retraining or changes to the player this session.
+
+[Steady dopamine and resting recordings](results/tonic-001/README.md) at 1035500 produced temporary strengthening even without a feedback event. Every one of 160 resting trials increased mean cue-specific input at two and five seconds across all nine visual streams and both MBON12 outputs. When simulated recovery returned to the starting rate, all 54 group comparisons had the expected direction after five minutes. [Varying future firing independently](results/tonic-001/continuation/README.md) at 2839049 reduced this to 3/54 across the rate endpoints and 0/54 across all resting continuations. No comparison passed the full timing test.
+
+Verified 138 tests with the visual cache, independent differential equation solutions and both archived replays. Decoded all 900 frames and inspected all three sections of [clip 24](https://cknisaac.github.io/rhythm-swarm/#watch-tonic) at af5a7b8. Verified the live 24-clip index, MP4 bytes and HTTP seeking on Pages at 474e832.
+
+**What to avoid** — Do not assume the animal returned to the same steady rate, present simulated continuations as observed firing, remove ongoing activity, or select parameters using the closed movies. Keep both punishment clocks. The prepared successor is a standby. Do not restart work on a usage reset while paused.
+
+**Next step after resumption** — Check the latest Git state and live jobs. Investigate the remaining link from MBON05 or MBON12 to a measurable motor action. Start with the [mushroom body connectome](https://pmc.ncbi.nlm.nih.gov/articles/PMC7909955/) and [descending motor circuits](https://pmc.ncbi.nlm.nih.gov/articles/PMC13384506/), then check primary intervention evidence, available code and the project's anatomy before planning any change. The motor pathway and reinforcement timing are unresolved.
+
+## Earlier checks
+
 2026-12-17 · `main` · Continue toward a fly that learns key timing from monitor pixels and OD9 feedback. [Olfactory cAMP](results/specificity-001/README.md) retained a mean 0.895 of the dopamine response with odor versus 0.033 without. Five records per group support a population effect. Timing at visual synapses remains unknown. No shared [activity cutoff](results/specificity-001/projection/README.md) passed all nine visual conditions for either waveform.
 
 Two apparent successes peaked before the note appeared. [Testing both screens through both learned states](results/specificity-001/crossed/README.md) at 48a293e isolated the moving cue. Eight of nine immediate coincidence comparisons showed ordered peaks during the note with one 5 ms sample and zero with a 580 ms train. [Recorded reinforcement](results/specificity-001/recorded/README.md) at 9ebeb60 still failed all 108 comparisons. MBON12 received more average input after both feeding and punishment. The latter sign is wrong. No gameplay changes or retraining.
