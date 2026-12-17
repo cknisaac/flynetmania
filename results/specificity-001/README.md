@@ -1,6 +1,6 @@
 # Active sensory populations retain a reinforcement signal
 
-[Watch the visual test](https://cknisaac.github.io/rhythm-swarm/#watch-specificity) · [Coincidence and thresholds](projection/README.md) · [Crossed replay](crossed/README.md)
+[Watch the visual test](https://cknisaac.github.io/rhythm-swarm/#watch-specificity) · [Coincidence and thresholds](projection/README.md) · [Crossed replay](crossed/README.md) · [Recorded reinforcement](recorded/README.md)
 
 [Protocol](../../research/SPECIFICITY.md) · [Recorded configuration](study.json) · [Measurements](observations.json) · [Figure 6](https://doi.org/10.1016/j.cub.2026.01.014) · [Data](https://zenodo.org/records/18045004)
 
