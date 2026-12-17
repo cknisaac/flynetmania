@@ -12,6 +12,8 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 **Can plasticity change timing?** A controlled [spike probe](results/transmission-001/README.md) switched an output neuron off and back on. With actual [moving-note inputs](results/visual-delay-001/README.md), changing the timing of stimulation changed the strength of the response. Its peak failed to shift consistently in all 18 conditions. [Watch the comparison](https://cknisaac.github.io/rhythm-swarm/#watch-delay).
 
+**Recorded dopamine activity.** We [reconstructed 474 voltage recordings](results/physiology-001/README.md) and measured how the recorded spike times would affect [two modeled outputs](results/recorded-001/README.md). In four feeding conditions the group average passed both checks. Each had just one passing individual out of ten. [Watch the individual results](https://cknisaac.github.io/rhythm-swarm/#watch-recorded).
+
 ## Recorded experiments
 
 [▶ Watch all recordings](https://cknisaac.github.io/rhythm-swarm/) · Select a clip to play it in your browser.

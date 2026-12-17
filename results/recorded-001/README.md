@@ -1,6 +1,6 @@
 # Recorded dopamine spikes changed the timing result, with low consistency
 
-[Design](../../research/RECORDED.md) · [Animal recordings and attribution](../physiology-001/README.md) · [Study](study.json) · [Measurements](summary.json)
+[Watch the 36 s comparison](https://cknisaac.github.io/rhythm-swarm/#watch-recorded) · [Design](../../research/RECORDED.md) · [Animal recordings and attribution](../physiology-001/README.md) · [Study](study.json) · [Measurements](summary.json)
 
 **No combination passed both checks across all three baseline choices.** When we used only preceding spikes to estimate each fly's baseline, the five-second model's transmitted effect passed both checks for 4 of 18 feeding conditions. In each of those four cases only 1 of the 10 individual recordings passed both checks. The two punishment alignments yielded 0 of 18 each for this rule. A population-average effect is weak evidence for a single animal.
 
@@ -29,6 +29,8 @@ The coincidence reference is an extrapolation. The other two rows describe diffe
 The alignment matters. At 800 px/s, mixture 818 and output index 1, the prior-adjusted coincidence reference gave peaks at 1,085 / 1,150 / 1,155 ms with the 4 s clock and 700 / 700 / 695 ms with the 5 s clock. Only 2 of the 12 recordings passed both checks in the first case. [Independent timing evidence](../physiology-001/README.md#cross-check-of-the-1-s-discrepancy) favors 4 s, but no exact trigger is available. The 2 s movie stops before much of the recorded response to feeding. Avoid interpreting these results as a failure of learning in animals.
 
 ## Replay
+
+The [clip](recorded.mp4) shows the 10 feeding recordings, the first fly's 4–6 s segment applied to the 800 px/s, mixture 818 movie, and every group passing both checks for the transmitted, prior-adjusted feeding condition. Cell numbers 1 and 2 denote output indices 0 and 1. The activity bars give the sensitivity of transmitted weights at each time. Use `python -m synapses.recorded_playback runs/new-recorded.mp4` for a new rendering.
 
 Run `python -m synapses.recorded --verify`. The script recomputes all 486 comparisons from source events and sensory activity, checks every change array and replays the first fly's central alignment stepwise against the integrated solution. Each of the 36 archives stores all 47 distinct visual slots contributing 53 eligible connections across two outputs. The last two dimensions of `mean_drive_change` are output and 5 ms frame. The `changes` axes follow [study.json](study.json). The 800 px/s, 818 files also retain all 2,001 states from zero change for the first fly, prior baseline and 1,000 ms alignment. Call `history` in [the implementation](../../synapses/recorded.py) to reconstruct any other trajectory. [Tests](../../tests/test_recorded.py) check the causal baseline and compare the sensitivity result to small changes in the bounded dynamics at two gains. Nominal stimuli have no special representation inside either local update.
 
