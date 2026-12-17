@@ -6,6 +6,8 @@
 
 ## Transition checklist
 
+The [project hook](../.codex/hooks.json) runs [context_checkpoint.py](../tools/context_checkpoint.py) from the repository root on automatic compaction. It needs Python 3.9+ and Git on PATH. Review and trust the project hook in Codex on each device before relying on it. It writes only to the ignored `.cache/handoffs/` directory. It snapshots the last saved project notes, the checkout status and five commit subjects. It cannot summarize work still in memory or open a new chat by itself. The session follows AGENTS.md for those steps.
+
 * At the first context warning update the shared state, including what failed and what to avoid repeating. Save the exact commit, outstanding files, unpushed commits, live experiments and next action. Do not clear or rerun anything on account of context size. Keep local job handles in the local handoff when they are sensitive.
 * Pick the same local project by matching the workspace path in Codex. Use a fresh chat titled “Rhythm Swarm · continue from <short checkpoint hash>”. Check existing chats for this title before creating one. Use the prompt below with the current checkpoint hash and any local-only job details. Avoid forking the old history. Verify the new chat exists and give its link to the user.
 * Keep a single owner. A fresh chat must check the predecessor's state before continuing. If a goal or recovery check remains live in the predecessor, use the new chat for a ready handoff only until ownership moves. Never mark an unfinished goal complete for migration. Check that a reset heartbeat follows the active owner when switching. Reuse the existing task where supported. Prevent duplicates. If app tools cannot transfer an active goal, explain that to the user and keep a single worker.

@@ -1,0 +1,18 @@
+{
+  "description": "Save an ignored, local Rhythm Swarm checkpoint before automatic compaction.",
+  "hooks": {
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -S tools/context_checkpoint.py",
+            "commandWindows": "python -I -S tools/context_checkpoint.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
