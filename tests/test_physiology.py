@@ -1,0 +1,32 @@
+import numpy as np
+import pytest
+from synapses.physiology import members, spikes, rate, report
+
+
+def test_matlab_indices_and_sensor_sign():
+    a=dict(t=np.arange(6)*.001,imagingRate=1000,DetectedSpikes=np.array([2,5]),
+           HighpassedTrace=np.array([0,-2,1,0,-1,0]))
+    assert spikes(a,6,-1)==[1,4]
+    with pytest.raises(AssertionError):
+        spikes(a,6,1)
+    with pytest.raises(AssertionError):
+        spikes(dict(a,DetectedSpikes=np.array([1.5])),6,-1)
+
+
+def test_boundary_counts_and_within_fly_subtraction():
+    assert rate(np.array([4999,5000,5199,5200]),5000,5200)==10
+    trials={}
+    for name,cell,cohort,fly,trial,duration in members():
+        times=[10,29,49,300]
+        if cohort=="CS+" and trial=="5min" and cell=="MBON12":
+            times=[10,29]
+        trials[name]=dict(spikes_ms=times)
+    s=report(trials)
+    assert s["records"]==474
+    assert s["rest"]["PPL103"][0]==[.8,.25]
+    assert s["cue"]["PPL103"][0]["contrast"]==[0]*4
+    assert s["cue"]["MBON12"][0]["contrast"]==[0,0,.4,0]
+    assert s["stimulus"]["sucrose"][0]==[.8,0,0,0]
+    trials.pop(name)
+    with pytest.raises(AssertionError):
+        report(trials)
