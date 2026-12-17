@@ -1,0 +1,7850 @@
+{
+  "shock4_two_seconds_650_818_0": {
+    "times_ms": [
+      [
+        715,
+        715,
+        715
+      ],
+      [
+        715,
+        715,
+        715
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.011863879836693784,
+        -0.01123251634325114,
+        -0.01074354187066769
+      ],
+      [
+        -0.02783171128451335,
+        -0.02745606217817081,
+        -0.02722438706396376
+      ],
+      [
+        -0.048748040018078836,
+        -0.0487073522494713,
+        -0.04881271463345703
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      715,
+      715,
+      715
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_650_818_1": {
+    "times_ms": [
+      [
+        425,
+        425,
+        425
+      ],
+      [
+        425,
+        425,
+        425
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.052202453498665084,
+        -0.05067120083697434,
+        -0.049059684211160096
+      ],
+      [
+        -0.15426104226459678,
+        -0.1542956891243475,
+        -0.1542551496487193
+      ],
+      [
+        -0.28794801157460304,
+        -0.290033836721226,
+        -0.2920511267394517
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      435,
+      435,
+      435
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_650_818_0": {
+    "times_ms": [
+      [
+        715,
+        715,
+        715
+      ],
+      [
+        715,
+        715,
+        715
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.05629532412046346,
+        0.06114589855374277,
+        0.06529930583618399
+      ],
+      [
+        -0.014139290824287673,
+        -0.01090643035253466,
+        -0.008372657612703725
+      ],
+      [
+        -0.10640188548035105,
+        -0.10528807524574132,
+        -0.10487586852019237
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1195,
+      1200,
+      1205
+    ],
+    "empty_passes": true
+  },
+  "shock4_record_end_650_818_1": {
+    "times_ms": [
+      [
+        1275,
+        1275,
+        1275
+      ],
+      [
+        1290,
+        1290,
+        1290
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.2970163992422008,
+        0.3085082526591034,
+        0.3195061927467629
+      ],
+      [
+        -0.008524138382007662,
+        -0.0032532042184189335,
+        0.0015527692773415057
+      ],
+      [
+        -0.4087529576341663,
+        -0.411630831438178,
+        -0.41493574069857764
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      685,
+      680,
+      680
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_650_818_0": {
+    "times_ms": [
+      [
+        715,
+        715,
+        715
+      ],
+      [
+        715,
+        715,
+        715
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.018243616984318,
+        -0.01757995613803397,
+        -0.01696271609049032
+      ],
+      [
+        -0.0317684168442467,
+        -0.031338296163147164,
+        -0.030957188943851622
+      ],
+      [
+        -0.04948460835405725,
+        -0.049360402905308146,
+        -0.04928860705847811
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      715,
+      715,
+      715
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_650_818_1": {
+    "times_ms": [
+      [
+        430,
+        430,
+        430
+      ],
+      [
+        425,
+        425,
+        425
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.08138970867254501,
+        -0.07737535218060838,
+        -0.0736394045559371
+      ],
+      [
+        -0.16829618344084135,
+        -0.1657431907901392,
+        -0.16348236807426506
+      ],
+      [
+        -0.2821353356932416,
+        -0.2814965896077348,
+        -0.28116803913661104
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      430,
+      430,
+      435
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_650_818_0": {
+    "times_ms": [
+      [
+        715,
+        715,
+        715
+      ],
+      [
+        715,
+        715,
+        715
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.007040751954308843,
+        0.011728544118229767,
+        0.01644195292821649
+      ],
+      [
+        -0.04758183484579453,
+        -0.044431165326620066,
+        -0.041266751518151186
+      ],
+      [
+        -0.11913218816222296,
+        -0.11799500197961742,
+        -0.11685962315716235
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1155,
+      1160,
+      1165
+    ],
+    "empty_passes": true
+  },
+  "shock5_record_end_650_818_1": {
+    "times_ms": [
+      [
+        1285,
+        1285,
+        1285
+      ],
+      [
+        1300,
+        1300,
+        1300
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.12300408635341778,
+        0.14336692656749267,
+        0.16327813540148053
+      ],
+      [
+        -0.1201800372932436,
+        -0.10598416152795032,
+        -0.09226722736029831
+      ],
+      [
+        -0.4387279308879103,
+        -0.43261018746766583,
+        -0.4270071594124665
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      695,
+      695,
+      690
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_650_818_0": {
+    "times_ms": [
+      [
+        1235,
+        1235,
+        1235
+      ],
+      [
+        1235,
+        1235,
+        1235
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.022238350718989112,
+        0.021683942969031436,
+        0.02112517240011856
+      ],
+      [
+        0.03576315057891771,
+        0.03544228299414463,
+        0.03511964525347976
+      ],
+      [
+        0.05347934208872838,
+        0.053464389736305566,
+        0.05345106336810629
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1235,
+      1235,
+      1235
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_650_818_1": {
+    "times_ms": [
+      [
+        625,
+        625,
+        625
+      ],
+      [
+        625,
+        625,
+        625
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.11120251572223755,
+        0.10828603593727505,
+        0.10530256401534457
+      ],
+      [
+        0.19810899049053343,
+        0.1966538745468054,
+        0.19514552753367223
+      ],
+      [
+        0.31194814274293386,
+        0.3124072733644013,
+        0.3128311985960182
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      625,
+      625,
+      625
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_650_818_0": {
+    "times_ms": [
+      [
+        1280,
+        1280,
+        1285
+      ],
+      [
+        1275,
+        1275,
+        1275
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.020309343729345068,
+        -0.026661747283406426,
+        -0.03302333577204518
+      ],
+      [
+        0.05209721468098634,
+        0.047101037128148046,
+        0.0421047379402021
+      ],
+      [
+        0.14694286627279143,
+        0.14372321479184536,
+        0.1405153137294057
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1285,
+      1285,
+      1285
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_650_818_1": {
+    "times_ms": [
+      [
+        615,
+        615,
+        615
+      ],
+      [
+        615,
+        615,
+        615
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.2254914707137796,
+        -0.2493370574807534,
+        -0.27312581145529197
+      ],
+      [
+        0.07833539576886919,
+        0.059741706804265785,
+        0.0412195811478333
+      ],
+      [
+        0.47631947007521674,
+        0.46460526385492884,
+        0.45298191650656067
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1415,
+      1415,
+      1415
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_650_819_0": {
+    "times_ms": [
+      [
+        1140,
+        1140,
+        1140
+      ],
+      [
+        1140,
+        1140,
+        1140
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.4797795720017298,
+        0.46148485480939155,
+        0.4433311902490546
+      ],
+      [
+        1.3575395694341057,
+        1.3527170552459138,
+        1.3480796038183442
+      ],
+      [
+        2.5073210357193285,
+        2.520145816201102,
+        2.5332133084937745
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1140,
+      1140,
+      1140
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_650_819_1": {
+    "times_ms": [
+      [
+        675,
+        675,
+        675
+      ],
+      [
+        675,
+        675,
+        675
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.7215413309847082,
+        0.6941067312891382,
+        0.6668490846128339
+      ],
+      [
+        2.0475667384614686,
+        2.0404747512408346,
+        2.0336254841632186
+      ],
+      [
+        3.784532927169049,
+        3.8040878125194144,
+        3.823971566641362
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      675,
+      675,
+      675
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_650_819_0": {
+    "times_ms": [
+      [
+        1145,
+        1145,
+        1150
+      ],
+      [
+        1145,
+        1145,
+        1145
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.5334986312165807,
+        0.35093249122260883,
+        0.16669389072334867
+      ],
+      [
+        5.855931384030132,
+        5.844712585689958,
+        5.834605969307251
+      ],
+      [
+        12.827808152891299,
+        13.04103794904974,
+        13.259027541893182
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      770,
+      770,
+      770
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_650_819_1": {
+    "times_ms": [
+      [
+        675,
+        675,
+        675
+      ],
+      [
+        675,
+        675,
+        675
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.7899975194313795,
+        0.5167466640624457,
+        0.24091544427284708
+      ],
+      [
+        8.792178736883239,
+        8.776381770459558,
+        8.762183320794461
+      ],
+      [
+        19.274269149519814,
+        19.595712101522867,
+        19.92422750409751
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      770,
+      770,
+      770
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_650_819_0": {
+    "times_ms": [
+      [
+        1140,
+        1140,
+        1140
+      ],
+      [
+        1140,
+        1140,
+        1140
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.7372123635331994,
+        0.7029656212426494,
+        0.6706394012026615
+      ],
+      [
+        1.4846247462275577,
+        1.4629486419902025,
+        1.4433116016860779
+      ],
+      [
+        2.4636633305875715,
+        2.458453557346416,
+        2.4554381262809626
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1140,
+      1140,
+      1140
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_650_819_1": {
+    "times_ms": [
+      [
+        675,
+        675,
+        675
+      ],
+      [
+        675,
+        675,
+        675
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        1.1092226656348736,
+        1.0575475837016,
+        1.0087828088123605
+      ],
+      [
+        2.238398703037151,
+        2.2057095358663914,
+        2.1761093561062097
+      ],
+      [
+        3.7175110842989074,
+        3.7096916457308042,
+        3.7051952487275366
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      675,
+      675,
+      675
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_650_819_0": {
+    "times_ms": [
+      [
+        1145,
+        1145,
+        1145
+      ],
+      [
+        1145,
+        1145,
+        1145
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        2.265570313717278,
+        2.107251389660631,
+        1.9436989406538396
+      ],
+      [
+        6.034635457085192,
+        6.018282091238254,
+        5.999689257730033
+      ],
+      [
+        10.97174954264699,
+        11.14135745113223,
+        11.312647820034261
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      770,
+      770,
+      770
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_650_819_1": {
+    "times_ms": [
+      [
+        675,
+        675,
+        675
+      ],
+      [
+        675,
+        675,
+        675
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        3.388343565159636,
+        3.150323222755501,
+        2.9045606948147213
+      ],
+      [
+        9.056339069811989,
+        9.031659757943434,
+        9.0037346525894
+      ],
+      [
+        16.480869922551484,
+        16.73564691266239,
+        16.993067951910785
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      770,
+      770,
+      770
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_650_819_0": {
+    "times_ms": [
+      [
+        80,
+        80,
+        80
+      ],
+      [
+        80,
+        80,
+        80
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.9871883173606233,
+        -0.9605945943093601,
+        -0.9335946273412051
+      ],
+      [
+        -1.7346007000549788,
+        -1.72057761505691,
+        -1.7062668278246194
+      ],
+      [
+        -2.713639284414991,
+        -2.716082530413124,
+        -2.7183933524195014
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      80,
+      80,
+      80
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_650_819_1": {
+    "times_ms": [
+      [
+        40,
+        40,
+        40
+      ],
+      [
+        40,
+        40,
+        40
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -1.4873402937428293,
+        -1.447190410043491,
+        -1.406429782330351
+      ],
+      [
+        -2.6165163311451014,
+        -2.5953523622082777,
+        -2.5737563296241968
+      ],
+      [
+        -4.095628712406857,
+        -4.099334472072691,
+        -4.1028422222455205
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      45,
+      45,
+      45
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_650_819_0": {
+    "times_ms": [
+      [
+        80,
+        80,
+        80
+      ],
+      [
+        80,
+        80,
+        80
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -10.403872629210177,
+        -10.221173140403149,
+        -10.029663818950455
+      ],
+      [
+        -17.376486196321057,
+        -17.36647115585361,
+        -17.350386202159083
+      ],
+      [
+        -26.509941667616253,
+        -26.72612670324871,
+        -26.939830857480285
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1955,
+      1955,
+      1955
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_650_819_1": {
+    "times_ms": [
+      [
+        45,
+        45,
+        45
+      ],
+      [
+        45,
+        45,
+        45
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -15.613410001113596,
+        -15.339099935172003,
+        -15.051560262938901
+      ],
+      [
+        -26.094337820087112,
+        -26.07951963256223,
+        -26.05558607054172
+      ],
+      [
+        -39.823348701170325,
+        -40.1484400029455,
+        -40.469805179542206
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      190,
+      205,
+      570
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_650_820_0": {
+    "times_ms": [
+      [
+        650,
+        650,
+        650
+      ],
+      [
+        650,
+        650,
+        650
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.04380633813350712,
+        0.0420668127931762,
+        0.040279145727430486
+      ],
+      [
+        0.12719157540821904,
+        0.12672496161872443,
+        0.12621387672242043
+      ],
+      [
+        0.23641824404282538,
+        0.2376190223806249,
+        0.238780137770171
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      650,
+      650,
+      650
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_650_820_1": {
+    "times_ms": [
+      [
+        665,
+        665,
+        665
+      ],
+      [
+        665,
+        665,
+        665
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.5865559215975478,
+        0.5645434748296733,
+        0.5425557555596102
+      ],
+      [
+        1.705440106215069,
+        1.7005122979617342,
+        1.6956587942775174
+      ],
+      [
+        3.1710711467683694,
+        3.1885225774637944,
+        3.2061132539399524
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      665,
+      665,
+      665
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_650_820_0": {
+    "times_ms": [
+      [
+        660,
+        660,
+        660
+      ],
+      [
+        655,
+        655,
+        655
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.05059476467940096,
+        0.03490719729744059,
+        0.018791664102307433
+      ],
+      [
+        0.5296136291962789,
+        0.5293498444481963,
+        0.528909862112344
+      ],
+      [
+        1.1570824293621518,
+        1.1770223215466347,
+        1.1971158083874727
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      780,
+      780,
+      780
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_650_820_1": {
+    "times_ms": [
+      [
+        740,
+        740,
+        740
+      ],
+      [
+        670,
+        670,
+        670
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.27920809111209294,
+        0.0666654326903879,
+        -0.14715324912362543
+      ],
+      [
+        6.590992366143386,
+        6.577511206327456,
+        6.5658426795248355
+      ],
+      [
+        14.858824803085316,
+        15.106095127066082,
+        15.359223927914105
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      735,
+      735,
+      735
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_650_820_0": {
+    "times_ms": [
+      [
+        650,
+        650,
+        650
+      ],
+      [
+        650,
+        650,
+        650
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.06715170417234342,
+        0.06391173106337733,
+        0.060887518066504526
+      ],
+      [
+        0.1382009198253411,
+        0.1361519673206505,
+        0.13432975236093575
+      ],
+      [
+        0.23126858250179147,
+        0.23077975283337224,
+        0.23053204009485526
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      650,
+      650,
+      650
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_650_820_1": {
+    "times_ms": [
+      [
+        665,
+        665,
+        665
+      ],
+      [
+        665,
+        665,
+        665
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.9056887524161955,
+        0.8630032791835063,
+        0.8230588591295862
+      ],
+      [
+        1.85901544097435,
+        1.8323133896042907,
+        1.8084998694464907
+      ],
+      [
+        3.1077820298204943,
+        3.1020167291331115,
+        3.0993331417465857
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      665,
+      665,
+      665
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_650_820_0": {
+    "times_ms": [
+      [
+        655,
+        660,
+        660
+      ],
+      [
+        655,
+        655,
+        655
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.19751956783724492,
+        0.18352530483314702,
+        0.16925137137363783
+      ],
+      [
+        0.5367888412333299,
+        0.5355588827076762,
+        0.5343204409232669
+      ],
+      [
+        0.9811990715604666,
+        0.9966891284858156,
+        1.0125259313876322
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      665,
+      805,
+      800
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_650_820_1": {
+    "times_ms": [
+      [
+        670,
+        670,
+        670
+      ],
+      [
+        670,
+        670,
+        670
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        2.3701916499083793,
+        2.1739017964558833,
+        1.9730063608285575
+      ],
+      [
+        6.870792883792847,
+        6.840537568628934,
+        6.809068726267003
+      ],
+      [
+        12.76614913265106,
+        12.953383148791694,
+        13.143846904636828
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      740,
+      740,
+      740
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_650_820_0": {
+    "times_ms": [
+      [
+        1035,
+        1035,
+        1035
+      ],
+      [
+        1035,
+        1035,
+        1035
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.09120785791666423,
+        -0.08873544306209784,
+        -0.08618454628081498
+      ],
+      [
+        -0.16225707356966193,
+        -0.1609756793193708,
+        -0.1596267805752457
+      ],
+      [
+        -0.2553247362461128,
+        -0.25560346483209223,
+        -0.2558290683091656
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1035,
+      1035,
+      1035
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_650_820_1": {
+    "times_ms": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -1.2268860244464372,
+        -1.1931480902259886,
+        -1.1590418494093622
+      ],
+      [
+        -2.1802127130045887,
+        -2.162458200646769,
+        -2.1444828597262666
+      ],
+      [
+        -3.4289793018507337,
+        -3.432161540175585,
+        -3.435316132026362
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      -1,
+      -1,
+      -1
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_650_820_0": {
+    "times_ms": [
+      [
+        1035,
+        1035,
+        1035
+      ],
+      [
+        1035,
+        1035,
+        1035
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.945021933219296,
+        -0.9298461323359695,
+        -0.9137062490997104
+      ],
+      [
+        -1.574787905861052,
+        -1.5752366354990346,
+        -1.5749694325659345
+      ],
+      [
+        -2.3997209690658896,
+        -2.420636336127971,
+        -2.441160823048847
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1035,
+      1035,
+      1035
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_650_820_1": {
+    "times_ms": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -11.452146880603209,
+        -11.224605887464923,
+        -10.987821857064986
+      ],
+      [
+        -19.622562319486747,
+        -19.59488229409559,
+        -19.561051289090713
+      ],
+      [
+        -30.325023437513195,
+        -30.559142123867304,
+        -30.791160129763387
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      570,
+      570,
+      570
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_800_818_0": {
+    "times_ms": [
+      [
+        785,
+        785,
+        785
+      ],
+      [
+        785,
+        785,
+        785
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.01163718970369035,
+        -0.01100990144714441,
+        -0.010498630230939778
+      ],
+      [
+        -0.028558593226573784,
+        -0.02819816233475985,
+        -0.027955123634507154
+      ],
+      [
+        -0.050724009981788463,
+        -0.05071313666039022,
+        -0.05082145684684786
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      785,
+      785,
+      785
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_800_818_1": {
+    "times_ms": [
+      [
+        450,
+        450,
+        450
+      ],
+      [
+        445,
+        445,
+        445
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.03574380165781657,
+        -0.03472017149158923,
+        -0.03367892006166928
+      ],
+      [
+        -0.10241657851146417,
+        -0.10242239678362393,
+        -0.10241438875777725
+      ],
+      [
+        -0.1897515258277437,
+        -0.19110582288501107,
+        -0.19245126468558674
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      460,
+      455,
+      455
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_800_818_0": {
+    "times_ms": [
+      [
+        785,
+        785,
+        785
+      ],
+      [
+        785,
+        785,
+        785
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.0463849691270865,
+        0.051242626851085014,
+        0.055536584398754016
+      ],
+      [
+        -0.03225844678924336,
+        -0.029369042966702508,
+        -0.027054178024973115
+      ],
+      [
+        -0.13527378393203912,
+        -0.1349626040698745,
+        -0.13524016075253825
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1170,
+      1175,
+      1180
+    ],
+    "empty_passes": true
+  },
+  "shock4_record_end_800_818_1": {
+    "times_ms": [
+      [
+        965,
+        965,
+        965
+      ],
+      [
+        1250,
+        1250,
+        1250
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.20004065269221719,
+        0.20818428690228527,
+        0.21585961592436326
+      ],
+      [
+        -0.007695918745620669,
+        -0.0038354661211148495,
+        -0.00042610563262775126
+      ],
+      [
+        -0.2798109164756964,
+        -0.2815610211996896,
+        -0.28373967061143424
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      755,
+      750,
+      750
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_800_818_0": {
+    "times_ms": [
+      [
+        785,
+        785,
+        785
+      ],
+      [
+        785,
+        785,
+        785
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.01783723672521539,
+        -0.017166344157478305,
+        -0.01655227308582897
+      ],
+      [
+        -0.032197587765909336,
+        -0.03177229522769981,
+        -0.031406402352617956
+      ],
+      [
+        -0.05100827123774472,
+        -0.05090469119827744,
+        -0.050863887973651385
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      785,
+      785,
+      785
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_800_818_1": {
+    "times_ms": [
+      [
+        450,
+        450,
+        450
+      ],
+      [
+        445,
+        445,
+        445
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.05598239919059319,
+        -0.053286115652454405,
+        -0.050799662038135435
+      ],
+      [
+        -0.11271286641063469,
+        -0.11097422300235044,
+        -0.10945466508924157
+      ],
+      [
+        -0.1870243410439155,
+        -0.1865401144191468,
+        -0.18628709720091394
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      455,
+      455,
+      455
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_800_818_0": {
+    "times_ms": [
+      [
+        785,
+        785,
+        785
+      ],
+      [
+        785,
+        785,
+        785
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.0012148292033971719,
+        0.003295601520077337,
+        0.007814706727036078
+      ],
+      [
+        -0.06102191738832397,
+        -0.05831254906902144,
+        -0.055614748497567916
+      ],
+      [
+        -0.13936347060180646,
+        -0.13901332140617925,
+        -0.13870125534129787
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1135,
+      1140,
+      1140
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_800_818_1": {
+    "times_ms": [
+      [
+        1250,
+        1250,
+        1245
+      ],
+      [
+        1260,
+        1260,
+        1260
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.07660085455918432,
+        0.09068965630087256,
+        0.10444067444421229
+      ],
+      [
+        -0.08831429619170349,
+        -0.07845340432094482,
+        -0.06895030329618054
+      ],
+      [
+        -0.30433733711139577,
+        -0.30001460194057716,
+        -0.29607586519254087
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      770,
+      765,
+      765
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_800_818_0": {
+    "times_ms": [
+      [
+        1220,
+        1220,
+        1220
+      ],
+      [
+        1220,
+        1220,
+        1220
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.022204197151337545,
+        0.02163216073167138,
+        0.021051921627026172
+      ],
+      [
+        0.03656454819203142,
+        0.03623811180189286,
+        0.035906050893815135
+      ],
+      [
+        0.05537523166386681,
+        0.055370507772470476,
+        0.05536353651484848
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1220,
+      1220,
+      1220
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_800_818_1": {
+    "times_ms": [
+      [
+        695,
+        695,
+        695
+      ],
+      [
+        695,
+        695,
+        695
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.0750504465563827,
+        0.0731237331559517,
+        0.07117926033069161
+      ],
+      [
+        0.13178091377642395,
+        0.13081184050584752,
+        0.12983426338179757
+      ],
+      [
+        0.2060923884097048,
+        0.20637773192264372,
+        0.2066666954934697
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      695,
+      695,
+      695
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_800_818_0": {
+    "times_ms": [
+      [
+        1250,
+        1250,
+        1250
+      ],
+      [
+        1250,
+        1250,
+        1250
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.017729239026533793,
+        0.01168551620362087,
+        0.005581746987234659
+      ],
+      [
+        0.10370510805075972,
+        0.09941282935271734,
+        0.0950774582970533
+      ],
+      [
+        0.21632525597386693,
+        0.21432720120936222,
+        0.21230826224920954
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1380,
+      1380,
+      1380
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_800_818_1": {
+    "times_ms": [
+      [
+        695,
+        695,
+        690
+      ],
+      [
+        695,
+        695,
+        695
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.1463367242674229,
+        -0.16288756321326056,
+        -0.179300299439006
+      ],
+      [
+        0.06054839816721072,
+        0.047598350005008436,
+        0.03479791432060193
+      ],
+      [
+        0.3315480793116212,
+        0.3233147219522624,
+        0.31524605375011966
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1380,
+      1385,
+      1385
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_800_819_0": {
+    "times_ms": [
+      [
+        1125,
+        1125,
+        1125
+      ],
+      [
+        1125,
+        1125,
+        1125
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.4431568825821442,
+        0.42639239662915024,
+        0.40996612966862517
+      ],
+      [
+        1.2410400153846946,
+        1.2365542489871453,
+        1.2324491038041165
+      ],
+      [
+        2.286190444934363,
+        2.2977886242803645,
+        2.3098229676876696
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1125,
+      1125,
+      1125
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_800_819_1": {
+    "times_ms": [
+      [
+        745,
+        745,
+        745
+      ],
+      [
+        745,
+        745,
+        745
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.6650256240555479,
+        0.6399632635734606,
+        0.6153883272707121
+      ],
+      [
+        1.8676826023122606,
+        1.8611197650643987,
+        1.8551076523469852
+      ],
+      [
+        3.4430479731916637,
+        3.46071773826339,
+        3.4790211452584003
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      745,
+      745,
+      745
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_800_819_0": {
+    "times_ms": [
+      [
+        1135,
+        1135,
+        1135
+      ],
+      [
+        1130,
+        1130,
+        1130
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.4067120715236644,
+        0.23933605483886133,
+        0.07149011012465803
+      ],
+      [
+        5.228484743693526,
+        5.215635752367003,
+        5.204801872087273
+      ],
+      [
+        11.544544793500654,
+        11.7341113944965,
+        11.92894826954632
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      830,
+      830,
+      830
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_800_819_1": {
+    "times_ms": [
+      [
+        745,
+        745,
+        745
+      ],
+      [
+        745,
+        745,
+        745
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.6007934652893173,
+        0.35089720257207746,
+        0.10028340074017202
+      ],
+      [
+        7.835563913058801,
+        7.8173983362707755,
+        7.802237941263675
+      ],
+      [
+        17.312419771159345,
+        17.59779918232975,
+        17.89106018284401
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      830,
+      830,
+      830
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_800_819_0": {
+    "times_ms": [
+      [
+        1125,
+        1125,
+        1125
+      ],
+      [
+        1125,
+        1125,
+        1125
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.6819415409983907,
+        0.6504892936450508,
+        0.620772520428678
+      ],
+      [
+        1.3611193589209074,
+        1.341108665590306,
+        1.3229425337592533
+      ],
+      [
+        2.250777203483941,
+        2.2457538492885574,
+        2.242717950582044
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1125,
+      1125,
+      1125
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_800_819_1": {
+    "times_ms": [
+      [
+        745,
+        745,
+        745
+      ],
+      [
+        745,
+        745,
+        745
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        1.0239355726918589,
+        0.9765767162546303,
+        0.9318419460969619
+      ],
+      [
+        2.0477229900077596,
+        2.0176063006069587,
+        1.9902777850571098
+      ],
+      [
+        3.388786380102058,
+        3.3812552769151103,
+        3.376727286570392
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      745,
+      745,
+      745
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_800_819_0": {
+    "times_ms": [
+      [
+        1130,
+        1130,
+        1130
+      ],
+      [
+        1130,
+        1130,
+        1130
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        2.015035436645923,
+        1.8677737802342327,
+        1.7157733215383404
+      ],
+      [
+        5.4346707545559605,
+        5.415655618903927,
+        5.394583348458916
+      ],
+      [
+        9.914065260444499,
+        10.063040774988785,
+        10.213471882124791
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      830,
+      830,
+      830
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_800_819_1": {
+    "times_ms": [
+      [
+        745,
+        745,
+        745
+      ],
+      [
+        745,
+        745,
+        745
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        3.008514904821932,
+        2.7876189404277962,
+        2.559718664404976
+      ],
+      [
+        8.140466788084295,
+        8.111915902345256,
+        8.080380589560987
+      ],
+      [
+        14.862831874785774,
+        15.086234606454319,
+        15.311918574589548
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      830,
+      830,
+      830
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_800_819_0": {
+    "times_ms": [
+      [
+        80,
+        80,
+        80
+      ],
+      [
+        80,
+        80,
+        80
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.9079076794400115,
+        -0.8836483046213237,
+        -0.8590778715980918
+      ],
+      [
+        -1.5870854973625261,
+        -1.5742676765665766,
+        -1.5612478849286646
+      ],
+      [
+        -2.476743341925557,
+        -2.478912860264829,
+        -2.481023301751454
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      80,
+      80,
+      80
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_800_819_1": {
+    "times_ms": [
+      [
+        45,
+        45,
+        45
+      ],
+      [
+        45,
+        45,
+        45
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -1.364963805876561,
+        -1.3284230397945413,
+        -1.2914156733200088
+      ],
+      [
+        -2.3887512231924575,
+        -2.369452624146866,
+        -2.349851512280153
+      ],
+      [
+        -3.7298146132867527,
+        -3.733101600455019,
+        -3.736301013793433
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      45,
+      45,
+      45
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_800_819_0": {
+    "times_ms": [
+      [
+        80,
+        80,
+        80
+      ],
+      [
+        80,
+        80,
+        80
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -9.243271831409679,
+        -9.072911042431123,
+        -8.894933108130584
+      ],
+      [
+        -15.536646204087937,
+        -15.521662764133698,
+        -15.501514357519355
+      ],
+      [
+        -23.780363433474626,
+        -23.968909428344624,
+        -24.155502575568548
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1920,
+      1920,
+      1920
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_800_819_1": {
+    "times_ms": [
+      [
+        45,
+        45,
+        45
+      ],
+      [
+        45,
+        45,
+        45
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -13.847485770347117,
+        -13.592296753056434,
+        -13.325696332498215
+      ],
+      [
+        -23.288782164699942,
+        -23.266630507518165,
+        -23.23674292575683
+      ],
+      [
+        -35.65597552471457,
+        -35.93908047342632,
+        -36.21926402235758
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      185,
+      200,
+      655
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_800_820_0": {
+    "times_ms": [
+      [
+        720,
+        720,
+        720
+      ],
+      [
+        720,
+        720,
+        720
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.039568321255335256,
+        0.03802917848270911,
+        0.03645877473719969
+      ],
+      [
+        0.11314681780820589,
+        0.11273537583250665,
+        0.11229624324173063
+      ],
+      [
+        0.20952759604040044,
+        0.2105933340223374,
+        0.21163605821571693
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      720,
+      720,
+      720
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_800_820_1": {
+    "times_ms": [
+      [
+        735,
+        735,
+        735
+      ],
+      [
+        735,
+        735,
+        735
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.5165885064896134,
+        0.49762176751098935,
+        0.4789292015467987
+      ],
+      [
+        1.486270933194424,
+        1.4821528131326591,
+        1.478354944421904
+      ],
+      [
+        2.7564619713700496,
+        2.771794118899061,
+        2.787506875983544
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      735,
+      735,
+      735
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_800_820_0": {
+    "times_ms": [
+      [
+        730,
+        730,
+        730
+      ],
+      [
+        725,
+        725,
+        725
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.03323771929088355,
+        0.019343137676201706,
+        0.005147545984123281
+      ],
+      [
+        0.4518764870779002,
+        0.45135943466742307,
+        0.4507560051538854
+      ],
+      [
+        1.0002531477573717,
+        1.0172593764131195,
+        1.0344603765903144
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1270,
+      1270,
+      1270
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_800_820_1": {
+    "times_ms": [
+      [
+        800,
+        800,
+        800
+      ],
+      [
+        740,
+        740,
+        740
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.1557062611216245,
+        -0.028963579529642944,
+        -0.21346133178993515
+      ],
+      [
+        5.609627167454732,
+        5.596209130303834,
+        5.585591797452396
+      ],
+      [
+        12.753740814728081,
+        12.964646226251825,
+        13.181795576971048
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      790,
+      790,
+      790
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_800_820_0": {
+    "times_ms": [
+      [
+        720,
+        720,
+        720
+      ],
+      [
+        720,
+        720,
+        720
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.06080882319602935,
+        0.05789751186537588,
+        0.055182638797925725
+      ],
+      [
+        0.12347176757194722,
+        0.1216134575559991,
+        0.1199614565249848
+      ],
+      [
+        0.20555421867139237,
+        0.20507523945106457,
+        0.2048154989150625
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      720,
+      720,
+      720
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_800_820_1": {
+    "times_ms": [
+      [
+        735,
+        735,
+        735
+      ],
+      [
+        735,
+        735,
+        735
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.7994863871493183,
+        0.7620073398854447,
+        0.7268994556355559
+      ],
+      [
+        1.6254032800922682,
+        1.601795572504519,
+        1.5806885708002463
+      ],
+      [
+        2.7072752484839913,
+        2.7018376663505888,
+        2.6990704788434488
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      735,
+      735,
+      735
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_800_820_0": {
+    "times_ms": [
+      [
+        725,
+        725,
+        725
+      ],
+      [
+        725,
+        725,
+        725
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.16668187270816823,
+        0.15389181893307138,
+        0.14089425831045724
+      ],
+      [
+        0.4639344522784639,
+        0.4622457510724251,
+        0.46058218821526864
+      ],
+      [
+        0.8533068408529754,
+        0.866159847484995,
+        0.8793427353749231
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      730,
+      730,
+      735
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_800_820_1": {
+    "times_ms": [
+      [
+        740,
+        740,
+        800
+      ],
+      [
+        740,
+        740,
+        740
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        2.0075054514778117,
+        1.8333817610460772,
+        1.655290850525801
+      ],
+      [
+        5.901904297434458,
+        5.8708560732713515,
+        5.8387386026681
+      ],
+      [
+        11.003193520572573,
+        11.159560443917849,
+        11.318654188541366
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      795,
+      795,
+      795
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_800_820_0": {
+    "times_ms": [
+      [
+        1040,
+        1040,
+        1040
+      ],
+      [
+        1040,
+        1040,
+        1040
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.08186671280941756,
+        -0.07968318693963891,
+        -0.07743591997488888
+      ],
+      [
+        -0.1445296571853355,
+        -0.1433991326302619,
+        -0.14221473770194748
+      ],
+      [
+        -0.22661210828478104,
+        -0.22686091452532686,
+        -0.22706878009202547
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1040,
+      1040,
+      1040
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_800_820_1": {
+    "times_ms": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -1.0762560931322047,
+        -1.0469265689477378,
+        -1.0173979685864667
+      ],
+      [
+        -1.9021729860751526,
+        -1.886714801566807,
+        -1.871187083751157
+      ],
+      [
+        -2.984044954466876,
+        -2.986756895412873,
+        -2.9895689917943606
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      -1,
+      -1,
+      -1
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_800_820_0": {
+    "times_ms": [
+      [
+        1035,
+        1035,
+        1035
+      ],
+      [
+        1035,
+        1035,
+        1035
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.7999139850530739,
+        -0.7860685949825307,
+        -0.7714135092809105
+      ],
+      [
+        -1.347043968355407,
+        -1.3467043311705167,
+        -1.3457676074123703
+      ],
+      [
+        -2.063731805907966,
+        -2.0810834105221794,
+        -2.0981164260510314
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1035,
+      1035,
+      1035
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_800_820_1": {
+    "times_ms": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -9.696947200354323,
+        -9.495069300021946,
+        -9.285903200754476
+      ],
+      [
+        -16.731432567077633,
+        -16.701099809968067,
+        -16.666118431203763
+      ],
+      [
+        -25.945934165660987,
+        -26.14030910414661,
+        -26.33349301422041
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      650,
+      650,
+      650
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_950_818_0": {
+    "times_ms": [
+      [
+        830,
+        830,
+        830
+      ],
+      [
+        830,
+        830,
+        830
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.01259018831568572,
+        -0.01191683233438826,
+        -0.011342899859998128
+      ],
+      [
+        -0.03163284177219594,
+        -0.0312576447232838,
+        -0.03098326003214903
+      ],
+      [
+        -0.056576892625771584,
+        -0.05659225520075072,
+        -0.05671024939503045
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      830,
+      830,
+      830
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_950_818_1": {
+    "times_ms": [
+      [
+        465,
+        465,
+        465
+      ],
+      [
+        460,
+        460,
+        460
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.027549736344068532,
+        -0.026722326879403145,
+        -0.025908690413798154
+      ],
+      [
+        -0.07725437352567494,
+        -0.07719704306814928,
+        -0.07715650830309514
+      ],
+      [
+        -0.14236268421084633,
+        -0.14331408344318405,
+        -0.14428623780664715
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      705,
+      705,
+      705
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_950_818_0": {
+    "times_ms": [
+      [
+        830,
+        830,
+        830
+      ],
+      [
+        830,
+        830,
+        830
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.04320168880288325,
+        0.04849004624509584,
+        0.053295398617012865
+      ],
+      [
+        -0.048578987958601404,
+        -0.04569715271124067,
+        -0.043316844544795924
+      ],
+      [
+        -0.16880287764616791,
+        -0.16907335581698468,
+        -0.16986962312735723
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1155,
+      1160,
+      1165
+    ],
+    "empty_passes": true
+  },
+  "shock4_record_end_950_818_1": {
+    "times_ms": [
+      [
+        975,
+        970,
+        970
+      ],
+      [
+        1010,
+        1010,
+        1010
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.14928604964869982,
+        0.15603275362607988,
+        0.16233530753189448
+      ],
+      [
+        -0.013514034477311055,
+        -0.010220154498813791,
+        -0.007361715066511541
+      ],
+      [
+        -0.2267665408404559,
+        -0.22799552935889877,
+        -0.2296485497800791
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      800,
+      800,
+      800
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_950_818_0": {
+    "times_ms": [
+      [
+        830,
+        830,
+        830
+      ],
+      [
+        830,
+        830,
+        830
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.019247791412098928,
+        -0.018508066689869318,
+        -0.017834657518224738
+      ],
+      [
+        -0.03542286852158598,
+        -0.034958548635942985,
+        -0.03456335741344492
+      ],
+      [
+        -0.056610669208134415,
+        -0.056507103261790134,
+        -0.05647635088641687
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      830,
+      830,
+      830
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_950_818_1": {
+    "times_ms": [
+      [
+        465,
+        465,
+        465
+      ],
+      [
+        460,
+        460,
+        460
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.04320006204089475,
+        -0.04116887212968814,
+        -0.039301858268652526
+      ],
+      [
+        -0.08547497738963138,
+        -0.08415890872034598,
+        -0.08301402377520052
+      ],
+      [
+        -0.1408510645876567,
+        -0.14047173620331604,
+        -0.1402727709243527
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      705,
+      705,
+      705
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_950_818_0": {
+    "times_ms": [
+      [
+        830,
+        830,
+        830
+      ],
+      [
+        830,
+        830,
+        830
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.007655945212704125,
+        -0.0028521479417206574,
+        0.001956824607884192
+      ],
+      [
+        -0.07665435296948203,
+        -0.07401000546539822,
+        -0.07138879285502109
+      ],
+      [
+        -0.16703565386494174,
+        -0.16721997857947954,
+        -0.16746452180003993
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1120,
+      1125,
+      1130
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_950_818_1": {
+    "times_ms": [
+      [
+        1005,
+        990,
+        985
+      ],
+      [
+        705,
+        705,
+        705
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.05121624109873586,
+        0.06212968119840207,
+        0.07280260526535366
+      ],
+      [
+        -0.07729409323693343,
+        -0.06975026474007896,
+        -0.06246605744004921
+      ],
+      [
+        -0.24563031393221768,
+        -0.24250035366907954,
+        -0.2396550405365826
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      835,
+      815,
+      815
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_950_818_0": {
+    "times_ms": [
+      [
+        1215,
+        1215,
+        1215
+      ],
+      [
+        1215,
+        1215,
+        1215
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.02424308459963111,
+        0.023612335855859708,
+        0.022967921963709437
+      ],
+      [
+        0.040418161709118106,
+        0.040062817801933354,
+        0.03969662185892955
+      ],
+      [
+        0.06160596239566658,
+        0.0616113724277805,
+        0.061609615331901464
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1215,
+      1215,
+      1215
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_950_818_1": {
+    "times_ms": [
+      [
+        745,
+        745,
+        745
+      ],
+      [
+        745,
+        745,
+        745
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.05718528611257304,
+        0.055717443761333516,
+        0.05425996376326079
+      ],
+      [
+        0.0994602014613095,
+        0.09870748035199117,
+        0.09797212926980865
+      ],
+      [
+        0.15483628865933488,
+        0.15502030783496126,
+        0.1552308764189607
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      745,
+      745,
+      745
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_950_818_0": {
+    "times_ms": [
+      [
+        1360,
+        1360,
+        1360
+      ],
+      [
+        1360,
+        1360,
+        1360
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.047594858481165375,
+        0.04123438787119145,
+        0.03476284778417263
+      ],
+      [
+        0.15132453199886478,
+        0.1471659031092347,
+        0.14292058064420732
+      ],
+      [
+        0.28720046216581785,
+        0.2859260348906955,
+        0.2845968441349863
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1360,
+      1360,
+      1360
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_950_818_1": {
+    "times_ms": [
+      [
+        745,
+        745,
+        745
+      ],
+      [
+        745,
+        745,
+        745
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.09524361520960553,
+        -0.10823673478472814,
+        -0.12105207345129966
+      ],
+      [
+        0.06886168259612545,
+        0.05879298123239482,
+        0.048914498333491443
+      ],
+      [
+        0.2838238937793532,
+        0.27758589997686917,
+        0.2715544166458368
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1365,
+      1365,
+      1365
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_950_819_0": {
+    "times_ms": [
+      [
+        1120,
+        1120,
+        1120
+      ],
+      [
+        1120,
+        1120,
+        1120
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.4144878507760223,
+        0.3988440678420622,
+        0.3836836530219263
+      ],
+      [
+        1.152614805810027,
+        1.1483506127116332,
+        1.1446105238286068
+      ],
+      [
+        2.119490369912078,
+        2.1301323488027637,
+        2.1413517922974266
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1115,
+      1115,
+      1115
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_950_819_1": {
+    "times_ms": [
+      [
+        790,
+        790,
+        790
+      ],
+      [
+        790,
+        790,
+        790
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.6199729456020516,
+        0.5966713641417418,
+        0.5740887102527215
+      ],
+      [
+        1.7290292208335614,
+        1.722818052285206,
+        1.717386447731538
+      ],
+      [
+        3.1817866420633356,
+        3.1979622763708937,
+        3.2149969025760017
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      790,
+      790,
+      790
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_950_819_0": {
+    "times_ms": [
+      [
+        1125,
+        1125,
+        1125
+      ],
+      [
+        1125,
+        1125,
+        1125
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.3272498153368162,
+        0.17125425836728922,
+        0.015644732951570733
+      ],
+      [
+        4.77934626981441,
+        4.765591916270707,
+        4.754494531127915
+      ],
+      [
+        10.61116590666997,
+        10.78373389627197,
+        10.961933563882889
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      870,
+      870,
+      870
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_950_819_1": {
+    "times_ms": [
+      [
+        790,
+        1010,
+        1010
+      ],
+      [
+        790,
+        790,
+        790
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.48372541489759935,
+        0.2515879134593121,
+        0.020068412052613668
+      ],
+      [
+        7.144572013208565,
+        7.12515836502542,
+        7.109756558907322
+      ],
+      [
+        15.869642637194065,
+        16.128876847907513,
+        16.39656850846143
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      870,
+      870,
+      870
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_950_819_0": {
+    "times_ms": [
+      [
+        1120,
+        1120,
+        1120
+      ],
+      [
+        1120,
+        1120,
+        1120
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.6385240094397319,
+        0.6092366293975475,
+        0.5815156126203885
+      ],
+      [
+        1.2666977043940995,
+        1.2480043358169082,
+        1.230979087434705
+      ],
+      [
+        2.0895450364429444,
+        2.0847288074844332,
+        2.081713990546103
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1115,
+      1115,
+      1115
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_950_819_1": {
+    "times_ms": [
+      [
+        790,
+        790,
+        790
+      ],
+      [
+        790,
+        790,
+        790
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.9556724168077738,
+        0.9117077887536315,
+        0.8701070170325886
+      ],
+      [
+        1.8995731061234238,
+        1.871522738340085,
+        1.8459888021230546
+      ],
+      [
+        3.135992539412284,
+        3.128788327255236,
+        3.1243004055961787
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      790,
+      790,
+      790
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_950_819_0": {
+    "times_ms": [
+      [
+        1125,
+        1125,
+        1125
+      ],
+      [
+        1120,
+        1120,
+        1125
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        1.8377647785465892,
+        1.6993994229018454,
+        1.556557827205515
+      ],
+      [
+        4.9984100299362515,
+        4.9782317687523,
+        4.956034043188319
+      ],
+      [
+        9.138552372012187,
+        9.273187876735287,
+        9.409022057734449
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      875,
+      875,
+      875
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_950_819_1": {
+    "times_ms": [
+      [
+        790,
+        790,
+        790
+      ],
+      [
+        790,
+        790,
+        790
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        2.7377461795398563,
+        2.5308914567526335,
+        2.3174389339400476
+      ],
+      [
+        7.4671200538893405,
+        7.4370294696397945,
+        7.404014547841453
+      ],
+      [
+        13.662146534666649,
+        13.863600029651666,
+        14.066941070843239
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      870,
+      870,
+      870
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_950_819_0": {
+    "times_ms": [
+      [
+        80,
+        80,
+        80
+      ],
+      [
+        80,
+        80,
+        80
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.8467410814870872,
+        -0.8241942097333133,
+        -0.8014294984275284
+      ],
+      [
+        -1.4749147764414523,
+        -1.462961916152671,
+        -1.4508929732418432
+      ],
+      [
+        -2.297762108490295,
+        -2.2996863878201976,
+        -2.30162787635324
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      80,
+      80,
+      80
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_950_819_1": {
+    "times_ms": [
+      [
+        45,
+        45,
+        45
+      ],
+      [
+        45,
+        45,
+        45
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -1.2689203737307346,
+        -1.2350658744153293,
+        -1.2008925887657347
+      ],
+      [
+        -2.212821063046381,
+        -2.1948808240017788,
+        -2.1767743738561984
+      ],
+      [
+        -3.4492404963352383,
+        -3.4521464129169317,
+        -3.455085977329321
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      45,
+      45,
+      45
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_950_819_0": {
+    "times_ms": [
+      [
+        80,
+        80,
+        80
+      ],
+      [
+        80,
+        80,
+        80
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -8.420700563194371,
+        -8.260102979659118,
+        -8.092835229199764
+      ],
+      [
+        -14.216874780252175,
+        -14.199073702130695,
+        -14.176847811503308
+      ],
+      [
+        -21.809307460743085,
+        -21.97855611814764,
+        -22.146321162124526
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1905,
+      1905,
+      1905
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_950_819_1": {
+    "times_ms": [
+      [
+        45,
+        45,
+        45
+      ],
+      [
+        45,
+        45,
+        45
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -12.586008837789228,
+        -12.346274341823735,
+        -12.09660416004587
+      ],
+      [
+        -21.25726258045683,
+        -21.231122602217773,
+        -21.198404001649795
+      ],
+      [
+        -32.61577387276878,
+        -32.869422240433416,
+        -33.12088941716925
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      185,
+      200,
+      710
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_950_820_0": {
+    "times_ms": [
+      [
+        770,
+        770,
+        770
+      ],
+      [
+        770,
+        770,
+        770
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.035750395075858206,
+        0.034377901210055926,
+        0.032987511446584836
+      ],
+      [
+        0.10119140879762747,
+        0.10082457880528917,
+        0.10044322624615827
+      ],
+      [
+        0.18691286447151037,
+        0.18786335776390145,
+        0.18880374722962517
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      770,
+      770,
+      770
+    ],
+    "empty_passes": false
+  },
+  "shock4_two_seconds_950_820_1": {
+    "times_ms": [
+      [
+        785,
+        785,
+        785
+      ],
+      [
+        785,
+        785,
+        785
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.4680134393318875,
+        0.45099431298214226,
+        0.43442667331647355
+      ],
+      [
+        1.3363776035957837,
+        1.3326815678728083,
+        1.3294801963302156
+      ],
+      [
+        2.473851428989384,
+        2.487607365013937,
+        2.5019145236006115
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      785,
+      785,
+      785
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_950_820_0": {
+    "times_ms": [
+      [
+        775,
+        775,
+        775
+      ],
+      [
+        775,
+        775,
+        775
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.02287392301735774,
+        0.01046751178269544,
+        -0.002148766921595966
+      ],
+      [
+        0.3931782271314639,
+        0.3925449476288717,
+        0.391888473676417
+      ],
+      [
+        0.878241373095621,
+        0.8930297677468686,
+        0.908039491712154
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1240,
+      1240,
+      1240
+    ],
+    "empty_passes": false
+  },
+  "shock4_record_end_950_820_1": {
+    "times_ms": [
+      [
+        835,
+        835,
+        835
+      ],
+      [
+        785,
+        785,
+        785
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.0947983040052496,
+        -0.07160041734840597,
+        -0.23688428132909758
+      ],
+      [
+        4.979776613219933,
+        4.966395602651583,
+        4.956463885642067
+      ],
+      [
+        11.378629989507504,
+        11.565687513833643,
+        11.759252219374185
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      830,
+      830,
+      830
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_950_820_0": {
+    "times_ms": [
+      [
+        770,
+        770,
+        770
+      ],
+      [
+        770,
+        770,
+        770
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.05504683791274658,
+        0.052426572854601575,
+        0.04997956840176346
+      ],
+      [
+        0.11076140393102442,
+        0.10907890850239316,
+        0.10757856276362428
+      ],
+      [
+        0.1837421453607174,
+        0.18328803826467624,
+        0.18302772470727607
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      770,
+      770,
+      770
+    ],
+    "empty_passes": false
+  },
+  "shock5_two_seconds_950_820_1": {
+    "times_ms": [
+      [
+        785,
+        785,
+        785
+      ],
+      [
+        785,
+        785,
+        785
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.7254784509950809,
+        0.6916394423119473,
+        0.659866681843977
+      ],
+      [
+        1.464923381013386,
+        1.4435182097556973,
+        1.4242963584274582
+      ],
+      [
+        2.433525366021389,
+        2.4284073300494255,
+        2.4256259667316953
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      785,
+      785,
+      785
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_950_820_0": {
+    "times_ms": [
+      [
+        775,
+        775,
+        775
+      ],
+      [
+        775,
+        775,
+        775
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        0.1440682057546798,
+        0.13241976333724734,
+        0.12059338283779245
+      ],
+      [
+        0.4074389851740247,
+        0.4055786591002203,
+        0.4037436040077478
+      ],
+      [
+        0.7524294630076719,
+        0.7633906311859002,
+        0.7746432547415546
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      780,
+      780,
+      780
+    ],
+    "empty_passes": false
+  },
+  "shock5_record_end_950_820_1": {
+    "times_ms": [
+      [
+        845,
+        845,
+        840
+      ],
+      [
+        785,
+        785,
+        785
+      ]
+    ],
+    "signs": [
+      true,
+      true
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        1.7810153366364847,
+        1.6225699157545386,
+        1.4603892427134901
+      ],
+      [
+        5.271826724314682,
+        5.241343646468525,
+        5.209704226402027
+      ],
+      [
+        9.844455059612006,
+        9.981590386381363,
+        10.120947495770347
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      835,
+      835,
+      835
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_950_820_0": {
+    "times_ms": [
+      [
+        1040,
+        1040,
+        1040
+      ],
+      [
+        1040,
+        1040,
+        1040
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.07366646159358561,
+        -0.07171567683440891,
+        -0.06971898816028552
+      ],
+      [
+        -0.12938102761186368,
+        -0.12836801248220034,
+        -0.127317982522146
+      ],
+      [
+        -0.2023617690415571,
+        -0.20257714224448292,
+        -0.20276714446579797
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1040,
+      1040,
+      1040
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_two_seconds_950_820_1": {
+    "times_ms": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.9722500652378483,
+        -0.9458409767199902,
+        -0.9193892116668846
+      ],
+      [
+        -1.7116949952561529,
+        -1.6977197441637373,
+        -1.6838188882503646
+      ],
+      [
+        -2.680296980264156,
+        -2.6826088644574613,
+        -2.6851484965546035
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      -1,
+      -1,
+      -1
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_950_820_0": {
+    "times_ms": [
+      [
+        1035,
+        1035,
+        1035
+      ],
+      [
+        1040,
+        1040,
+        1040
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -0.6922252520452392,
+        -0.6795945077485008,
+        -0.6662963819929378
+      ],
+      [
+        -1.1742513785220574,
+        -1.1734785465833613,
+        -1.1722238784901746
+      ],
+      [
+        -1.8056594036194684,
+        -1.8204193003286968,
+        -1.8349404074482107
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      1035,
+      1035,
+      1035
+    ],
+    "empty_passes": false
+  },
+  "sucrose5_record_end_950_820_1": {
+    "times_ms": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "signs": [
+      false,
+      false
+    ],
+    "ordered": [
+      false,
+      false
+    ],
+    "robust": false,
+    "means": [
+      [
+        -8.584101335006673,
+        -8.399926859651357,
+        -8.20988229803047
+      ],
+      [
+        -14.871391592903258,
+        -14.84027127542299,
+        -14.805628814882393
+      ],
+      [
+        -23.1071392150682,
+        -23.276505174676476,
+        -23.4454245717811
+      ]
+    ],
+    "individual": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "omissions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "empty_times_ms": [
+      70,
+      705,
+      705
+    ],
+    "empty_passes": false
+  }
+}
