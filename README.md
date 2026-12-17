@@ -14,6 +14,8 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 **Recorded dopamine activity.** We [reconstructed 474 voltage recordings](results/physiology-001/README.md) and measured how the recorded spike times would affect [two modeled outputs](results/recorded-001/README.md). In four feeding conditions the group average passed both checks. Each had just one passing individual out of ten. [Watch the individual results](https://cknisaac.github.io/rhythm-swarm/#watch-recorded).
 
+**Dopamine before the note.** When the [release model](results/clearance-001/README.md) carried activity into the movie, none of the timing effects passed across the observed range of resting rates. [Watch the empty-history control](https://cknisaac.github.io/rhythm-swarm/#watch-clearance).
+
 ## Recorded experiments
 
 [▶ Watch all recordings](https://cknisaac.github.io/rhythm-swarm/) · Select a clip to play it in your browser.
