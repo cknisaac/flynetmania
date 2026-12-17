@@ -2,6 +2,21 @@ import numpy as np
 import pytest
 from scipy.integrate import solve_ivp
 from synapses.clearance import HEEL, TIP, LAMBDA, DT, TAU, run, kinetics, invariant
+from synapses.clearance_study import drives, evaluate
+
+
+def test_analysis_preserves_delays_and_omits_whole_animals():
+    states=np.zeros((3,3,3,2,2,3))
+    states[:,:,:,:,0,:]=999
+    states[:,:,:,:,1,:]=np.eye(3)[:,None,:]
+    states[2,:,:,:,1,:]=-1.5*np.eye(3)[:,None,:]
+    result=drives(states,np.eye(3),np.array([[1,1,1],[1,0,0]]))
+    assert result.shape==(3,3,3,2,2,3)
+    a=evaluate(result[:,:,:,0,0])
+    assert a["robust"] and a["empty_passes"]
+    assert a["individual"]==[True,True,False]
+    assert a["omissions"]==[False,False,True]
+    assert not evaluate(result[:,:,:,1,1])["robust"]
 
 
 @pytest.mark.parametrize("region",[HEEL,TIP])
