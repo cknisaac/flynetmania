@@ -1,6 +1,17 @@
 import numpy as np
 import pytest
 from synapses.physiology import members, spikes, rate, report
+from synapses.clock_check import compare
+
+
+def test_clock_check_does_not_assume_onset_or_break_ties():
+    rows=np.zeros((12,100))
+    rows[:,[41,60,61,81]]=10
+    result=compare(rows)
+    assert result["peak_bins_ms"]==[[4100],[6000,6100],[8100]]
+    assert result["means"]["4000_2000"]==[5,10,5]
+    assert result["means"]["5000_2000"]==[0,0,0]
+    assert result["means"]["4000_1800"]==[5,0,0]
 
 
 def test_matlab_indices_and_sensor_sign():
