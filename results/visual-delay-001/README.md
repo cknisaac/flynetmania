@@ -26,6 +26,21 @@ At 800 px/s with mixture 818 and half strength, the three adjusted peaks were 0.
 
 The stripe alone matters. Across half-strength controls the raw reduction ranged from −0.10634 to −0.000076, meaning stronger transmission. At the ceiling it ranged from +0.00000049 to +0.00189. The subtraction compares the changes on each trial's own input. It does not isolate a pure note response in this nonlinear network.
 
+## Did the visual cells distinguish the two moments?
+
+Yes, in this simulation. The [retrospective comparison](../../research/OVERLAP.md) contrasts 900 and 1,100 ms. Cosine similarity is 1 for vectors pointing the same way, 0 for perpendicular vectors and −1 for opposite directions. The table gives medians across the nine movies. The last column follows the recording.
+
+| Measurement | Half strength | Maximum strength | Filmed trial |
+|---|---:|---:|---:|
+| Activity of the 40 eligible cells at pulse onset | 0.162 | 0.162 | 0.047 |
+| Resulting changes across 40 weights | 0.990 | 0.916 | 0.992 |
+| Change in drive across the 2 s replay | 0.997 | 0.971 | 0.989 |
+| Change after stripe subtraction | 0.990 | 0.971 | 0.984 |
+
+The two snapshots differ substantially. Both interventions still encounter the entire movie and integrate over time. The weight changes point in similar directions. This comparison cannot by itself separate the roles of the pulse envelope, the five-second traces, saturation and sustained stripe activity. None of the 18 raw responses passed the timing test either.
+
+Summing the 40 individual contributions recovered every probe response. Omitting a single contribution produced ordered times in 9 of 720 arithmetic checks. No single omission did so in all conditions. We kept all contacts. The [arrays](overlap.json) store pairwise comparisons in 900–1000, 900–1100, 1000–1100 order. Omitted terms follow the slot order in [study.json](study.json). Run `python -m synapses.overlap --verify` to check every entry.
+
 ## Limits on a downstream spike
 
 In the [single-volley model](../transmission-001/README.md), even with the most connected cells first, at least 40 of 56 visual inputs would have to spike together once at full strength to fire MBON05 from rest. With all 56 participating, the half-strength baseline began at 91 equivalent contacts and finished between 97.93 and 115.25 across note trials. The maximum baseline began at 182 and finished between 176.84 and 181.97. **No trial switched sides of the 162-contact threshold** under this probe. Other inputs, repeated spikes and spontaneous activity could change the result. Normalized projected activity does not establish a spike count.
