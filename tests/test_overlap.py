@@ -1,0 +1,16 @@
+import numpy as np
+from synapses.overlap import compare,peaks
+
+
+def test_geometry_distinguishes_direction_from_magnitude():
+    data=compare(np.array([[1.,0],[2.,0],[-1.,0]]))
+    assert data["cosine"]==[1,-1,-1]
+    assert data["norm"]==[1,2,1]
+    assert compare(np.zeros((3,2)))["cosine"]==[None]*3
+
+
+def test_omitted_terms_need_three_unique_positive_peaks():
+    rows=np.stack([np.eye(3),np.eye(3)[::-1],np.ones((3,3)),np.eye(3)-1])
+    times,ok=peaks(rows)
+    assert times.tolist()==[[5,10,15],[15,10,5],[-1]*3,[-1]*3]
+    assert ok.tolist()==[True,False,False,False]
