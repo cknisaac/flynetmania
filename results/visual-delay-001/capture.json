@@ -1,0 +1,30 @@
+{
+  "git": "af7e261ed51a16cdfa495c5cf54aa62f19d99512",
+  "checkpoint": "d0e42857e738d0315897c2d50fde9eb3fb1a3fb1f071d55dfc13d53d72bccc3f",
+  "projection": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+  "validation": {
+    "max_channel_error": 5.364418029785156e-07,
+    "max_input_error": 8.170610046875915e-07,
+    "frames_per_second": 20029.839374868447
+  },
+  "speeds": [
+    0,
+    650,
+    800,
+    950
+  ],
+  "mixes": [
+    818,
+    819,
+    820
+  ],
+  "frames": 4600,
+  "frame_ms": 5,
+  "screen": [
+    416,
+    416
+  ],
+  "task": "open-loop sensory assay",
+  "keys": null,
+  "judgments": null
+}
