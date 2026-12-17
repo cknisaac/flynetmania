@@ -6,6 +6,8 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 **Four-key update.** All three players learned to select individual keys. Accurate chords and reliable full-piece performance remain out of reach. [Watch a complete piece](https://cknisaac.github.io/rhythm-swarm/#watch-sequence) · [Watch the run that regressed](https://cknisaac.github.io/rhythm-swarm/#watch-regression)
 
+[Compare the modeled player with a living fruit fly](research/BIOLOGICAL_COMPARISON.md) · Side-by-side diagrams of vision, learning and timing.
+
 ## Recorded experiments
 
 [▶ Watch all recordings](https://cknisaac.github.io/rhythm-swarm/) · Select a clip to play it in your browser.
