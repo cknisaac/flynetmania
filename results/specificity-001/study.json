@@ -1,0 +1,30 @@
+{
+  "workbook": "ec4525b68f14cdf329b0327aa7d198b00ebf9cbbfda3f04932aaf6e6f41fa5d8",
+  "protocol": "4213a1dd537ab10919371832276c09cfda06f7d17cc7c64f1771f52a2c29fb9f",
+  "sheet": 5,
+  "blocks": [
+    [
+      2,
+      101
+    ],
+    [
+      103,
+      241
+    ],
+    [
+      243,
+      442
+    ]
+  ],
+  "hz": 30,
+  "gaps": [
+    102,
+    242
+  ],
+  "groups": [
+    "no odor",
+    "IAA"
+  ],
+  "keys": null,
+  "judgments": null
+}
