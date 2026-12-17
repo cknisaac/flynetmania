@@ -1,6 +1,6 @@
 # Moving the pulse changed the response more reliably than its timing
 
-[Protocol written before the test](../../research/VISUAL_DELAY.md) · [Sensory capture](capture.json) · [Inputs](inputs.json) · [Study](study.json) · [Measurements](summary.json)
+[Watch the 40 s comparison](https://cknisaac.github.io/rhythm-swarm/#watch-delay) · [Protocol written before the test](../../research/VISUAL_DELAY.md) · [Sensory capture](capture.json) · [Inputs](inputs.json) · [Study](study.json) · [Measurements](summary.json)
 
 **0 of 18 conditions passed the timing test.** In 14, the peak stayed in exactly the same 5 ms sample across the three prespecified interventions. In four, it moved inconsistently or tied. This result concerns the largest reduction in input to one output neuron, with stripe-only changes subtracted. It leaves open other ways a circuit might encode time.
 
@@ -33,6 +33,8 @@ In the [single-volley model](../transmission-001/README.md), even with the most 
 The [six-second discrepancy](../transmission-001/README.md) can partly be explained analytically. At small input amplitudes the ratio of late to short-delay fast changes approaches exp(−5.5/5) = 0.33287. With the full stimulus it reaches 0.59819. These ratios concern the fast state, before slow induction. Changing the numerical time step alone cannot repair the broad time window.
 
 ## Replay
+
+The [recording](delay.mp4) shows conditioning from 0:00, identical input before and after from 0:14, and the three interventions from 0:24. The graphs are added only during playback. Use `python -m synapses.visual_playback runs/new-delay.mp4` to render a fresh copy on Windows with Segoe UI installed.
 
 Run `python -m synapses.visual_delay --verify` from the project root. This regenerates the screens and checks their hashes, validates the saved sensory streams, recomputes every intervention and compares the stored arrays and summary. To generate new data use `python -m synapses.visual_input runs/new-visual` in the configured GPU environment, followed by `python -m synapses.visual_delay runs/new-visual`. Keep the original directory intact.
 

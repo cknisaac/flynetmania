@@ -10,6 +10,8 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 **Biological plasticity study.** We traced [visual Kenyon cells to identified outputs](results/synapse-001/README.md) and tested how [the order of two signals changes transmission](results/pairing-001/README.md). [Watch the synapse test](https://cknisaac.github.io/rhythm-swarm/#watch-pairing). The previous player still uses engineered memory.
 
+**Can plasticity change timing?** A controlled [spike probe](results/transmission-001/README.md) switched an output neuron off and back on. With actual [moving-note inputs](results/visual-delay-001/README.md), changing the timing of stimulation changed the strength of the response. Its peak failed to shift consistently in all 18 conditions. [Watch the comparison](https://cknisaac.github.io/rhythm-swarm/#watch-delay).
+
 ## Recorded experiments
 
 [▶ Watch all recordings](https://cknisaac.github.io/rhythm-swarm/) · Select a clip to play it in your browser.
