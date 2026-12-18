@@ -1,0 +1,34 @@
+{
+  "taus_ms": [
+    0,
+    50,
+    100,
+    200,
+    500,
+    1000,
+    5000
+  ],
+  "gaps_ms": [
+    15,
+    35,
+    50,
+    100,
+    200
+  ],
+  "panel": [
+    "DNp01",
+    "DNp07",
+    "DNp10",
+    "DNp42",
+    "DNa02",
+    "DNg13"
+  ],
+  "files": {
+    "neurons.tsv": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd",
+    "connections_princeton.csv.gz": "445f996bf6c4b1803b9ba186189138a3061ff8623aa94c0abcf38af30a5bd48b",
+    "connections_princeton_no_threshold.csv.gz": "62c2e562a7470bfd32cbb98e36af3daa607ba0822b37223b34f2aa45250a920e"
+  },
+  "screen": "71591a3a32ae6e10b283d7a6435e1945357ac9146ad14531200da8b948575681",
+  "movie": "c0833fa7913cdba56ba3d07ac96e7357537555d02e4ab2bcff11eb03db15a519",
+  "inputs": "26bf69a2bfc1a1ec501706476bba86ee5aae29640639c55d404b2233ad728a14"
+}
