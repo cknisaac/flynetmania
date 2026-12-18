@@ -6,6 +6,12 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-18 · main · [Gameplay scope and alternative benchmarks](research/GAMEPLAY.md). Fixed silent fractional tap time truncation at 6e960ca. [Gameplay fixtures](tests/test_gameplay.py) at a5f0db3 passed with the full suite (168 tests with VISUAL_KC_CACHE). Derived native OD9 thresholds independently from pinned lazer source across 40,001 offsets, checked 81 live grid offsets and replay, 400 single crossings and 200 two-key chords at fresh seed 90001. No training, closed evaluations or running experiments.
+
+**What to avoid** This validates isolated taps on a 5 ms grid with same-key gaps above 290 ms. No native executable replay or full-game parity claim. Fixture inputs never enter the player. Keep the original single-lane OD9 task for simple timing. Next compare synthetic tap logs directly against pinned lazer including overlapping same-lane events before widening scope. Biological diagnostics remain separate below.
+
+## Pipeline review
+
 2026-12-18 · main · Pipeline review at 1311159. Confirmed [stage evidence](#what-the-simulation-establishes), [transfer comparison](results/local-001/README.md) and latest diagnostic findings. No newer remote handoff. No code, runs or new tests. The hybrid player's timing transfer, biological credit assignment, motor sign and chord performance are separate questions. Keep closed tests closed. Next diagnostic and cautions below.
 
 ## Burst and washout checkpoint
