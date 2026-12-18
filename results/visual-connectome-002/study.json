@@ -1,0 +1,8 @@
+{
+  "pass_name": "visual-mb-pass-3-full-direct",
+  "projection_sha": "787bc6a6d88a2509acafe90e734c15367ca038b664404f5a16b329bfeb055340",
+  "probe_cache": ".cache/visual-002/flyvis_full_direct_probes.npz",
+  "probe_cache_sha256": "a5c5964c0aea68f46445494c48e9cf213a38f265520043a914ba43832bf26d6c",
+  "probe_elapsed_s": 24.11,
+  "git": "c8a4078e7591dbdbaaa96d404e271e5ab7df0cea"
+}
