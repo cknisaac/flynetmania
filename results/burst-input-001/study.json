@@ -1,0 +1,24 @@
+{
+  "events": "f98681d99c74fda551d257340dd2f057f982d69d7a4708068562fc1fa7ec8c03",
+  "protocol": "e97907d8151e409833a45e89351dc7f9dcd1a24179e9bf4026475f3d0480b5d4",
+  "cue_s": 5.0,
+  "tau_s": 5.0,
+  "uptake_per_s": 0.5217391304347826,
+  "wait_s": 300.0,
+  "initial_change": 0,
+  "keys": null,
+  "judgments": null,
+  "windows_ms": [
+    10,
+    20,
+    30,
+    50,
+    100
+  ],
+  "files": {
+    "neurons.tsv": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd",
+    "connections_princeton.csv.gz": "445f996bf6c4b1803b9ba186189138a3061ff8623aa94c0abcf38af30a5bd48b",
+    "connections_princeton_no_threshold.csv.gz": "62c2e562a7470bfd32cbb98e36af3daa607ba0822b37223b34f2aa45250a920e"
+  },
+  "design": "616173d539bc5284ceed98447b5c58415f837bec52e02c7d83ecd0bfb3a95232"
+}
