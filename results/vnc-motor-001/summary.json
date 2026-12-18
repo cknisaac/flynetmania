@@ -1,0 +1,236 @@
+{
+  "all_gates_passed": true,
+  "gates": {
+    "silent_zero_presses": true,
+    "single_twitch_latency_and_release": true,
+    "sustained_burst_no_chatter_natural_hold": true,
+    "rapid_125ms_song_tempo_separation": true,
+    "v783_4dn_connectome_verified": true
+  },
+  "vnc_params": {
+    "v_rest": -55.0,
+    "v_th": -45.0,
+    "v_reset": -60.0,
+    "neck_delay_ms": 5,
+    "nmj_delay_ms": 5,
+    "tau_mn_m_s": 0.01,
+    "tau_dn_syn_s": 0.008,
+    "g_dn_to_mn_mv": 36.0,
+    "mn_ref_steps": 4,
+    "tau_ca_s": 0.008,
+    "tau_force_s": 0.022,
+    "f_on": 0.16,
+    "f_off": 0.07,
+    "min_release_ms": 10
+  },
+  "vnc_measurements": {
+    "single_spike_mn_spikes": 1,
+    "single_spike_latency_ms": 20,
+    "single_spike_natural_hold_ms": 45,
+    "single_spike_peak_force": 0.21678267419338226,
+    "burst_500ms_presses": 1,
+    "burst_500ms_natural_hold_ms": 550,
+    "rapid_125ms_taps_detected": 8,
+    "rapid_125ms_latencies_ms": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  "connectome": {
+    "mbon_order": [
+      "MBON05_R",
+      "MBON35_L",
+      "MBON27_L",
+      "MBON32_L"
+    ],
+    "dn_order": [
+      "DNp42_L",
+      "DNg13_L",
+      "DNa03_R",
+      "DNa02_R"
+    ],
+    "kc_partner_counts": {
+      "MBON05_R": 111,
+      "MBON35_L": 36,
+      "MBON27_L": 109,
+      "MBON32_L": 80
+    },
+    "kc_total_synapses": {
+      "MBON05_R": 965,
+      "MBON35_L": 248,
+      "MBON27_L": 1046,
+      "MBON32_L": 600
+    },
+    "mbon_to_mbon": [
+      [
+        0,
+        10,
+        0,
+        5
+      ],
+      [
+        0,
+        0,
+        0,
+        19
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        16,
+        84,
+        0
+      ]
+    ],
+    "mbon_to_dn_direct": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        109,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        90,
+        0
+      ],
+      [
+        0,
+        0,
+        65,
+        48
+      ]
+    ],
+    "dn_to_dn": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        301
+      ],
+      [
+        0,
+        0,
+        19,
+        0
+      ]
+    ],
+    "mbon20_in": {
+      "MBON05_R": 178
+    },
+    "mbon20_out": {
+      "DNp42_L": 166
+    },
+    "lal018_root": 720575940620686964,
+    "lal018_in": {
+      "MBON32_L": 133,
+      "MBON27_L": 49
+    },
+    "lal018_out": {
+      "DNa02_R": 221,
+      "DNa03_R": 17
+    },
+    "verified_nodes": {
+      "MBON05_R": {
+        "root": 720575940630496374,
+        "cell_type": "MBON05",
+        "side": "right",
+        "top_nt": "glutamate",
+        "super_class": "central"
+      },
+      "MBON35_L": {
+        "root": 720575940637902938,
+        "cell_type": "MBON35",
+        "side": "left",
+        "top_nt": "acetylcholine",
+        "super_class": "central"
+      },
+      "MBON27_L": {
+        "root": 720575940622979277,
+        "cell_type": "MBON27",
+        "side": "left",
+        "top_nt": "acetylcholine",
+        "super_class": "central"
+      },
+      "MBON32_L": {
+        "root": 720575940609959637,
+        "cell_type": "MBON32",
+        "side": "left",
+        "top_nt": "gaba",
+        "super_class": "central"
+      },
+      "DNp42_L": {
+        "root": 720575940618594022,
+        "cell_type": "DNp42",
+        "side": "left",
+        "top_nt": "acetylcholine",
+        "super_class": "descending"
+      },
+      "DNg13_L": {
+        "root": 720575940616471052,
+        "cell_type": "DNg13",
+        "side": "left",
+        "top_nt": "acetylcholine",
+        "super_class": "descending"
+      },
+      "DNa03_R": {
+        "root": 720575940630085583,
+        "cell_type": "DNa03",
+        "side": "right",
+        "top_nt": "acetylcholine",
+        "super_class": "descending"
+      },
+      "DNa02_R": {
+        "root": 720575940604737708,
+        "cell_type": "DNa02",
+        "side": "right",
+        "top_nt": "acetylcholine",
+        "super_class": "descending"
+      },
+      "MBON20_L": {
+        "root": 720575940643863496,
+        "cell_type": "MBON20",
+        "side": "left",
+        "top_nt": "gaba",
+        "super_class": "central"
+      },
+      "LAL018_R": {
+        "root": 720575940620686964,
+        "cell_type": "LAL018",
+        "side": "right",
+        "top_nt": "acetylcholine",
+        "super_class": "central"
+      }
+    }
+  }
+}
