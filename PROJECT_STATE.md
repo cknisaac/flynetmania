@@ -6,6 +6,16 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-18 · `main` · [Descending neuron audit](results/descending-001/README.md) at 35a2b2b. Traced the exact three MBON roots to 1,303 descending cells in FlyWire v783. Neither of the two single-contact direct edges passed the five-contact filter. All three MBONs reach left DNp42 via the same GABAergic MBON20 (178, 22 and 31 contacts in, 166 out). This is the first candidate for a movement-onset switch. Left DNp10 via VES013 is the landing leg-extension alternative. Activation studies concern movements. No key timing or learned motor causality has been demonstrated.
+
+Replayed the full 72,909-path screen, verified the independent regional recount and 16 shared filtered relay routes, and ran 142 tests successfully. No gameplay changes, new training or remaining jobs. The goal remains cleared and automatic recovery is off.
+
+**What to avoid** — Do not assign signal polarity from counts, count a sustained descending burst as multiple taps, assume landing responses in a stationary fly, or use note timing to trigger a switch. Preserve the original player, closed tests and the failed reinforcement checks.
+
+**Next if requested** — Check available intervention data and existing simulations before testing the direction of MBON12 → MBON20 → DNp42. Compare intact, relay-disabled and direct DN stimulation conditions. Measure spontaneous activity, initiation, release and repeatability independently of the game. Resolve whether a withdrawal response has the right learning direction. Keep DNp10 as a separate context-dependent alternative.
+
+## Prior source review
+
 2026-12-18 · `main` · Literature and source review only. Verified the checkout matched GitHub at 101f8e3. [FlyDoom](https://github.com/LJPearson176/flydoom/blob/main/src/fly_doom/control/controllers.py#L386-L431) optionally uses the difference between [two modeled MBON drives](https://github.com/LJPearson176/flydoom/blob/main/src/fly_doom/dynamics/mushroom_body.py#L145-L152) to bias steering. Handwritten thresholds select the action. Its [macOS bridge](https://github.com/LJPearson176/flydoom/blob/main/src/fly_doom/doom/macos_gzdoom_bridge.py#L245-L275) sends key events. [FlyBrain-HalfLife](https://github.com/Yusuftmle/FlyBrain-HalfLife/blob/main/motor/locomotion.py#L244-L271) also translates movement into key holds and releases. Inspected source only. Neither establishes a measured MBON05/12-to-tap pathway. [Aso et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4273436/) support a role in biasing choices. On resumption, identify an experimentally supported downstream movement and keep key translation independent of game timing. No changes to the player, tests or experiments. Goal remains cleared.
 
 ## Previous status
