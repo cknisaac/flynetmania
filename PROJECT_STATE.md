@@ -6,7 +6,7 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
-2026-12-18 · `main` · Fetched origin and checked branch tips. Local and remote main matched at `b33c7ac`. Preserved the existing unstaged edit in `native/Program.cs`. No project experiments or tests ran. The next research step remains tracing MBON output to descending neurons before adding key control.
+2026-12-18 · `main` · Fetched origin and checked branch tips. Local and remote main matched at `c8a4078`. A later worktree check showed untracked motor-circuit and full-connectome projection work, including `results/motor-circuit-001/` and `results/visual-connectome-002/`. Left those files and the existing `native/Program.cs` edit untouched. No project experiments or tests ran in this check. Review the pending work with its owner before starting further MBON-to-descending-neuron tracing.
 
 ## Previous session
 
