@@ -1,0 +1,33 @@
+{
+  "events": "f98681d99c74fda551d257340dd2f057f982d69d7a4708068562fc1fa7ec8c03",
+  "protocol": "e97907d8151e409833a45e89351dc7f9dcd1a24179e9bf4026475f3d0480b5d4",
+  "cue_s": 5.0,
+  "tau_s": 5.0,
+  "uptake_per_s": 0.5217391304347826,
+  "wait_s": 300.0,
+  "initial_change": 0,
+  "keys": null,
+  "judgments": null,
+  "design": "2f84e9fb8be5a99c5ed7eaf6534b3559eaeab94634bd022c5a53e7db7d92cdc1",
+  "baseline": "9189f60bbb4dabdcc77bfa8c6424aaa41201c94e0cdaadd538aebdf5c78bf94f",
+  "EC50_uM": [
+    0.3,
+    0.61,
+    0.4,
+    0.5,
+    0.0567,
+    7.37
+  ],
+  "peaks_uM": [
+    0.05,
+    0.09
+  ],
+  "pathways": [
+    "Dop1R1",
+    "Dop1R1-Gs",
+    "Dop2R-506/461",
+    "Dop2R-606",
+    "Dop1R2-Gq",
+    "Dop1R2-Gs"
+  ]
+}
