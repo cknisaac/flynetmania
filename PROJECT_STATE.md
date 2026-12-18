@@ -6,6 +6,12 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-18 · main · [Burst and washout diagnostics](results/burst-diagnostics-001/README.md) at 65e1199. Verified archived decompositions and 157 tests with anatomy cache. At least 12 spikes in 200 ms occurred in 11/12 shock and 0/160 rest trials on the assumed 4 s clock. All 41 filtered shock reversals require the imposed rate tail after five seconds of continuation. Forced endpoint switches produce both worst drifts, yet only 9/160 raw and 14/160 filtered matched rest trials pass. No new kinetics, jobs or player changes.
+
+**What to avoid** No treating sample maxima as validated cutoffs or dropping stress tests. Next check causal trailing counts with held-out resting donors, pre-shock false alarms and feeding pauses before fitting calcium dynamics. Preserve the DNp42 restriction below.
+
+## Transfer and ISI screen
+
 2026-12-18 · main · Transfer complete. Verified the fifth experiment already on main at ad243cb by replaying timing, convergence and direct input. No newer branch handoff. [Input census and burst assays](results/burst-input-001/README.md) at cf97838 reproduced with the unfiltered baseline. Full suite with VISUAL_KC_CACHE passed 154 tests. No live experiment jobs, gameplay edits or new training.
 
 Central neurons supply 5,536 of 5,952 missing contacts. Sensory origins remain unresolved. All five ISI windows failed drift, shock direction and calibration on the odor assay. At most 860/26,720 continuations passed drift tolerance. Only 32,468 of 75,279 spikes are PPL103.
