@@ -1,0 +1,339 @@
+{
+  "unmatched": {
+    "positive": 12720,
+    "total": 25600,
+    "low": -45.962891851579066,
+    "high": 45.962891851579066
+  },
+  "matched_max": 0.0,
+  "shock4": {
+    "shared": {
+      "positive": 326,
+      "total": 326,
+      "low": 12.969815402148296,
+      "high": 17.574000368440267
+    },
+    "independent": {
+      "positive": 30765,
+      "total": 52160,
+      "low": -61.27998565308783,
+      "high": 77.46255688714713
+    }
+  },
+  "shock5": {
+    "shared": {
+      "positive": 163,
+      "total": 326,
+      "low": -0.5566686304608979,
+      "high": 9.595798009062406
+    },
+    "independent": {
+      "positive": 23053,
+      "total": 52160,
+      "low": -74.80675336436349,
+      "high": 68.70142888304756
+    }
+  },
+  "sucrose5": {
+    "shared": {
+      "positive": 326,
+      "total": 326,
+      "low": 42.44972877343771,
+      "high": 60.670797227500344
+    },
+    "independent": {
+      "positive": 52160,
+      "total": 52160,
+      "low": 5.865014032619598,
+      "high": 109.66876501184557
+    }
+  },
+  "forward_0_1.0": {
+    "shock4": {
+      "positive": 466,
+      "total": 800,
+      "low": -83.69929297669367,
+      "high": 110.1027857908174
+    },
+    "shock5": {
+      "positive": 368,
+      "total": 800,
+      "low": -97.22577700930132,
+      "high": 102.12458343143791
+    },
+    "sucrose5": {
+      "positive": 753,
+      "total": 800,
+      "low": -50.07905664893908,
+      "high": 157.33990560634186
+    },
+    "max_rest": 106.39487815573186,
+    "reference": 28.892369707808868,
+    "drift": false,
+    "direction": false
+  },
+  "forward_0_0.5": {
+    "shock4": {
+      "positive": 466,
+      "total": 800,
+      "low": -41.849646488346835,
+      "high": 55.0513928954087
+    },
+    "shock5": {
+      "positive": 368,
+      "total": 800,
+      "low": -48.61288850465066,
+      "high": 51.062291715718956
+    },
+    "sucrose5": {
+      "positive": 753,
+      "total": 800,
+      "low": -25.03952832446954,
+      "high": 78.66995280317093
+    },
+    "max_rest": 53.19743907786593,
+    "reference": 14.446184853904434,
+    "drift": false,
+    "direction": false
+  },
+  "forward_0_0.125": {
+    "shock4": {
+      "positive": 466,
+      "total": 800,
+      "low": -10.462411622086709,
+      "high": 13.762848223852176
+    },
+    "shock5": {
+      "positive": 368,
+      "total": 800,
+      "low": -12.153222126162666,
+      "high": 12.765572928929739
+    },
+    "sucrose5": {
+      "positive": 753,
+      "total": 800,
+      "low": -6.259882081117385,
+      "high": 19.667488200792732
+    },
+    "max_rest": 13.299359769466482,
+    "reference": 3.6115462134761085,
+    "drift": false,
+    "direction": false
+  },
+  "forward_1_1.0": {
+    "shock4": {
+      "positive": 580,
+      "total": 800,
+      "low": -13.22573081203267,
+      "high": 35.14356740092691
+    },
+    "shock5": {
+      "positive": 280,
+      "total": 800,
+      "low": -26.752214844640328,
+      "high": 27.165365041547417
+    },
+    "sucrose5": {
+      "positive": 800,
+      "total": 800,
+      "low": 24.880161740951422,
+      "high": 86.86634344168087
+    },
+    "max_rest": 43.765113246667894,
+    "reference": 10.569486286368832,
+    "drift": false,
+    "direction": false
+  },
+  "forward_1_0.5": {
+    "shock4": {
+      "positive": 554,
+      "total": 800,
+      "low": -14.949234272389702,
+      "high": 23.941606493164215
+    },
+    "shock5": {
+      "positive": 329,
+      "total": 800,
+      "low": -21.71247628869353,
+      "high": 19.952505313474468
+    },
+    "sucrose5": {
+      "positive": 800,
+      "total": 800,
+      "low": 6.07025807777495,
+      "high": 51.7695405872138
+    },
+    "max_rest": 24.316644083226368,
+    "reference": 6.606859875102625,
+    "drift": false,
+    "direction": false
+  },
+  "forward_1_0.125": {
+    "shock4": {
+      "positive": 498,
+      "total": 800,
+      "low": -6.983488928886414,
+      "high": 9.952964995457338
+    },
+    "shock5": {
+      "positive": 353,
+      "total": 800,
+      "low": -8.674299432962371,
+      "high": 8.9556897005349
+    },
+    "sucrose5": {
+      "positive": 793,
+      "total": 800,
+      "low": -2.4499988527225467,
+      "high": 16.18856550759244
+    },
+    "max_rest": 9.489476541071644,
+    "reference": 2.5295972834642093,
+    "drift": false,
+    "direction": false
+  },
+  "reverse_0_1.0": {
+    "shock4": {
+      "positive": 506,
+      "total": 800,
+      "low": -98.22652506243138,
+      "high": 111.21359052980345
+    },
+    "shock5": {
+      "positive": 396,
+      "total": 800,
+      "low": -111.75300909503903,
+      "high": 103.23538817042396
+    },
+    "sucrose5": {
+      "positive": 764,
+      "total": 800,
+      "low": -51.18986138792512,
+      "high": 171.86713769207958
+    },
+    "max_rest": 122.03291498045562,
+    "reference": 25.965363968704835,
+    "drift": false,
+    "direction": false
+  },
+  "reverse_0_0.5": {
+    "shock4": {
+      "positive": 506,
+      "total": 800,
+      "low": -49.11326253121569,
+      "high": 55.60679526490173
+    },
+    "shock5": {
+      "positive": 396,
+      "total": 800,
+      "low": -55.87650454751952,
+      "high": 51.61769408521198
+    },
+    "sucrose5": {
+      "positive": 764,
+      "total": 800,
+      "low": -25.59493069396256,
+      "high": 85.93356884603979
+    },
+    "max_rest": 61.01645749022781,
+    "reference": 12.982681984352418,
+    "drift": false,
+    "direction": false
+  },
+  "reverse_0_0.125": {
+    "shock4": {
+      "positive": 506,
+      "total": 800,
+      "low": -12.278315632803922,
+      "high": 13.901698816225432
+    },
+    "shock5": {
+      "positive": 396,
+      "total": 800,
+      "low": -13.96912613687988,
+      "high": 12.904423521302995
+    },
+    "sucrose5": {
+      "positive": 764,
+      "total": 800,
+      "low": -6.39873267349064,
+      "high": 21.483392211509948
+    },
+    "max_rest": 15.254114372556952,
+    "reference": 3.2456704960881044,
+    "drift": false,
+    "direction": false
+  },
+  "reverse_1_1.0": {
+    "shock4": {
+      "positive": 660,
+      "total": 800,
+      "low": -15.423509416943842,
+      "high": 33.3153960666714
+    },
+    "shock5": {
+      "positive": 400,
+      "total": 800,
+      "low": -28.9499934495515,
+      "high": 25.337193707291902
+    },
+    "sucrose5": {
+      "positive": 800,
+      "total": 800,
+      "low": 26.708333075206937,
+      "high": 89.06412204659205
+    },
+    "max_rest": 44.13472051732355,
+    "reference": 11.558016523027483,
+    "drift": false,
+    "direction": false
+  },
+  "reverse_1_0.5": {
+    "shock4": {
+      "positive": 635,
+      "total": 800,
+      "low": -17.72666725035986,
+      "high": 22.367310712969783
+    },
+    "shock5": {
+      "positive": 401,
+      "total": 800,
+      "low": -24.489909266663688,
+      "high": 18.37820953328004
+    },
+    "sucrose5": {
+      "positive": 800,
+      "total": 800,
+      "low": 7.644553857969381,
+      "high": 54.54697356518396
+    },
+    "max_rest": 26.33837912708287,
+    "reference": 6.308129276546964,
+    "drift": false,
+    "direction": false
+  },
+  "reverse_1_0.125": {
+    "shock4": {
+      "positive": 580,
+      "total": 800,
+      "low": -8.086244435562705,
+      "high": 9.351961922653842
+    },
+    "shock5": {
+      "positive": 405,
+      "total": 800,
+      "low": -9.777054939638662,
+      "high": 8.354686627731406
+    },
+    "sucrose5": {
+      "positive": 798,
+      "total": 800,
+      "low": -1.8489957799190506,
+      "high": 17.291321014268732
+    },
+    "max_rest": 10.70437747898536,
+    "reference": 2.2224928750468416,
+    "drift": false,
+    "direction": false
+  }
+}
