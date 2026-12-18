@@ -1,0 +1,44 @@
+{
+  "name": "bio-od9-001",
+  "seeds": [
+    6101,
+    6102,
+    6103
+  ],
+  "stages": [
+    "train",
+    "familiar",
+    "transfer"
+  ],
+  "config": {
+    "rate": 18.0,
+    "cost": 0.01,
+    "norm_eps": 0.02,
+    "tau_tag_ms": 50.0,
+    "tau_cap_tap_ms": 100.0,
+    "tau_cap_wait_ms": 150.0,
+    "c_wait": 0.25,
+    "k_inh": 10.0,
+    "da_amp_uM": 0.06,
+    "tau_camp_s": 0.15,
+    "theta_dnc": 1e-06,
+    "w_max": 1.0,
+    "tau_relay_s": 0.015,
+    "tau_dn_s": 0.015,
+    "mbon_base": 1.0,
+    "g_mbon": 1.4,
+    "g_vis": 0.95,
+    "g_inh": 0.7,
+    "b_dn": 0.4,
+    "sigma_dn": 0.7,
+    "theta_on": 1.0,
+    "theta_off": 0.5
+  },
+  "video": {
+    "file": "comparison.mp4",
+    "frames": 2400,
+    "fps": 25,
+    "sha256": "7a43892940184008b1df8610fe97334d1d040a0b6ac589870f99538aaea1c6d5"
+  },
+  "git": "87e6b748ec9ab986b2185ec1a782bb148d5e9168"
+}
