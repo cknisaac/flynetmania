@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-18 · main · Pipeline review at 1311159. Confirmed [stage evidence](#what-the-simulation-establishes), [transfer comparison](results/local-001/README.md) and latest diagnostic findings. No newer remote handoff. No code, runs or new tests. The hybrid player's timing transfer, biological credit assignment, motor sign and chord performance are separate questions. Keep closed tests closed. Next diagnostic and cautions below.
+
+## Burst and washout checkpoint
+
 2026-12-18 · main · [Burst and washout diagnostics](results/burst-diagnostics-001/README.md) at 65e1199. Verified archived decompositions and 157 tests with anatomy cache. At least 12 spikes in 200 ms occurred in 11/12 shock and 0/160 rest trials on the assumed 4 s clock. All 41 filtered shock reversals require the imposed rate tail after five seconds of continuation. Forced endpoint switches produce both worst drifts, yet only 9/160 raw and 14/160 filtered matched rest trials pass. No new kinetics, jobs or player changes.
 
 **What to avoid** No treating sample maxima as validated cutoffs or dropping stress tests. Next check causal trailing counts with held-out resting donors, pre-shock false alarms and feeding pauses before fitting calcium dynamics. Preserve the DNp42 restriction below.
