@@ -6,6 +6,14 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-18 · main · Transfer complete. Verified the fifth experiment already on main at ad243cb by replaying timing, convergence and direct input. No newer branch handoff. [Input census and burst assays](results/burst-input-001/README.md) at cf97838 reproduced with the unfiltered baseline. Full suite with VISUAL_KC_CACHE passed 154 tests. No live experiment jobs, gameplay edits or new training.
+
+Central neurons supply 5,536 of 5,952 missing contacts. Sensory origins remain unresolved. All five ISI windows failed drift, shock direction and calibration on the odor assay. At most 860/26,720 continuations passed drift tolerance. Only 32,468 of 75,279 spikes are PPL103.
+
+**What to avoid** Reserve DNp42 for visual gating only. No inferred motor sign, thresholds from partial inputs, retrospective peak triggers or promotion of failed odor models. Next trace visual and mechanosensory inputs to the dominant central partners before comparing causal drive with and without MBON20. Keep indirect sensory assignments separate from measured physiology.
+
+## Five-experiment checkpoint before transfer
+
 2026-12-18 · main · Completed the five diagnostic experiments through ecefea6. See the four dopamine assays below and [timing results](results/fast-timing-001/README.md). No mechanism cleared the odor gate. The five-second filter is invertible in noiseless arithmetic but gave 0/27 raw template matches within 50 ms. A 50 ms filter gave 25/27. The decay of actual visual KC eligibility remains unknown.
 
 [GPU replay](results/fast-timing-001/direct/README.md) found three modeled visual inputs directly contacting left DNp42 where the MBON20 path converges. Input peaks fell within 37.5 ms in 8/9 movies, median absolute offset 15 ms. Only 30/5982 contacts are represented. The timing and convergence replay passed, all 12 KC streams reproduced within 0.00000334 and the direct replay verified. Full suite passed 151 tests. No pending jobs, player training or changes to gameplay. The standby chat should check the latest main before taking ownership.
