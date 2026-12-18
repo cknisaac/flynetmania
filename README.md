@@ -8,6 +8,8 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 [Compare the modeled player with a living fruit fly](research/BIOLOGICAL_COMPARISON.md) · Side-by-side diagrams of vision, learning and timing.
 
+**From memory to movement.** The [descending circuit map](results/descending-001/README.md) traces all three tracked outputs to DNp42 through MBON20 and to the landing neuron DNp10 through VES013. Both are candidates for a virtual switch. Movement and repeated timing remain untested.
+
 **Biological plasticity study.** We traced [visual Kenyon cells to identified outputs](results/synapse-001/README.md) and tested how [the order of two signals changes transmission](results/pairing-001/README.md). [Watch the synapse test](https://cknisaac.github.io/rhythm-swarm/#watch-pairing). The previous player still uses engineered memory.
 
 **Can plasticity change timing?** A controlled [spike probe](results/transmission-001/README.md) switched an output neuron off and back on. With actual [moving-note inputs](results/visual-delay-001/README.md), changing the timing of stimulation changed the strength of the response. Its peak failed to shift consistently in all 18 conditions. [Watch the comparison](https://cknisaac.github.io/rhythm-swarm/#watch-delay).
