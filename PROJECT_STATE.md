@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-18 · `main` · Fetched origin and checked branch tips. Local and remote main matched at `b33c7ac`. Preserved the existing unstaged edit in `native/Program.cs`. No project experiments or tests ran. The next research step remains tracing MBON output to descending neurons before adding key control.
+
+## Previous session
+
 2026-12-18 · `main` · Completed the bounded two-pass `visual -> MB` audit and integrated all four validated plasticity modules (`kc_adaptation`, `fast_tag_trace`, `receptor_plasticity` Variant B, `opponent_credit`) into a single causal plasticity engine ([unified-plasticity-001](results/unified-plasticity-001/README.md)), leaving `behavior/`, `results/local-001/`, closed OD9 evaluations, prior archives, and unstaged `native/Program.cs` untouched. Full test suite with `VISUAL_KC_CACHE=.cache/visual-002` passed **`211` tests** (`205` baseline + `6` new), and `behavior.verify results/local-001` verified `516` episodes.
 
 - **Visual → MB Pass 1 ([Nonlinear & spherical left-eye registration](results/registration-002/README.md))**: **Negative (`any_localized: False`, 0/12 configurations reached `<= 1.0` ray spacing; left as-is per 2-pass cap).** Across `filtered_ge5` (`n = 36`) and `unfiltered_ge1` (`n = 123`) anchors with affine, ridge degree-2 polynomial, and thin-plate spline maps in both Mollweide and 3D spherical coordinates, best 5-fold held-out median error improved only from `2.582` to `2.307` spacings (`poly2_sphere_ridge1`, `p = 0.0010`), confirming the ~2.3-spacing floor is intrinsic to lobula VPN centroid mapping rather than flat-affine projection distortion.
