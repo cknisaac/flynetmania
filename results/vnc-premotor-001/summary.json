@@ -1,0 +1,251 @@
+{
+  "all_gates_passed": true,
+  "gates": {
+    "silent_zero_presses": true,
+    "size_principle_recruitment": true,
+    "single_twitch_latency_and_release": true,
+    "antagonist_and_feco_damping": true,
+    "sustained_burst_no_chatter": true,
+    "rapid_song_tempo_separation": true,
+    "strict_causality": true
+  },
+  "vnc_premotor_params": {
+    "v_rest": -55.0,
+    "v_reset": -60.0,
+    "v_inh_floor": -70.0,
+    "neck_delay_ms": 5,
+    "nmj_delay_ms": 5,
+    "tau_dn_syn_s": 0.008,
+    "tau_in_m_s": 0.004,
+    "v_th_in_exc": -45.0,
+    "v_th_in_inh": -45.0,
+    "in_ref_steps": 2,
+    "g_dn_to_in_exc_mv": 48.0,
+    "g_dn_to_in_inh_mv": 46.0,
+    "tau_premotor_exc_s": 0.007,
+    "tau_premotor_inh_s": 0.009,
+    "tau_mn_slow_m_s": 0.014,
+    "v_th_mn_slow": -49.0,
+    "mn_slow_ref_steps": 5,
+    "g_in_to_slow_mv": 26.0,
+    "tau_mn_fast_m_s": 0.008,
+    "v_th_mn_fast": -42.0,
+    "mn_fast_ref_steps": 5,
+    "g_in_to_fast_mv": 27.0,
+    "tau_mn_ext_m_s": 0.025,
+    "v_th_mn_ext": -45.0,
+    "mn_ext_ref_steps": 5,
+    "i_ext_tonic_mv": 10.35,
+    "g_in_inh_to_ext_mv": 42.0,
+    "tau_ca_slow_s": 0.014,
+    "tau_force_slow_s": 0.055,
+    "k_force_slow": 0.14,
+    "tau_ca_fast_s": 0.008,
+    "tau_force_fast_s": 0.02,
+    "k_force_fast": 1.0,
+    "tau_ca_ext_s": 0.01,
+    "tau_force_ext_s": 0.035,
+    "k_force_ext": 0.26,
+    "tau_feco_s": 0.003,
+    "g_feco_pos_to_ext_mv": 110.0,
+    "g_feco_vel_to_ext_mv": 4.5,
+    "g_feco_pos_to_in_inh_mv": 25.0,
+    "x_on": 0.12,
+    "x_off": 0.045,
+    "min_release_ms": 10
+  },
+  "measurements": {
+    "silence": {
+      "presses": 0,
+      "mn_ext_tonic_hz": 10.0,
+      "x_joint_peak": 0.0,
+      "x_joint_min": -0.051383,
+      "flexor_spikes": 0
+    },
+    "size_principle": {
+      "amp_recruit_slow": 0.4,
+      "amp_recruit_fast": 0.85,
+      "weak_10hz_slow_spikes": 10,
+      "weak_10hz_fast_spikes": 0,
+      "weak_10hz_presses": 0,
+      "stray_noise_slow_spikes": 1,
+      "stray_noise_fast_spikes": 0,
+      "stray_noise_presses": 0,
+      "recruitment_curve": [
+        {
+          "dn_amp": 0.3,
+          "in_exc_spikes": 0,
+          "mn_slow_spikes": 0,
+          "mn_fast_spikes": 0,
+          "presses": 0,
+          "peak_x_joint": 0.0
+        },
+        {
+          "dn_amp": 0.4,
+          "in_exc_spikes": 10,
+          "mn_slow_spikes": 10,
+          "mn_fast_spikes": 0,
+          "presses": 0,
+          "peak_x_joint": 0.012557
+        },
+        {
+          "dn_amp": 0.5,
+          "in_exc_spikes": 10,
+          "mn_slow_spikes": 10,
+          "mn_fast_spikes": 0,
+          "presses": 0,
+          "peak_x_joint": 0.013961
+        },
+        {
+          "dn_amp": 0.6,
+          "in_exc_spikes": 10,
+          "mn_slow_spikes": 10,
+          "mn_fast_spikes": 0,
+          "presses": 0,
+          "peak_x_joint": 0.013638
+        },
+        {
+          "dn_amp": 0.7,
+          "in_exc_spikes": 10,
+          "mn_slow_spikes": 10,
+          "mn_fast_spikes": 0,
+          "presses": 0,
+          "peak_x_joint": 0.013638
+        },
+        {
+          "dn_amp": 0.85,
+          "in_exc_spikes": 20,
+          "mn_slow_spikes": 10,
+          "mn_fast_spikes": 10,
+          "presses": 10,
+          "peak_x_joint": 0.238668
+        },
+        {
+          "dn_amp": 1.0,
+          "in_exc_spikes": 20,
+          "mn_slow_spikes": 10,
+          "mn_fast_spikes": 10,
+          "presses": 10,
+          "peak_x_joint": 0.238962
+        }
+      ]
+    },
+    "single_twitch": {
+      "presses": 1,
+      "latency_ms": 20,
+      "natural_hold_ms": 30,
+      "peak_to_release_fall_ms": 24,
+      "peak_x_joint": 0.211192,
+      "first_mn_slow_delay_ms": 10,
+      "first_mn_fast_delay_ms": 11,
+      "spikes": {
+        "in_exc": 2,
+        "in_inh": 2,
+        "mn_slow": 1,
+        "mn_fast": 1,
+        "mn_ext": 26
+      },
+      "replay_score_marvelous": true,
+      "phase_sweep_min_max_latency_ms": [
+        20,
+        20
+      ],
+      "phase_sweep_min_max_hold_ms": [
+        30,
+        35
+      ],
+      "doublet_presses": 1,
+      "doublet_latency_ms": 20,
+      "doublet_hold_ms": 60
+    },
+    "ablations": {
+      "intact": {
+        "hold_ms": 30,
+        "fall_ms": 24,
+        "peak_x_joint": 0.211192,
+        "mn_ext_spikes": 26,
+        "rapid_80ms_min_release_gap_ms": 45
+      },
+      "no_feco": {
+        "hold_ms": 55,
+        "fall_ms": 45,
+        "peak_x_joint": 0.215043,
+        "mn_ext_spikes": 24,
+        "rapid_80ms_min_release_gap_ms": 15
+      },
+      "no_ext": {
+        "hold_ms": 60,
+        "fall_ms": 51,
+        "peak_x_joint": 0.250887,
+        "mn_ext_spikes": 0,
+        "rapid_80ms_min_release_gap_ms": 15
+      },
+      "no_ext_no_feco": {
+        "hold_ms": 60,
+        "fall_ms": 51,
+        "peak_x_joint": 0.250887,
+        "mn_ext_spikes": 0
+      }
+    },
+    "sustained_burst_500ms_50hz": {
+      "presses": 1,
+      "natural_hold_ms": 550,
+      "peak_x_joint": 0.791005,
+      "spikes": {
+        "in_exc": 77,
+        "in_inh": 21,
+        "mn_slow": 51,
+        "mn_fast": 50,
+        "mn_ext": 81
+      }
+    },
+    "rapid_song_tempo": {
+      "tap_125ms_8hz_count": 8,
+      "tap_125ms_8hz_latencies_ms": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "tap_125ms_8hz_holds_ms": [
+        30,
+        35,
+        30,
+        35,
+        30,
+        35,
+        30,
+        35
+      ],
+      "tap_100ms_10hz_count": 10,
+      "tap_100ms_10hz_latencies_ms": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "tap_100ms_10hz_holds_ms": [
+        30,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ]
+    }
+  }
+}
