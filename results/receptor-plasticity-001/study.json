@@ -1,0 +1,123 @@
+{
+  "events": "f98681d99c74fda551d257340dd2f057f982d69d7a4708068562fc1fa7ec8c03",
+  "baseline_olfactory_summary": "a5a52d8fe4c618735fd3101840ca22ff8507885388337f6c3b3c148747b473b6",
+  "dt_s": 0.001,
+  "wait_s": 300.0,
+  "cue_s": 5.0,
+  "clocks": {
+    "shock4": [
+      "shock",
+      4000,
+      12
+    ],
+    "shock5": [
+      "shock",
+      5000,
+      12
+    ],
+    "sucrose5": [
+      "sucrose",
+      5000,
+      10
+    ]
+  },
+  "literature": {
+    "dop1r1_forward_ltd": {
+      "citation": "Handler et al. (2019), Cell 178:60-73, PMC9012144",
+      "mechanism": "Dop1R1 (dDA1) -> Gas -> Rutabaga AC -> cAMP/PKA coincidence-gated LTD (~0.5-2 s forward window)"
+    },
+    "dop1r1_ec50": {
+      "citation": "Himmelreich et al. (2017), Cell Reports / Front. Mol. Neurosci. 10:363, PMC6168074; Sugamori et al. (1995)",
+      "values": {
+        "Dop1R1_Gas_EC50_uM": 0.61,
+        "Sugamori_dDA1_EC50_uM": 0.3
+      }
+    },
+    "dop1r2_backward_ltp_forgetting": {
+      "citation": "Handler et al. (2019), Cell 178:60-73; Himmelreich et al. (2017); Sabandal et al. (2021), Nature 591:426; Berry et al. (2012), Neuron 74:530",
+      "values": {
+        "DAMB_Gaq_EC50_uM": 0.0567,
+        "DAMB_Gas_EC50_uM": 7.37
+      },
+      "mechanism": "Dop1R2 (DAMB) -> Gaq -> ER Ca2+ prolonged kinetics driving backward pairing LTP & tonic forgetting"
+    },
+    "dunce_pde_coincidence": {
+      "citation": "Gervasi et al. (2010), Neuron 65:516; Tomchik & Davis (2009), Neuron 64:510, PMID 19945393",
+      "mechanism": "Rutabaga AC supralinear Ca2+ x Gas coincidence detector with dunce PDE4 basal cAMP clearance (~1 s) imposing a PKA dead-zone"
+    },
+    "da_clearance": {
+      "citation": "Shin et al. (2020), eLife, PMC7902153",
+      "values": {
+        "heel_Km_uM": 0.23,
+        "heel_Vmax_uM_per_s": 0.12,
+        "lambda_per_s": 0.5217391304347826,
+        "tau_DA_s": 1.9166666666666667
+      }
+    },
+    "mbon12_physiology": {
+      "citation": "Huang, Luo et al. (2024), Nature (Zenodo 10998457); Vogt et al.",
+      "values": {
+        "mbon12_5min_contrast_mean_hz": -9.466666666666667,
+        "mbon12_5min_contrast_se_hz": 2.384080196603794
+      }
+    }
+  },
+  "variants": {
+    "deadzone_clamped": {
+      "gamma_uM_per_spike": 0.005,
+      "ec50_d1_uM": 0.61,
+      "ec50_d2_uM": 0.0567,
+      "c_basal_uM": 0.2,
+      "n1": 2.0,
+      "n2": 1.0,
+      "tau_pre": 0.7,
+      "tau_camp": 0.8,
+      "k_dnc": 1.0,
+      "theta_dnc": 0.002,
+      "tau_gq_up": 0.4,
+      "tau_gq_dn": 4.5,
+      "m2_basal": 0.805,
+      "alpha1": 1.0,
+      "alpha2": 0.1,
+      "alpha_relief": 0.0,
+      "theta_relief": 0.06
+    },
+    "tonic_basal_relief": {
+      "gamma_uM_per_spike": 0.005,
+      "ec50_d1_uM": 0.61,
+      "ec50_d2_uM": 0.0567,
+      "c_basal_uM": 0.2,
+      "n1": 2.0,
+      "n2": 1.0,
+      "tau_pre": 0.7,
+      "tau_camp": 0.8,
+      "k_dnc": 1.0,
+      "theta_dnc": 0.002,
+      "tau_gq_up": 0.4,
+      "tau_gq_dn": 4.5,
+      "m2_basal": 0.805,
+      "alpha1": 1.0,
+      "alpha2": 0.1,
+      "alpha_relief": 0.0004,
+      "theta_relief": 0.06
+    }
+  },
+  "pairing_protocol": {
+    "kc_window_s": [
+      5.0,
+      6.0
+    ],
+    "dan_burst_hz": 250.0,
+    "dan_burst_duration_s": 0.2,
+    "basal_hz": 11.83,
+    "lags_s": [
+      -2.0,
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ]
+  }
+}
