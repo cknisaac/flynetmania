@@ -460,14 +460,14 @@ def rate_matched_eval(n_frames, targets, count, rng_seed, ids):
     return score_run(res, ids)
 
 
-def render_comparison_video(out=OUT, seed=PILOT_SEEDS[0], stage="familiar", fps=25):
+def render_comparison_video(out=OUT, seed=PILOT_SEEDS[0], stage="familiar", fps=25, filename="comparison.mp4"):
     """Render faithful slow-motion documentary MP4 comparing untrained initial vs trained plastic."""
     from PIL import Image, ImageDraw
     import imageio_ffmpeg as video
     from vision.followup_replay import BLUE, CORAL, DIM, EMPTY, MINT, WHITE, text
 
     bank, ids, targets, _ = game(seed, stage)
-    dest = out / "comparison.mp4"
+    dest = out / filename
     writer = video.write_frames(str(dest), (1280, 720), fps=fps, codec="libx264",
                                 quality=8, macro_block_size=1)
     writer.send(None)
