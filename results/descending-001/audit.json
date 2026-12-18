@@ -1,0 +1,19 @@
+{
+  "sources": [
+    "720575940621828443",
+    "720575940630075703",
+    "720575940630496374"
+  ],
+  "cre": "720575940628695043",
+  "files": {
+    "neurons.tsv": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd",
+    "connections_princeton.csv.gz": "445f996bf6c4b1803b9ba186189138a3061ff8623aa94c0abcf38af30a5bd48b",
+    "connections_princeton_no_threshold.csv.gz": "62c2e562a7470bfd32cbb98e36af3daa607ba0822b37223b34f2aa45250a920e"
+  },
+  "circuit": "9765d9c254ff457c6ba85e5ba7151b86a147659a6de224b4bd9135344108c1d2",
+  "descending": 1303,
+  "central": 32383,
+  "checked_pairs": 602660,
+  "published_pairs": 152689,
+  "paths": 72909
+}
