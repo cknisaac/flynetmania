@@ -79,13 +79,15 @@ class Optics:
         return self.v.eye(torch.as_tensor(frames, dtype=torch.float)[None])[0,:,0]
 
     @torch.no_grad()
-    def stream(self, bank, ids, seed, kinds=("combined",)):
+    def stream(self, bank, ids, seed, kinds=("combined",), *, capture_vpn=False):
         """Raster bank and index sequence are a lossless encoding of pixels only."""
         self.state.copy_(self.v0)
         eye = torch.cat([self.eye(bank[i:i+64]) for i in range(0,len(bank),64)])
         n = len(ids)
         inputs = eye[torch.as_tensor(np.pad(ids,(0,(-n)%BATCH)), dtype=torch.long)]
         result = {kind: [] for kind in kinds}
+        if capture_vpn:
+            result["vpn"] = []
         for start in range(0,len(inputs),1024):
             outputs = []
             for chunk in inputs[start:start+1024].split(BATCH):
@@ -94,6 +96,8 @@ class Optics:
                 outputs.append(self.result.clone())
             activity = torch.cat(outputs) - self.grey
             projected = ((activity @ self.pool) * self.mix[seed]).sum(1).relu()
+            if capture_vpn:
+                result["vpn"].append(projected.cpu().numpy())
             for kind in kinds:
                 kc = projected @ self.weights[seed,kind]
                 x = (kc - .5*kc.mean(1, keepdim=True)).relu().square()

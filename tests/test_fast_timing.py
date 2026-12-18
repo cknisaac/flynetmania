@@ -1,5 +1,18 @@
 import numpy as np
 from synapses.fast_timing import trace, probe
+from synapses.direct_drive import measure
+
+
+def test_direct_peak():
+    x = np.ones((400, 2))
+    w = np.array([.25, .75])
+    assert measure(x, x, w)["error_ms"] is None
+    blank = x.copy()
+    x[199, 1] = 0
+    assert measure(x, blank, w)["signed"] == -.75
+    assert measure(x, blank, w)["error_ms"] == 0
+    x[200, 1] = 0
+    assert measure(x, blank, w)["error_ms"] is None
 
 
 def test_pulse_and_inverse():
