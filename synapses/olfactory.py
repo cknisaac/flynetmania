@@ -92,6 +92,11 @@ def study(verify=False):
                "matched_300s","low_limit","high_limit","rest_001_to_160_limits"],
                start_rates=dict(rest=["other_seven","low","high"],stimulus=["low","high"]))
     checkpoint(OUT,cfg,verify)
+    arrays = evaluate(g, blocks, other, ends)
+    record(OUT,arrays,summarize(arrays),verify)
+
+
+def evaluate(g, blocks, other, ends):
     trials = [t for block in blocks for t in block]
     load = np.r_[future([],0.,ends), [future(t,5.,r) for t,r in zip(trials,other.ravel(),strict=True)]]
     arrays = dict(mbon=target(g),loads=load)
@@ -101,7 +106,7 @@ def study(verify=False):
         end = 10000 if label=="shock" else 15000
         arrays[k] = np.array([[probe(g["PPL103",label,i+1][1],onset,end,r,load)
                                for r in ends] for i in range(n)])
-    record(OUT,arrays,summarize(arrays),verify)
+    return arrays
 
 
 if __name__=="__main__":
