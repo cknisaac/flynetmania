@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-18 · `main` · Literature and source review only. Verified the checkout matched GitHub at 101f8e3. [FlyDoom](https://github.com/LJPearson176/flydoom/blob/main/src/fly_doom/control/controllers.py#L386-L431) optionally uses the difference between [two modeled MBON drives](https://github.com/LJPearson176/flydoom/blob/main/src/fly_doom/dynamics/mushroom_body.py#L145-L152) to bias steering. Handwritten thresholds select the action. Its [macOS bridge](https://github.com/LJPearson176/flydoom/blob/main/src/fly_doom/doom/macos_gzdoom_bridge.py#L245-L275) sends key events. [FlyBrain-HalfLife](https://github.com/Yusuftmle/FlyBrain-HalfLife/blob/main/motor/locomotion.py#L244-L271) also translates movement into key holds and releases. Inspected source only. Neither establishes a measured MBON05/12-to-tap pathway. [Aso et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4273436/) support a role in biasing choices. On resumption, identify an experimentally supported downstream movement and keep key translation independent of game timing. No changes to the player, tests or experiments. Goal remains cleared.
+
+## Previous status
+
 2026-12-18 · `main` · Status check only. The goal was cleared. No experiment is running and automatic recovery remains off. Verified a clean checkout at 1b3102c matching GitHub, with no newer branch handoff. No new training or tests. [The latest timing check](results/tonic-001/continuation/README.md) remains unresolved. On explicit resumption, investigate the motor pathway described below.
 
 ## Last experiment
