@@ -6,6 +6,22 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-18 · `main` · Published Seed `6103` (`52.7%` familiar / `47.3%` transfer) from `bio-od9-001` to GitHub Pages (`#watch-bio-od9`) and completed the **spiking biological closed-loop OD9 study** ([bio-od9-002](results/bio-od9-002/README.md)) closing four remaining biophysical gaps on the exact same fresh rendered pixel streams (`seeds 6101–6103`), leaving `behavior/`, `results/local-001/`, closed OD9 test sets, prior archives, and unstaged `native/Program.cs` untouched. Full test suite with `VISUAL_KC_CACHE=.cache/visual-002` passed **`231` tests** (`228` baseline + `3` new), and `behavior.verify results/local-001` verified `516` episodes.
+
+- **Four biophysical upgrades (`synapses/bio_od9_spiking.py`):**
+  1. *Spiking LIF `MBON20` & left `DNp42` neurons* (`1 ms` integration, `V_rest = -55 mV`, `V_th = -45 mV`, `V_reset = -60 mV`, `10 ms` refractory, `60 ms` K⁺ AHP) with balanced `200 Hz` E/I Poisson central-brain background bombardment — literal `DNp42` action potentials trigger the virtual key-down.
+  2. *Live 12 Hz spontaneous tonic dopamine spiking* in both PAM and PPL1 throughout closed-loop OD9 training (`gamma = 0.005 uM`, cleared at `LAMBDA = 0.5217 / s`), shielded live by Dop1R1 `c_basal = 0.20 uM` + *dunce* PDE dead-zone.
+  3. *Causal recurrent `MBON → DAN` firing-rate feedback* (`r_mbon_pos − r_mbon_neg`) replacing explicit eligibility dot-product RPE.
+  4. *Two-stage synaptic consolidation (`tau_cons = 2.0 s`) + Dop1R2 basal homeostatic relaxation* eliminating the Seed `6101` last-trial silence collapse seen in `bio-od9-001`.
+- **Closed-loop OD9 results (`3` fresh seeds × `400` unseen notes each, zero silence collapse across all 3 seeds):**
+  - *Familiar:* `initial` `4.77%` osu!lazer accuracy (`1.00%` first Great+) → **`plastic` `26.44%` (`29.4% / 27.2% / 22.6%`, `12.75%` first Great+, `33.08%` first hit, `-0.390` utility, `0.186` excess, `322.7` downs, `MBON20 = 17.2 Hz`, `DNp42 = 0.87 Hz`)** vs. `yoked` (`25.57%` acc, `8.25%` first Great+, `-0.372` utility via `494.7` downs / `0.467` excess), `rate_post` (`11.72%` acc, `4.33%` first Great+), and `visual_off` (`0.19%` acc, `0.009 Hz` `DNp42`).
+  - *Transfer (unseen speeds & rhythms):* `initial` `6.02%` (`1.92%` first Great+) → **`plastic` `32.07%` (`39.4% / 28.6% / 28.2%`, `17.50%` first Great+, `38.33%` first hit, `-0.283` utility, `0.214` excess, `347.7` downs)** — **outperforming `bio-od9-001` (`27.78%` acc / `13.42%` first Great+ / `-0.349` utility)** and beating `yoked` (`29.61%` acc, `11.33%` first Great+, `-0.288` utility via `507.0` downs / `0.478` excess), `rate_post` (`10.48%` acc, `3.83%` first Great+), and `visual_off` (`0.11%` acc).
+- **Documentary footage & replay:** Rendered and decoded all `2,400` frames of [spiking_6101.mp4](results/bio-od9-002/spiking_6101.mp4) (`Seed 6101 transfer`, `39.4%` accuracy with live LIF `V_m` trace and spike ticks), published to GitHub Pages (`#watch-bio-od9-spiking`), and verified via `python -m synapses.bio_od9_spiking --verify` and `tests/test_bio_od9_spiking.py` (`3` passed).
+
+**What to avoid & next step** Keep `results/local-001/`, closed OD9 test sets, and unstaged `native/Program.cs` untouched; preserve the honest note that `yoked`'s extra ~165–172 presses slightly edged familiar raw utility (`-0.372` vs `-0.390`) while `plastic` beat `yoked` cleanly on first-attempt Great+, osu!lazer accuracy, and `2.5×` lower excess. Next natural biological step: tighten excess presses toward `<= 0.02` (e.g., spiking KCs or selective pre-crossing inhibition) or extend the validated spiking circuit to a 4-key / 12-seed cohort.
+
+## First closed-loop biological OD9 pilot
+
 2026-12-18 · `main` · Completed the first end-to-end **closed-loop biological OD9 timing pilot** ([bio-od9-001](results/bio-od9-001/README.md)) wiring all three validated biological stages together on three fresh unseen seeds (`6101–6103`), without touching `behavior/`, `results/local-001/`, closed OD9 test sets, prior archives, or unstaged `native/Program.cs`. Full test suite with `VISUAL_KC_CACHE=.cache/visual-002` passed **`228` tests** (`225` baseline + `3` new), and `behavior.verify results/local-001` verified `516` episodes.
 
 - **Architecture (`synapses/bio_od9_streams.py`, `synapses/bio_od9_pilot.py`):**
