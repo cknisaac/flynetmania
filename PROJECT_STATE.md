@@ -6,6 +6,12 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-18 · main · Five experiments to separate tonic drift from timing. Last experimental commit 7b3c4f8. Replayed and verified [pulse](results/pulse-001/README.md), [olfactory](results/olfactory-001/README.md), [receptor constraints](results/receptor-001/README.md) and [opponent circuits](results/opponent-001/README.md). A steady background cancels after washout. Wandering background leaves changes. Only 483/26,720 resting continuations passed tolerance. Receptor bounds did not establish a viable mechanism. Feedback reduced drift in six comparisons and cleared none. Targeted tests passed. No pending jobs or edits at checkpoint. Original chat owns active goal.
+
+**What to avoid** Keep failed candidates out of visual training. Do not assume native γ2 NO, paired PAM recordings or a calibrated receptor model. Next run #5, an independent signal timing and VPN convergence audit, then run the full suite.
+
+## Previous motor audit
+
 2026-12-18 · `main` · [Descending neuron audit](results/descending-001/README.md) at 35a2b2b. Traced the exact three MBON roots to 1,303 descending cells in FlyWire v783. Neither of the two single-contact direct edges passed the five-contact filter. All three MBONs reach left DNp42 via the same GABAergic MBON20 (178, 22 and 31 contacts in, 166 out). This is the first candidate for a movement-onset switch. Left DNp10 via VES013 is the landing leg-extension alternative. Activation studies concern movements. No key timing or learned motor causality has been demonstrated.
 
 Replayed the full 72,909-path screen, verified the independent regional recount and 16 shared filtered relay routes, and ran 142 tests successfully. No gameplay changes, new training or remaining jobs. The goal remains cleared and automatic recovery is off.
