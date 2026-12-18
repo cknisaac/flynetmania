@@ -1,0 +1,87 @@
+{
+  "git": "69b17320d9c8d3873d664914cc0f16db1c25b140",
+  "simulation_ms": 5,
+  "input": "visual_kc_only_read_only",
+  "projected_cells": 147,
+  "input_sha256": {
+    "1818": {
+      "cue": "5da74f5d963a0e5681f2634a36939df51b26e8f9c67a8d2ddd26e5c286dee3da",
+      "yoke": "35ed425711c2863169a844312927c846a119b955ead09355637cdc47e2349418"
+    },
+    "1819": {
+      "cue": "db2a83ddcb74213eaac076c98e65808379f63d0ddc3f980538adf943abba8901",
+      "yoke": "3f25deedd950cf09290ffdc4e68939c60e7bed30eff2f61631c76089f491e560"
+    },
+    "1820": {
+      "cue": "c64cb67554840d9930cb3db53fa6825a273af553ba8d7f984376aa86fd454292",
+      "yoke": "4a4b4ceccf2eed5aa45063e3cede447ee2831a74ee7a49c78d1c83dfb73b3dd8"
+    },
+    "818": {
+      "cue": "ccb70e2bc3130007015a033c2a040a1f6667a9903f7457847aaa5b497488b7f8",
+      "yoke": "6cb2bcf42fa440c6c51258887cd6c887e14b3582d07913d3f0a3bb58152a0ccc"
+    },
+    "819": {
+      "cue": "396983ada4f6003aa1934d152bcadcac5bea59acd28e36f54dca707fa9891217",
+      "yoke": "eadca36f3b64e7578f863fbf3876fdb08de9e1a5526a50c60be273a866eb9967"
+    },
+    "820": {
+      "cue": "9cf797798e59da971f1c8578cf1d6aa28f6bcb5289e002820a13a30f64965416",
+      "yoke": "534394c6f85f3cc770f98127273abf4004308e6b9677b9b98f77f998ba99dd1d"
+    }
+  },
+  "config": {
+    "primary_seeds": [
+      1818,
+      1819,
+      1820
+    ],
+    "replication_seeds": [
+      818,
+      819,
+      820
+    ],
+    "seeds": [
+      1818,
+      1819,
+      1820,
+      818,
+      819,
+      820
+    ],
+    "conditions": [
+      [
+        100,
+        0
+      ],
+      [
+        100,
+        25
+      ],
+      [
+        100,
+        150
+      ],
+      [
+        30,
+        0
+      ],
+      [
+        300,
+        0
+      ]
+    ],
+    "trials": 400,
+    "reversal_after": 200,
+    "response_ms": 300,
+    "weights": "symmetric_midrange_0.5_w_max",
+    "stimuli": "split_field_archived_kc",
+    "rate": 0.175,
+    "g_out": 4.0,
+    "w_max": 1.0,
+    "c_wait": 0.5,
+    "k_inh": 10.0,
+    "latency": 20,
+    "closure": 10,
+    "recovery": 40
+  }
+}
