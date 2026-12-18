@@ -187,6 +187,11 @@ def play(x, targets=(), labels=(), *, task=0, seed=0, initial=None, latency=20,
         initial = np.zeros(width)
     if draws is None:
         draws = np.random.default_rng(seed).random(len(x))
+    if task == 2:
+        raw = np.asarray(targets)
+        if (raw.ndim != 1 or raw.dtype.kind not in "iuf" or not np.isfinite(raw).all()
+                or np.any(raw <= 0) or np.any(raw > len(x)*5) or np.any(raw % 5)):
+            raise ValueError("Tap targets must be on the 5 ms grid inside the stream")
     targets = np.asarray(targets,dtype=np.int64)
     labels = np.asarray(labels,dtype=np.int64)
     if latency <= 0 or latency%5 or delay%5 or np.any(targets%5) or tau <= 0:
