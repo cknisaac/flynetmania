@@ -1,10 +1,14 @@
 # Rhythm Swarm · Project state
 
-**Last handoff · 2026-12-17 · main**
+**Last handoff · 2026-12-18 · main**
 
 The experiments through Stage 10 have run. Timing transfers at group level in the one-key task. The four-key player learned single notes but still struggles with simultaneous presses and continuous music. All recorded test sets are closed. Keep the original [local controller](results/local-001/README.md) and projection as the working reference.
 
 ## Latest session
+
+2026-12-18 · `main` · Status check only. The goal was cleared. No experiment is running and automatic recovery remains off. Verified a clean checkout at 1b3102c matching GitHub, with no newer branch handoff. No new training or tests. [The latest timing check](results/tonic-001/continuation/README.md) remains unresolved. On explicit resumption, investigate the motor pathway described below.
+
+## Last experiment
 
 2026-12-17 · `main` · **Paused.** Resume only on explicit request. No experiments are running and no experimental edits remain. Preserve the working OD9 player, all recordings and the closed test sets. No retraining or changes to the player this session.
 
