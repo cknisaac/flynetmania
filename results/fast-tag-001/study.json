@@ -1,0 +1,102 @@
+{
+  "git": "69b17320d9c8d3873d664914cc0f16db1c25b140",
+  "dt": 0.005,
+  "n_frames": 4600,
+  "replay_frames": 400,
+  "tau_tags_ms": [
+    50,
+    75,
+    100
+  ],
+  "tau_caps_s": [
+    1.0,
+    2.0,
+    5.0
+  ],
+  "w_gates_ms": [
+    5,
+    50,
+    100
+  ],
+  "shifts_ms": [
+    900,
+    1000,
+    1100
+  ],
+  "fixed_da_schedules_ms": {
+    "post_1150": 1150,
+    "post_1200": 1200,
+    "centered_1000": 1000
+  },
+  "da_waveforms": [
+    "train_580ms",
+    "clearance_filtered"
+  ],
+  "kc_modes": [
+    "raw",
+    "causal_onset"
+  ],
+  "tau_onset_s": 0.25,
+  "eta": 0.25,
+  "da_clearance_lambda": 0.5217391304347826,
+  "da_train_span_ms": 580,
+  "da_train_active_ms": 500,
+  "no_5ms_da_pulse": true,
+  "primary": {
+    "tau_tag_ms": 50,
+    "tau_cap_s": 2.0,
+    "w_gate_ms": 100,
+    "da_schedule": "post_1200"
+  },
+  "initial": {
+    "middle": 0.025,
+    "ceiling": 0.05
+  },
+  "output": 2,
+  "slots": [
+    1,
+    4,
+    8,
+    10,
+    15,
+    23,
+    26,
+    33,
+    34,
+    37,
+    42,
+    46,
+    47,
+    48,
+    49,
+    50,
+    57,
+    59,
+    61,
+    70,
+    83,
+    84,
+    85,
+    90,
+    91,
+    95,
+    102,
+    103,
+    106,
+    117,
+    119,
+    124,
+    125,
+    129,
+    131,
+    132,
+    134,
+    136,
+    143,
+    145
+  ],
+  "circuit": "9765d9c254ff457c6ba85e5ba7151b86a147659a6de224b4bd9135344108c1d2",
+  "inputs": "26bf69a2bfc1a1ec501706476bba86ee5aae29640639c55d404b2233ad728a14",
+  "keys": null,
+  "judgments": null
+}
