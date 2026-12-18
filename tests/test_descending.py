@@ -1,6 +1,17 @@
 import gzip
 
 from synapses.descending import SCHEMA, pairs, rank, routes, selected
+from synapses.descending_check import shared
+
+
+def test_common_requires_the_same_relay_root_and_strong_last_edge():
+    edges = {("a","x"):12, ("b","x"):6, ("c","x"):4, ("c","y"):12,
+             ("x","d"):9, ("y","d"):9, ("x","e"):1}
+    def scan():
+        return shared(edges, ["a","b","c"], {"x","y"}, {"d","e"})
+    assert scan() == {}
+    edges["c","x"] = 5
+    assert scan() == {("x","d"):(12,6,5,9)}
 
 
 def test_pair_counts_and_total_input(tmp_path):

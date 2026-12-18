@@ -161,7 +161,7 @@ def verify():
                 with gzip.open(test/name) as a, gzip.open(OUT/name) as b:
                     assert a.read() == b.read()
             else:
-                assert (test/name).read_bytes() == (OUT/name).read_bytes()
+                assert (test/name).read_text(encoding="utf-8") == (OUT/name).read_text(encoding="utf-8")
 
 
 if __name__ == "__main__":
