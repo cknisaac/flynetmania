@@ -1,0 +1,129 @@
+{
+  "channels": [
+    "L1",
+    "L2",
+    "T4a",
+    "T4b",
+    "T4c",
+    "T4d",
+    "T5a",
+    "T5b",
+    "T5c",
+    "T5d"
+  ],
+  "coverage": {
+    "total_vpns": 250,
+    "resolved_in_v783": 240,
+    "exported_left_roots": 7850,
+    "vpns_with_direct_exported": 1,
+    "vpns_with_1or2hop_exported": 163
+  },
+  "matched_fields": 154,
+  "scores": {
+    "disk_matched": {
+      "connectome_direct": {
+        "active": 0,
+        "position": 0.5,
+        "direction": 0.5,
+        "speed": 0.5,
+        "active_vpns_with_weights": 0,
+        "sensory_pass": false
+      },
+      "connectome_2hop_unsigned": {
+        "active": 100,
+        "position": 0.865,
+        "direction": 0.995,
+        "speed": 0.95,
+        "active_vpns_with_weights": 109,
+        "sensory_pass": true
+      },
+      "connectome_2hop_signed": {
+        "active": 100,
+        "position": 0.865,
+        "direction": 0.995,
+        "speed": 0.95,
+        "active_vpns_with_weights": 109,
+        "sensory_pass": true
+      },
+      "random_818": {
+        "active": 129,
+        "position": 0.965,
+        "direction": 1.0,
+        "speed": 0.965,
+        "active_vpns_with_weights": 154,
+        "sensory_pass": true
+      },
+      "random_819": {
+        "active": 130,
+        "position": 0.975,
+        "direction": 1.0,
+        "speed": 0.975,
+        "active_vpns_with_weights": 154,
+        "sensory_pass": true
+      },
+      "random_820": {
+        "active": 138,
+        "position": 0.97,
+        "direction": 0.985,
+        "speed": 0.96,
+        "active_vpns_with_weights": 154,
+        "sensory_pass": true
+      }
+    },
+    "native_matched": {
+      "connectome_direct": {
+        "active": 0,
+        "position": 0.5,
+        "direction": 0.5,
+        "speed": 0.5,
+        "active_vpns_with_weights": 0,
+        "sensory_pass": false
+      },
+      "connectome_2hop_unsigned": {
+        "active": 104,
+        "position": 0.88,
+        "direction": 1.0,
+        "speed": 0.945,
+        "active_vpns_with_weights": 109,
+        "sensory_pass": true
+      },
+      "connectome_2hop_signed": {
+        "active": 104,
+        "position": 0.88,
+        "direction": 1.0,
+        "speed": 0.945,
+        "active_vpns_with_weights": 109,
+        "sensory_pass": true
+      },
+      "random_818": {
+        "active": 138,
+        "position": 0.98,
+        "direction": 0.995,
+        "speed": 0.955,
+        "active_vpns_with_weights": 154,
+        "sensory_pass": true
+      },
+      "random_819": {
+        "active": 134,
+        "position": 0.925,
+        "direction": 1.0,
+        "speed": 0.955,
+        "active_vpns_with_weights": 154,
+        "sensory_pass": true
+      },
+      "random_820": {
+        "active": 138,
+        "position": 0.975,
+        "direction": 1.0,
+        "speed": 0.975,
+        "active_vpns_with_weights": 154,
+        "sensory_pass": true
+      }
+    }
+  },
+  "native_connectome_pass": {
+    "connectome_direct": false,
+    "connectome_2hop_unsigned": true,
+    "connectome_2hop_signed": true
+  }
+}
