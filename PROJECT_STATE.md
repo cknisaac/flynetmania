@@ -6,9 +6,17 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
-2026-12-18 · main · Five experiments to separate tonic drift from timing. Last experimental commit 7b3c4f8. Replayed and verified [pulse](results/pulse-001/README.md), [olfactory](results/olfactory-001/README.md), [receptor constraints](results/receptor-001/README.md) and [opponent circuits](results/opponent-001/README.md). A steady background cancels after washout. Wandering background leaves changes. Only 483/26,720 resting continuations passed tolerance. Receptor bounds did not establish a viable mechanism. Feedback reduced drift in six comparisons and cleared none. Targeted tests passed. No pending jobs or edits at checkpoint. Original chat owns active goal.
+2026-12-18 · main · Completed the five diagnostic experiments through ecefea6. See the four dopamine assays below and [timing results](results/fast-timing-001/README.md). No mechanism cleared the odor gate. The five-second filter is invertible in noiseless arithmetic but gave 0/27 raw template matches within 50 ms. A 50 ms filter gave 25/27. The decay of actual visual KC eligibility remains unknown.
 
-**What to avoid** Keep failed candidates out of visual training. Do not assume native γ2 NO, paired PAM recordings or a calibrated receptor model. Next run #5, an independent signal timing and VPN convergence audit, then run the full suite.
+[GPU replay](results/fast-timing-001/direct/README.md) found three modeled visual inputs directly contacting left DNp42 where the MBON20 path converges. Input peaks fell within 37.5 ms in 8/9 movies, median absolute offset 15 ms. Only 30/5982 contacts are represented. The timing and convergence replay passed, all 12 KC streams reproduced within 0.00000334 and the direct replay verified. Full suite passed 151 tests. No pending jobs, player training or changes to gameplay. The standby chat should check the latest main before taking ownership.
+
+**What to avoid** Keep retrospective peaks, blank subtraction and target times out of the controller. Do not claim DN spikes, native receptor kinetics or learned presses from these probes. Next check published perturbation evidence for MBON20 and DNp42, then compare intact and relay-disabled responses to the same causal visual input. Test sign, initiation and release before connecting any key.
+
+## Dopamine checkpoint
+
+2026-12-18 · main · Five experiments to separate tonic drift from timing. Last experimental commit 7b3c4f8. Replayed and verified [pulse](results/pulse-001/README.md), [olfactory](results/olfactory-001/README.md), [receptor constraints](results/receptor-001/README.md) and [opponent circuits](results/opponent-001/README.md). A steady background cancels after washout. Wandering background leaves changes. Only 483/26,720 resting continuations passed tolerance. Receptor bounds did not establish a viable mechanism. Feedback reduced drift in six comparisons and cleared none. Targeted tests passed. No pending jobs or edits at checkpoint. The timing assay followed in the same session.
+
+**What to avoid** Keep failed candidates out of visual training. Do not assume native γ2 NO, paired PAM recordings or a calibrated receptor model.
 
 ## Previous motor audit
 
