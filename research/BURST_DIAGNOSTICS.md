@@ -1,0 +1,7 @@
+# Count overlap and drift attribution
+
+Reuse [Huang et al.](https://doi.org/10.1038/s41586-024-07819-w), [Fig. 1 detections](https://zenodo.org/records/10998457), [archive reconstruction](GAMMA2.md), [odor gates](OLFACTORY.md) and [ISI states](BURST_INPUT.md). The published [model](https://github.com/schnitzer-lab/Luo_Huang_2024_MB_model) supplies no validated local burst classifier. The archive lacks a trigger channel. Treat 4 s as a hypothesis.
+
+Compare [4,9) seconds of 12 shock recordings against 160 five-second resting trials from 20 flies. At 100 through 1000 ms in 100 ms steps slide half-open windows every ms. Archive per-trial count histograms (Hz = count × 1000 / width in ms). Use tie-half rank AUC for pooled windows, first window and maximum per trial. Report sensitivity strictly above the largest observed rest count. These are descriptive correlated samples. First-window alignment and retrospective maxima give privileged information. No claim of a universal ceiling.
+
+For raw and 20 ms states partition all 26,720 outcomes by continuation and rank by absolute change. Compare matched washout with actual continuation. Split the difference into first five seconds and subsequent constant tail by the analytic discount in [future](../synapses/continuation.py). Check each against archived values. For the 4 s shock group reconstruct offset with immediate matched washout, then add the last recorded second, then the external continuation. Enumerate every sign failure. No new kinetics, optimization or gameplay.
