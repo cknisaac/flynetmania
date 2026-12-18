@@ -1,0 +1,57 @@
+{
+  "name": "bio-od9-002",
+  "seeds": [
+    6101,
+    6102,
+    6103
+  ],
+  "stages": [
+    "train",
+    "familiar",
+    "transfer"
+  ],
+  "config": {
+    "rate": 16.0,
+    "cost": 0.01,
+    "omission_drive": 0.04,
+    "norm_eps": 0.02,
+    "tau_tag_ms": 50.0,
+    "tau_cap_tap_ms": 100.0,
+    "tau_cap_wait_ms": 150.0,
+    "c_wait": 0.25,
+    "k_inh": 10.0,
+    "tonic_hz": 12.0,
+    "da_burst_uM": 0.08,
+    "tau_camp_s": 0.15,
+    "theta_dnc": 1e-06,
+    "tau_cons_s": 2.0,
+    "homeo_rate": 0.004,
+    "g_fb": 0.5,
+    "tau_mbon_s": 0.05,
+    "w_max": 1.0,
+    "v_rest": -55.0,
+    "v_th": -45.0,
+    "v_reset": -60.0,
+    "tau_m_s": 0.015,
+    "tau_syn_s": 0.01,
+    "tau_ahp_s": 0.06,
+    "g_ahp_mv": 3.5,
+    "ref_steps": 10,
+    "mbon_base": 15.0,
+    "g_mbon": 18.0,
+    "g_vis_mv": 8.8,
+    "g_mbon20_inh_mv": 11.0,
+    "bg_exc_hz": 200.0,
+    "bg_inh_hz": 200.0,
+    "bg_exc_mv": 2.3,
+    "bg_inh_mv": 2.3,
+    "b_dn_mv": 4.2
+  },
+  "video": {
+    "file": "spiking_6101.mp4",
+    "frames": 2400,
+    "fps": 25,
+    "sha256": "5f863eaae05610f0f65a182fa3bc9002c5ef890e1644990573933296aa2c6900"
+  },
+  "git": "9d72cd4808871fc8ab6ce09d4d50f11242b04560"
+}
