@@ -1,0 +1,63 @@
+{
+  "name": "motor-circuit-001",
+  "all_gates_passed": true,
+  "gates": {
+    "dnp42_spontaneous_baseline_quiet": true,
+    "dnp10_spontaneous_baseline_quiet": true,
+    "dnp42_visual_disconnect_restores_baseline": true,
+    "dnp10_visual_disconnect_restores_baseline": true,
+    "dnp42_disinhibitory_bidirectional_sign": true,
+    "dnp10_bidirectional_controllable": true,
+    "dnp42_relay_silencing_removes_mbon_control": true,
+    "dnp10_relay_silencing_removes_mbon_control": true,
+    "zero_multi_tap_chatter_all_movies": true,
+    "sustained_500ms_burst_single_press": true
+  },
+  "dnp42": {
+    "spontaneous_stripe_taps": 0,
+    "spontaneous_stripe_rate_hz": 0.0,
+    "visual_disconnect_taps": 0,
+    "intact_neutral_triggered": 5,
+    "intact_low_ltd_triggered": 9,
+    "intact_high_ltp_triggered": 3,
+    "relay_disabled_triggered": 9,
+    "direct_visual_only_triggered": 8,
+    "mean_dn_peak_low_neutral_high": [
+      1.460825,
+      1.250825,
+      1.040825
+    ],
+    "crn_press_prob_low_neutral_high": [
+      1.0,
+      0.7211,
+      0.3467
+    ],
+    "offline_median_abs_offset_ms_low_ltd": 40.0,
+    "offline_within_37_5ms_low_ltd": 4,
+    "offline_within_50ms_low_ltd": 5
+  },
+  "dnp10": {
+    "spontaneous_stripe_taps": 0,
+    "spontaneous_stripe_rate_hz": 0.0,
+    "visual_disconnect_taps": 0,
+    "intact_neutral_triggered": 6,
+    "intact_low_ltd_triggered": 9,
+    "intact_high_ltp_triggered": 6,
+    "relay_disabled_triggered": 6,
+    "direct_visual_only_triggered": 6,
+    "mean_dn_peak_low_neutral_high": [
+      1.700977,
+      1.583667,
+      1.466356
+    ],
+    "crn_press_prob_low_neutral_high": [
+      0.9789,
+      0.6967,
+      0.6667
+    ],
+    "offline_median_abs_offset_ms_low_ltd": 45.0,
+    "offline_within_37_5ms_low_ltd": 2,
+    "offline_within_50ms_low_ltd": 5
+  },
+  "burst_chatter_passed": true
+}
