@@ -1,0 +1,2669 @@
+{
+  "name": "whole-brain-139k-001",
+  "device": "NVIDIA GeForce RTX 3080",
+  "torch_version": "2.8.0+cu128",
+  "total_wall_s": 1394.1,
+  "biophysics_params": {
+    "v_rest_mv": -52.0,
+    "v_th_mv": -45.0,
+    "v_reset_mv": -52.0,
+    "tau_m_ms": 20.0,
+    "t_ref_ms": 2.2,
+    "tau_syn_ms": 5.0,
+    "w_syn_mv": 0.275,
+    "syn_delay_ms": 2,
+    "dt_ms": 1.0,
+    "e_exc_mv": 0.0,
+    "e_inh_mv": -70.0,
+    "e_k_mv": -80.0,
+    "tau_ahp_ms": 90.0,
+    "dg_ahp_brain": 0.35,
+    "dg_ahp_dn": 0.85,
+    "nominal_bg_hz": 2.0,
+    "noise_sweep_hz": [
+      0.0,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "kc_bg_rate_factor": 0.05,
+    "transplant_beta": 16.0,
+    "transplant_mult_max": 4.0,
+    "tau_vis_ad_s": 0.1,
+    "g_vis_ad": 1.15,
+    "kc_div_k_half": 0.003,
+    "tau_dn4_ad_s": 0.25,
+    "dn4_own_mix": 0.6,
+    "g_kc_vis": 300.0,
+    "g_vpn_vis": 2.0,
+    "g_dn_vis": 0.1,
+    "ge_mbon20_tonic": 0.22,
+    "gk_dn_posture": [
+      0.55,
+      1.55,
+      1.1,
+      2.15
+    ]
+  },
+  "connectome_audit": {
+    "n_neurons": 139248,
+    "raw_csv_rows": 5342446,
+    "raw_total_synapses": 50666648,
+    "valid_unique_edges": 3732295,
+    "valid_total_synapses": 50664784,
+    "signed_csr_edges": 3673673,
+    "exc_edges": 2223776,
+    "inh_edges": 1449897,
+    "known_nt_overrides": 13666,
+    "transplanted_kc_mbon_edges": 1000,
+    "transplanted_edge_fraction": 0.00027220713438566796,
+    "transplant_7201_pr_stats": {
+      "n_edges_transplanted": 1000,
+      "total_signed_csr_edges": 2223776,
+      "mult_mean": 0.9841337475337789,
+      "mult_std": 1.036353524205294,
+      "mult_min": 1.864548290580538e-05,
+      "mult_max": 4.0
+    },
+    "transplant_7201_tr_stats": {
+      "n_edges_transplanted": 1000,
+      "total_signed_csr_edges": 2223776,
+      "mult_mean": 0.9911923141470054,
+      "mult_std": 1.0361340676443491,
+      "mult_min": 5.215011228507767e-06,
+      "mult_max": 4.0
+    },
+    "n_vpn_active_total": 306,
+    "n_vpn_matched_v783": 289,
+    "n_kcgd_total_v783": 295,
+    "n_kcgd_matched_stream": 292,
+    "n_descending_total": 1303,
+    "native_dna03_to_dna02_synapses": 301
+  },
+  "stability_census": {
+    "0": {
+      "bg_hz": 0.0,
+      "duration_s": 10.0,
+      "v_min_mv": -71.73,
+      "v_max_mv": -31.48,
+      "wall_s_per_arm": 3.025,
+      "rates": {
+        "all": {
+          "count": 139248,
+          "mean_hz": 0.0,
+          "median_hz": 0.0,
+          "p95_hz": 0.0,
+          "max_hz": 6.2,
+          "n_gt_100hz": 0,
+          "frac_gt_100hz": 0.0
+        },
+        "by_super_class": {
+          "ascending": {
+            "count": 1750,
+            "mean_hz": 0.0,
+            "median_hz": 0.0,
+            "p95_hz": 0.0,
+            "max_hz": 0.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "central": {
+            "count": 32383,
+            "mean_hz": 0.0,
+            "median_hz": 0.0,
+            "p95_hz": 0.0,
+            "max_hz": 6.2,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "descending": {
+            "count": 1303,
+            "mean_hz": 0.0,
+            "median_hz": 0.0,
+            "p95_hz": 0.0,
+            "max_hz": 0.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "endocrine": {
+            "count": 80,
+            "mean_hz": 0.0,
+            "median_hz": 0.0,
+            "p95_hz": 0.0,
+            "max_hz": 0.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "motor": {
+            "count": 110,
+            "mean_hz": 0.0,
+            "median_hz": 0.0,
+            "p95_hz": 0.0,
+            "max_hz": 0.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "optic": {
+            "count": 77541,
+            "mean_hz": 0.0,
+            "median_hz": 0.0,
+            "p95_hz": 0.0,
+            "max_hz": 0.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "sensory": {
+            "count": 16907,
+            "mean_hz": 0.0,
+            "median_hz": 0.0,
+            "p95_hz": 0.0,
+            "max_hz": 0.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "sensory_ascending": {
+            "count": 612,
+            "mean_hz": 0.0,
+            "median_hz": 0.0,
+            "p95_hz": 0.0,
+            "max_hz": 0.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "visual_centrifugal": {
+            "count": 524,
+            "mean_hz": 0.0,
+            "median_hz": 0.0,
+            "p95_hz": 0.0,
+            "max_hz": 0.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "visual_projection": {
+            "count": 8038,
+            "mean_hz": 0.0,
+            "median_hz": 0.0,
+            "p95_hz": 0.0,
+            "max_hz": 0.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          }
+        }
+      }
+    },
+    "2": {
+      "bg_hz": 2.0,
+      "duration_s": 10.0,
+      "v_min_mv": -71.73,
+      "v_max_mv": -31.48,
+      "wall_s_per_arm": 3.025,
+      "rates": {
+        "all": {
+          "count": 139248,
+          "mean_hz": 2.301,
+          "median_hz": 2.0,
+          "p95_hz": 3.0,
+          "max_hz": 249.7,
+          "n_gt_100hz": 94,
+          "frac_gt_100hz": 0.000675
+        },
+        "by_super_class": {
+          "ascending": {
+            "count": 1750,
+            "mean_hz": 1.994,
+            "median_hz": 2.0,
+            "p95_hz": 2.8,
+            "max_hz": 5.1,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "central": {
+            "count": 32383,
+            "mean_hz": 3.131,
+            "median_hz": 2.0,
+            "p95_hz": 6.5,
+            "max_hz": 249.7,
+            "n_gt_100hz": 92,
+            "frac_gt_100hz": 0.002841
+          },
+          "descending": {
+            "count": 1303,
+            "mean_hz": 3.306,
+            "median_hz": 2.3,
+            "p95_hz": 8.5,
+            "max_hz": 41.7,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "endocrine": {
+            "count": 80,
+            "mean_hz": 2.049,
+            "median_hz": 2.0,
+            "p95_hz": 2.805,
+            "max_hz": 3.2,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "motor": {
+            "count": 110,
+            "mean_hz": 5.409,
+            "median_hz": 3.7,
+            "p95_hz": 11.755,
+            "max_hz": 32.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "optic": {
+            "count": 77541,
+            "mean_hz": 2.039,
+            "median_hz": 2.0,
+            "p95_hz": 2.8,
+            "max_hz": 135.0,
+            "n_gt_100hz": 2,
+            "frac_gt_100hz": 2.6e-05
+          },
+          "sensory": {
+            "count": 16907,
+            "mean_hz": 1.988,
+            "median_hz": 2.0,
+            "p95_hz": 2.7,
+            "max_hz": 5.6,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "sensory_ascending": {
+            "count": 612,
+            "mean_hz": 2.0,
+            "median_hz": 2.0,
+            "p95_hz": 2.7,
+            "max_hz": 3.3,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "visual_centrifugal": {
+            "count": 524,
+            "mean_hz": 2.873,
+            "median_hz": 2.1,
+            "p95_hz": 8.3,
+            "max_hz": 22.2,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "visual_projection": {
+            "count": 8038,
+            "mean_hz": 1.992,
+            "median_hz": 2.0,
+            "p95_hz": 2.8,
+            "max_hz": 38.6,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          }
+        }
+      }
+    },
+    "5": {
+      "bg_hz": 5.0,
+      "duration_s": 10.0,
+      "v_min_mv": -71.73,
+      "v_max_mv": -31.48,
+      "wall_s_per_arm": 3.025,
+      "rates": {
+        "all": {
+          "count": 139248,
+          "mean_hz": 5.19,
+          "median_hz": 4.9,
+          "p95_hz": 6.5,
+          "max_hz": 250.0,
+          "n_gt_100hz": 100,
+          "frac_gt_100hz": 0.000718
+        },
+        "by_super_class": {
+          "ascending": {
+            "count": 1750,
+            "mean_hz": 4.947,
+            "median_hz": 4.9,
+            "p95_hz": 6.1,
+            "max_hz": 12.9,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "central": {
+            "count": 32383,
+            "mean_hz": 5.708,
+            "median_hz": 4.9,
+            "p95_hz": 9.6,
+            "max_hz": 250.0,
+            "n_gt_100hz": 96,
+            "frac_gt_100hz": 0.002965
+          },
+          "descending": {
+            "count": 1303,
+            "mean_hz": 6.789,
+            "median_hz": 5.5,
+            "p95_hz": 13.6,
+            "max_hz": 56.5,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "endocrine": {
+            "count": 80,
+            "mean_hz": 4.889,
+            "median_hz": 4.8,
+            "p95_hz": 6.115,
+            "max_hz": 6.6,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "motor": {
+            "count": 110,
+            "mean_hz": 9.256,
+            "median_hz": 7.05,
+            "p95_hz": 16.93,
+            "max_hz": 39.1,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "optic": {
+            "count": 77541,
+            "mean_hz": 5.026,
+            "median_hz": 5.0,
+            "p95_hz": 6.2,
+            "max_hz": 236.8,
+            "n_gt_100hz": 4,
+            "frac_gt_100hz": 5.2e-05
+          },
+          "sensory": {
+            "count": 16907,
+            "mean_hz": 4.928,
+            "median_hz": 4.9,
+            "p95_hz": 6.1,
+            "max_hz": 8.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "sensory_ascending": {
+            "count": 612,
+            "mean_hz": 4.969,
+            "median_hz": 4.9,
+            "p95_hz": 6.2,
+            "max_hz": 7.1,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "visual_centrifugal": {
+            "count": 524,
+            "mean_hz": 6.373,
+            "median_hz": 5.1,
+            "p95_hz": 13.7,
+            "max_hz": 46.9,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "visual_projection": {
+            "count": 8038,
+            "mean_hz": 4.918,
+            "median_hz": 4.9,
+            "p95_hz": 6.2,
+            "max_hz": 87.7,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          }
+        }
+      }
+    },
+    "10": {
+      "bg_hz": 10.0,
+      "duration_s": 10.0,
+      "v_min_mv": -71.73,
+      "v_max_mv": -31.48,
+      "wall_s_per_arm": 3.025,
+      "rates": {
+        "all": {
+          "count": 139248,
+          "mean_hz": 9.846,
+          "median_hz": 9.7,
+          "p95_hz": 11.8,
+          "max_hz": 250.0,
+          "n_gt_100hz": 122,
+          "frac_gt_100hz": 0.000876
+        },
+        "by_super_class": {
+          "ascending": {
+            "count": 1750,
+            "mean_hz": 9.776,
+            "median_hz": 9.7,
+            "p95_hz": 11.4,
+            "max_hz": 22.0,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "central": {
+            "count": 32383,
+            "mean_hz": 9.818,
+            "median_hz": 9.7,
+            "p95_hz": 14.5,
+            "max_hz": 250.0,
+            "n_gt_100hz": 107,
+            "frac_gt_100hz": 0.003304
+          },
+          "descending": {
+            "count": 1303,
+            "mean_hz": 11.923,
+            "median_hz": 10.4,
+            "p95_hz": 21.06,
+            "max_hz": 72.4,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "endocrine": {
+            "count": 80,
+            "mean_hz": 9.666,
+            "median_hz": 9.5,
+            "p95_hz": 11.21,
+            "max_hz": 13.8,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "motor": {
+            "count": 110,
+            "mean_hz": 14.443,
+            "median_hz": 11.75,
+            "p95_hz": 24.84,
+            "max_hz": 40.5,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "optic": {
+            "count": 77541,
+            "mean_hz": 9.854,
+            "median_hz": 9.7,
+            "p95_hz": 11.5,
+            "max_hz": 250.0,
+            "n_gt_100hz": 8,
+            "frac_gt_100hz": 0.000103
+          },
+          "sensory": {
+            "count": 16907,
+            "mean_hz": 9.708,
+            "median_hz": 9.7,
+            "p95_hz": 11.3,
+            "max_hz": 13.8,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "sensory_ascending": {
+            "count": 612,
+            "mean_hz": 9.747,
+            "median_hz": 9.8,
+            "p95_hz": 11.5,
+            "max_hz": 13.4,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "visual_centrifugal": {
+            "count": 524,
+            "mean_hz": 11.717,
+            "median_hz": 10.0,
+            "p95_hz": 20.37,
+            "max_hz": 80.2,
+            "n_gt_100hz": 0,
+            "frac_gt_100hz": 0.0
+          },
+          "visual_projection": {
+            "count": 8038,
+            "mean_hz": 9.666,
+            "median_hz": 9.7,
+            "p95_hz": 11.4,
+            "max_hz": 159.1,
+            "n_gt_100hz": 7,
+            "frac_gt_100hz": 0.000871
+          }
+        }
+      }
+    }
+  },
+  "seed7201_full_2hz": {
+    "song": {
+      "initial": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.30173213733374576,
+        "first_great_per_note": 0.07075471698113207,
+        "first_hit_per_note": 0.2783018867924528,
+        "utility": -0.2337264150943396,
+        "excess_per_note": 1.3632075471698113,
+        "misses": 99,
+        "total_downs": 487,
+        "judgment_counts": [
+          12,
+          16,
+          35,
+          31,
+          19,
+          99
+        ],
+        "median_abs_ms": 65.0,
+        "exact_keys": 0.09239130434782608,
+        "all_first_great": 0.04891304347826087,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 3,
+        "dn_hz": [
+          1.677,
+          2.53,
+          1.723,
+          1.845
+        ],
+        "mean_hold_ms": [
+          31.5,
+          33.66,
+          32.02,
+          32.57
+        ]
+      },
+      "trained": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3545468605010826,
+        "first_great_per_note": 0.06132075471698113,
+        "first_hit_per_note": 0.3160377358490566,
+        "utility": -0.13183962264150942,
+        "excess_per_note": 1.3773584905660377,
+        "misses": 87,
+        "total_downs": 490,
+        "judgment_counts": [
+          15,
+          18,
+          43,
+          38,
+          11,
+          87
+        ],
+        "median_abs_ms": 60.0,
+        "exact_keys": 0.09782608695652174,
+        "all_first_great": 0.04891304347826087,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 3,
+        "dn_hz": [
+          1.585,
+          2.652,
+          1.875,
+          1.768
+        ],
+        "mean_hold_ms": [
+          31.75,
+          33.62,
+          32.54,
+          32.48
+        ]
+      },
+      "rotated": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3183575626353232,
+        "first_great_per_note": 0.08490566037735849,
+        "first_hit_per_note": 0.22641509433962265,
+        "utility": -0.27783018867924525,
+        "excess_per_note": 1.3915094339622642,
+        "misses": 114,
+        "total_downs": 490,
+        "judgment_counts": [
+          17,
+          22,
+          33,
+          18,
+          8,
+          114
+        ],
+        "median_abs_ms": 47.5,
+        "exact_keys": 0.10326086956521739,
+        "all_first_great": 0.07065217391304347,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.03571428571428571,
+        "chord_all_fg_count": 1,
+        "chord_exact_count": 3
+      },
+      "visual_off": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.05660377358490566,
+        "first_great_per_note": 0.014150943396226415,
+        "first_hit_per_note": 0.0660377358490566,
+        "utility": -0.8615566037735848,
+        "excess_per_note": 0.25943396226415094,
+        "misses": 192,
+        "total_downs": 148,
+        "judgment_counts": [
+          2,
+          4,
+          5,
+          8,
+          1,
+          192
+        ],
+        "median_abs_ms": 62.5,
+        "exact_keys": 0.021739130434782608,
+        "all_first_great": 0.016304347826086956,
+        "chord_exact_keys": 0.0,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0,
+        "dn_hz": [
+          0.015,
+          0.671,
+          0.793,
+          0.808
+        ],
+        "mean_hold_ms": [
+          30.0,
+          32.09,
+          31.15,
+          32.12
+        ]
+      },
+      "has_raw_vpn": true
+    },
+    "chords": {
+      "initial": {
+        "notes": 400,
+        "onsets": 200,
+        "chords": 200,
+        "lazer_acc": 0.3260245901639344,
+        "first_great_per_note": 0.065,
+        "first_hit_per_note": 0.245,
+        "utility": -0.17025,
+        "excess_per_note": 1.8675,
+        "misses": 171,
+        "total_downs": 1136,
+        "judgment_counts": [
+          35,
+          34,
+          53,
+          59,
+          48,
+          171
+        ],
+        "median_abs_ms": 65.0,
+        "exact_keys": 0.095,
+        "all_first_great": 0.0,
+        "chord_exact_keys": 0.095,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 19,
+        "dn_hz": [
+          1.768,
+          2.065,
+          1.91,
+          1.737
+        ],
+        "mean_hold_ms": [
+          31.8,
+          32.63,
+          32.89,
+          34.51
+        ]
+      },
+      "trained": {
+        "notes": 400,
+        "onsets": 200,
+        "chords": 200,
+        "lazer_acc": 0.32524590163934425,
+        "first_great_per_note": 0.0675,
+        "first_hit_per_note": 0.2775,
+        "utility": -0.13899999999999998,
+        "excess_per_note": 2.1075,
+        "misses": 157,
+        "total_downs": 1229,
+        "judgment_counts": [
+          36,
+          22,
+          64,
+          65,
+          56,
+          157
+        ],
+        "median_abs_ms": 70.0,
+        "exact_keys": 0.075,
+        "all_first_great": 0.005,
+        "chord_exact_keys": 0.075,
+        "chord_all_first_great": 0.005,
+        "chord_all_fg_count": 1,
+        "chord_exact_count": 15,
+        "dn_hz": [
+          1.954,
+          2.349,
+          1.886,
+          1.861
+        ],
+        "mean_hold_ms": [
+          31.56,
+          33.1,
+          32.45,
+          34.03
+        ]
+      },
+      "rotated": {
+        "notes": 400,
+        "onsets": 200,
+        "chords": 200,
+        "lazer_acc": 0.35155737704918033,
+        "first_great_per_note": 0.075,
+        "first_hit_per_note": 0.2475,
+        "utility": -0.12975,
+        "excess_per_note": 2.1025,
+        "misses": 164,
+        "total_downs": 1229,
+        "judgment_counts": [
+          38,
+          39,
+          61,
+          50,
+          48,
+          164
+        ],
+        "median_abs_ms": 62.5,
+        "exact_keys": 0.055,
+        "all_first_great": 0.0,
+        "chord_exact_keys": 0.055,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 11
+      },
+      "visual_off": {
+        "notes": 400,
+        "onsets": 200,
+        "chords": 200,
+        "lazer_acc": 0.09094262295081967,
+        "first_great_per_note": 0.03,
+        "first_hit_per_note": 0.0825,
+        "utility": -0.788875,
+        "excess_per_note": 0.35,
+        "misses": 345,
+        "total_downs": 349,
+        "judgment_counts": [
+          9,
+          13,
+          15,
+          11,
+          7,
+          345
+        ],
+        "median_abs_ms": 50.0,
+        "exact_keys": 0.025,
+        "all_first_great": 0.0,
+        "chord_exact_keys": 0.025,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 5,
+        "dn_hz": [
+          0.037,
+          0.717,
+          0.742,
+          0.711
+        ],
+        "mean_hold_ms": [
+          31.67,
+          31.27,
+          31.61,
+          31.98
+        ]
+      }
+    },
+    "singles": {
+      "initial": {
+        "notes": 400,
+        "onsets": 400,
+        "chords": 0,
+        "lazer_acc": 0.2709836065573771,
+        "first_great_per_note": 0.0275,
+        "first_hit_per_note": 0.1275,
+        "utility": -0.294125,
+        "excess_per_note": 2.9525,
+        "misses": 201,
+        "total_downs": 1572,
+        "judgment_counts": [
+          22,
+          20,
+          61,
+          67,
+          29,
+          201
+        ],
+        "median_abs_ms": 70.0,
+        "exact_keys": 0.0975,
+        "all_first_great": 0.0275,
+        "chord_exact_keys": null,
+        "chord_all_first_great": null,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0,
+        "dn_hz": [
+          0.957,
+          1.405,
+          1.37,
+          1.299
+        ],
+        "mean_hold_ms": [
+          31.66,
+          32.31,
+          32.06,
+          32.58
+        ]
+      },
+      "trained": {
+        "notes": 400,
+        "onsets": 400,
+        "chords": 0,
+        "lazer_acc": 0.28864754098360657,
+        "first_great_per_note": 0.025,
+        "first_hit_per_note": 0.1225,
+        "utility": -0.23024999999999998,
+        "excess_per_note": 2.99,
+        "misses": 180,
+        "total_downs": 1590,
+        "judgment_counts": [
+          23,
+          27,
+          52,
+          76,
+          42,
+          180
+        ],
+        "median_abs_ms": 75.0,
+        "exact_keys": 0.1175,
+        "all_first_great": 0.025,
+        "chord_exact_keys": null,
+        "chord_all_first_great": null,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0,
+        "dn_hz": [
+          1.032,
+          1.507,
+          1.327,
+          1.314
+        ],
+        "mean_hold_ms": [
+          31.48,
+          32.64,
+          31.95,
+          33.83
+        ]
+      },
+      "rotated": {
+        "notes": 400,
+        "onsets": 400,
+        "chords": 0,
+        "lazer_acc": 0.29188524590163933,
+        "first_great_per_note": 0.0525,
+        "first_hit_per_note": 0.0825,
+        "utility": -0.33549999999999996,
+        "excess_per_note": 2.985,
+        "misses": 232,
+        "total_downs": 1590,
+        "judgment_counts": [
+          42,
+          38,
+          37,
+          29,
+          22,
+          232
+        ],
+        "median_abs_ms": 45.0,
+        "exact_keys": 0.0925,
+        "all_first_great": 0.0525,
+        "chord_exact_keys": null,
+        "chord_all_first_great": null,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0
+      },
+      "visual_off": {
+        "notes": 400,
+        "onsets": 400,
+        "chords": 0,
+        "lazer_acc": 0.07155737704918033,
+        "first_great_per_note": 0.0125,
+        "first_hit_per_note": 0.0425,
+        "utility": -0.835,
+        "excess_per_note": 0.9675,
+        "misses": 357,
+        "total_downs": 670,
+        "judgment_counts": [
+          6,
+          11,
+          13,
+          7,
+          6,
+          357
+        ],
+        "median_abs_ms": 50.0,
+        "exact_keys": 0.07,
+        "all_first_great": 0.0125,
+        "chord_exact_keys": null,
+        "chord_all_first_great": null,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0,
+        "dn_hz": [
+          0.04,
+          0.668,
+          0.712,
+          0.687
+        ],
+        "mean_hold_ms": [
+          31.92,
+          31.85,
+          31.87,
+          31.66
+        ]
+      }
+    }
+  },
+  "noise_curve_7201_song": {
+    "0": {
+      "bg_hz": 0.0,
+      "trained": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.10408289514382926,
+        "first_great_per_note": 0.0330188679245283,
+        "first_hit_per_note": 0.14622641509433962,
+        "utility": -0.7466981132075471,
+        "excess_per_note": 0.08490566037735849,
+        "misses": 176,
+        "total_downs": 96,
+        "judgment_counts": [
+          6,
+          2,
+          16,
+          10,
+          2,
+          176
+        ],
+        "median_abs_ms": 60.0,
+        "exact_keys": 0.06521739130434782,
+        "all_first_great": 0.03260869565217391,
+        "chord_exact_keys": 0.0,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0,
+        "dn_hz": [
+          0.259,
+          0.534,
+          0.503,
+          0.183
+        ],
+        "mean_hold_ms": [
+          31.47,
+          31.71,
+          31.06,
+          32.73
+        ]
+      },
+      "rotated": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.08042066192390968,
+        "first_great_per_note": 0.02830188679245283,
+        "first_hit_per_note": 0.10849056603773585,
+        "utility": -0.8033018867924528,
+        "excess_per_note": 0.10849056603773585,
+        "misses": 183,
+        "total_downs": 96,
+        "judgment_counts": [
+          0,
+          8,
+          9,
+          8,
+          4,
+          183
+        ],
+        "median_abs_ms": 65.0,
+        "exact_keys": 0.03804347826086957,
+        "all_first_great": 0.021739130434782608,
+        "chord_exact_keys": 0.0,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0
+      },
+      "visual_off": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.0,
+        "first_great_per_note": 0.0,
+        "first_hit_per_note": 0.0,
+        "utility": -1.0,
+        "excess_per_note": 0.0,
+        "misses": 212,
+        "total_downs": 0,
+        "judgment_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          212
+        ],
+        "median_abs_ms": null,
+        "exact_keys": 0.0,
+        "all_first_great": 0.0,
+        "chord_exact_keys": 0.0,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0,
+        "dn_hz": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_hold_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "2": {
+      "bg_hz": 2.0,
+      "trained": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3545468605010826,
+        "first_great_per_note": 0.06132075471698113,
+        "first_hit_per_note": 0.3160377358490566,
+        "utility": -0.13183962264150942,
+        "excess_per_note": 1.3773584905660377,
+        "misses": 87,
+        "total_downs": 490,
+        "judgment_counts": [
+          15,
+          18,
+          43,
+          38,
+          11,
+          87
+        ],
+        "median_abs_ms": 60.0,
+        "exact_keys": 0.09782608695652174,
+        "all_first_great": 0.04891304347826087,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 3,
+        "dn_hz": [
+          1.585,
+          2.652,
+          1.875,
+          1.768
+        ],
+        "mean_hold_ms": [
+          31.75,
+          33.62,
+          32.54,
+          32.48
+        ]
+      },
+      "rotated": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3183575626353232,
+        "first_great_per_note": 0.08490566037735849,
+        "first_hit_per_note": 0.22641509433962265,
+        "utility": -0.27783018867924525,
+        "excess_per_note": 1.3915094339622642,
+        "misses": 114,
+        "total_downs": 490,
+        "judgment_counts": [
+          17,
+          22,
+          33,
+          18,
+          8,
+          114
+        ],
+        "median_abs_ms": 47.5,
+        "exact_keys": 0.10326086956521739,
+        "all_first_great": 0.07065217391304347,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.03571428571428571,
+        "chord_all_fg_count": 1,
+        "chord_exact_count": 3
+      },
+      "visual_off": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.05660377358490566,
+        "first_great_per_note": 0.014150943396226415,
+        "first_hit_per_note": 0.0660377358490566,
+        "utility": -0.8615566037735848,
+        "excess_per_note": 0.25943396226415094,
+        "misses": 192,
+        "total_downs": 148,
+        "judgment_counts": [
+          2,
+          4,
+          5,
+          8,
+          1,
+          192
+        ],
+        "median_abs_ms": 62.5,
+        "exact_keys": 0.021739130434782608,
+        "all_first_great": 0.016304347826086956,
+        "chord_exact_keys": 0.0,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0,
+        "dn_hz": [
+          0.015,
+          0.671,
+          0.793,
+          0.808
+        ],
+        "mean_hold_ms": [
+          30.0,
+          32.09,
+          31.15,
+          32.12
+        ]
+      }
+    },
+    "5": {
+      "bg_hz": 5.0,
+      "trained": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3734921125889267,
+        "first_great_per_note": 0.09433962264150944,
+        "first_hit_per_note": 0.25943396226415094,
+        "utility": -0.05919811320754717,
+        "excess_per_note": 2.4150943396226414,
+        "misses": 75,
+        "total_downs": 716,
+        "judgment_counts": [
+          20,
+          23,
+          31,
+          36,
+          27,
+          75
+        ],
+        "median_abs_ms": 65.0,
+        "exact_keys": 0.05434782608695652,
+        "all_first_great": 0.08695652173913043,
+        "chord_exact_keys": 0.03571428571428571,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 1,
+        "dn_hz": [
+          2.652,
+          3.521,
+          2.012,
+          3.811
+        ],
+        "mean_hold_ms": [
+          32.44,
+          34.18,
+          32.36,
+          35.0
+        ]
+      },
+      "rotated": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.34055057222394064,
+        "first_great_per_note": 0.0660377358490566,
+        "first_hit_per_note": 0.2028301886792453,
+        "utility": -0.18797169811320755,
+        "excess_per_note": 2.410377358490566,
+        "misses": 97,
+        "total_downs": 716,
+        "judgment_counts": [
+          14,
+          26,
+          34,
+          22,
+          19,
+          97
+        ],
+        "median_abs_ms": 55.0,
+        "exact_keys": 0.03260869565217391,
+        "all_first_great": 0.05434782608695652,
+        "chord_exact_keys": 0.07142857142857142,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 2
+      },
+      "visual_off": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.17762140426848128,
+        "first_great_per_note": 0.04716981132075472,
+        "first_hit_per_note": 0.17452830188679244,
+        "utility": -0.5596698113207548,
+        "excess_per_note": 0.8773584905660378,
+        "misses": 148,
+        "total_downs": 350,
+        "judgment_counts": [
+          7,
+          10,
+          22,
+          14,
+          11,
+          148
+        ],
+        "median_abs_ms": 52.5,
+        "exact_keys": 0.08152173913043478,
+        "all_first_great": 0.043478260869565216,
+        "chord_exact_keys": 0.03571428571428571,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 1,
+        "dn_hz": [
+          0.716,
+          1.265,
+          1.067,
+          2.5
+        ],
+        "mean_hold_ms": [
+          30.74,
+          32.41,
+          32.5,
+          33.02
+        ]
+      }
+    },
+    "10": {
+      "bg_hz": 10.0,
+      "trained": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3843952984843798,
+        "first_great_per_note": 0.0660377358490566,
+        "first_hit_per_note": 0.21226415094339623,
+        "utility": -0.03561320754716979,
+        "excess_per_note": 4.3254716981132075,
+        "misses": 72,
+        "total_downs": 1126,
+        "judgment_counts": [
+          21,
+          22,
+          34,
+          38,
+          25,
+          72
+        ],
+        "median_abs_ms": 65.0,
+        "exact_keys": 0.06521739130434782,
+        "all_first_great": 0.05434782608695652,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 3,
+        "dn_hz": [
+          4.71,
+          5.579,
+          2.317,
+          7.043
+        ],
+        "mean_hold_ms": [
+          32.42,
+          35.79,
+          32.83,
+          37.57
+        ]
+      },
+      "rotated": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3960717599752552,
+        "first_great_per_note": 0.04716981132075472,
+        "first_hit_per_note": 0.18396226415094338,
+        "utility": -0.019811320754716987,
+        "excess_per_note": 4.330188679245283,
+        "misses": 71,
+        "total_downs": 1126,
+        "judgment_counts": [
+          22,
+          22,
+          41,
+          26,
+          30,
+          71
+        ],
+        "median_abs_ms": 60.0,
+        "exact_keys": 0.059782608695652176,
+        "all_first_great": 0.04891304347826087,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 3
+      },
+      "visual_off": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.2945406742963192,
+        "first_great_per_note": 0.05660377358490566,
+        "first_hit_per_note": 0.17452830188679244,
+        "utility": -0.2514150943396226,
+        "excess_per_note": 2.641509433962264,
+        "misses": 101,
+        "total_downs": 763,
+        "judgment_counts": [
+          9,
+          20,
+          31,
+          31,
+          20,
+          101
+        ],
+        "median_abs_ms": 65.0,
+        "exact_keys": 0.06521739130434782,
+        "all_first_great": 0.043478260869565216,
+        "chord_exact_keys": 0.0,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0,
+        "dn_hz": [
+          2.378,
+          2.927,
+          1.616,
+          5.671
+        ],
+        "mean_hold_ms": [
+          31.56,
+          32.96,
+          32.38,
+          35.03
+        ]
+      }
+    }
+  },
+  "per_seed_song_2hz": {
+    "7201": {
+      "initial": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.30173213733374576,
+        "first_great_per_note": 0.07075471698113207,
+        "first_hit_per_note": 0.2783018867924528,
+        "utility": -0.2337264150943396,
+        "excess_per_note": 1.3632075471698113,
+        "misses": 99,
+        "total_downs": 487,
+        "judgment_counts": [
+          12,
+          16,
+          35,
+          31,
+          19,
+          99
+        ],
+        "median_abs_ms": 65.0,
+        "exact_keys": 0.09239130434782608,
+        "all_first_great": 0.04891304347826087,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 3,
+        "dn_hz": [
+          1.677,
+          2.53,
+          1.723,
+          1.845
+        ],
+        "mean_hold_ms": [
+          31.5,
+          33.66,
+          32.02,
+          32.57
+        ]
+      },
+      "trained": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3545468605010826,
+        "first_great_per_note": 0.06132075471698113,
+        "first_hit_per_note": 0.3160377358490566,
+        "utility": -0.13183962264150942,
+        "excess_per_note": 1.3773584905660377,
+        "misses": 87,
+        "total_downs": 490,
+        "judgment_counts": [
+          15,
+          18,
+          43,
+          38,
+          11,
+          87
+        ],
+        "median_abs_ms": 60.0,
+        "exact_keys": 0.09782608695652174,
+        "all_first_great": 0.04891304347826087,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 3,
+        "dn_hz": [
+          1.585,
+          2.652,
+          1.875,
+          1.768
+        ],
+        "mean_hold_ms": [
+          31.75,
+          33.62,
+          32.54,
+          32.48
+        ]
+      },
+      "rotated": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3183575626353232,
+        "first_great_per_note": 0.08490566037735849,
+        "first_hit_per_note": 0.22641509433962265,
+        "utility": -0.27783018867924525,
+        "excess_per_note": 1.3915094339622642,
+        "misses": 114,
+        "total_downs": 490,
+        "judgment_counts": [
+          17,
+          22,
+          33,
+          18,
+          8,
+          114
+        ],
+        "median_abs_ms": 47.5,
+        "exact_keys": 0.10326086956521739,
+        "all_first_great": 0.07065217391304347,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.03571428571428571,
+        "chord_all_fg_count": 1,
+        "chord_exact_count": 3
+      },
+      "visual_off": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.05660377358490566,
+        "first_great_per_note": 0.014150943396226415,
+        "first_hit_per_note": 0.0660377358490566,
+        "utility": -0.8615566037735848,
+        "excess_per_note": 0.25943396226415094,
+        "misses": 192,
+        "total_downs": 148,
+        "judgment_counts": [
+          2,
+          4,
+          5,
+          8,
+          1,
+          192
+        ],
+        "median_abs_ms": 62.5,
+        "exact_keys": 0.021739130434782608,
+        "all_first_great": 0.016304347826086956,
+        "chord_exact_keys": 0.0,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0,
+        "dn_hz": [
+          0.015,
+          0.671,
+          0.793,
+          0.808
+        ],
+        "mean_hold_ms": [
+          30.0,
+          32.09,
+          31.15,
+          32.12
+        ]
+      },
+      "has_raw_vpn": true
+    },
+    "7202": {
+      "initial": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3057531704299412,
+        "first_great_per_note": 0.08490566037735849,
+        "first_hit_per_note": 0.2971698113207547,
+        "utility": -0.2325471698113208,
+        "excess_per_note": 1.25,
+        "misses": 100,
+        "total_downs": 462,
+        "judgment_counts": [
+          14,
+          18,
+          28,
+          38,
+          14,
+          100
+        ],
+        "median_abs_ms": 65.0,
+        "exact_keys": 0.10326086956521739,
+        "all_first_great": 0.06521739130434782,
+        "chord_exact_keys": 0.03571428571428571,
+        "chord_all_first_great": 0.03571428571428571,
+        "chord_all_fg_count": 1,
+        "chord_exact_count": 1,
+        "dn_hz": [
+          1.555,
+          2.409,
+          1.723,
+          1.784
+        ],
+        "mean_hold_ms": [
+          31.13,
+          33.85,
+          32.29,
+          33.74
+        ]
+      },
+      "trained": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.4086761521806372,
+        "first_great_per_note": 0.12735849056603774,
+        "first_hit_per_note": 0.3584905660377358,
+        "utility": -0.03537735849056604,
+        "excess_per_note": 1.4056603773584906,
+        "misses": 78,
+        "total_downs": 496,
+        "judgment_counts": [
+          25,
+          24,
+          38,
+          33,
+          14,
+          78
+        ],
+        "median_abs_ms": 50.0,
+        "exact_keys": 0.15217391304347827,
+        "all_first_great": 0.13043478260869565,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.03571428571428571,
+        "chord_all_fg_count": 1,
+        "chord_exact_count": 3,
+        "dn_hz": [
+          1.646,
+          2.637,
+          1.936,
+          1.982
+        ],
+        "mean_hold_ms": [
+          31.39,
+          35.33,
+          32.98,
+          33.35
+        ]
+      },
+      "rotated": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.30474791215589236,
+        "first_great_per_note": 0.09905660377358491,
+        "first_hit_per_note": 0.24528301886792453,
+        "utility": -0.2613207547169811,
+        "excess_per_note": 1.4150943396226414,
+        "misses": 108,
+        "total_downs": 496,
+        "judgment_counts": [
+          21,
+          15,
+          30,
+          18,
+          20,
+          108
+        ],
+        "median_abs_ms": 50.0,
+        "exact_keys": 0.04891304347826087,
+        "all_first_great": 0.07608695652173914,
+        "chord_exact_keys": 0.10714285714285714,
+        "chord_all_first_great": 0.03571428571428571,
+        "chord_all_fg_count": 1,
+        "chord_exact_count": 3
+      },
+      "visual_off": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.09093721002165171,
+        "first_great_per_note": 0.04716981132075472,
+        "first_hit_per_note": 0.10849056603773585,
+        "utility": -0.7969339622641509,
+        "excess_per_note": 0.18867924528301888,
+        "misses": 185,
+        "total_downs": 129,
+        "judgment_counts": [
+          6,
+          6,
+          8,
+          6,
+          1,
+          185
+        ],
+        "median_abs_ms": 50.0,
+        "exact_keys": 0.03804347826086957,
+        "all_first_great": 0.03804347826086957,
+        "chord_exact_keys": 0.0,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 0,
+        "dn_hz": [
+          0.03,
+          0.701,
+          0.716,
+          0.595
+        ],
+        "mean_hold_ms": [
+          30.0,
+          32.44,
+          32.5,
+          32.78
+        ]
+      },
+      "has_raw_vpn": false
+    },
+    "7203": {
+      "initial": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3659913393133313,
+        "first_great_per_note": 0.09905660377358491,
+        "first_hit_per_note": 0.33962264150943394,
+        "utility": -0.10589622641509433,
+        "excess_per_note": 1.320754716981132,
+        "misses": 85,
+        "total_downs": 478,
+        "judgment_counts": [
+          23,
+          18,
+          36,
+          31,
+          19,
+          85
+        ],
+        "median_abs_ms": 65.0,
+        "exact_keys": 0.06521739130434782,
+        "all_first_great": 0.08695652173913043,
+        "chord_exact_keys": 0.14285714285714285,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 4,
+        "dn_hz": [
+          1.57,
+          2.439,
+          1.921,
+          2.104
+        ],
+        "mean_hold_ms": [
+          31.17,
+          34.55,
+          33.53,
+          35.65
+        ]
+      },
+      "trained": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.3437983297247139,
+        "first_great_per_note": 0.08018867924528301,
+        "first_hit_per_note": 0.33962264150943394,
+        "utility": -0.1577830188679245,
+        "excess_per_note": 1.2735849056603774,
+        "misses": 91,
+        "total_downs": 464,
+        "judgment_counts": [
+          16,
+          18,
+          38,
+          38,
+          11,
+          91
+        ],
+        "median_abs_ms": 65.0,
+        "exact_keys": 0.10869565217391304,
+        "all_first_great": 0.043478260869565216,
+        "chord_exact_keys": 0.07142857142857142,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 2,
+        "dn_hz": [
+          1.585,
+          2.424,
+          1.799,
+          1.784
+        ],
+        "mean_hold_ms": [
+          31.55,
+          33.54,
+          32.75,
+          34.32
+        ]
+      },
+      "rotated": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.29655119084441695,
+        "first_great_per_note": 0.07547169811320754,
+        "first_hit_per_note": 0.25471698113207547,
+        "utility": -0.27405660377358493,
+        "excess_per_note": 1.2924528301886793,
+        "misses": 108,
+        "total_downs": 464,
+        "judgment_counts": [
+          15,
+          14,
+          35,
+          28,
+          12,
+          108
+        ],
+        "median_abs_ms": 55.0,
+        "exact_keys": 0.08152173913043478,
+        "all_first_great": 0.04891304347826087,
+        "chord_exact_keys": 0.07142857142857142,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 2
+      },
+      "visual_off": {
+        "notes": 212,
+        "onsets": 184,
+        "chords": 28,
+        "lazer_acc": 0.08629755644911846,
+        "first_great_per_note": 0.02830188679245283,
+        "first_hit_per_note": 0.08018867924528301,
+        "utility": -0.8011792452830189,
+        "excess_per_note": 0.28773584905660377,
+        "misses": 185,
+        "total_downs": 158,
+        "judgment_counts": [
+          6,
+          3,
+          11,
+          6,
+          1,
+          185
+        ],
+        "median_abs_ms": 45.0,
+        "exact_keys": 0.03260869565217391,
+        "all_first_great": 0.016304347826086956,
+        "chord_exact_keys": 0.03571428571428571,
+        "chord_all_first_great": 0.0,
+        "chord_all_fg_count": 0,
+        "chord_exact_count": 1,
+        "dn_hz": [
+          0.03,
+          0.625,
+          0.915,
+          0.869
+        ],
+        "mean_hold_ms": [
+          35.0,
+          32.0,
+          31.33,
+          31.52
+        ]
+      },
+      "has_raw_vpn": false
+    }
+  },
+  "dev_3seed_song_2hz": {
+    "initial": {
+      "lazer_acc": 0.32449221569233944,
+      "exact_keys": 0.08695652173913043,
+      "first_great_per_note": 0.08490566037735849,
+      "utility": -0.19072327044025159,
+      "total_downs": 475.6666666666667,
+      "excess_per_note": 1.311320754716981
+    },
+    "trained": {
+      "lazer_acc": 0.3690071141354779,
+      "exact_keys": 0.11956521739130434,
+      "first_great_per_note": 0.08962264150943396,
+      "utility": -0.10833333333333332,
+      "total_downs": 483.3333333333333,
+      "excess_per_note": 1.3522012578616351
+    },
+    "rotated": {
+      "lazer_acc": 0.3065522218785442,
+      "exact_keys": 0.07789855072463768,
+      "first_great_per_note": 0.08647798742138364,
+      "utility": -0.2710691823899371,
+      "total_downs": 483.3333333333333,
+      "excess_per_note": 1.3663522012578617
+    },
+    "visual_off": {
+      "lazer_acc": 0.07794618001855862,
+      "exact_keys": 0.03079710144927536,
+      "first_great_per_note": 0.02987421383647799,
+      "utility": -0.8198899371069182,
+      "total_downs": 145.0,
+      "excess_per_note": 0.24528301886792456
+    }
+  },
+  "layer_comparison_3seed_song": {
+    "layer3_isolated_312": {
+      "initial": {
+        "lazer_acc": 0.3225332508506032,
+        "exact_keys": 0.11594202898550725,
+        "all_first_great": 0.1105072463768116,
+        "first_great_per_note": 0.12421383647798741,
+        "utility": -0.2280660377358491,
+        "excess_per_note": 0.449685534591195,
+        "total_downs": 268.3333333333333,
+        "chords_total": 84,
+        "chord_all_fg_total": 0,
+        "chord_exact_total": 5,
+        "chord_all_first_great": 0.0,
+        "chord_exact_keys": 0.05952380952380952
+      },
+      "inherited": {
+        "lazer_acc": 0.41862563150840293,
+        "exact_keys": 0.22826086956521738,
+        "all_first_great": 0.1322463768115942,
+        "first_great_per_note": 0.16037735849056603,
+        "utility": -0.07853773584905656,
+        "excess_per_note": 0.34433962264150947,
+        "total_downs": 243.0,
+        "chords_total": 84,
+        "chord_all_fg_total": 3,
+        "chord_exact_total": 11,
+        "chord_all_first_great": 0.03571428571428571,
+        "chord_exact_keys": 0.13095238095238096
+      },
+      "inherited_rotated": {
+        "lazer_acc": 0.22360552634292197,
+        "exact_keys": 0.03804347826086957,
+        "all_first_great": 0.07065217391304347,
+        "first_great_per_note": 0.09748427672955974,
+        "utility": -0.48805031446540886,
+        "excess_per_note": 0.4213836477987421,
+        "total_downs": 243.0,
+        "chords_total": 84,
+        "chord_all_fg_total": 0,
+        "chord_exact_total": 1,
+        "chord_all_first_great": 0.0,
+        "chord_exact_keys": 0.011904761904761904
+      },
+      "trained": {
+        "lazer_acc": 0.4203526136715125,
+        "exact_keys": 0.21376811594202896,
+        "all_first_great": 0.15036231884057968,
+        "first_great_per_note": 0.17767295597484278,
+        "utility": -0.06926100628930816,
+        "excess_per_note": 0.29245283018867924,
+        "total_downs": 229.0,
+        "chords_total": 84,
+        "chord_all_fg_total": 3,
+        "chord_exact_total": 7,
+        "chord_all_first_great": 0.03571428571428571,
+        "chord_exact_keys": 0.08333333333333333
+      },
+      "rotated": {
+        "lazer_acc": 0.20824311784720076,
+        "exact_keys": 0.03804347826086957,
+        "all_first_great": 0.07427536231884058,
+        "first_great_per_note": 0.09591194968553458,
+        "utility": -0.5306603773584906,
+        "excess_per_note": 0.37421383647798745,
+        "total_downs": 229.0,
+        "chords_total": 84,
+        "chord_all_fg_total": 3,
+        "chord_exact_total": 4,
+        "chord_all_first_great": 0.03571428571428571,
+        "chord_exact_keys": 0.047619047619047616
+      },
+      "visual_off": {
+        "lazer_acc": 0.0018043097226518197,
+        "exact_keys": 0.0018115942028985507,
+        "all_first_great": 0.0018115942028985507,
+        "first_great_per_note": 0.001572327044025157,
+        "utility": -0.9955188679245284,
+        "excess_per_note": 0.0,
+        "total_downs": 4.333333333333333,
+        "chords_total": 84,
+        "chord_all_fg_total": 0,
+        "chord_exact_total": 0,
+        "chord_all_first_great": 0.0,
+        "chord_exact_keys": 0.0
+      }
+    },
+    "layer2_mujoco_tethered": {
+      "initial": {
+        "lazer_acc": 0.306191,
+        "exact_keys": 0.108696,
+        "first_great_per_note": 0.121069,
+        "all_first_great": 0.106884,
+        "utility": -0.245597,
+        "excess_per_note": 0.446541,
+        "total_downs": 268.0,
+        "median_abs_ms": 68.33,
+        "chords_total": 84,
+        "chord_all_fg_total": 0,
+        "chord_exact_total": 5,
+        "chord_all_first_great": 0.0,
+        "chord_exact_keys": 0.059524,
+        "peak_contact_n": 21.194,
+        "mean_contact_active_n": 6.723,
+        "peak_contact_real_uN": 529.8,
+        "max_abs_pitch_deg": 0.0,
+        "max_abs_roll_deg": 0.0,
+        "mean_hold_ms": 52.9
+      },
+      "trained": {
+        "lazer_acc": 0.405428,
+        "exact_keys": 0.182971,
+        "first_great_per_note": 0.172956,
+        "all_first_great": 0.153986,
+        "utility": -0.078381,
+        "excess_per_note": 0.290881,
+        "total_downs": 228.33,
+        "median_abs_ms": 53.33,
+        "chords_total": 84,
+        "chord_all_fg_total": 0,
+        "chord_exact_total": 5,
+        "chord_all_first_great": 0.0,
+        "chord_exact_keys": 0.059524,
+        "peak_contact_n": 21.194,
+        "mean_contact_active_n": 6.716,
+        "peak_contact_real_uN": 529.8,
+        "max_abs_pitch_deg": 0.0,
+        "max_abs_roll_deg": 0.0,
+        "mean_hold_ms": 52.9
+      },
+      "rotated": {
+        "lazer_acc": 0.212161,
+        "exact_keys": 0.04529,
+        "first_great_per_note": 0.099057,
+        "all_first_great": 0.07971,
+        "utility": -0.516509,
+        "excess_per_note": 0.372642,
+        "total_downs": 228.33,
+        "median_abs_ms": 45.0,
+        "chords_total": 84,
+        "chord_all_fg_total": 3,
+        "chord_exact_total": 4,
+        "chord_all_first_great": 0.035714,
+        "chord_exact_keys": 0.047619,
+        "peak_contact_n": 21.194,
+        "mean_contact_active_n": 6.716,
+        "peak_contact_real_uN": 529.8,
+        "max_abs_pitch_deg": 0.0,
+        "max_abs_roll_deg": 0.0,
+        "mean_hold_ms": 52.9
+      },
+      "visual_off": {
+        "lazer_acc": 0.00183,
+        "exact_keys": 0.001812,
+        "first_great_per_note": 0.001572,
+        "all_first_great": 0.001812,
+        "utility": -0.995204,
+        "excess_per_note": 0.0,
+        "total_downs": 4.33,
+        "median_abs_ms": 60.0,
+        "chords_total": 84,
+        "chord_all_fg_total": 0,
+        "chord_exact_total": 0,
+        "chord_all_first_great": 0.0,
+        "chord_exact_keys": 0.0,
+        "peak_contact_n": 19.375,
+        "mean_contact_active_n": 6.777,
+        "peak_contact_real_uN": 484.4,
+        "max_abs_pitch_deg": 0.0,
+        "max_abs_roll_deg": 0.0,
+        "mean_hold_ms": 51.1
+      }
+    },
+    "layer2_mujoco_compliant": {
+      "initial": {
+        "lazer_acc": 0.305702,
+        "exact_keys": 0.108696,
+        "first_great_per_note": 0.121069,
+        "all_first_great": 0.106884,
+        "utility": -0.245755,
+        "excess_per_note": 0.446541,
+        "total_downs": 268.0,
+        "median_abs_ms": 66.67,
+        "chords_total": 84,
+        "chord_all_fg_total": 0,
+        "chord_exact_total": 5,
+        "chord_all_first_great": 0.0,
+        "chord_exact_keys": 0.059524,
+        "peak_contact_n": 21.099,
+        "mean_contact_active_n": 6.507,
+        "peak_contact_real_uN": 527.5,
+        "max_abs_pitch_deg": 2.941,
+        "max_abs_roll_deg": 4.372,
+        "mean_hold_ms": 52.1
+      },
+      "trained": {
+        "lazer_acc": 0.406717,
+        "exact_keys": 0.182971,
+        "first_great_per_note": 0.172956,
+        "all_first_great": 0.153986,
+        "utility": -0.078616,
+        "excess_per_note": 0.290881,
+        "total_downs": 228.33,
+        "median_abs_ms": 53.33,
+        "chords_total": 84,
+        "chord_all_fg_total": 1,
+        "chord_exact_total": 5,
+        "chord_all_first_great": 0.011905,
+        "chord_exact_keys": 0.059524,
+        "peak_contact_n": 21.021,
+        "mean_contact_active_n": 6.517,
+        "peak_contact_real_uN": 525.5,
+        "max_abs_pitch_deg": 2.966,
+        "max_abs_roll_deg": 3.765,
+        "mean_hold_ms": 52.2
+      },
+      "rotated": {
+        "lazer_acc": 0.211104,
+        "exact_keys": 0.04529,
+        "first_great_per_note": 0.097484,
+        "all_first_great": 0.07971,
+        "utility": -0.520597,
+        "excess_per_note": 0.372642,
+        "total_downs": 228.33,
+        "median_abs_ms": 45.0,
+        "chords_total": 84,
+        "chord_all_fg_total": 3,
+        "chord_exact_total": 4,
+        "chord_all_first_great": 0.035714,
+        "chord_exact_keys": 0.047619,
+        "peak_contact_n": 21.021,
+        "mean_contact_active_n": 6.517,
+        "peak_contact_real_uN": 525.5,
+        "max_abs_pitch_deg": 2.966,
+        "max_abs_roll_deg": 3.765,
+        "mean_hold_ms": 52.2
+      },
+      "visual_off": {
+        "lazer_acc": 0.00183,
+        "exact_keys": 0.001812,
+        "first_great_per_note": 0.001572,
+        "all_first_great": 0.001812,
+        "utility": -0.995204,
+        "excess_per_note": 0.0,
+        "total_downs": 4.33,
+        "median_abs_ms": 60.0,
+        "chords_total": 84,
+        "chord_all_fg_total": 0,
+        "chord_exact_total": 0,
+        "chord_all_first_great": 0.0,
+        "chord_exact_keys": 0.0,
+        "peak_contact_n": 16.562,
+        "mean_contact_active_n": 6.392,
+        "peak_contact_real_uN": 414.1,
+        "max_abs_pitch_deg": 2.361,
+        "max_abs_roll_deg": 2.065,
+        "mean_hold_ms": 50.2
+      }
+    }
+  },
+  "dn_offtarget_census_7201_song_2hz": {
+    "n_descending_total": 1303,
+    "n_off_target_dns": 1299,
+    "all_dn_song_summary": {
+      "mean_hz": 3.34,
+      "median_hz": 2.16,
+      "p95_hz": 8.64,
+      "max_hz": 41.52,
+      "n_gt_5hz": 200,
+      "n_gt_20hz": 4,
+      "n_gt_50hz": 0
+    },
+    "all_dn_dark_rest_summary": {
+      "mean_hz": 3.31,
+      "median_hz": 2.3,
+      "p95_hz": 8.5,
+      "max_hz": 41.7
+    },
+    "target_4_dns": [
+      {
+        "root_id": 720575940618594022,
+        "cell_type": "DNp42",
+        "hemibrain_type": "DNp42",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 1.59,
+        "dark_rest_hz": 0.0,
+        "delta_vis_hz": 1.59,
+        "label": "DNp42_L"
+      },
+      {
+        "root_id": 720575940616471052,
+        "cell_type": "DNg13",
+        "hemibrain_type": "hb1696530677",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 2.65,
+        "dark_rest_hz": 0.3,
+        "delta_vis_hz": 2.35,
+        "label": "DNg13_L"
+      },
+      {
+        "root_id": 720575940630085583,
+        "cell_type": "DNa03",
+        "hemibrain_type": "DNa03",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 1.88,
+        "dark_rest_hz": 1.1,
+        "delta_vis_hz": 0.78,
+        "label": "DNa03_R"
+      },
+      {
+        "root_id": 720575940604737708,
+        "cell_type": "DNa02",
+        "hemibrain_type": "DNa02",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 1.77,
+        "dark_rest_hz": 0.6,
+        "delta_vis_hz": 1.17,
+        "label": "DNa02_R"
+      }
+    ],
+    "classic_landmark_dns": [
+      {
+        "root_id": 720575940622838154,
+        "cell_type": "DNp01",
+        "hemibrain_type": "Giant Fiber",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 8.25,
+        "dark_rest_hz": 7.5,
+        "delta_vis_hz": 0.75,
+        "label": "GF_L (DNp01)",
+        "role": "Escape jump / Giant Fiber (left)"
+      },
+      {
+        "root_id": 720575940632499757,
+        "cell_type": "DNp01",
+        "hemibrain_type": "Giant Fiber",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": -1.0,
+        "song_hz": 9.97,
+        "dark_rest_hz": 10.2,
+        "delta_vis_hz": -0.23,
+        "label": "GF_R (DNp01)",
+        "role": "Escape jump / Giant Fiber (right)"
+      },
+      {
+        "root_id": 720575940616026939,
+        "cell_type": "MDN",
+        "hemibrain_type": "MDN",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 2.9,
+        "dark_rest_hz": 1.7,
+        "delta_vis_hz": 1.2,
+        "label": "MDN_L1",
+        "role": "Backward walking / Moonwalker DN (left 1)"
+      },
+      {
+        "root_id": 720575940631082808,
+        "cell_type": "MDN",
+        "hemibrain_type": "MDN",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 2.47,
+        "dark_rest_hz": 2.5,
+        "delta_vis_hz": -0.03,
+        "label": "MDN_L2",
+        "role": "Backward walking / Moonwalker DN (left 2)"
+      },
+      {
+        "root_id": 720575940610236514,
+        "cell_type": "MDN",
+        "hemibrain_type": "MDN",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 3.03,
+        "dark_rest_hz": 3.4,
+        "delta_vis_hz": -0.37,
+        "label": "MDN_R1",
+        "role": "Backward walking / Moonwalker DN (right 1)"
+      },
+      {
+        "root_id": 720575940640331472,
+        "cell_type": "MDN",
+        "hemibrain_type": "MDN",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 2.79,
+        "dark_rest_hz": 2.2,
+        "delta_vis_hz": 0.59,
+        "label": "MDN_R2",
+        "role": "Backward walking / Moonwalker DN (right 2)"
+      },
+      {
+        "root_id": 720575940620158843,
+        "cell_type": "SMP029",
+        "hemibrain_type": "SMP029",
+        "side": "left",
+        "super_class": "central",
+        "nt_sign": -1.0,
+        "song_hz": 2.01,
+        "dark_rest_hz": 1.9,
+        "delta_vis_hz": 0.11,
+        "label": "aDN_L1 (SMP029)",
+        "role": "Antennal grooming / Nojima 2021 aDN (left 1, central)"
+      },
+      {
+        "root_id": 720575940622252031,
+        "cell_type": "SMP029",
+        "hemibrain_type": "SMP029",
+        "side": "left",
+        "super_class": "central",
+        "nt_sign": -1.0,
+        "song_hz": 1.95,
+        "dark_rest_hz": 2.2,
+        "delta_vis_hz": -0.25,
+        "label": "aDN_L2 (SMP029)",
+        "role": "Antennal grooming / Nojima 2021 aDN (left 2, central)"
+      },
+      {
+        "root_id": 720575940619517131,
+        "cell_type": "SMP029",
+        "hemibrain_type": "SMP029",
+        "side": "right",
+        "super_class": "central",
+        "nt_sign": -1.0,
+        "song_hz": 1.92,
+        "dark_rest_hz": 1.3,
+        "delta_vis_hz": 0.62,
+        "label": "aDN_R1 (SMP029)",
+        "role": "Antennal grooming / Nojima 2021 aDN (right 1, central)"
+      },
+      {
+        "root_id": 720575940626465096,
+        "cell_type": "SMP029",
+        "hemibrain_type": "SMP029",
+        "side": "right",
+        "super_class": "central",
+        "nt_sign": -1.0,
+        "song_hz": 2.03,
+        "dark_rest_hz": 2.1,
+        "delta_vis_hz": -0.07,
+        "label": "aDN_R2 (SMP029)",
+        "role": "Antennal grooming / Nojima 2021 aDN (right 2, central)"
+      },
+      {
+        "root_id": 720575940627787609,
+        "cell_type": "DNa01",
+        "hemibrain_type": "VES006",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 8.41,
+        "dark_rest_hz": 8.4,
+        "delta_vis_hz": 0.01,
+        "label": "DNa01_L",
+        "role": "Steering / turning DN (left)"
+      },
+      {
+        "root_id": 720575940644438551,
+        "cell_type": "DNa01",
+        "hemibrain_type": "VES006",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 8.43,
+        "dark_rest_hz": 8.8,
+        "delta_vis_hz": -0.37,
+        "label": "DNa01_R",
+        "role": "Steering / turning DN (right)"
+      },
+      {
+        "root_id": 720575940625878160,
+        "cell_type": "DNb01",
+        "hemibrain_type": "DNb01",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": -1.0,
+        "song_hz": 7.18,
+        "dark_rest_hz": 7.5,
+        "delta_vis_hz": -0.32,
+        "label": "DNb01_L",
+        "role": "Steering / walking DN (left)"
+      },
+      {
+        "root_id": 720575940630758418,
+        "cell_type": "DNb01",
+        "hemibrain_type": "DNb01",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": -1.0,
+        "song_hz": 7.58,
+        "dark_rest_hz": 6.7,
+        "delta_vis_hz": 0.88,
+        "label": "DNb01_R",
+        "role": "Steering / walking DN (right)"
+      }
+    ],
+    "top15_active_off_target_dns": [
+      {
+        "root_id": 720575940629461442,
+        "cell_type": "DNb05",
+        "hemibrain_type": "DNb05",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 41.52,
+        "dark_rest_hz": 41.7,
+        "delta_vis_hz": -0.18
+      },
+      {
+        "root_id": 720575940628352850,
+        "cell_type": "DNb05",
+        "hemibrain_type": "DNb05",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 29.09,
+        "dark_rest_hz": 29.5,
+        "delta_vis_hz": -0.41
+      },
+      {
+        "root_id": 720575940629327659,
+        "cell_type": "DNa02",
+        "hemibrain_type": "DNa02",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 20.95,
+        "dark_rest_hz": 19.9,
+        "delta_vis_hz": 1.05
+      },
+      {
+        "root_id": 720575940628132745,
+        "cell_type": "DNp31",
+        "hemibrain_type": "DNp31",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 20.23,
+        "dark_rest_hz": 18.7,
+        "delta_vis_hz": 1.53
+      },
+      {
+        "root_id": 720575940632189900,
+        "cell_type": "DNp31",
+        "hemibrain_type": "DNp31",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 19.48,
+        "dark_rest_hz": 18.6,
+        "delta_vis_hz": 0.88
+      },
+      {
+        "root_id": 720575940632539788,
+        "cell_type": "DNbe001",
+        "hemibrain_type": "PS103",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 19.13,
+        "dark_rest_hz": 18.9,
+        "delta_vis_hz": 0.23
+      },
+      {
+        "root_id": 720575940639634304,
+        "cell_type": "DNge022",
+        "hemibrain_type": "",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 18.48,
+        "dark_rest_hz": 19.4,
+        "delta_vis_hz": -0.92
+      },
+      {
+        "root_id": 720575940629805950,
+        "cell_type": "DNg35",
+        "hemibrain_type": "",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 18.0,
+        "dark_rest_hz": 19.5,
+        "delta_vis_hz": -1.5
+      },
+      {
+        "root_id": 720575940618574749,
+        "cell_type": "DNg35",
+        "hemibrain_type": "",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 16.86,
+        "dark_rest_hz": 16.9,
+        "delta_vis_hz": -0.04
+      },
+      {
+        "root_id": 720575940632868051,
+        "cell_type": "DNbe001",
+        "hemibrain_type": "PS103",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 16.19,
+        "dark_rest_hz": 15.9,
+        "delta_vis_hz": 0.29
+      },
+      {
+        "root_id": 720575940615666655,
+        "cell_type": "DNge022",
+        "hemibrain_type": "",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 15.2,
+        "dark_rest_hz": 16.4,
+        "delta_vis_hz": -1.2
+      },
+      {
+        "root_id": 720575940620380449,
+        "cell_type": "DNae002",
+        "hemibrain_type": "DNa04",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 14.53,
+        "dark_rest_hz": 15.1,
+        "delta_vis_hz": -0.57
+      },
+      {
+        "root_id": 720575940629502251,
+        "cell_type": "DNbe007",
+        "hemibrain_type": "VES042",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 14.51,
+        "dark_rest_hz": 14.1,
+        "delta_vis_hz": 0.41
+      },
+      {
+        "root_id": 720575940647228468,
+        "cell_type": "DNg100",
+        "hemibrain_type": "",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 14.34,
+        "dark_rest_hz": 14.7,
+        "delta_vis_hz": -0.36
+      },
+      {
+        "root_id": 720575940627139530,
+        "cell_type": "DNae002",
+        "hemibrain_type": "DNa04",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 13.96,
+        "dark_rest_hz": 14.0,
+        "delta_vis_hz": -0.04
+      }
+    ],
+    "top10_visually_modulated_off_target_dns": [
+      {
+        "root_id": 720575940620918789,
+        "cell_type": "DNa03",
+        "hemibrain_type": "DNa03",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 10.34,
+        "dark_rest_hz": 7.4,
+        "delta_vis_hz": 2.94
+      },
+      {
+        "root_id": 720575940628132745,
+        "cell_type": "DNp31",
+        "hemibrain_type": "DNp31",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 20.23,
+        "dark_rest_hz": 18.7,
+        "delta_vis_hz": 1.53
+      },
+      {
+        "root_id": 720575940613347299,
+        "cell_type": "DNge042",
+        "hemibrain_type": "",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 7.21,
+        "dark_rest_hz": 5.7,
+        "delta_vis_hz": 1.51
+      },
+      {
+        "root_id": 720575940623498876,
+        "cell_type": "DNge094",
+        "hemibrain_type": "",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 2.32,
+        "dark_rest_hz": 0.9,
+        "delta_vis_hz": 1.42
+      },
+      {
+        "root_id": 720575940634163682,
+        "cell_type": "DNb03",
+        "hemibrain_type": "DNb03",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 5.9,
+        "dark_rest_hz": 4.5,
+        "delta_vis_hz": 1.4
+      },
+      {
+        "root_id": 720575940623019544,
+        "cell_type": "DNa11",
+        "hemibrain_type": "VES008",
+        "side": "right",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 8.4,
+        "dark_rest_hz": 7.0,
+        "delta_vis_hz": 1.4
+      },
+      {
+        "root_id": 720575940616286175,
+        "cell_type": "DNa13",
+        "hemibrain_type": "LAL041",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 8.06,
+        "dark_rest_hz": 6.8,
+        "delta_vis_hz": 1.26
+      },
+      {
+        "root_id": 720575940611735514,
+        "cell_type": "DNa11",
+        "hemibrain_type": "VES008",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 9.74,
+        "dark_rest_hz": 8.5,
+        "delta_vis_hz": 1.24
+      },
+      {
+        "root_id": 720575940640422016,
+        "cell_type": "DNge071",
+        "hemibrain_type": "",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": -1.0,
+        "song_hz": 2.03,
+        "dark_rest_hz": 0.8,
+        "delta_vis_hz": 1.23
+      },
+      {
+        "root_id": 720575940629428215,
+        "cell_type": "DNpe002",
+        "hemibrain_type": "VES068",
+        "side": "left",
+        "super_class": "descending",
+        "nt_sign": 1.0,
+        "song_hz": 3.92,
+        "dark_rest_hz": 2.7,
+        "delta_vis_hz": 1.22
+      }
+    ]
+  }
+}
