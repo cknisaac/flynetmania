@@ -10,6 +10,8 @@
 
 ## Design
 
+[DoOR 2.0](https://doi.org/10.1038/srep21841) provides odor-specific response data. The present pilot stimulates four identified ORN populations with synthetic pulses. It does not fit a named odor or concentration to DoOR, so it cannot resolve effects of odor identity.
+
 Inject reproducible independent Bernoulli spikes modulated by shared, randomly timed odor plumes, taste contacts, wind changes and bristle deflections. These are synthetic stimuli with illustrative rates and time constants. No chart, action, game clock or reward enters the generator. Select a small fixed subset of annotated peripheral cells, preserving native downstream pathways. Audit actual native edges and report missing paths explicitly. Test determinism, shape, bounds, root identity and duration. These inputs do not model receptor chemistry, body motion, sensory feedback or prove grooming and escape behavior. Full brain simulation must establish downstream effects separately.
 
 ## Native path checks
