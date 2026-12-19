@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-19 · `main` · Game-only review. All 11 [synthetic gameplay tests](tests/test_gameplay.py) passed. The [gameplay scope](research/GAMEPLAY.md) covers isolated OD9 taps, four lanes and two-key chords. Browser sandbox keys spawn notes. No human-scored song mode found. Commit `69b1732` added an 84-case native tap comparison. Local `native/Program.cs` replaces its fixture reader with an exploratory hold probe, so the native comparison was not rerun. No implementation edits. Next, preserve the probe separately before rebuilding and checking native tap and hold behavior.
+
+## Repository review
+
 2026-12-19 · `main` · Status review only. After fetch, HEAD and origin/main matched at `664c0eb`. The newer Pages tip `38ef945` contains the demo and no handoff. Both research tips predate main. Checked the [six-seed results](results/bio-fly-6seed-coba-001/README.md) against the handoff. Both keys earned first Great+ on just 43/1,200 zero-shot chords. No tests or training rerun. Local changes to `native/Program.cs` and untracked embodied-leg, LAL premotor and deep MB biochemistry work were left untouched. Next, check the status and validation of those local experiments before starting overlapping work. Keep closed test sets sealed.
 
 ## Six-seed study and browser demo
