@@ -11,3 +11,20 @@
 ## Design
 
 Inject reproducible independent Bernoulli spikes modulated by shared, randomly timed odor plumes, taste contacts, wind changes and bristle deflections. These are synthetic stimuli with illustrative rates and time constants. No chart, action, game clock or reward enters the generator. Select a small fixed subset of annotated peripheral cells, preserving native downstream pathways. Audit actual native edges and report missing paths explicitly. Test determinism, shape, bounds, root identity and duration. These inputs do not model receptor chemistry, body motion, sensory feedback or prove grooming and escape behavior. Full brain simulation must establish downstream effects separately.
+
+## Native path checks
+
+The selected 132 cells span four ORN labels, sugar and bitter GRNs, JO-C/E,
+head and eye bristles, and the annotated grooming subclass. The latter includes
+JO-FD1 cells and should not be interpreted as a pure bristle population.
+
+The cached signed CSR provides examples of ORN_V → V_ilPN → KCg-d → APL
+with 37, 9 and 20 synapses respectively. Positive-edge paths from a head
+bristle to GF, aDN and MDN were found in 3, 4 and 2 hops respectively.
+Exact roots and counts are included in the module audit. These are graph
+paths, not demonstrated functional responses. Taste examples include direct
+native outputs to descending and central neurons. SEZ localization and
+behavioral feeding loops have not been independently verified here.
+
+The generator uses 1 ms Bernoulli sampling, shared envelopes and per-cell gain.
+It does not model receptor adaptation, closed-loop cleaning or physical wind.
