@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-19 · `main` · Status review only. After fetch, HEAD and origin/main matched at `664c0eb`. The newer Pages tip `38ef945` contains the demo and no handoff. Both research tips predate main. Checked the [six-seed results](results/bio-fly-6seed-coba-001/README.md) against the handoff. Both keys earned first Great+ on just 43/1,200 zero-shot chords. No tests or training rerun. Local changes to `native/Program.cs` and untracked embodied-leg, LAL premotor and deep MB biochemistry work were left untouched. Next, check the status and validation of those local experiments before starting overlapping work. Keep closed test sets sealed.
+
+## Six-seed study and browser demo
+
 2026-12-19 · `main` · Completed all three remaining biological/generalization frontiers in parallel (**[bilateral-cohort-001](results/bilateral-cohort-001/README.md)**, **[global-practice-001](results/global-practice-001/README.md)**, **[spiking-vpn-coba-001](results/spiking-vpn-coba-001/README.md)**), verified zero-retuning generalization across a **6-seed out-of-sample cohort (`7201–7203` dev + untouched `7301–7303` OOS)** (**[bio-fly-6seed-coba-001](results/bio-fly-6seed-coba-001/README.md)**), and shipped a **live interactive browser brain demo** (`demo.html` + `demo/song_7201_demo.json` + `synapses/interactive_demo.py`), leaving `behavior/`, `results/local-001/`, `results/keys-001/`, `results/sequence-001/`, closed OD9 test sets, prior archives, and unstaged `native/Program.cs` untouched. Full test suite with `VISUAL_KC_CACHE=.cache/visual-002` passed **`285` tests** (`267` baseline + `18` new), and `behavior.verify results/local-001` verified `516` episodes.
 
 - **Track A · Untouched 3-seed bilateral OOS cohort (`7301–7303`) & raw `306`-VPN streams ([bilateral-cohort-001](results/bilateral-cohort-001/README.md), `vision/bilateral_cohort_streams.py`, `a3be45f`):**
