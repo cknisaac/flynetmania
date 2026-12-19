@@ -1,0 +1,16 @@
+{
+  "study": "complete-fly-cns-001",
+  "module": "synapses/complete_fly_cns.py",
+  "tests": "tests/test_complete_fly_cns.py",
+  "git": "71b2de4e3b3f061b9f2a3b34b8ddaef13bf10c57",
+  "dev_seeds": [
+    7201,
+    7202,
+    7203
+  ],
+  "manc_connectome_npz": "results\\manc-vnc-001\\manc_v12_leg_connectome.npz",
+  "manc_connectome_sha256": "08136ad940019d3d83cbb1e762f963ed7f2707a6dc060bbdf8329829cf029588",
+  "sparse_kc_g_vis": 15.0,
+  "all_gates_passed": true,
+  "wall_s": 1267.4
+}

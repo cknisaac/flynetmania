@@ -1,0 +1,2282 @@
+{
+  "name": "whole-brain-139k-v2-001",
+  "status": "early_stop_biophysical_diagnosis",
+  "early_stop_reason": "Under exact unmodified Shiu et al. (2024) + APL-calibrated 139k parameters and published Level 5 v2 molecular constants, native single-pass online learning on Seed 7201 runs stably and passes all open-loop molecular gates, but trails naive initial (31.28% vs 32.44% Level 3; 32.17% vs 35.93% Level 1) due to asymmetric PPL1 tonic hyperactivity, 37 Hz KCg-d Ca2+ saturation, and 6.2:1 naive excess-press punishment.",
+  "git_sha": "71b2de4",
+  "params": {
+    "v_rest_mv": -52.0,
+    "v_th_mv": -45.0,
+    "v_reset_mv": -52.0,
+    "tau_m_ms": 20.0,
+    "t_ref_ms": 2.2,
+    "tau_syn_ms": 5.0,
+    "w_syn_mv": 0.275,
+    "dt_ms": 1.0,
+    "e_exc_mv": 0.0,
+    "e_inh_mv": -70.0,
+    "e_k_mv": -80.0,
+    "tau_ahp_ms": 90.0,
+    "dg_ahp_brain": 0.35,
+    "dg_ahp_dn": 0.85,
+    "dg_ahp_apl": 0.85,
+    "kc_to_apl_scale": 0.1,
+    "nominal_bg_hz": 2.0,
+    "kc_bg_rate_factor": 0.05,
+    "ge_mbon20_tonic": 0.22,
+    "gk_dn_posture": [
+      0.55,
+      1.55,
+      1.1,
+      2.15
+    ],
+    "transplant_beta": 16.0,
+    "transplant_mult_max": 4.0,
+    "gap_scale": 1.0,
+    "g_gap_apl_dpm": 0.035,
+    "g_gap_kcgd": 0.025,
+    "g_gap_kcabp": 0.015,
+    "cac_scale": 1.0,
+    "cac_v_half_mv": -18.0,
+    "cac_k_mv": 6.0,
+    "cac_tau_m_ms": 1.0,
+    "e_ca_mv": 80.0,
+    "v_ap_peak_mv": 15.0,
+    "tau_ca_ms": 50.0,
+    "cac_ca_per_mv_ms": 0.029046715833074332,
+    "k_ca": 0.35,
+    "tau_cam_prime_ms": 140.0,
+    "tau_tag_ms": 50.0,
+    "tau_cap_tap_ms": 100.0,
+    "tau_cap_wait_ms": 120.0,
+    "c_wait": 0.12,
+    "k_inh": 12.0,
+    "ec50_d1_uM": 0.61,
+    "n_d1": 2.0,
+    "tau_d1_des_ms": 90.0,
+    "d1_des_frac": 0.92,
+    "ec50_d2_uM": 0.0567,
+    "tau_gq_up_s": 0.25,
+    "tau_gq_dn_s": 3.5,
+    "gq_basal": 0.67,
+    "dop1r2_homeo_gain": 0.4,
+    "k_rut": 1.5,
+    "k_basal_ac": 0.014,
+    "tau_camp_s": 0.35,
+    "k_dunce": 1.0,
+    "theta_pka": 0.0025,
+    "rate": 0.55,
+    "w_max": 1.0,
+    "ltm_anchor_rate": 0.035,
+    "ltm_anchor_rate_ab": 0.005,
+    "homeo_rate": 0.003,
+    "tau_dpm_5ht_s": 2.0,
+    "k_5ht": 0.18,
+    "dpm_cons_leak": 0.04,
+    "dpm_5ht_half_hz": 40.0,
+    "tau_us_ms": 65.0,
+    "g_us_exc": 0.85,
+    "g_dan_to_dan": 0.25,
+    "tau_dan_syn_ms": 10.0,
+    "da_u0": 0.045,
+    "tau_da_fac_ms": 250.0,
+    "tau_da_rec_ms": 800.0,
+    "gamma_da_max_uM": 0.068,
+    "ddat_km_uM": 0.25,
+    "ddat_vmax_uM_s": 0.19,
+    "ddat_k_diff_s": 0.05,
+    "ddat_scale": 1.0,
+    "nos_scale": 1.0,
+    "tau_nos_s": 1.5,
+    "k_no_half_hz": 12.0,
+    "tau_cgmp_s": 18.0,
+    "k_no_opp": 0.09,
+    "no_ab_scale": 0.2,
+    "cost": 0.01,
+    "omission_drive": 0.55,
+    "miss_drive": 0.55
+  },
+  "anatomy": {
+    "n_neurons": 139248,
+    "n_kc_total": 423,
+    "n_kcgd": 295,
+    "n_kcabp": 128,
+    "n_mbon_groups": 17,
+    "n_mbon_roots": 23,
+    "n_kc_mbon_edges": 1399,
+    "n_kcgd_m11_edges": 1016,
+    "n_kcabp_m17_edges": 383,
+    "n_aud_mbon_edges": 11,
+    "n_aud_mbon_exc": 3,
+    "n_aud_mbon_inh": 8,
+    "n_aud_pre_neurons": 10,
+    "n_gap_kcgd_directed": 1474,
+    "n_gap_kcabp_directed": 3304,
+    "n_gap_apl_dpm_directed": 4,
+    "n_ppl1": 16,
+    "n_pam": 307,
+    "ppl1_pool_sizes": [
+      5,
+      5,
+      2,
+      4
+    ],
+    "pam_pool_sizes": [
+      130,
+      62,
+      59,
+      56
+    ],
+    "n_jo_ab": 359,
+    "n_world_senses": 4056,
+    "n_an": 131,
+    "apl_scaling": {
+      "kc_to_apl_scale": 0.1,
+      "n_kc_to_apl_edges": 5179,
+      "orig_kc_to_apl_synapses": 149649.0,
+      "scaled_kc_to_apl_synapses": 14964.900390625
+    }
+  },
+  "open_loop_gates": {
+    "all_gates_passed": true,
+    "gates": {
+      "whole_brain_stability": true,
+      "step_5ms_equivalence": true,
+      "native_139k_molecular": true
+    },
+    "stability": {
+      "blank_0hz_5s_downs": 0,
+      "blank_2hz_5s_downs": 16,
+      "n_dns_gt_50hz": 0,
+      "apl_hz": 29.3,
+      "dpm_hz": 36.9,
+      "pam_hz": 2.02,
+      "ppl1_hz": 3.84,
+      "dn_hz": [
+        0.2,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "v_bounds_mv": [
+        -73.29,
+        -29.02
+      ]
+    },
+    "equivalence": {
+      "dn_bit_exact": true,
+      "max_w_diff": 0.0
+    },
+    "molecular": {
+      "wt": {
+        "da_acq": 0.4361177086830139,
+        "da_ret": 0.319693386554718,
+        "da_peak": 0.4398411512374878,
+        "w_acq": 0.2921462059020996,
+        "w_rev": 0.2381640076637268,
+        "diff_mean_end": 0.11443087458610535,
+        "cgmp_end": 0.05381084978580475,
+        "pam_hz": 11.2557003257329
+      },
+      "fumin": {
+        "da_acq": 0.9754817485809326,
+        "da_ret": 0.96040940284729,
+        "da_peak": 0.9762506484985352,
+        "w_acq": 0.06177335977554321,
+        "w_rev": 0.034139484167099,
+        "diff_mean_end": -0.004371220245957375,
+        "cgmp_end": 0.05413792282342911,
+        "pam_hz": 11.259771986970684
+      },
+      "no_cac": {
+        "da_acq": 0.43589577078819275,
+        "da_ret": 0.31950849294662476,
+        "da_peak": 0.4394356310367584,
+        "w_acq": 0.0001557469367980957,
+        "w_rev": 0.001267760992050171,
+        "diff_mean_end": -0.0017741222400218248,
+        "cgmp_end": 0.05345998704433441,
+        "pam_hz": 11.251628664495113
+      },
+      "no_rut": {
+        "da_acq": 0.43605470657348633,
+        "da_ret": 0.3195691704750061,
+        "da_peak": 0.4396626651287079,
+        "w_acq": 0.0005553066730499268,
+        "w_rev": 0.003202587366104126,
+        "diff_mean_end": -0.0031281383708119392,
+        "cgmp_end": 0.05354742705821991,
+        "pam_hz": 11.256514657980455
+      },
+      "no_nos": {
+        "da_acq": 0.4361177086830139,
+        "da_ret": 0.319693386554718,
+        "da_peak": 0.4398411512374878,
+        "w_acq": 0.2924323081970215,
+        "w_rev": 0.24131137132644653,
+        "diff_mean_end": 0.11728869378566742,
+        "cgmp_end": 0.05381084978580475,
+        "pam_hz": 11.2557003257329
+      }
+    }
+  },
+  "diagnostics": {
+    "diag_wall_s": 209.0,
+    "gpu_speed": {
+      "device_name": "NVIDIA GeForce RTX 3080",
+      "eval_ms_per_5ms_frame": 1.746,
+      "eval_s_per_sim_s": 0.349,
+      "learn_ms_per_5ms_frame": 2.215,
+      "learn_s_per_sim_s": 0.443
+    },
+    "dan_pools_rest_2hz": [
+      {
+        "pool": "PAM_0",
+        "n": 130,
+        "mean_hz": 2.03,
+        "max_hz": 3.6,
+        "c_da_uM": 0.0779,
+        "gq": 0.5686
+      },
+      {
+        "pool": "PAM_1",
+        "n": 62,
+        "mean_hz": 2.08,
+        "max_hz": 4.4,
+        "c_da_uM": 0.0774,
+        "gq": 0.577
+      },
+      {
+        "pool": "PAM_2",
+        "n": 59,
+        "mean_hz": 1.99,
+        "max_hz": 3.2,
+        "c_da_uM": 0.0722,
+        "gq": 0.5643
+      },
+      {
+        "pool": "PAM_3",
+        "n": 56,
+        "mean_hz": 1.99,
+        "max_hz": 3.4,
+        "c_da_uM": 0.0712,
+        "gq": 0.5647
+      },
+      {
+        "pool": "PPL1_0",
+        "n": 5,
+        "mean_hz": 2.48,
+        "max_hz": 3.2,
+        "c_da_uM": 0.0983,
+        "gq": 0.6628
+      },
+      {
+        "pool": "PPL1_1",
+        "n": 5,
+        "mean_hz": 3.96,
+        "max_hz": 12.0,
+        "c_da_uM": 0.185,
+        "gq": 0.746
+      },
+      {
+        "pool": "PPL1_2",
+        "n": 2,
+        "mean_hz": 1.5,
+        "max_hz": 1.8,
+        "c_da_uM": 0.0554,
+        "gq": 0.5359
+      },
+      {
+        "pool": "PPL1_3",
+        "n": 4,
+        "mean_hz": 6.45,
+        "max_hz": 15.6,
+        "c_da_uM": 0.2686,
+        "gq": 0.8219
+      }
+    ],
+    "kc_song_10s_saturation": {
+      "kcgd_hz": 35.75,
+      "kcabp_hz": 0.1,
+      "apl_hz": 24.5,
+      "dpm_hz": 87.45,
+      "rcam_mean": 0.6322,
+      "rcam_p50": 0.809,
+      "rcam_p90": 0.9974,
+      "rcam_frac_gt_05": 0.6381
+    },
+    "naive_singles_train_100s": {
+      "downs_per_key": [
+        96,
+        138,
+        102,
+        111
+      ],
+      "total_downs": 447,
+      "pos_us_events": 70,
+      "neg_us_events": 427,
+      "neg_to_pos_ratio": 6.1,
+      "pam_hz": 2.07,
+      "ppl1_hz": 4.46,
+      "da_pam_mean_uM": 0.0821,
+      "da_ppl1_mean_uM": 0.1989
+    },
+    "weight_corr_vs_frozen": {
+      "overall_pearson_r": 0.1091,
+      "frozen_mean": -0.0194,
+      "frozen_std": 0.1428,
+      "online_mean": -0.2698,
+      "online_std": 0.241,
+      "per_channel": {
+        "ch0": {
+          "frozen_mean": -0.006,
+          "frozen_std": 0.1237,
+          "online_mean": -0.1042,
+          "online_std": 0.1935,
+          "pearson_r": 0.0029
+        },
+        "ch1": {
+          "frozen_mean": -0.0764,
+          "frozen_std": 0.167,
+          "online_mean": -0.4546,
+          "online_std": 0.1534,
+          "pearson_r": 0.1373
+        },
+        "ch2": {
+          "frozen_mean": -0.0302,
+          "frozen_std": 0.1108,
+          "online_mean": -0.4564,
+          "online_std": 0.2053,
+          "pearson_r": 0.1374
+        },
+        "ch3": {
+          "frozen_mean": 0.0169,
+          "frozen_std": 0.1739,
+          "online_mean": -0.2587,
+          "online_std": 0.1374,
+          "pearson_r": -0.2029
+        }
+      }
+    },
+    "frozen_transplant_gap_control": {
+      "gap_off": {
+        "score": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.36885245901639346,
+          "first_great_per_note": 0.08490566037735849,
+          "first_hit_per_note": 0.33962264150943394,
+          "utility": -0.08466981132075473,
+          "excess_per_note": 1.320754716981132,
+          "misses": 80,
+          "total_downs": 473,
+          "judgment_counts": [
+            20,
+            17,
+            40,
+            38,
+            17,
+            80
+          ],
+          "median_abs_ms": 65.0,
+          "exact_keys": 0.10869565217391304,
+          "all_first_great": 0.059782608695652176,
+          "chord_exact_keys": 0.03571428571428571,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 1,
+          "dn_hz": [
+            1.585,
+            2.378,
+            1.845,
+            1.89
+          ],
+          "mean_hold_ms": [
+            31.63,
+            33.0,
+            32.61,
+            34.68
+          ]
+        },
+        "rotated": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.327018249304052,
+          "first_great_per_note": 0.08018867924528301,
+          "first_hit_per_note": 0.25,
+          "utility": -0.2511792452830189,
+          "excess_per_note": 1.349056603773585,
+          "misses": 110,
+          "total_downs": 473,
+          "judgment_counts": [
+            19,
+            21,
+            34,
+            17,
+            11,
+            110
+          ],
+          "median_abs_ms": 50.0,
+          "exact_keys": 0.125,
+          "all_first_great": 0.07065217391304347,
+          "chord_exact_keys": 0.10714285714285714,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 3
+        },
+        "kcgd_hz": 35.7,
+        "apl_hz": 24.48
+      },
+      "gap_on": {
+        "score": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.3284874729353542,
+          "first_great_per_note": 0.06132075471698113,
+          "first_hit_per_note": 0.2688679245283019,
+          "utility": -0.18278301886792453,
+          "excess_per_note": 1.2735849056603774,
+          "misses": 94,
+          "total_downs": 457,
+          "judgment_counts": [
+            18,
+            14,
+            38,
+            31,
+            17,
+            94
+          ],
+          "median_abs_ms": 65.0,
+          "exact_keys": 0.09239130434782608,
+          "all_first_great": 0.043478260869565216,
+          "chord_exact_keys": 0.0,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 0,
+          "dn_hz": [
+            1.646,
+            2.393,
+            1.753,
+            1.662
+          ],
+          "mean_hold_ms": [
+            31.67,
+            33.16,
+            33.69,
+            35.21
+          ]
+        },
+        "rotated": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.33629755644911846,
+          "first_great_per_note": 0.12735849056603774,
+          "first_hit_per_note": 0.2641509433962264,
+          "utility": -0.2511792452830189,
+          "excess_per_note": 1.25,
+          "misses": 112,
+          "total_downs": 457,
+          "judgment_counts": [
+            19,
+            29,
+            25,
+            18,
+            9,
+            112
+          ],
+          "median_abs_ms": 40.0,
+          "exact_keys": 0.11413043478260869,
+          "all_first_great": 0.09239130434782608,
+          "chord_exact_keys": 0.21428571428571427,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 6
+        },
+        "kcgd_hz": 35.49,
+        "apl_hz": 24.45
+      }
+    },
+    "dn_offtarget_census_l3_online_song": {
+      "n_descending_total": 1303,
+      "n_off_target_dns": 1299,
+      "all_dn_song_summary": {
+        "mean_hz": 3.34,
+        "median_hz": 2.16,
+        "p95_hz": 8.56,
+        "max_hz": 42.55,
+        "n_gt_5hz": 202,
+        "n_gt_20hz": 3,
+        "n_gt_50hz": 0
+      },
+      "all_dn_dark_rest_summary": {
+        "mean_hz": 3.33,
+        "median_hz": 2.18,
+        "p95_hz": 8.57,
+        "max_hz": 42.42
+      },
+      "target_4_dns": [
+        {
+          "root_id": 720575940618594022,
+          "cell_type": "DNp42",
+          "hemibrain_type": "DNp42",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 1.65,
+          "dark_rest_hz": 0.05,
+          "delta_vis_hz": 1.6,
+          "label": "DNp42_L"
+        },
+        {
+          "root_id": 720575940616471052,
+          "cell_type": "DNg13",
+          "hemibrain_type": "hb1696530677",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.2,
+          "dark_rest_hz": 0.61,
+          "delta_vis_hz": 1.59,
+          "label": "DNg13_L"
+        },
+        {
+          "root_id": 720575940630085583,
+          "cell_type": "DNa03",
+          "hemibrain_type": "DNa03",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 1.28,
+          "dark_rest_hz": 0.69,
+          "delta_vis_hz": 0.59,
+          "label": "DNa03_R"
+        },
+        {
+          "root_id": 720575940604737708,
+          "cell_type": "DNa02",
+          "hemibrain_type": "DNa02",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 1.78,
+          "dark_rest_hz": 0.87,
+          "delta_vis_hz": 0.91,
+          "label": "DNa02_R"
+        }
+      ],
+      "classic_landmark_dns": [
+        {
+          "root_id": 720575940622838154,
+          "cell_type": "DNp01",
+          "hemibrain_type": "Giant Fiber",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 8.43,
+          "dark_rest_hz": 8.4,
+          "delta_vis_hz": 0.03,
+          "label": "GF_L (DNp01)",
+          "role": "Escape jump / Giant Fiber (left)"
+        },
+        {
+          "root_id": 720575940632499757,
+          "cell_type": "DNp01",
+          "hemibrain_type": "Giant Fiber",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": -1.0,
+          "song_hz": 9.51,
+          "dark_rest_hz": 9.76,
+          "delta_vis_hz": -0.24,
+          "label": "GF_R (DNp01)",
+          "role": "Escape jump / Giant Fiber (right)"
+        },
+        {
+          "root_id": 720575940616026939,
+          "cell_type": "MDN",
+          "hemibrain_type": "MDN",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.48,
+          "dark_rest_hz": 2.48,
+          "delta_vis_hz": 0.0,
+          "label": "MDN_L1",
+          "role": "Backward walking / Moonwalker DN (left 1)"
+        },
+        {
+          "root_id": 720575940631082808,
+          "cell_type": "MDN",
+          "hemibrain_type": "MDN",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.52,
+          "dark_rest_hz": 2.48,
+          "delta_vis_hz": 0.03,
+          "label": "MDN_L2",
+          "role": "Backward walking / Moonwalker DN (left 2)"
+        },
+        {
+          "root_id": 720575940610236514,
+          "cell_type": "MDN",
+          "hemibrain_type": "MDN",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.58,
+          "dark_rest_hz": 2.56,
+          "delta_vis_hz": 0.02,
+          "label": "MDN_R1",
+          "role": "Backward walking / Moonwalker DN (right 1)"
+        },
+        {
+          "root_id": 720575940640331472,
+          "cell_type": "MDN",
+          "hemibrain_type": "MDN",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.23,
+          "dark_rest_hz": 2.27,
+          "delta_vis_hz": -0.05,
+          "label": "MDN_R2",
+          "role": "Backward walking / Moonwalker DN (right 2)"
+        },
+        {
+          "root_id": 720575940620158843,
+          "cell_type": "SMP029",
+          "hemibrain_type": "SMP029",
+          "side": "left",
+          "super_class": "central",
+          "nt_sign": -1.0,
+          "song_hz": 2.0,
+          "dark_rest_hz": 2.0,
+          "delta_vis_hz": 0.0,
+          "label": "aDN_L1 (SMP029)",
+          "role": "Antennal grooming / Nojima 2021 aDN (left 1, central)"
+        },
+        {
+          "root_id": 720575940622252031,
+          "cell_type": "SMP029",
+          "hemibrain_type": "SMP029",
+          "side": "left",
+          "super_class": "central",
+          "nt_sign": -1.0,
+          "song_hz": 2.09,
+          "dark_rest_hz": 2.09,
+          "delta_vis_hz": 0.0,
+          "label": "aDN_L2 (SMP029)",
+          "role": "Antennal grooming / Nojima 2021 aDN (left 2, central)"
+        },
+        {
+          "root_id": 720575940619517131,
+          "cell_type": "SMP029",
+          "hemibrain_type": "SMP029",
+          "side": "right",
+          "super_class": "central",
+          "nt_sign": -1.0,
+          "song_hz": 1.91,
+          "dark_rest_hz": 1.91,
+          "delta_vis_hz": 0.0,
+          "label": "aDN_R1 (SMP029)",
+          "role": "Antennal grooming / Nojima 2021 aDN (right 1, central)"
+        },
+        {
+          "root_id": 720575940626465096,
+          "cell_type": "SMP029",
+          "hemibrain_type": "SMP029",
+          "side": "right",
+          "super_class": "central",
+          "nt_sign": -1.0,
+          "song_hz": 1.89,
+          "dark_rest_hz": 1.89,
+          "delta_vis_hz": 0.0,
+          "label": "aDN_R2 (SMP029)",
+          "role": "Antennal grooming / Nojima 2021 aDN (right 2, central)"
+        },
+        {
+          "root_id": 720575940627787609,
+          "cell_type": "DNa01",
+          "hemibrain_type": "VES006",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 7.84,
+          "dark_rest_hz": 7.99,
+          "delta_vis_hz": -0.15,
+          "label": "DNa01_L",
+          "role": "Steering / turning DN (left)"
+        },
+        {
+          "root_id": 720575940644438551,
+          "cell_type": "DNa01",
+          "hemibrain_type": "VES006",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 8.22,
+          "dark_rest_hz": 8.4,
+          "delta_vis_hz": -0.18,
+          "label": "DNa01_R",
+          "role": "Steering / turning DN (right)"
+        },
+        {
+          "root_id": 720575940625878160,
+          "cell_type": "DNb01",
+          "hemibrain_type": "DNb01",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": -1.0,
+          "song_hz": 7.45,
+          "dark_rest_hz": 7.42,
+          "delta_vis_hz": 0.03,
+          "label": "DNb01_L",
+          "role": "Steering / walking DN (left)"
+        },
+        {
+          "root_id": 720575940630758418,
+          "cell_type": "DNb01",
+          "hemibrain_type": "DNb01",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": -1.0,
+          "song_hz": 7.74,
+          "dark_rest_hz": 7.87,
+          "delta_vis_hz": -0.12,
+          "label": "DNb01_R",
+          "role": "Steering / walking DN (right)"
+        }
+      ],
+      "top15_active_off_target_dns": [
+        {
+          "root_id": 720575940629461442,
+          "cell_type": "DNb05",
+          "hemibrain_type": "DNb05",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 42.55,
+          "dark_rest_hz": 42.42,
+          "delta_vis_hz": 0.12
+        },
+        {
+          "root_id": 720575940628352850,
+          "cell_type": "DNb05",
+          "hemibrain_type": "DNb05",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 28.8,
+          "dark_rest_hz": 28.8,
+          "delta_vis_hz": 0.0
+        },
+        {
+          "root_id": 720575940628132745,
+          "cell_type": "DNp31",
+          "hemibrain_type": "DNp31",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 20.52,
+          "dark_rest_hz": 20.61,
+          "delta_vis_hz": -0.09
+        },
+        {
+          "root_id": 720575940629327659,
+          "cell_type": "DNa02",
+          "hemibrain_type": "DNa02",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 19.86,
+          "dark_rest_hz": 19.85,
+          "delta_vis_hz": 0.02
+        },
+        {
+          "root_id": 720575940632189900,
+          "cell_type": "DNp31",
+          "hemibrain_type": "DNp31",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 19.36,
+          "dark_rest_hz": 19.71,
+          "delta_vis_hz": -0.35
+        },
+        {
+          "root_id": 720575940639634304,
+          "cell_type": "DNge022",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 19.31,
+          "dark_rest_hz": 19.33,
+          "delta_vis_hz": -0.02
+        },
+        {
+          "root_id": 720575940632539788,
+          "cell_type": "DNbe001",
+          "hemibrain_type": "PS103",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 18.92,
+          "dark_rest_hz": 18.87,
+          "delta_vis_hz": 0.05
+        },
+        {
+          "root_id": 720575940629805950,
+          "cell_type": "DNg35",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 18.43,
+          "dark_rest_hz": 18.28,
+          "delta_vis_hz": 0.15
+        },
+        {
+          "root_id": 720575940618574749,
+          "cell_type": "DNg35",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 17.04,
+          "dark_rest_hz": 16.55,
+          "delta_vis_hz": 0.49
+        },
+        {
+          "root_id": 720575940632868051,
+          "cell_type": "DNbe001",
+          "hemibrain_type": "PS103",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 16.01,
+          "dark_rest_hz": 15.91,
+          "delta_vis_hz": 0.09
+        },
+        {
+          "root_id": 720575940615666655,
+          "cell_type": "DNge022",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 16.01,
+          "dark_rest_hz": 15.87,
+          "delta_vis_hz": 0.14
+        },
+        {
+          "root_id": 720575940629502251,
+          "cell_type": "DNbe007",
+          "hemibrain_type": "VES042",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 15.09,
+          "dark_rest_hz": 15.3,
+          "delta_vis_hz": -0.21
+        },
+        {
+          "root_id": 720575940620380449,
+          "cell_type": "DNae002",
+          "hemibrain_type": "DNa04",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 14.94,
+          "dark_rest_hz": 14.97,
+          "delta_vis_hz": -0.03
+        },
+        {
+          "root_id": 720575940647228468,
+          "cell_type": "DNg100",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 14.05,
+          "dark_rest_hz": 13.86,
+          "delta_vis_hz": 0.2
+        },
+        {
+          "root_id": 720575940644473760,
+          "cell_type": "DNg84",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 13.78,
+          "dark_rest_hz": 13.66,
+          "delta_vis_hz": 0.12
+        }
+      ],
+      "top10_visually_modulated_off_target_dns": [
+        {
+          "root_id": 720575940618574749,
+          "cell_type": "DNg35",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 17.04,
+          "dark_rest_hz": 16.55,
+          "delta_vis_hz": 0.49
+        },
+        {
+          "root_id": 720575940628627867,
+          "cell_type": "DNbe003",
+          "hemibrain_type": "hb5813024933",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 4.33,
+          "dark_rest_hz": 3.84,
+          "delta_vis_hz": 0.49
+        },
+        {
+          "root_id": 720575940647029044,
+          "cell_type": "DNg105",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 5.75,
+          "dark_rest_hz": 5.37,
+          "delta_vis_hz": 0.38
+        },
+        {
+          "root_id": 720575940615715003,
+          "cell_type": "DNg96",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": -1.0,
+          "song_hz": 8.48,
+          "dark_rest_hz": 8.12,
+          "delta_vis_hz": 0.35
+        },
+        {
+          "root_id": 720575940624897516,
+          "cell_type": "DNg105",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 8.12,
+          "dark_rest_hz": 7.77,
+          "delta_vis_hz": 0.35
+        },
+        {
+          "root_id": 720575940617917396,
+          "cell_type": "DNbe003",
+          "hemibrain_type": "hb5813024933",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 4.12,
+          "dark_rest_hz": 3.78,
+          "delta_vis_hz": 0.34
+        },
+        {
+          "root_id": 720575940640978048,
+          "cell_type": "DNg100",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 13.41,
+          "dark_rest_hz": 13.09,
+          "delta_vis_hz": 0.32
+        },
+        {
+          "root_id": 720575940609488942,
+          "cell_type": "DNa15",
+          "hemibrain_type": "PS017",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 5.76,
+          "dark_rest_hz": 5.44,
+          "delta_vis_hz": 0.32
+        },
+        {
+          "root_id": 720575940631959097,
+          "cell_type": "DNge042",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 9.53,
+          "dark_rest_hz": 9.21,
+          "delta_vis_hz": 0.32
+        },
+        {
+          "root_id": 720575940623019544,
+          "cell_type": "DNa11",
+          "hemibrain_type": "VES008",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 7.97,
+          "dark_rest_hz": 7.67,
+          "delta_vis_hz": 0.3
+        }
+      ]
+    },
+    "dn_offtarget_census_l1_online_song": {
+      "n_descending_total": 1303,
+      "n_off_target_dns": 1299,
+      "all_dn_song_summary": {
+        "mean_hz": 3.85,
+        "median_hz": 2.26,
+        "p95_hz": 11.05,
+        "max_hz": 42.84,
+        "n_gt_5hz": 252,
+        "n_gt_20hz": 12,
+        "n_gt_50hz": 0
+      },
+      "all_dn_dark_rest_summary": {
+        "mean_hz": 3.33,
+        "median_hz": 2.18,
+        "p95_hz": 8.57,
+        "max_hz": 42.42
+      },
+      "target_4_dns": [
+        {
+          "root_id": 720575940618594022,
+          "cell_type": "DNp42",
+          "hemibrain_type": "DNp42",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 1.6,
+          "dark_rest_hz": 0.05,
+          "delta_vis_hz": 1.55,
+          "label": "DNp42_L"
+        },
+        {
+          "root_id": 720575940616471052,
+          "cell_type": "DNg13",
+          "hemibrain_type": "hb1696530677",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.35,
+          "dark_rest_hz": 0.61,
+          "delta_vis_hz": 1.74,
+          "label": "DNg13_L"
+        },
+        {
+          "root_id": 720575940630085583,
+          "cell_type": "DNa03",
+          "hemibrain_type": "DNa03",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 1.16,
+          "dark_rest_hz": 0.69,
+          "delta_vis_hz": 0.47,
+          "label": "DNa03_R"
+        },
+        {
+          "root_id": 720575940604737708,
+          "cell_type": "DNa02",
+          "hemibrain_type": "DNa02",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.03,
+          "dark_rest_hz": 0.87,
+          "delta_vis_hz": 1.16,
+          "label": "DNa02_R"
+        }
+      ],
+      "classic_landmark_dns": [
+        {
+          "root_id": 720575940622838154,
+          "cell_type": "DNp01",
+          "hemibrain_type": "Giant Fiber",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 6.97,
+          "dark_rest_hz": 8.4,
+          "delta_vis_hz": -1.43,
+          "label": "GF_L (DNp01)",
+          "role": "Escape jump / Giant Fiber (left)"
+        },
+        {
+          "root_id": 720575940632499757,
+          "cell_type": "DNp01",
+          "hemibrain_type": "Giant Fiber",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": -1.0,
+          "song_hz": 9.21,
+          "dark_rest_hz": 9.76,
+          "delta_vis_hz": -0.55,
+          "label": "GF_R (DNp01)",
+          "role": "Escape jump / Giant Fiber (right)"
+        },
+        {
+          "root_id": 720575940616026939,
+          "cell_type": "MDN",
+          "hemibrain_type": "MDN",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.48,
+          "dark_rest_hz": 2.48,
+          "delta_vis_hz": 0.0,
+          "label": "MDN_L1",
+          "role": "Backward walking / Moonwalker DN (left 1)"
+        },
+        {
+          "root_id": 720575940631082808,
+          "cell_type": "MDN",
+          "hemibrain_type": "MDN",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.68,
+          "dark_rest_hz": 2.48,
+          "delta_vis_hz": 0.2,
+          "label": "MDN_L2",
+          "role": "Backward walking / Moonwalker DN (left 2)"
+        },
+        {
+          "root_id": 720575940610236514,
+          "cell_type": "MDN",
+          "hemibrain_type": "MDN",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.77,
+          "dark_rest_hz": 2.56,
+          "delta_vis_hz": 0.21,
+          "label": "MDN_R1",
+          "role": "Backward walking / Moonwalker DN (right 1)"
+        },
+        {
+          "root_id": 720575940640331472,
+          "cell_type": "MDN",
+          "hemibrain_type": "MDN",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 2.23,
+          "dark_rest_hz": 2.27,
+          "delta_vis_hz": -0.05,
+          "label": "MDN_R2",
+          "role": "Backward walking / Moonwalker DN (right 2)"
+        },
+        {
+          "root_id": 720575940620158843,
+          "cell_type": "SMP029",
+          "hemibrain_type": "SMP029",
+          "side": "left",
+          "super_class": "central",
+          "nt_sign": -1.0,
+          "song_hz": 2.0,
+          "dark_rest_hz": 2.0,
+          "delta_vis_hz": 0.0,
+          "label": "aDN_L1 (SMP029)",
+          "role": "Antennal grooming / Nojima 2021 aDN (left 1, central)"
+        },
+        {
+          "root_id": 720575940622252031,
+          "cell_type": "SMP029",
+          "hemibrain_type": "SMP029",
+          "side": "left",
+          "super_class": "central",
+          "nt_sign": -1.0,
+          "song_hz": 2.09,
+          "dark_rest_hz": 2.09,
+          "delta_vis_hz": 0.0,
+          "label": "aDN_L2 (SMP029)",
+          "role": "Antennal grooming / Nojima 2021 aDN (left 2, central)"
+        },
+        {
+          "root_id": 720575940619517131,
+          "cell_type": "SMP029",
+          "hemibrain_type": "SMP029",
+          "side": "right",
+          "super_class": "central",
+          "nt_sign": -1.0,
+          "song_hz": 1.91,
+          "dark_rest_hz": 1.91,
+          "delta_vis_hz": 0.0,
+          "label": "aDN_R1 (SMP029)",
+          "role": "Antennal grooming / Nojima 2021 aDN (right 1, central)"
+        },
+        {
+          "root_id": 720575940626465096,
+          "cell_type": "SMP029",
+          "hemibrain_type": "SMP029",
+          "side": "right",
+          "super_class": "central",
+          "nt_sign": -1.0,
+          "song_hz": 1.89,
+          "dark_rest_hz": 1.89,
+          "delta_vis_hz": 0.0,
+          "label": "aDN_R2 (SMP029)",
+          "role": "Antennal grooming / Nojima 2021 aDN (right 2, central)"
+        },
+        {
+          "root_id": 720575940627787609,
+          "cell_type": "DNa01",
+          "hemibrain_type": "VES006",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 9.13,
+          "dark_rest_hz": 7.99,
+          "delta_vis_hz": 1.14,
+          "label": "DNa01_L",
+          "role": "Steering / turning DN (left)"
+        },
+        {
+          "root_id": 720575940644438551,
+          "cell_type": "DNa01",
+          "hemibrain_type": "VES006",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 9.33,
+          "dark_rest_hz": 8.4,
+          "delta_vis_hz": 0.93,
+          "label": "DNa01_R",
+          "role": "Steering / turning DN (right)"
+        },
+        {
+          "root_id": 720575940625878160,
+          "cell_type": "DNb01",
+          "hemibrain_type": "DNb01",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": -1.0,
+          "song_hz": 7.03,
+          "dark_rest_hz": 7.42,
+          "delta_vis_hz": -0.4,
+          "label": "DNb01_L",
+          "role": "Steering / walking DN (left)"
+        },
+        {
+          "root_id": 720575940630758418,
+          "cell_type": "DNb01",
+          "hemibrain_type": "DNb01",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": -1.0,
+          "song_hz": 8.09,
+          "dark_rest_hz": 7.87,
+          "delta_vis_hz": 0.23,
+          "label": "DNb01_R",
+          "role": "Steering / walking DN (right)"
+        }
+      ],
+      "top15_active_off_target_dns": [
+        {
+          "root_id": 720575940629461442,
+          "cell_type": "DNb05",
+          "hemibrain_type": "DNb05",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 42.84,
+          "dark_rest_hz": 42.42,
+          "delta_vis_hz": 0.41
+        },
+        {
+          "root_id": 720575940628352850,
+          "cell_type": "DNb05",
+          "hemibrain_type": "DNb05",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 32.42,
+          "dark_rest_hz": 28.8,
+          "delta_vis_hz": 3.63
+        },
+        {
+          "root_id": 720575940644473760,
+          "cell_type": "DNg84",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 30.2,
+          "dark_rest_hz": 13.66,
+          "delta_vis_hz": 16.54
+        },
+        {
+          "root_id": 720575940607761244,
+          "cell_type": "DNg29",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 26.97,
+          "dark_rest_hz": 2.7,
+          "delta_vis_hz": 24.27
+        },
+        {
+          "root_id": 720575940632539788,
+          "cell_type": "DNbe001",
+          "hemibrain_type": "PS103",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 26.36,
+          "dark_rest_hz": 18.87,
+          "delta_vis_hz": 7.48
+        },
+        {
+          "root_id": 720575940632868051,
+          "cell_type": "DNbe001",
+          "hemibrain_type": "PS103",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 25.69,
+          "dark_rest_hz": 15.91,
+          "delta_vis_hz": 9.77
+        },
+        {
+          "root_id": 720575940629327659,
+          "cell_type": "DNa02",
+          "hemibrain_type": "DNa02",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 24.66,
+          "dark_rest_hz": 19.85,
+          "delta_vis_hz": 4.82
+        },
+        {
+          "root_id": 720575940618574749,
+          "cell_type": "DNg35",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 23.96,
+          "dark_rest_hz": 16.55,
+          "delta_vis_hz": 7.41
+        },
+        {
+          "root_id": 720575940629805950,
+          "cell_type": "DNg35",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 23.34,
+          "dark_rest_hz": 18.28,
+          "delta_vis_hz": 5.06
+        },
+        {
+          "root_id": 720575940639152361,
+          "cell_type": "DNg84",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 23.34,
+          "dark_rest_hz": 11.16,
+          "delta_vis_hz": 12.18
+        },
+        {
+          "root_id": 720575940618440000,
+          "cell_type": "DNp18",
+          "hemibrain_type": "DNp18",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 21.71,
+          "dark_rest_hz": 9.76,
+          "delta_vis_hz": 11.95
+        },
+        {
+          "root_id": 720575940637308605,
+          "cell_type": "DNb06",
+          "hemibrain_type": "DNb06",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 20.5,
+          "dark_rest_hz": 13.35,
+          "delta_vis_hz": 7.15
+        },
+        {
+          "root_id": 720575940628132745,
+          "cell_type": "DNp31",
+          "hemibrain_type": "DNp31",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 19.74,
+          "dark_rest_hz": 20.61,
+          "delta_vis_hz": -0.87
+        },
+        {
+          "root_id": 720575940622579967,
+          "cell_type": "DNg29",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 19.74,
+          "dark_rest_hz": 2.61,
+          "delta_vis_hz": 17.13
+        },
+        {
+          "root_id": 720575940639634304,
+          "cell_type": "DNge022",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 19.25,
+          "dark_rest_hz": 19.33,
+          "delta_vis_hz": -0.08
+        }
+      ],
+      "top10_visually_modulated_off_target_dns": [
+        {
+          "root_id": 720575940607761244,
+          "cell_type": "DNg29",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 26.97,
+          "dark_rest_hz": 2.7,
+          "delta_vis_hz": 24.27
+        },
+        {
+          "root_id": 720575940622579967,
+          "cell_type": "DNg29",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 19.74,
+          "dark_rest_hz": 2.61,
+          "delta_vis_hz": 17.13
+        },
+        {
+          "root_id": 720575940644473760,
+          "cell_type": "DNg84",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 30.2,
+          "dark_rest_hz": 13.66,
+          "delta_vis_hz": 16.54
+        },
+        {
+          "root_id": 720575940627490459,
+          "cell_type": "DNge130",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 18.28,
+          "dark_rest_hz": 2.01,
+          "delta_vis_hz": 16.27
+        },
+        {
+          "root_id": 720575940639314229,
+          "cell_type": "DNge141",
+          "hemibrain_type": "",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": -1.0,
+          "song_hz": 19.21,
+          "dark_rest_hz": 4.68,
+          "delta_vis_hz": 14.53
+        },
+        {
+          "root_id": 720575940632043320,
+          "cell_type": "DNge130",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 16.05,
+          "dark_rest_hz": 1.74,
+          "delta_vis_hz": 14.31
+        },
+        {
+          "root_id": 720575940627044885,
+          "cell_type": "DNge141",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": -1.0,
+          "song_hz": 19.25,
+          "dark_rest_hz": 5.55,
+          "delta_vis_hz": 13.7
+        },
+        {
+          "root_id": 720575940621804159,
+          "cell_type": "DNp12",
+          "hemibrain_type": "WED105",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 18.31,
+          "dark_rest_hz": 4.7,
+          "delta_vis_hz": 13.61
+        },
+        {
+          "root_id": 720575940639152361,
+          "cell_type": "DNg84",
+          "hemibrain_type": "",
+          "side": "right",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 23.34,
+          "dark_rest_hz": 11.16,
+          "delta_vis_hz": 12.18
+        },
+        {
+          "root_id": 720575940618440000,
+          "cell_type": "DNp18",
+          "hemibrain_type": "DNp18",
+          "side": "left",
+          "super_class": "descending",
+          "nt_sign": 1.0,
+          "song_hz": 21.71,
+          "dark_rest_hz": 9.76,
+          "delta_vis_hz": 11.95
+        }
+      ]
+    },
+    "pilot_7201": {
+      "seed": 7201,
+      "total_wall_s": 2178.9,
+      "singles_train": {
+        "score": {
+          "notes": 4000,
+          "onsets": 4000,
+          "chords": 0,
+          "lazer_acc": 0.2650983606557377,
+          "first_great_per_note": 0.02525,
+          "first_hit_per_note": 0.128,
+          "utility": -0.305675,
+          "excess_per_note": 2.5475,
+          "misses": 2030,
+          "total_downs": 14131,
+          "judgment_counts": [
+            184,
+            257,
+            543,
+            646,
+            340,
+            2030
+          ],
+          "median_abs_ms": 75.0,
+          "exact_keys": 0.11875,
+          "all_first_great": 0.02525,
+          "chord_exact_keys": null,
+          "chord_all_first_great": null,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 0,
+          "dn_hz": [
+            0.999,
+            1.29,
+            1.025,
+            1.268
+          ],
+          "mean_hold_ms": [
+            31.47,
+            32.11,
+            31.97,
+            33.16
+          ]
+        },
+        "wall_s": 1484.68,
+        "da_pam_mean_uM": 0.0827,
+        "da_ppl1_mean_uM": 0.2023,
+        "cgmp_mean": 0.0811,
+        "kc_diff": {
+          "fast_min": -0.8367,
+          "fast_mean": -0.1586,
+          "fast_max": 0.457,
+          "fast_std": 0.2998,
+          "slow_mean": -0.1224,
+          "slow_std": 0.2476
+        }
+      },
+      "level3": {
+        "initial": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.3243891122796165,
+          "first_great_per_note": 0.07075471698113207,
+          "first_hit_per_note": 0.330188679245283,
+          "utility": -0.18066037735849058,
+          "excess_per_note": 1.3066037735849056,
+          "misses": 92,
+          "total_downs": 469,
+          "judgment_counts": [
+            15,
+            14,
+            41,
+            30,
+            20,
+            92
+          ],
+          "median_abs_ms": 60.0,
+          "exact_keys": 0.09782608695652174,
+          "all_first_great": 0.03260869565217391,
+          "chord_exact_keys": 0.07142857142857142,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 2,
+          "dn_hz": [
+            1.555,
+            2.317,
+            1.814,
+            1.875
+          ],
+          "mean_hold_ms": [
+            31.49,
+            33.44,
+            32.39,
+            33.55
+          ]
+        },
+        "practice": {
+          "notes": 800,
+          "onsets": 688,
+          "chords": 112,
+          "lazer_acc": 0.28241803278688526,
+          "first_great_per_note": 0.0825,
+          "first_hit_per_note": 0.29125,
+          "utility": -0.2874375,
+          "excess_per_note": 1.12125,
+          "misses": 407,
+          "total_downs": 1609,
+          "judgment_counts": [
+            52,
+            52,
+            115,
+            115,
+            59,
+            407
+          ],
+          "median_abs_ms": 65.0,
+          "exact_keys": 0.11482558139534883,
+          "all_first_great": 0.06540697674418605,
+          "chord_exact_keys": 0.08035714285714286,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 9,
+          "dn_hz": [
+            1.576,
+            2.096,
+            1.3,
+            1.627
+          ],
+          "mean_hold_ms": [
+            31.31,
+            33.16,
+            32.47,
+            34.0
+          ]
+        },
+        "online_trained": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.3127899783482833,
+          "first_great_per_note": 0.08490566037735849,
+          "first_hit_per_note": 0.3160377358490566,
+          "utility": -0.2082547169811321,
+          "excess_per_note": 1.1650943396226414,
+          "misses": 96,
+          "total_downs": 433,
+          "judgment_counts": [
+            15,
+            14,
+            38,
+            28,
+            21,
+            96
+          ],
+          "median_abs_ms": 65.0,
+          "exact_keys": 0.059782608695652176,
+          "all_first_great": 0.05434782608695652,
+          "chord_exact_keys": 0.0,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 0,
+          "dn_hz": [
+            1.646,
+            2.195,
+            1.28,
+            1.784
+          ],
+          "mean_hold_ms": [
+            31.85,
+            32.87,
+            31.39,
+            32.96
+          ]
+        },
+        "rotated": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.26786266625425303,
+          "first_great_per_note": 0.08018867924528301,
+          "first_hit_per_note": 0.22641509433962265,
+          "utility": -0.3733490566037736,
+          "excess_per_note": 1.1839622641509433,
+          "misses": 125,
+          "total_downs": 433,
+          "judgment_counts": [
+            14,
+            19,
+            26,
+            15,
+            13,
+            125
+          ],
+          "median_abs_ms": 50.0,
+          "exact_keys": 0.08695652173913043,
+          "all_first_great": 0.07608695652173914,
+          "chord_exact_keys": 0.07142857142857142,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 2
+        },
+        "visual_off": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.08536962573461182,
+          "first_great_per_note": 0.02830188679245283,
+          "first_hit_per_note": 0.12264150943396226,
+          "utility": -0.7783018867924528,
+          "excess_per_note": 0.25943396226415094,
+          "misses": 179,
+          "total_downs": 156,
+          "judgment_counts": [
+            4,
+            4,
+            9,
+            10,
+            6,
+            179
+          ],
+          "median_abs_ms": 70.0,
+          "exact_keys": 0.03260869565217391,
+          "all_first_great": 0.016304347826086956,
+          "chord_exact_keys": 0.0,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 0,
+          "dn_hz": [
+            0.046,
+            0.625,
+            0.915,
+            0.838
+          ],
+          "mean_hold_ms": [
+            31.67,
+            31.34,
+            32.03,
+            32.08
+          ]
+        },
+        "kc_diff": {
+          "fast_min": -0.7092,
+          "fast_mean": -0.2178,
+          "fast_max": 0.282,
+          "fast_std": 0.2734,
+          "slow_mean": -0.194,
+          "slow_std": 0.2445
+        }
+      },
+      "level2": {
+        "practice": {
+          "notes": 800,
+          "onsets": 688,
+          "chords": 112,
+          "lazer_acc": 0.2896311475409836,
+          "first_great_per_note": 0.08875,
+          "first_hit_per_note": 0.29625,
+          "utility": -0.27475,
+          "excess_per_note": 1.12,
+          "misses": 402,
+          "total_downs": 1611,
+          "judgment_counts": [
+            54,
+            55,
+            119,
+            108,
+            62,
+            402
+          ],
+          "median_abs_ms": 65.0,
+          "exact_keys": 0.11337209302325581,
+          "all_first_great": 0.07412790697674419,
+          "chord_exact_keys": 0.08928571428571429,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 10,
+          "dn_hz": [
+            1.545,
+            2.085,
+            1.312,
+            1.743
+          ],
+          "mean_hold_ms": [
+            31.66,
+            33.46,
+            32.2,
+            34.51
+          ]
+        },
+        "kc_diff": {
+          "fast_min": -0.7789,
+          "fast_mean": -0.1948,
+          "fast_max": 0.2897,
+          "fast_std": 0.275,
+          "slow_mean": -0.2022,
+          "slow_std": 0.2472
+        },
+        "aud_diff": {
+          "fast_min": -0.0592,
+          "fast_mean": -0.0145,
+          "fast_max": 0.0,
+          "fast_std": 0.0175,
+          "slow_mean": -0.0125,
+          "slow_std": 0.0143
+        },
+        "av_sync": {
+          "score": {
+            "notes": 212,
+            "onsets": 184,
+            "chords": 28,
+            "lazer_acc": 0.3184348901948654,
+            "first_great_per_note": 0.09433962264150944,
+            "first_hit_per_note": 0.33490566037735847,
+            "utility": -0.19622641509433963,
+            "excess_per_note": 1.1179245283018868,
+            "misses": 95,
+            "total_downs": 434,
+            "judgment_counts": [
+              18,
+              11,
+              40,
+              28,
+              20,
+              95
+            ],
+            "median_abs_ms": 65.0,
+            "exact_keys": 0.08695652173913043,
+            "all_first_great": 0.07065217391304347,
+            "chord_exact_keys": 0.07142857142857142,
+            "chord_all_first_great": 0.03571428571428571,
+            "chord_all_fg_count": 1,
+            "chord_exact_count": 2,
+            "dn_hz": [
+              1.631,
+              2.287,
+              1.326,
+              1.707
+            ],
+            "mean_hold_ms": [
+              31.54,
+              33.37,
+              32.12,
+              33.66
+            ]
+          },
+          "rotated": {
+            "notes": 212,
+            "onsets": 184,
+            "chords": 28,
+            "lazer_acc": 0.30057222394061245,
+            "first_great_per_note": 0.09905660377358491,
+            "first_hit_per_note": 0.24056603773584906,
+            "utility": -0.31957547169811323,
+            "excess_per_note": 1.1415094339622642,
+            "misses": 120,
+            "total_downs": 434,
+            "judgment_counts": [
+              17,
+              22,
+              28,
+              16,
+              9,
+              120
+            ],
+            "median_abs_ms": 47.5,
+            "exact_keys": 0.10326086956521739,
+            "all_first_great": 0.07608695652173914,
+            "chord_exact_keys": 0.14285714285714285,
+            "chord_all_first_great": 0.03571428571428571,
+            "chord_all_fg_count": 1,
+            "chord_exact_count": 4
+          },
+          "wall_s": 27.09
+        },
+        "av_shifted_187ms": {
+          "score": {
+            "notes": 212,
+            "onsets": 184,
+            "chords": 28,
+            "lazer_acc": 0.3113207547169811,
+            "first_great_per_note": 0.08018867924528301,
+            "first_hit_per_note": 0.3443396226415094,
+            "utility": -0.2129716981132075,
+            "excess_per_note": 1.0613207547169812,
+            "misses": 97,
+            "total_downs": 415,
+            "judgment_counts": [
+              16,
+              13,
+              37,
+              30,
+              19,
+              97
+            ],
+            "median_abs_ms": 65.0,
+            "exact_keys": 0.11956521739130435,
+            "all_first_great": 0.059782608695652176,
+            "chord_exact_keys": 0.07142857142857142,
+            "chord_all_first_great": 0.0,
+            "chord_all_fg_count": 0,
+            "chord_exact_count": 2,
+            "dn_hz": [
+              1.479,
+              2.088,
+              1.326,
+              1.814
+            ],
+            "mean_hold_ms": [
+              31.8,
+              33.56,
+              32.38,
+              33.35
+            ]
+          },
+          "rotated": {
+            "notes": 212,
+            "onsets": 184,
+            "chords": 28,
+            "lazer_acc": 0.2728889576244974,
+            "first_great_per_note": 0.08018867924528301,
+            "first_hit_per_note": 0.2358490566037736,
+            "utility": -0.33466981132075474,
+            "excess_per_note": 1.1084905660377358,
+            "misses": 118,
+            "total_downs": 415,
+            "judgment_counts": [
+              19,
+              14,
+              24,
+              20,
+              17,
+              118
+            ],
+            "median_abs_ms": 60.0,
+            "exact_keys": 0.08695652173913043,
+            "all_first_great": 0.06521739130434782,
+            "chord_exact_keys": 0.10714285714285714,
+            "chord_all_first_great": 0.0,
+            "chord_all_fg_count": 0,
+            "chord_exact_count": 3
+          },
+          "wall_s": 26.79
+        },
+        "vision_only": {
+          "score": {
+            "notes": 212,
+            "onsets": 184,
+            "chords": 28,
+            "lazer_acc": 0.31240334055057223,
+            "first_great_per_note": 0.10849056603773585,
+            "first_hit_per_note": 0.3160377358490566,
+            "utility": -0.22122641509433966,
+            "excess_per_note": 1.0518867924528301,
+            "misses": 100,
+            "total_downs": 414,
+            "judgment_counts": [
+              20,
+              16,
+              27,
+              29,
+              20,
+              100
+            ],
+            "median_abs_ms": 65.0,
+            "exact_keys": 0.10326086956521739,
+            "all_first_great": 0.08695652173913043,
+            "chord_exact_keys": 0.03571428571428571,
+            "chord_all_first_great": 0.0,
+            "chord_all_fg_count": 0,
+            "chord_exact_count": 1,
+            "dn_hz": [
+              1.601,
+              2.241,
+              1.143,
+              1.555
+            ],
+            "mean_hold_ms": [
+              31.43,
+              32.52,
+              31.47,
+              33.21
+            ]
+          },
+          "rotated": {
+            "notes": 212,
+            "onsets": 184,
+            "chords": 28,
+            "lazer_acc": 0.2770646458397773,
+            "first_great_per_note": 0.10377358490566038,
+            "first_hit_per_note": 0.2641509433962264,
+            "utility": -0.357311320754717,
+            "excess_per_note": 1.070754716981132,
+            "misses": 123,
+            "total_downs": 414,
+            "judgment_counts": [
+              13,
+              23,
+              21,
+              25,
+              7,
+              123
+            ],
+            "median_abs_ms": 50.0,
+            "exact_keys": 0.08695652173913043,
+            "all_first_great": 0.07065217391304347,
+            "chord_exact_keys": 0.07142857142857142,
+            "chord_all_first_great": 0.0,
+            "chord_all_fg_count": 0,
+            "chord_exact_count": 2
+          },
+          "wall_s": 24.54
+        }
+      },
+      "level1": {
+        "initial": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.35926384163315805,
+          "first_great_per_note": 0.10849056603773585,
+          "first_hit_per_note": 0.37264150943396224,
+          "utility": -0.10518867924528301,
+          "excess_per_note": 1.429245283018868,
+          "misses": 84,
+          "total_downs": 498,
+          "judgment_counts": [
+            26,
+            13,
+            35,
+            34,
+            20,
+            84
+          ],
+          "median_abs_ms": 60.0,
+          "exact_keys": 0.11413043478260869,
+          "all_first_great": 0.09239130434782608,
+          "chord_exact_keys": 0.03571428571428571,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 1,
+          "dn_hz": [
+            1.662,
+            2.439,
+            1.86,
+            2.5
+          ],
+          "mean_hold_ms": [
+            52.08,
+            54.26,
+            52.63,
+            55.33
+          ]
+        },
+        "practice": {
+          "notes": 800,
+          "onsets": 688,
+          "chords": 112,
+          "lazer_acc": 0.2667622950819672,
+          "first_great_per_note": 0.05875,
+          "first_hit_per_note": 0.28625,
+          "utility": -0.3105625,
+          "excess_per_note": 1.2275,
+          "misses": 414,
+          "total_downs": 1695,
+          "judgment_counts": [
+            48,
+            45,
+            109,
+            119,
+            65,
+            414
+          ],
+          "median_abs_ms": 70.0,
+          "exact_keys": 0.09011627906976744,
+          "all_first_great": 0.050872093023255814,
+          "chord_exact_keys": 0.0625,
+          "chord_all_first_great": 0.008928571428571428,
+          "chord_all_fg_count": 1,
+          "chord_exact_count": 7,
+          "dn_hz": [
+            1.553,
+            2.1,
+            1.269,
+            2.318
+          ],
+          "mean_hold_ms": [
+            52.12,
+            53.73,
+            52.47,
+            56.43
+          ]
+        },
+        "online_trained": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.3216826476956387,
+          "first_great_per_note": 0.08490566037735849,
+          "first_hit_per_note": 0.32547169811320753,
+          "utility": -0.20424528301886793,
+          "excess_per_note": 1.1132075471698113,
+          "misses": 98,
+          "total_downs": 427,
+          "judgment_counts": [
+            20,
+            15,
+            31,
+            32,
+            16,
+            98
+          ],
+          "median_abs_ms": 65.0,
+          "exact_keys": 0.10326086956521739,
+          "all_first_great": 0.04891304347826087,
+          "chord_exact_keys": 0.10714285714285714,
+          "chord_all_first_great": 0.03571428571428571,
+          "chord_all_fg_count": 1,
+          "chord_exact_count": 3,
+          "dn_hz": [
+            1.601,
+            2.348,
+            1.159,
+            2.027
+          ],
+          "mean_hold_ms": [
+            51.39,
+            53.14,
+            51.96,
+            57.43
+          ]
+        },
+        "rotated": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.29515929477265695,
+          "first_great_per_note": 0.09905660377358491,
+          "first_hit_per_note": 0.2971698113207547,
+          "utility": -0.31179245283018864,
+          "excess_per_note": 1.1320754716981132,
+          "misses": 117,
+          "total_downs": 427,
+          "judgment_counts": [
+            17,
+            21,
+            24,
+            23,
+            10,
+            117
+          ],
+          "median_abs_ms": 50.0,
+          "exact_keys": 0.11956521739130435,
+          "all_first_great": 0.07065217391304347,
+          "chord_exact_keys": 0.14285714285714285,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 4
+        },
+        "visual_off": {
+          "notes": 212,
+          "onsets": 184,
+          "chords": 28,
+          "lazer_acc": 0.0667336838849366,
+          "first_great_per_note": 0.014150943396226415,
+          "first_hit_per_note": 0.07547169811320754,
+          "utility": -0.8259433962264151,
+          "excess_per_note": 0.29245283018867924,
+          "misses": 186,
+          "total_downs": 166,
+          "judgment_counts": [
+            3,
+            3,
+            7,
+            9,
+            4,
+            186
+          ],
+          "median_abs_ms": 70.0,
+          "exact_keys": 0.03804347826086957,
+          "all_first_great": 0.010869565217391304,
+          "chord_exact_keys": 0.0,
+          "chord_all_first_great": 0.0,
+          "chord_all_fg_count": 0,
+          "chord_exact_count": 0,
+          "dn_hz": [
+            0.015,
+            0.64,
+            0.762,
+            1.204
+          ],
+          "mean_hold_ms": [
+            55.0,
+            52.74,
+            50.71,
+            52.23
+          ]
+        },
+        "kc_diff": {
+          "fast_min": -0.7776,
+          "fast_mean": -0.1678,
+          "fast_max": 0.3177,
+          "fast_std": 0.2711,
+          "slow_mean": -0.1938,
+          "slow_std": 0.2478
+        },
+        "aud_diff": {
+          "fast_min": -0.038,
+          "fast_mean": -0.0122,
+          "fast_max": 0.0,
+          "fast_std": 0.013,
+          "slow_mean": -0.0124,
+          "slow_std": 0.0137
+        }
+      }
+    }
+  }
+}

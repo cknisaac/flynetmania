@@ -1,0 +1,9 @@
+{
+  "study": "whole-brain-139k-v2-001",
+  "module": "synapses/whole_brain_139k_v2_plastic.py",
+  "tests": "tests/test_whole_brain_139k_v2_plastic.py",
+  "status": "early_stop_biophysical_diagnosis",
+  "all_gates_passed": true,
+  "seed_completed": 7201,
+  "git_sha": "71b2de4"
+}
