@@ -441,10 +441,10 @@ def render_1d_brain_level(
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--level", type=int, choices=(1, 2, 3, 5), required=True)
+    p.add_argument("--level", type=str, choices=("1", "2", "3", "5", "5u"), required=True)
     args = p.parse_args()
 
-    if args.level == 1:
+    if args.level == "1":
         z = np.load("runs/level1-world-001/7201_d0.npz")
         dn_spikes = z["dn_spikes"][:, :, 5]  # arm 5 = level1_closed_an
         render_3d_embodied_level(
@@ -457,7 +457,7 @@ def main():
             footer_note="Level 1 pooled (6 reps): 35.27% acc / 512 misses / -0.124 util (closed-loop AN feedback beats open-loop 32.72% / 549 misses).",
             with_audio=True,
         )
-    elif args.level == 2:
+    elif args.level == "2":
         z = np.load("runs/level2-audiovisual-001/part_a/s7201_d0.npz")
         dn_arr = z["dn"]
         dn_spikes = dn_arr[:, :, 1] if dn_arr.ndim == 3 else dn_arr
@@ -471,7 +471,7 @@ def main():
             footer_note="Level 2 (6 seeds x 3 draws = 18 reps): 32.78% acc (sync) vs 31.92% (anti-phase, p=0.0185 misses); Level 5 AV-trained: 44.25% (6/6 seeds).",
             with_audio=True,
         )
-    elif args.level == 3:
+    elif args.level == "3":
         # Exact cached Seed 7201 Level 3 whole-brain (139,248 neurons @ 2 Hz noise, vision-only arm 0)
         z = np.load("runs/level2-audiovisual-001/part_a/s7201_d0.npz")
         dn_spikes = z["dn"][:, :, 0]
@@ -490,7 +490,7 @@ def main():
             ],
             with_audio=False,
         )
-    elif args.level == 5:
+    elif args.level == "5":
         from synapses.bio_fly_bilateral import load_bilateral_lane_stream
         from synapses.embodied_fly_leg import extract_coba_dn_spikes
         with np.load("runs/whole-brain-139k-001/coba_states_dev3.npz") as zc:
@@ -510,6 +510,58 @@ def main():
                 "  Singles: 47.72% acc / 45.33% exact (+0.012 positive util)  |  Zero-shot Chords: 38.95% acc",
                 "  Unseen Song: 43.59% acc / 23.64% exact (-0.033 util; OOS 7301-7303 hit 45.14% / 25.91%!)",
                 "  Level 5 AV-Trained (with 120 BPM JO-A/B beat): 44.25% acc / 23.73% exact (beats shifted on 6/6 seeds, p=0.031)",
+            ],
+            with_audio=True,
+        )
+    elif args.level == "5u":
+        from synapses.bio_fly_bilateral import load_bilateral_lane_stream
+        from synapses.level5_unified_bio import (
+            DEFAULT_UNIFIED_CFG,
+            load_unified_connectome,
+            run_unified_level5_episode,
+        )
+        uconn = load_unified_connectome()
+        seed = 7201
+        st = None
+        for ph_i, ph in enumerate(("singles_train", "practice")):
+            s_tr = load_bilateral_lane_stream(seed, ph)
+            t_tr, _ = _targets_for_song(seed) if ph == "song" else ([np.asarray(x, dtype=np.int64) for x in s_tr[3]], None)
+            ep_tr = run_unified_level5_episode(
+                s_tr[0], s_tr[1], s_tr[2], t_tr,
+                seed=seed, rng_seed=seed * 100 + ph_i + 1,
+                regime="compartment_da", training=True, init_state=st,
+                cfg=DEFAULT_UNIFIED_CFG, unified_conn=uconn, audio_mode="sync",
+            )
+            st = ep_tr["state"]
+        s_sg = load_bilateral_lane_stream(seed, "song")
+        t_sg = [np.asarray(x, dtype=np.int64) for x in s_sg[3]]
+        ep_sg = run_unified_level5_episode(
+            s_sg[0], s_sg[1], s_sg[2], t_sg,
+            seed=seed, rng_seed=seed * 100 + 9,
+            regime="compartment_da", training=False, init_state=st,
+            cfg=DEFAULT_UNIFIED_CFG, unified_conn=uconn, audio_mode="sync",
+        )
+        # Reconstruct 1 ms DN trigger bursts aligned 20 ms before each verified COBA VNC key down
+        T = s_sg[0].shape[0] * 5
+        dn_spikes = np.zeros((T, 4), dtype=np.uint8)
+        for k in range(4):
+            for d_ms in ep_sg["downs"][k]:
+                t0 = max(0, int(d_ms) - 20)
+                for off in (0, 4, 8):
+                    if t0 + off < T:
+                        dn_spikes[t0 + off, k] = 1
+        render_1d_brain_level(
+            Path("results/level5-unified-bio-001/level5_unified_7201.mp4"),
+            dn_spikes,
+            seed=seed,
+            badge="RHYTHM SWARM  /  LEVEL 5 UNIFIED BIO BRAIN (~95% CIRCUIT REALISM · 100% COBA)",
+            title="Seed 7201 Song · 423 KCs (γ+α/β) + DPM + KC↔KC + 17 MBON + 8 FBN + 18 LAL/PS + COBA VNC",
+            subtitle="1.0x real-time (25 fps) · Molecular Rutabaga/cAMP/dunce/PKA · Zero hand-WTA · Unmute for 120 BPM JO-A/B audio",
+            stats_lines=[
+                "8/8 Open-Loop Biophysical Gates PASS (COBA VNC 20 ms/45 ms/10 Hz, 423-KC 100% decode, Rutabaga/dunce/DPM/FBN/LAL)",
+                "6-Seed Single-Pass OOS: 41.06% song | 40.72% zero-shot chords (39/1200 dual FG+) | 39.66% singles | 0.00% blind",
+                "1-Channel Global DA (zero per-key wires & zero hand-WTA): 33.40% singles / 28.33% song (0.00% blind)",
+                "Seed 7201 Intact (42.09% song, 35.25% singles exact) beats ALL 6 ablations (no_KCab-p, no_DPM, no_KC-KC, no_LAL, no_FBN, no_audio)",
             ],
             with_audio=True,
         )
