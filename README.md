@@ -1,16 +1,89 @@
 # Rhythm Swarm
 
-Can a fly-inspired model learn to time a virtual key press from screen pixels and accuracy feedback? The experiment uses [fixed research requirements](AGENTS.md) and [bounded validation checks](research/ASSUMPTIONS.md).
+Rhythm Swarm investigates whether a biologically grounded simulation of a fruit fly’s nervous system can learn to play a four-key rhythm game through sensory input, motor control and dopamine-dependent synaptic plasticity.
 
-**Yes, with substantial limits.** Across 12 runs the final model improved first-attempt Great or better from 5.2% to 32.1% on familiar notes and from 4.1% to 31.6% on unfamiliar speeds and rhythms. It missed about half the notes. Shuffled wiring performed better. [Read the evidence](results/local-001/README.md) · [Watch before and after](https://cknisaac.github.io/rhythm-swarm/#watch-comparison) · [Watch a failed run](https://cknisaac.github.io/rhythm-swarm/#watch-failure)
+[Watch the Level 5 model play](https://cknisaac.github.io/rhythm-swarm/#watch-level5-unified) · [Explore the interactive demo](https://cknisaac.github.io/rhythm-swarm/demo.html) · [Browse all recordings](https://cknisaac.github.io/rhythm-swarm/) · [Read the project state](PROJECT_STATE.md)
 
-**Four-key update.** All three players learned to select individual keys. Accurate chords and reliable full-piece performance remain out of reach. [Watch a complete piece](https://cknisaac.github.io/rhythm-swarm/#watch-sequence) · [Watch the run that regressed](https://cknisaac.github.io/rhythm-swarm/#watch-regression)
+## What did the model learn?
 
-[Compare the modeled player with a living fruit fly](research/BIOLOGICAL_COMPARISON.md) · Side-by-side diagrams of vision, learning and timing.
+Across six runs, the [unified Level 5 model](results/level5-unified-bio-001/README.md) improved its **song accuracy from 26.83% to 41.06%**. Coordinated presses remain difficult. In the separate two-key chord test, the model earned Great or better on both first presses for only 39 of 1,200 chords.
 
-**From memory to movement.** The [descending circuit map](results/descending-001/README.md) traces all three tracked outputs to DNp42 through MBON20 and to the landing neuron DNp10 through VES013. Both are candidates for a virtual switch. Movement and repeated timing remain untested.
+| Task | Before training | After training |
+|---|---:|---:|
+| Single notes | 20.23% | 39.66% |
+| Two-key chords before chord practice | 27.27% | 40.72% |
+| Continuous song | 26.83% | 41.06% |
 
-**Biological plasticity study.** We traced [visual Kenyon cells to identified outputs](results/synapse-001/README.md) and tested how [the order of two signals changes transmission](results/pairing-001/README.md). [Watch the synapse test](https://cknisaac.github.io/rhythm-swarm/#watch-pairing). The previous player still uses engineered memory.
+Accuracy weights each note by its timing judgment and includes misses. The game uses [osu!mania Overall Difficulty 9 (OD9) timing windows](research/PIPELINE.md#timing-reference). These results use separate reinforcement signals for each key and a fixed scroll speed of 800 pixels per second. Transfer to other scroll speeds remains untested for this model.
+
+## How Level 5 works
+
+The model sees a 416 × 416 grayscale screen every 5 ms. It also hears a generated 120 BPM percussion track. The game keeps note timestamps, target keys and documentary overlays outside the sensory inputs.
+
+```mermaid
+flowchart TD
+    Screen[Screen pixels] --> Vision[FlyVis optic lobes]
+    Vision --> VPN[Visual projection signals]
+    VPN --> KC[423 Kenyon cells]
+    KC <--> APL[APL inhibition]
+    KC <--> DPM[DPM memory modulation]
+    Sound[Percussion waveform] --> Ear[24 auditory units]
+    Ear --> Syn[Modifiable synapses]
+    KC --> Syn
+    Syn --> MBON[17 mushroom body output neurons]
+    MBON --> Premotor[Relays and premotor circuits]
+    Premotor --> DN[4 descending neurons]
+    VPN -->|Direct visual input| DN
+    DN --> VNC[Ventral nerve cord]
+    VNC --> Joint[Simulated leg movement]
+    Joint -->|Position and velocity feedback| VNC
+    Joint --> Keys[4 virtual keys]
+    Keys --> Judge[OD9 game judgment]
+    Judge -.->|Training feedback| DA[Dopamine signals]
+    MBON -.->|Feedback neurons| DA
+    DA -.->|Update synaptic strength| Syn
+```
+
+1. **Vision and hearing.** FlyVis processes motion and contrast. Visual projection neurons (VPNs) carry signals to the learning and motor circuits. Six audio frequency bands drive a simplified model of the fly’s antennal hearing pathway.
+2. **Memory.** Kenyon cells (KCs) encode patterns of visual activity. The anterior paired lateral (APL) neuron limits activity through inhibition. The dorsal paired medial (DPM) neuron helps stabilize learned changes.
+3. **Action selection.** Mushroom body output neurons (MBONs) combine learned visual and auditory inputs. Premotor circuits regulate competition between actions. Descending neurons (DNs) send commands to the ventral nerve cord (VNC).
+4. **Movement.** Motor neurons drive simulated joints. The femoral chordotonal organ (FeCO) supplies movement feedback. A virtual switch registers a press or release when the joint crosses its threshold.
+5. **Learning.** During training, the game converts judgments into reinforcement signals. Dopamine acts on recently active synapses. The model uses fixed update rules to change connection strengths. Evaluation freezes these learned weights.
+
+[Level 5 source code](synapses/level5_unified_bio.py) · [Model assumptions](research/ASSUMPTIONS.md) · [Comparison with a living fly](research/BIOLOGICAL_COMPARISON.md)
+
+## Five levels of simulation
+
+The levels describe which systems the simulation includes. Each study specifies its own training conditions and controls.
+
+| Level | Main research question | Evidence |
+|---|---|---|
+| 5 · Learning circuit | Can selected visual, auditory and motor pathways learn key timing? | [Unified circuit](results/level5-unified-bio-001/README.md) |
+| 4 · Articulated legs | Can the same motor signals press spring-loaded keys in a 3D simulation? | [MuJoCo leg model](results/embodied-leg-001/README.md) |
+| 3 · Whole brain | What changes when learned connections operate within a network of 139,248 neurons? | [FlyWire network](results/whole-brain-139k-001/README.md) |
+| 2 · Vision and hearing | Does training with a synchronized beat improve timing in the whole brain with articulated legs? | [Audio timing controls](results/level2-audiovisual-001/README.md) |
+| 1 · Additional senses | How do smell, taste, wind, touch and feedback from the legs affect performance? | [Multisensory study](results/level1-world-001/README.md) |
+
+**Does hearing the beat help?** In a [separate audiovisual study](results/level2-audiovisual-001/README.md), a smaller circuit scored higher with synchronized audio than with a 187 ms delay in all six runs. The benefit did not transfer to the whole-brain model with articulated legs. It scored 30.30% with synchronized audio and 32.40% with delayed audio.
+
+The model uses anatomical data from fruit flies. The key assignments, game feedback and parts of the sensory and motor pathways are engineering assumptions. Whether a living fly could learn this task remains an open question.
+
+## Run the game or inspect a replay
+
+- **Play Undertow.** Open [game/index.html](game/index.html) from a local checkout in Chrome or Edge. Use **D F J K** to play the included track or import a four-key `.osz` beatmap. See the [game guide](game/README.md) for controls and file support.
+- **Inspect a recorded run.** Open [the replay viewer](tools/sensory_replay.html) locally and select [7201_audio.json](results/sensory-ladder-001/7201_audio.json). The viewer displays key presses and judgments beside the simulated screen.
+- **Reproduce the research.** Start with [environment setup](results/vision-001/README.md#evidence-and-reproduction), [behavioral replay](behavior/README.md) and the [research requirements](AGENTS.md). Individual study reports list their data dependencies and verification commands.
+
+## Earlier experiments
+
+The original one-key controller improved first-attempt Great or better from 5.2% to 32.1% on familiar notes and from 4.1% to 31.6% on unfamiliar speeds and rhythms. It missed about half the notes. Shuffled wiring performed better. [Read the evidence](results/local-001/README.md) · [Watch before and after](https://cknisaac.github.io/rhythm-swarm/#watch-comparison) · [Watch a failed run](https://cknisaac.github.io/rhythm-swarm/#watch-failure)
+
+<details>
+<summary>Early circuit and plasticity studies</summary>
+
+**From memory to movement.** The [descending circuit map](results/descending-001/README.md) traces three tracked outputs to DNp42 through MBON20 and to the landing neuron DNp10 through VES013.
+
+**Biological plasticity study.** We traced [visual Kenyon cells to identified outputs](results/synapse-001/README.md) and tested how [the order of two signals changes transmission](results/pairing-001/README.md). [Watch the synapse test](https://cknisaac.github.io/rhythm-swarm/#watch-pairing).
 
 **Can plasticity change timing?** A controlled [spike probe](results/transmission-001/README.md) switched an output neuron off and back on. With actual [moving-note inputs](results/visual-delay-001/README.md), changing the timing of stimulation changed the strength of the response. Its peak failed to shift consistently in all 18 conditions. [Watch the comparison](https://cknisaac.github.io/rhythm-swarm/#watch-delay).
 
@@ -22,9 +95,10 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 **What happens without feedback?** The [steady dopamine control](results/tonic-001/README.md) produced temporary strengthening. Changing only the assumed firing after the recording could reverse the later result. [Watch both continuations](https://cknisaac.github.io/rhythm-swarm/#watch-tonic).
 
-## Recorded experiments
+</details>
 
-[▶ Watch all recordings](https://cknisaac.github.io/rhythm-swarm/) · Select a clip to play it in your browser.
+<details>
+<summary>Visual processing and behavioral milestones</summary>
 
 | Stage | Evidence | Finding |
 |---|---|---|
@@ -34,7 +108,7 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 | [Crossing a stripe](results/crossing-001/README.md) | [32 s replay](https://cknisaac.github.io/rhythm-swarm/#watch-crossing) | A weak onset cue appeared in the control. |
 | [Matched onset duration](results/age-001/README.md) | [Corrected scores](results/age-001/scores.json) | Mixed-speed separation survives. Slow-speed timing remains inconsistent. |
 
-## From vision to a virtual key
+### From vision to a virtual key
 
 | Milestone | Evidence | Finding |
 |---|---|---|
@@ -52,6 +126,6 @@ Can a fly-inspired model learn to time a virtual key press from screen pixels an
 
 The [first](results/reversal-001/README.md) and [second](results/reversal-002/README.md) reversal attempts also failed. All recordings are retained. See [behavioral playback and reproduction](behavior/README.md) for commands.
 
-**Scope.** A fly-inspired simulation combines a pretrained optic lobe, an approximate projection onto published connectivity, synthetic learning rules and one or four virtual switches. Only rendered screen pixels enter vision. Learning uses scalar feedback per switch. Timestamps and labels stay in the environment and offline audit. These experiments cannot establish how a live fly would play.
+[Watch the run that regressed](https://cknisaac.github.io/rhythm-swarm/#watch-regression) · [Visual interface assumptions](research/PROJECTION.md)
 
-[Environment and reproduction](results/vision-001/README.md#evidence-and-reproduction) · [Pipeline and OD9 reference](research/PIPELINE.md) · [Visual interface assumptions](research/PROJECTION.md)
+</details>
