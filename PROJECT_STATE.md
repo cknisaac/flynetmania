@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-19 · `main` · Traced the [unified Level 5 circuit](synapses/level5_unified_bio.py) at `04cebf1`, matching GitHub. Confirmed the parallel visual input to descending neurons, auditory input to mushroom body output neurons, virtual switches and training feedback. Code review only. No model changes or tests. Next check frozen transfer across scroll speeds.
+
+## Plasticity review
+
 2026-12-19 · `main` · Reviewed [Level 5 plasticity](synapses/level5_unified_bio.py#L3475) at `d9c3ccc`, matching GitHub. The update equations are specified in code. Training changes fast and slow visual and auditory synaptic weights. [Evaluation](synapses/level5_unified_bio.py#L3967) disables those updates. [Handler et al.](https://doi.org/10.1016/j.cell.2019.05.040) support timing-dependent dopamine plasticity in fly olfactory learning. The game feedback mapping is a modeling assumption. Inspection only, no tests or training. Next check frozen transfer across scroll speeds.
 
 ## Scroll-speed review
