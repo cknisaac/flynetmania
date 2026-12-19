@@ -612,6 +612,8 @@ def run_whole_brain_batched(
     bg_hz_list: list[float],
     vis_inputs_per_arm: list[tuple[np.ndarray, np.ndarray] | None],
     rng_seed: int,
+    sensory_spikes: tuple[np.ndarray, np.ndarray] | None = None,
+    shared_noise: bool = False,
     params: dict = WHOLE_BRAIN_PARAMS,
     device: torch.device | None = None,
 ) -> dict:
@@ -626,6 +628,9 @@ def run_whole_brain_batched(
         vis_inputs_per_arm: List of length B; each element is either `None` (visual_off) or
             `(vis_mat (n_frames, n_vis), vis_idx (n_vis,))`.
         rng_seed: Deterministic PyTorch seed for GPU Poisson background noise.
+        sensory_spikes: Optional unique peripheral indices and binary (ms, cell, arm)
+            spike requests, subject to each cell's refractory period.
+        shared_noise: Use the same random variates for corresponding cells across arms.
 
     Returns:
         Dict with `dn_spikes` `(n_ms, 4, B)` float32, `spike_counts` `(N, B)` int32,
@@ -708,6 +713,16 @@ def run_whole_brain_batched(
     sp_cnt = torch.zeros((n_neurons, batch), dtype=torch.int32, device=device)
 
     n_ms = n_frames * 5
+    if sensory_spikes is not None:
+        indices, requests = sensory_spikes
+        if (indices.ndim != 1 or indices.dtype.kind not in "iu" or
+                np.unique(indices).size != len(indices) or np.any(indices < 0) or
+                np.any(indices >= n_neurons) or np.intersect1d(indices, cmap["dn_idxs"]).size or
+                requests.shape != (n_ms, len(indices), batch) or
+                requests.dtype != np.bool_):
+            raise ValueError("Invalid sensory indices or binary spike requests")
+        receptors = torch.as_tensor(indices, dtype=torch.long, device=device)
+        impulses = torch.from_numpy(requests).to(device)
     dn_spikes = torch.zeros((n_ms, 4, batch), dtype=torch.float32, device=device)
     v_min_t = torch.tensor(v_rest, dtype=torch.float32, device=device)
     v_max_t = torch.tensor(v_rest, dtype=torch.float32, device=device)
@@ -739,10 +754,13 @@ def run_whole_brain_batched(
                 v_max_t = torch.maximum(v_max_t, v.max())
 
             if any_bg:
-                sp = ((v >= v_th) | (torch.rand((n_neurons, batch), generator=gen, device=device) < p_bg_mat)) & active
+                noise = torch.rand((n_neurons, 1 if shared_noise else batch), generator=gen, device=device)
+                sp = ((v >= v_th) | (noise < p_bg_mat)) & active
             else:
                 sp = (v >= v_th) & active
 
+            if sensory_spikes is not None:
+                sp[receptors] = sp[receptors] | (impulses[step] & active[receptors])
             v = torch.where(sp, v_reset_t, v)
             ref = torch.where(sp, t_ref_t, ref)
             ahp.addcmul_(sp.float(), dg_ahp_vec)
