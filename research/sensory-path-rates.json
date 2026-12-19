@@ -1,0 +1,188 @@
+{
+  "outgoing_cells": {
+    "JO_AB": 251,
+    "odor_A": 12,
+    "odor_B": 12,
+    "odor_C": 12,
+    "odor_D": 12,
+    "sweet": 12,
+    "bitter": 5,
+    "wind_C": 12,
+    "wind_E": 12,
+    "bristle_head": 12,
+    "bristle_eye": 12,
+    "grooming": 11
+  },
+  "activity": {
+    "JO_AB": {
+      "n": 359,
+      "audio_hz": 33.5158,
+      "world_hz": 33.5158,
+      "delta_hz_by_seed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "odor_A": {
+      "n": 12,
+      "audio_hz": 1.9419,
+      "world_hz": 15.2939,
+      "delta_hz_by_seed": [
+        15.451,
+        11.2093,
+        13.3956
+      ]
+    },
+    "odor_B": {
+      "n": 12,
+      "audio_hz": 2.0029,
+      "world_hz": 14.9361,
+      "delta_hz_by_seed": [
+        14.4779,
+        12.1811,
+        12.1405
+      ]
+    },
+    "odor_C": {
+      "n": 12,
+      "audio_hz": 1.9961,
+      "world_hz": 14.4089,
+      "delta_hz_by_seed": [
+        13.4019,
+        12.4987,
+        11.3377
+      ]
+    },
+    "odor_D": {
+      "n": 12,
+      "audio_hz": 2.0639,
+      "world_hz": 15.0415,
+      "delta_hz_by_seed": [
+        13.0234,
+        13.5074,
+        12.4022
+      ]
+    },
+    "sweet": {
+      "n": 12,
+      "audio_hz": 1.9792,
+      "world_hz": 5.0771,
+      "delta_hz_by_seed": [
+        3.0043,
+        2.763,
+        3.5264
+      ]
+    },
+    "bitter": {
+      "n": 12,
+      "audio_hz": 1.9555,
+      "world_hz": 4.7561,
+      "delta_hz_by_seed": [
+        4.093,
+        2.2574,
+        2.0516
+      ]
+    },
+    "wind_C": {
+      "n": 12,
+      "audio_hz": 1.919,
+      "world_hz": 16.7929,
+      "delta_hz_by_seed": [
+        14.9555,
+        14.1552,
+        15.5107
+      ]
+    },
+    "wind_E": {
+      "n": 12,
+      "audio_hz": 1.9889,
+      "world_hz": 16.0476,
+      "delta_hz_by_seed": [
+        14.2873,
+        14.3191,
+        13.5696
+      ]
+    },
+    "bristle_head": {
+      "n": 12,
+      "audio_hz": 2.0554,
+      "world_hz": 4.7591,
+      "delta_hz_by_seed": [
+        2.3222,
+        2.7439,
+        3.045
+      ]
+    },
+    "bristle_eye": {
+      "n": 12,
+      "audio_hz": 1.9766,
+      "world_hz": 4.9433,
+      "delta_hz_by_seed": [
+        2.7846,
+        3.0932,
+        3.0221
+      ]
+    },
+    "grooming": {
+      "n": 12,
+      "audio_hz": 1.9389,
+      "world_hz": 4.3352,
+      "delta_hz_by_seed": [
+        1.8572,
+        2.669,
+        2.6626
+      ]
+    },
+    "odor_PN": {
+      "n": 35,
+      "audio_hz": 30.774,
+      "world_hz": 34.0134,
+      "delta_hz_by_seed": [
+        3.4599,
+        3.2147,
+        3.0436
+      ]
+    },
+    "non_KCgd_to_APL": {
+      "n": 2684,
+      "audio_hz": 0.4315,
+      "world_hz": 0.4515,
+      "delta_hz_by_seed": [
+        0.0205,
+        0.0168,
+        0.0227
+      ]
+    },
+    "APL": {
+      "n": 2,
+      "audio_hz": 142.5,
+      "world_hz": 143.9837,
+      "delta_hz_by_seed": [
+        1.3948,
+        1.4253,
+        1.6311
+      ]
+    },
+    "sweet_posts": {
+      "n": 101,
+      "audio_hz": 2.4825,
+      "world_hz": 2.673,
+      "delta_hz_by_seed": [
+        0.1847,
+        0.1644,
+        0.2222
+      ]
+    },
+    "bitter_posts": {
+      "n": 64,
+      "audio_hz": 2.6143,
+      "world_hz": 2.768,
+      "delta_hz_by_seed": [
+        0.2263,
+        0.1246,
+        0.11
+      ]
+    }
+  }
+}

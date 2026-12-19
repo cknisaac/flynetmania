@@ -30,3 +30,7 @@ behavioral feeding loops have not been independently verified here.
 
 The generator uses 1 ms Bernoulli sampling, shared envelopes and per-cell gain.
 It does not model receptor adaptation, closed-loop cleaning or physical wind.
+
+## Downstream check after evaluation
+
+[Rates by population](sensory-path-rates.json) come from the [signed network audit](../synapses/sensory_paths.py). With background stimuli, all three seeds showed higher mean firing in the 35 directly connected PN-labeled targets of the odor populations (30.77 to 34.01 Hz pooled), the 2,684 downstream KC cells outside KCg-d with an edge to APL (0.432 to 0.452 Hz), and APL (142.50 to 143.98 Hz). These groups use observed signed edges of either sign. Only five of the 12 bitter roots have a signed outgoing connection. Mean rates of the direct sweet and bitter target populations also increased in all three seeds. Stimuli were enabled together. These observations cannot isolate odor-specific inhibition or establish feeding.
