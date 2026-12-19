@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-19 · `main` · [Undertow timing](game/PLAN.md#output-timing-correction). Headless Chrome showed a 43–53 ms render lead. Switched rendering and keyboard/touch judgments to estimated audio output and event timestamps, with latency fallback and saved fine offset (`a17f47d`). All nine [tests](game/test.cjs) passed (`c680623`). Chrome fixture inputs landed within 9 ms of output-clock targets, including a hold release. Confirmed intentional miss, pause/replay, WAV/MP3/Ogg playback and offset persistence. Physical output latency remains unmeasured. Next check a familiar chart at 0 ms on the user's audio device. Game-only changes.
+
+## Standalone player
+
 2026-12-19 · `main` · Built [Undertow](game/README.md), a standalone human four-key rhythm game in [game/index.html](game/index.html). [Plan](game/PLAN.md) at `2ccb31b`, engine at `e43fcb5`, offline player at `438764a`, [tests](game/test.cjs) at `e7aff38`. Original music, two charts, D/F/J/K and touch pads, local native 4K .osz import, OD9 taps and hold endpoints, custom combo and score. No changes to experimental code or the local native probe.
 
 All seven Node tests passed. Headless Chrome ran the built-in track and generated WAV, MP3 and Ogg beatmap fixtures. Checked difficulty filtering, pause/resume, simultaneous notes, release, intentional miss, results and replay. Constant scroll only. No custom sample playback or full client equivalence claimed. Next, check a user-supplied native 4K map and calibrate offset on physical audio hardware.
