@@ -491,17 +491,13 @@ def main():
             with_audio=False,
         )
     elif args.level == 5:
-        from synapses.bio_fly_6seed_coba import run_coba_seed_pipeline
-        from synapses.coba_spiking_vpn import load_bilateral_stream
-        # Fast direct Level 5 replay using cached Seed 7201 post-practice COBA state
-        from synapses.bio_fly_6seed_coba import run_coba_bilateral_episode, DEFAULT_COBA_CFG
+        from synapses.bio_fly_bilateral import load_bilateral_lane_stream
+        from synapses.embodied_fly_leg import extract_coba_dn_spikes
         with np.load("runs/whole-brain-139k-001/coba_states_dev3.npz") as zc:
             st = tuple(zc[f"s7201_pr_{i}"] for i in range(8))
-        stream = load_bilateral_stream(7201, "song")
-        ep = run_coba_bilateral_episode(
-            stream, st, DEFAULT_COBA_CFG, learn=False, record_dn_spikes=True
-        )
-        dn_spikes = ep["dn_spikes_1ms"]
+        s = load_bilateral_lane_stream(7201, "song")
+        ep = extract_coba_dn_spikes(s[0], s[1], s[2], rng_seed=7201 * 100 + 5, init_state=st)
+        dn_spikes = ep[0]
         render_1d_brain_level(
             Path("results/bio-fly-6seed-coba-001/level5_coba_7201.mp4"),
             dn_spikes,
