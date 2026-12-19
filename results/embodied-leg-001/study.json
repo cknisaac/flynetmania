@@ -1,0 +1,143 @@
+{
+  "name": "embodied-leg-001",
+  "layer": "Layer 2: Physical Fly Limit (3D Articulated MuJoCo Fly Legs)",
+  "git": "664c0eb4c618e01223eae48378cbee7db357aeac",
+  "mujoco_version": "4.2.0",
+  "seeds": [
+    7201,
+    7202,
+    7203
+  ],
+  "dn_order": [
+    "DNp42_L",
+    "DNg13_L",
+    "DNa03_R",
+    "DNa02_R"
+  ],
+  "leg_to_key": {
+    "L1": {
+      "key": "J",
+      "dn": "DNp42_L"
+    },
+    "L2": {
+      "key": "D",
+      "dn": "DNg13_L"
+    },
+    "R1": {
+      "key": "K",
+      "dn": "DNa03_R"
+    },
+    "R2": {
+      "key": "F",
+      "dn": "DNa02_R"
+    }
+  },
+  "anatomy": {
+    "source": "Lobato-Rios et al. 2022 (Nature Methods) / NeuroMechFly v2",
+    "length_scale": 100.0,
+    "time_scale": 1.0,
+    "cuticle_density_kg_m3": 1000.0,
+    "segments_mm": {
+      "coxa": 0.35,
+      "trochanter_femur": 0.7,
+      "tibia": 0.65,
+      "tarsus": 0.55
+    },
+    "segments_model_m": {
+      "coxa": 0.035,
+      "trochanter_femur": 0.07,
+      "tibia": 0.065,
+      "tarsus": 0.055
+    }
+  },
+  "embodied_cfg": {
+    "timestep_s": 0.001,
+    "thorax_z_m": 0.16,
+    "key_top_z_m": 0.041,
+    "key_travel_m": 0.01,
+    "key_actuation_norm": 0.45,
+    "key_release_norm": 0.25,
+    "key_stiffness_n_m": 800.0,
+    "key_damping_n_s_m": 10.0,
+    "key_preload_m": -0.0005,
+    "key_mass_kg": 0.006,
+    "leg_stiffness_nm_rad": 0.22,
+    "leg_damping_nms_rad": 0.0085,
+    "tarsus_stiffness_nm_rad": 0.09,
+    "tarsus_damping_nms_rad": 0.004,
+    "thorax_pitch_stiffness_nm_rad": 0.2,
+    "thorax_roll_stiffness_nm_rad": 0.2,
+    "thorax_damping_nms_rad": 0.026,
+    "gain_coxa_nm": 6.6,
+    "gain_ft_nm": 1.9,
+    "sarcomere_f_sat": 0.45,
+    "feco_pos_scale": 1.6,
+    "feco_vel_scale": 0.14,
+    "warmup_ms": 100,
+    "min_release_ms": 10
+  },
+  "vnc_premotor_params": {
+    "v_rest": -55.0,
+    "v_reset": -60.0,
+    "v_inh_floor": -70.0,
+    "neck_delay_ms": 5,
+    "nmj_delay_ms": 5,
+    "tau_dn_syn_s": 0.008,
+    "tau_in_m_s": 0.004,
+    "v_th_in_exc": -45.0,
+    "v_th_in_inh": -45.0,
+    "in_ref_steps": 2,
+    "g_dn_to_in_exc_mv": 48.0,
+    "g_dn_to_in_inh_mv": 46.0,
+    "tau_premotor_exc_s": 0.007,
+    "tau_premotor_inh_s": 0.009,
+    "tau_mn_slow_m_s": 0.014,
+    "v_th_mn_slow": -49.0,
+    "mn_slow_ref_steps": 5,
+    "g_in_to_slow_mv": 26.0,
+    "tau_mn_fast_m_s": 0.008,
+    "v_th_mn_fast": -42.0,
+    "mn_fast_ref_steps": 5,
+    "g_in_to_fast_mv": 27.0,
+    "tau_mn_ext_m_s": 0.025,
+    "v_th_mn_ext": -45.0,
+    "mn_ext_ref_steps": 5,
+    "i_ext_tonic_mv": 10.35,
+    "g_in_inh_to_ext_mv": 42.0,
+    "tau_ca_slow_s": 0.014,
+    "tau_force_slow_s": 0.055,
+    "k_force_slow": 0.14,
+    "tau_ca_fast_s": 0.008,
+    "tau_force_fast_s": 0.02,
+    "k_force_fast": 1.0,
+    "tau_ca_ext_s": 0.01,
+    "tau_force_ext_s": 0.035,
+    "k_force_ext": 0.26,
+    "tau_feco_s": 0.003,
+    "g_feco_pos_to_ext_mv": 110.0,
+    "g_feco_vel_to_ext_mv": 4.5,
+    "g_feco_pos_to_in_inh_mv": 25.0,
+    "x_on": 0.12,
+    "x_off": 0.045,
+    "min_release_ms": 10
+  },
+  "video": {
+    "file": "embodied_7201.mp4",
+    "mode": "compliant",
+    "seed": 7201,
+    "start_ms": 1500,
+    "end_ms": 15500,
+    "frames": 700,
+    "fps": 28,
+    "step_ms_per_frame": 20,
+    "playback_rate": 0.56,
+    "size_bytes": 3697987,
+    "size_mb": 3.527,
+    "decoded_frames_verified": 700,
+    "resolution": [
+      1280,
+      720
+    ],
+    "sha256": "cd75c17c2801245808b57f22693cf24d57339d343a779e6ea17a6ce1ed313541"
+  }
+}
