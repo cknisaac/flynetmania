@@ -229,7 +229,10 @@ function draw(now) {
   else if(mode==="playing" && now-lastFlash<390 && last) {
     cue=Four.names[last.grade];
     tint=feedback[last.grade];
-    if(last.grade<5) hint=Math.round(Math.abs(last.error))+" MS "+(last.error<0?"EARLY":"LATE");
+    if(last.grade<5) {
+      const ms=Math.round(Math.abs(last.error));
+      hint=ms===0 ? "0 ms" : (last.error<0?"-":"+")+ms+" ms";
+    }
   } else if(mode==="playing" && chart.notes[0].t-clock>450) cue="Ready";
   if ($("cue").textContent!==cue) $("cue").textContent=cue;
   $("cue").style.color=tint;

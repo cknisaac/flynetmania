@@ -12,7 +12,7 @@ const Four = (() => {
     const latency=(ctx.baseLatency||0)+(ctx.outputLatency||0);
     return (ctx.currentTime-origin-latency)*1000 + (at-now) - offset;
   }
-  const names = ["Perfect","Great","Good","OK","Meh","Miss"];
+  const names = ["300+","300","200","100","50","0"];
   const limits = [15.5,37.5,70.5,100.5,124.5,161.5];
   const grade = (ms, scale=1) => limits.findIndex(w => Math.abs(ms) <= w*scale);
   class Run {
