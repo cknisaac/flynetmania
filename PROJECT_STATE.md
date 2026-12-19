@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-19 · `main` · Updated the [main README](README.md) at `04deb0a` with the Level 5 wiring diagram, six-run results, five research levels, game controls and replay instructions. Kept earlier studies in expandable sections. Checked 76 link references against local paths and the Pages branch, confirmed the Level 5 percentages against the study report and ran Git whitespace checks. No simulation or test reruns. GitHub diagram rendering remains unchecked. Next research step is frozen transfer across scroll speeds.
+
+## Level 5 circuit review
+
 2026-12-19 · `main` · Traced the [unified Level 5 circuit](synapses/level5_unified_bio.py) at `04cebf1`, matching GitHub. Confirmed the parallel visual input to descending neurons, auditory input to mushroom body output neurons, virtual switches and training feedback. Code review only. No model changes or tests. Next check frozen transfer across scroll speeds.
 
 ## Plasticity review
