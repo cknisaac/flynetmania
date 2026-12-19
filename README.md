@@ -1,5 +1,13 @@
 # Rhythm Swarm
 
+
+update (19/12/2026):
+level 5 (the most simplified fly wiring - designed to find the learning and processing limits of this fruit fly) is bascially completely biologically recreated*! now currently training and crafting a non-vibecoded report :)
+
+*~95% recreated, trying to go further would lead to massive diminishing returns. although if anyone specialising in this does come across this repo, please contact me about anything I missed c:
+
+
+
 Rhythm Swarm investigates whether a biologically grounded simulation of a fruit fly’s nervous system can learn to play a four-key rhythm game through sensory input, motor control and dopamine-dependent synaptic plasticity.
 
 [Watch the Level 5 model play](https://cknisaac.github.io/rhythm-swarm/#watch-level5-unified) · [Explore the interactive demo](https://cknisaac.github.io/rhythm-swarm/demo.html) · [Browse all recordings](https://cknisaac.github.io/rhythm-swarm/) · [Read the project state](PROJECT_STATE.md)
