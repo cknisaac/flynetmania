@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhythm Swarm · Live Interactive Drosophila Brain Demo</title>
+<style>
+  :root {
+    --bg: #08101a;
+    --panel: #0f1b2b;
+    --card: #15253a;
+    --border: #253b54;
+    --text: #eff6ff;
+    --dim: #9ab0c7;
+    --mint: #76efd3;
+    --blue: #6fb5ff;
+    --coral: #ff7a7a;
+    --gold: #ffd166;
+    color-scheme: dark;
+    font: 15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  .wrap { max-width: 1400px; margin: auto; padding: 20px clamp(14px, 3vw, 36px) 40px; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 20px;
+  }
+  .brand { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mint); font-size: 14px; }
+  .links { display: flex; gap: 16px; font-size: 14px; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 2.4vw, 30px); }
+  .sub { color: var(--dim); margin: 0 0 18px; font-size: 14px; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 18px;
+  }
+  .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, select {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer;
+    transition: background .12s, border-color .12s;
+  }
+  button:hover, select:hover { background: #1c314c; border-color: #3a5b82; }
+  button.active { background: #143d3d; border-color: var(--mint); color: var(--mint); font-weight: 600; }
+  button.primary { background: var(--mint); color: #07131a; border-color: var(--mint); font-weight: 700; }
+  button.primary:hover { background: #94f5df; }
+
+  .grid { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+
+  canvas { display: block; width: 100%; border-radius: 10px; background: #050b13; }
+  #highway { height: 460px; }
+  #traces { height: 300px; }
+  #eyes { height: 112px; margin-top: 12px; }
+
+  .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+  .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); }
+  .stat .v { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .mint { color: var(--mint); }
+  .blue { color: var(--blue); }
+  .gold { color: var(--gold); }
+
+  .keys-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .key-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center;
+    transition: background .06s, transform .06s;
+  }
+  .key-card.down { background: var(--mint); color: #07131a; border-color: var(--mint); transform: translateY(2px); }
+  .key-card .klabel { font-size: 22px; font-weight: 800; line-height: 1.1; }
+  .key-card .dn { font-size: 12px; color: var(--blue); font-weight: 600; margin-top: 2px; }
+  .key-card.down .dn { color: #07131a; }
+  .key-card .judg { font-size: 12px; font-weight: 700; min-height: 18px; margin-top: 4px; }
+
+  .scrub { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .scrub input[type=range] { flex: 1; accent-color: var(--mint); }
+
+  .sandbox-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px;
+    padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--dim);
+  }
+  .matrix {
+    display: grid; grid-template-columns: 70px repeat(4, 1fr); gap: 4px; margin-top: 12px; font-size: 12px; text-align: center;
+  }
+  .matrix div { padding: 5px 4px; border-radius: 6px; background: var(--card); }
+  .matrix .hdr { background: transparent; color: var(--dim); font-weight: 600; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--dim); margin-top: 8px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">Rhythm Swarm · Live Drosophila Brain</div>
+    </div>
+    <div class="links">
+      <a href="index.html">← Experiment Videos</a>
+      <a href="https://github.com/cknisaac/rhythm-swarm/tree/main/results/bio-fly-6seed-coba-001">6-Seed COBA Study</a>
+      <a href="https://github.com/cknisaac/rhythm-swarm">GitHub ↗</a>
+    </div>
+  </header>
+
+  <h1>Unified Bilateral <em>Drosophila melanogaster</em> Brain (295 KC · 11 MBON · 4 DN · VNC/FeCO)</h1>
+  <p class="sub">
+    Watch the actual recorded FlyWire FAFB v783 spiking circuit play the unseen 32-bar OD9 song, switch live between
+    <strong>Untrained</strong>, <strong>COBA-2C + Spiking VPN</strong>, <strong>1-Channel Global DA</strong>, and <strong>Blind Control</strong>—or switch to
+    <strong>Interactive Sandbox</strong> and press <code>J / D / K / F</code> (or click lanes) to spawn notes and watch the trained fly's COBA-2C DNs &amp; VNC muscles react live.
+  </p>
+
+  <div class="toolbar">
+    <div class="group" id="tabBtns">
+      <button id="tabReplay" class="active">Recorded Unseen Song (Seed 7201)</button>
+      <button id="tabSandbox">Interactive Sandbox (Spawn Notes)</button>
+    </div>
+    <div class="group" id="modeBtns">
+      <button data-mode="coba_compartment_da" class="active">COBA-2C + Spiking VPN</button>
+      <button data-mode="global_da_fixed">1-Channel Global DA</button>
+      <button data-mode="initial">Untrained (Initial)</button>
+      <button data-mode="visual_off">Visual Off (Blind)</button>
+    </div>
+    <div class="group">
+      <button id="playBtn" class="primary">Play</button>
+      <select id="speedSel" title="Playback speed">
+        <option value="0.25">0.25× slow-mo</option>
+        <option value="0.5" selected>0.5× slow-mo</option>
+        <option value="1">1.0× real-time</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2 id="leftTitle">4-Lane Visual Highway (Seen by Left + Right Eyes)</h2>
+      <canvas id="highway" width="420" height="460"></canvas>
+      <div class="scrub" id="scrubRow">
+        <span id="timeNow">00.00s</span>
+        <input id="scrubber" type="range" min="0" max="65600" value="0" step="25">
+        <span id="timeEnd">65.60s</span>
+      </div>
+      <div class="sandbox-bar" id="sandboxBar" style="display:none">
+        <span>Spawn notes: press <strong>J, D, K, F</strong> or click a lane ·</span>
+        <button id="btnChord">Spawn 2-Key Chord</button>
+        <button id="btnBurst">Spawn 4-Lane Roll</button>
+        <button id="btnClear">Clear</button>
+      </div>
+      <canvas id="eyes" width="420" height="112"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--mint)"></i>Left Eye 147 KCg-d</span>
+        <span><i class="dot" style="background:var(--blue)"></i>Right Eye 148 KCg-d</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 id="rightTitle">Live Neural &amp; VNC Telemetry</h2>
+      <div class="stats">
+        <div class="stat"><div class="k">osu!lazer Acc</div><div class="v mint" id="stAcc">—</div></div>
+        <div class="stat"><div class="k">Exact Keys</div><div class="v blue" id="stExact">—</div></div>
+        <div class="stat"><div class="k">First Great+</div><div class="v gold" id="stFG">—</div></div>
+        <div class="stat"><div class="k">Utility</div><div class="v" id="stUtil">—</div></div>
+        <div class="stat"><div class="k">Key Presses</div><div class="v" id="stDowns">—</div></div>
+      </div>
+
+      <div class="keys-row" id="keysRow"></div>
+
+      <canvas id="traces" width="840" height="300"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--mint)"></i>COBA-2C DN Somatic V<sub>m</sub> (threshold -45 mV)</span>
+        <span><i class="dot" style="background:var(--blue)"></i>VNC Joint Displacement x<sub>joint</sub> (Slow+Fast Flexor − Tonic Extensor + FeCO)</span>
+        <span><i class="dot" style="background:var(--coral)"></i>Spike Threshold / x<sub>on</sub></span>
+      </div>
+
+      <h2 style="margin-top:16px">Learned Bilateral Visual-Lane → Real DN Weight Matrix (Zero Hardwiring)</h2>
+      <div class="matrix" id="prefMatrix"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const JUDG_NAMES = ["Marvelous", "Perfect", "Great", "Good", "Meh", "Miss"];
+const JUDG_COLORS = ["#76efd3", "#76efd3", "#6fb5ff", "#ffd166", "#f4a261", "#ff7a7a"];
+const LANE_KEYS = ["j", "d", "k", "f"];
+const LANE_NAMES = ["J", "D", "K", "F"];
+const SCROLL_MS = 1100;
+const STRIKE_Y = 390;
+
+let DATA = null;
+let tab = "replay"; // "replay" | "sandbox"
+let modeKey = "coba_compartment_da";
+let playing = false;
+let tMs = 0;
+let lastTs = null;
+
+// Sandbox live COBA-2C + VNC state (4 real DNs driven by exported learned lane->DN weights)
+const sb = {
+  t: 0,
+  notes: [], // {tHit, lane, judged}
+  vd: [-55,-55,-55,-55],
+  vs: [-55,-55,-55,-55],
+  ahp: [0,0,0,0],
+  ref: [0,0,0,0],
+  ca: [0,0,0,0],
+  fFlex: [0,0,0,0],
+  fExt: [0.032,0.032,0.032,0.032],
+  pressed: [false,false,false,false],
+  judg: ["","","",""],
+  judgCol: ["#9ab0c7","#9ab0c7","#9ab0c7","#9ab0c7"],
+  vHist: [[],[],[],[]],
+  xHist: [[],[],[],[]],
+  hits: 0,
+  total: 0,
+  downs: 0,
+};
+
+const hwCanvas = document.getElementById("highway");
+const hwCtx = hwCanvas.getContext("2d");
+const trCanvas = document.getElementById("traces");
+const trCtx = trCanvas.getContext("2d");
+const eyeCanvas = document.getElementById("eyes");
+const eyeCtx = eyeCanvas.getContext("2d");
+
+function buildKeyCards(dnNames) {
+  const row = document.getElementById("keysRow");
+  row.innerHTML = "";
+  for (let ln = 0; ln < 4; ln++) {
+    const el = document.createElement("div");
+    el.className = "key-card";
+    el.id = "kcard" + ln;
+    el.innerHTML = `<div class="klabel">${LANE_NAMES[ln]}</div><div class="dn">${dnNames[ln]}</div><div class="judg" id="kjudg${ln}">—</div>`;
+    row.appendChild(el);
+  }
+}
+
+function buildPrefMatrix(mat, dnNames) {
+  const el = document.getElementById("prefMatrix");
+  el.innerHTML = `<div class="hdr">Screen Lane</div>` + dnNames.map((d, i) => `<div class="hdr">${LANE_NAMES[i]} · ${d.replace("_","(")})</div>`).join("");
+  for (let r = 0; r < 4; r++) {
+    el.innerHTML += `<div class="hdr">Col ${r+1} (${LANE_NAMES[r]})</div>`;
+    const row = mat[r];
+    const maxAbs = Math.max(0.05, ...row.map(Math.abs));
+    for (let c = 0; c < 4; c++) {
+      const v = row[c];
+      const norm = v / maxAbs;
+      const bg = norm > 0
+        ? `rgba(118,239,211,${(0.12 + 0.45 * norm).toFixed(2)})`
+        : `rgba(255,122,122,${(0.08 + 0.35 * (-norm)).toFixed(2)})`;
+      const col = norm > 0.55 ? "#07131a" : "#eff6ff";
+      el.innerHTML += `<div style="background:${bg};color:${col};font-weight:${r===c?700:400}">${v >= 0 ? "+" : ""}${v.toFixed(2)}</div>`;
+    }
+  }
+}
+
+function updateStats() {
+  if (!DATA) return;
+  if (tab === "replay") {
+    const m = DATA.modes[modeKey];
+    document.getElementById("stAcc").textContent = m.lazer_acc.toFixed(2) + "%";
+    document.getElementById("stExact").textContent = m.exact_keys.toFixed(2) + "%";
+    document.getElementById("stFG").textContent = m.first_great.toFixed(2) + "%";
+    document.getElementById("stUtil").textContent = (m.utility >= 0 ? "+" : "") + m.utility.toFixed(3);
+    document.getElementById("stDowns").textContent = m.total_downs;
+  } else {
+    const rate = sb.total ? (100 * sb.hits / sb.total).toFixed(1) + "%" : "—";
+    document.getElementById("stAcc").textContent = rate;
+    document.getElementById("stExact").textContent = sb.hits + "/" + sb.total;
+    document.getElementById("stFG").textContent = "Live";
+    document.getElementById("stUtil").textContent = modeKey === "visual_off" ? "Blind" : "COBA";
+    document.getElementById("stDowns").textContent = sb.downs;
+  }
+}
+
+function bsearchRight(arr, x) {
+  let lo = 0, hi = arr.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (arr[mid] <= x) lo = mid + 1; else hi = mid;
+  }
+  return lo;
+}
+
+function stepSandbox(dtMs) {
+  const steps = Math.max(1, Math.round(dtMs));
+  const mat = DATA.learned_lane_to_dn_matrix;
+  for (let s = 0; s < steps; s++) {
+    sb.t += 1;
+    // Compute visual lane intensity near strike zone (-90..+40 ms around note hit)
+    const laneAct = [0, 0, 0, 0];
+    if (modeKey !== "visual_off") {
+      for (const nt of sb.notes) {
+        const dt = nt.tHit - sb.t;
+        if (dt > -60 && dt < 160) {
+          const g = Math.exp(-Math.pow((dt - 25) / 38, 2));
+          laneAct[nt.lane] = Math.min(1.3, laneAct[nt.lane] + g);
+        }
+      }
+    }
+    const totalVis = laneAct[0] + laneAct[1] + laneAct[2] + laneAct[3];
+
+    for (let ln = 0; ln < 4; ln++) {
+      // COBA-2C dendrite conductance driven by exported real FlyWire v783 learned lane->DN matrix
+      let mbDrive = 0;
+      if (modeKey === "initial") {
+        mbDrive = 0.08 * totalVis;
+      } else if (modeKey !== "visual_off") {
+        for (let v = 0; v < 4; v++) mbDrive += mat[v][ln] * laneAct[v];
+      }
+      const visOn = modeKey === "visual_off" ? 0 : (0.55 * laneAct[ln] + 0.22 * totalVis);
+      const ge = Math.max(0, 0.25 + 1.4 * Math.max(0, mbDrive) + 0.9 * visOn + (Math.random() < 0.05 ? 0.35 : 0));
+      const gi = Math.max(0, 0.45 + 2.1 * Math.max(0, -mbDrive) + (Math.random() < 0.05 ? 0.25 : 0));
+
+      // Semi-implicit 1 ms COBA-2C step (E_exc=0, E_inh=-70, E_L=-55, E_K=-80)
+      sb.ahp[ln] *= Math.exp(-1 / 90);
+      const gTotD = 1.0 + ge + gi + 2.0;
+      const numD = -55.0 + gi * (-70.0) + 2.0 * sb.vs[ln];
+      sb.vd[ln] += (1 / 15) * (numD - gTotD * sb.vd[ln]);
+      let sp = false;
+      if (sb.ref[ln] > 0) {
+        sb.ref[ln]--;
+        sb.vs[ln] = -60.0;
+      } else {
+        const gTotS = 1.0 + 2.0 + sb.ahp[ln];
+        const numS = -55.0 + 2.0 * sb.vd[ln] + sb.ahp[ln] * (-80.0);
+        sb.vs[ln] += (1 / 15) * (numS - gTotS * sb.vs[ln]);
+        if (sb.vs[ln] >= -45.0) {
+          sb.vs[ln] = -60.0;
+          sb.ref[ln] = 10;
+          sb.ahp[ln] += 0.85;
+          sp = true;
+        }
+      }
+      // Biophysical VNC twitch + tonic extensor + FeCO release
+      sb.ca[ln] = sb.ca[ln] * Math.exp(-1 / 8) + (sp ? 1.0 : 0.0);
+      sb.fFlex[ln] += (1 - Math.exp(-1 / 20)) * (sb.ca[ln] - sb.fFlex[ln]);
+      const extRipple = 0.032 + 0.008 * Math.sin(sb.t * 0.0628 + ln);
+      sb.fExt[ln] += (1 - Math.exp(-1 / 35)) * (extRipple + 0.35 * sb.fFlex[ln] - sb.fExt[ln]);
+      const xj = sb.fFlex[ln] - sb.fExt[ln];
+
+      if (!sb.pressed[ln] && xj >= 0.12) {
+        sb.pressed[ln] = true;
+        sb.downs++;
+        // Judge nearest unjudged note in this lane
+        let best = null, bestErr = 999;
+        for (const nt of sb.notes) {
+          if (!nt.judged && nt.lane === ln) {
+            const err = Math.abs(sb.t - nt.tHit);
+            if (err <= 125 && err < bestErr) { best = nt; bestErr = err; }
+          }
+        }
+        if (best) {
+          best.judged = true;
+          sb.total++;
+          const grade = [15.5, 37.5, 70.5, 100.5, 124.5].filter(w => bestErr > w).length;
+          if (grade < 5) sb.hits++;
+          sb.judg[ln] = JUDG_NAMES[grade];
+          sb.judgCol[ln] = JUDG_COLORS[grade];
+        }
+      } else if (sb.pressed[ln] && xj <= 0.045) {
+        sb.pressed[ln] = false;
+      }
+
+      if (sb.t % 25 === 0) {
+        sb.vHist[ln].push(sp ? -44.0 : sb.vs[ln]);
+        sb.xHist[ln].push(xj);
+        if (sb.vHist[ln].length > 120) { sb.vHist[ln].shift(); sb.xHist[ln].shift(); }
+      }
+    }
+    // Mark missed notes
+    for (const nt of sb.notes) {
+      if (!nt.judged && sb.t - nt.tHit > 125) {
+        nt.judged = true;
+        sb.total++;
+        sb.judg[nt.lane] = "Miss";
+        sb.judgCol[nt.lane] = JUDG_COLORS[5];
+      }
+    }
+    sb.notes = sb.notes.filter(nt => sb.t - nt.tHit < 400);
+  }
+}
+
+function drawHighway(nowMs, noteList, pressedArr) {
+  const W = hwCanvas.width, H = hwCanvas.height;
+  hwCtx.fillStyle = "#5c6066";
+  hwCtx.fillRect(0, 0, W, H);
+  const colW = W / 4;
+  // Subtle lane dividers
+  hwCtx.strokeStyle = "rgba(8,16,26,0.35)";
+  hwCtx.lineWidth = 1;
+  for (let i = 1; i < 4; i++) {
+    hwCtx.beginPath(); hwCtx.moveTo(i * colW, 0); hwCtx.lineTo(i * colW, H); hwCtx.stroke();
+  }
+  // Strike line (exact dark stripe seen by the fly)
+  hwCtx.fillStyle = "#181b20";
+  hwCtx.fillRect(0, STRIKE_Y - 3, W, 6);
+
+  // Active key highlight at bottom
+  for (let ln = 0; ln < 4; ln++) {
+    if (pressedArr[ln]) {
+      hwCtx.fillStyle = "rgba(118,239,211,0.35)";
+      hwCtx.fillRect(ln * colW + 2, STRIKE_Y + 3, colW - 4, H - STRIKE_Y - 5);
+    }
+    hwCtx.fillStyle = pressedArr[ln] ? "#76efd3" : "rgba(255,255,255,0.65)";
+    hwCtx.font = "700 18px system-ui";
+    hwCtx.textAlign = "center";
+    hwCtx.fillText(LANE_NAMES[ln], ln * colW + colW / 2, H - 18);
+  }
+
+  // Falling notes
+  hwCtx.fillStyle = "#ffffff";
+  for (const nt of noteList) {
+    const tHit = Array.isArray(nt) ? nt[0] : nt.tHit;
+    const ln = Array.isArray(nt) ? nt[1] : nt.lane;
+    const dt = tHit - nowMs;
+    if (dt < -140 || dt > SCROLL_MS) continue;
+    const y = STRIKE_Y - (dt / SCROLL_MS) * (STRIKE_Y - 12);
+    hwCtx.fillRect(ln * colW + 10, y - 14, colW - 20, 28);
+  }
+}
+
+function drawTraces(vArrs, xArrs, dnNames) {
+  const W = trCanvas.width, H = trCanvas.height;
+  trCtx.fillStyle = "#050b13";
+  trCtx.fillRect(0, 0, W, H);
+  const stripH = H / 4;
+  for (let ln = 0; ln < 4; ln++) {
+    const y0 = ln * stripH + 4;
+    const h = stripH - 8;
+    trCtx.fillStyle = "#0e1a2a";
+    trCtx.fillRect(4, y0, W - 8, h);
+    trCtx.fillStyle = "#eff6ff";
+    trCtx.font = "700 13px system-ui";
+    trCtx.textAlign = "left";
+    trCtx.fillText(LANE_NAMES[ln], 12, y0 + 22);
+    trCtx.fillStyle = "#8aa5c2";
+    trCtx.font = "12px system-ui";
+    trCtx.fillText(dnNames[ln], 12, y0 + 40);
+
+    const xLeft = 92, xRight = W - 12, span = xRight - xLeft;
+    const mapV = mv => y0 + h - 6 - Math.max(0, Math.min(1, (mv + 72) / 34)) * (h - 12);
+    const mapX = xv => y0 + h - 6 - Math.max(0, Math.min(1, (xv + 0.08) / 0.34)) * (h - 12);
+
+    // Threshold lines
+    trCtx.strokeStyle = "rgba(255,122,122,0.5)";
+    trCtx.lineWidth = 1;
+    const yTh = mapV(-45);
+    trCtx.beginPath(); trCtx.moveTo(xLeft, yTh); trCtx.lineTo(xRight, yTh); trCtx.stroke();
+
+    trCtx.strokeStyle = "rgba(111,181,255,0.4)";
+    trCtx.setLineDash([4, 4]);
+    const yXon = mapX(0.12);
+    trCtx.beginPath(); trCtx.moveTo(xLeft, yXon); trCtx.lineTo(xRight, yXon); trCtx.stroke();
+    trCtx.setLineDash([]);
+
+    const vs = vArrs[ln], xs = xArrs[ln];
+    if (vs.length > 1) {
+      trCtx.strokeStyle = "#76efd3";
+      trCtx.lineWidth = 1.8;
+      trCtx.beginPath();
+      for (let i = 0; i < vs.length; i++) {
+        const px = xLeft + (i / (vs.length - 1)) * span;
+        const py = mapV(vs[i]);
+        if (i === 0) trCtx.moveTo(px, py); else trCtx.lineTo(px, py);
+      }
+      trCtx.stroke();
+
+      trCtx.strokeStyle = "#6fb5ff";
+      trCtx.lineWidth = 1.8;
+      trCtx.beginPath();
+      for (let i = 0; i < xs.length; i++) {
+        const px = xLeft + (i / (xs.length - 1)) * span;
+        const py = mapX(xs[i]);
+        if (i === 0) trCtx.moveTo(px, py); else trCtx.lineTo(px, py);
+      }
+      trCtx.stroke();
+    }
+  }
+}
+
+function drawEyes(idx) {
+  const W = eyeCanvas.width, H = eyeCanvas.height;
+  eyeCtx.fillStyle = "#050b13";
+  eyeCtx.fillRect(0, 0, W, H);
+  if (!DATA) return;
+  const win = 120;
+  const i0 = Math.max(0, idx - win + 1);
+  const segL = DATA.kc_l_energy.slice(i0, idx + 1);
+  const segR = DATA.kc_r_energy.slice(i0, idx + 1);
+  const blind = modeKey === "visual_off";
+  const maxE = 14.0;
+  const plot = (seg, color) => {
+    if (seg.length < 2) return;
+    eyeCtx.strokeStyle = color;
+    eyeCtx.lineWidth = 1.8;
+    eyeCtx.beginPath();
+    for (let i = 0; i < seg.length; i++) {
+      const val = blind ? 0 : seg[i];
+      const px = 8 + (i / (win - 1)) * (W - 16);
+      const py = H - 10 - Math.min(1, val / maxE) * (H - 22);
+      if (i === 0) eyeCtx.moveTo(px, py); else eyeCtx.lineTo(px, py);
+    }
+    eyeCtx.stroke();
+  };
+  plot(segL, "#76efd3");
+  plot(segR, "#6fb5ff");
+}
+
+function renderFrame() {
+  if (!DATA) return;
+  const dnNames = DATA.dn_by_lane;
+  if (tab === "replay") {
+    const m = DATA.modes[modeKey];
+    const pressed = [false, false, false, false];
+    for (let ln = 0; ln < 4; ln++) {
+      const ci = bsearchRight(m.downs[ln], tMs);
+      pressed[ln] = ci > 0 && tMs < m.ups[ln][ci - 1];
+      document.getElementById("kcard" + ln).classList.toggle("down", pressed[ln]);
+      const jList = m.judgments[ln];
+      let jTxt = "—", jCol = "#9ab0c7";
+      for (let j = jList.length - 1; j >= 0; j--) {
+        if (jList[j][0] <= tMs) {
+          jTxt = JUDG_NAMES[jList[j][1]];
+          jCol = JUDG_COLORS[jList[j][1]];
+          break;
+        }
+      }
+      const jel = document.getElementById("kjudg" + ln);
+      jel.textContent = jTxt;
+      jel.style.color = pressed[ln] ? "#07131a" : jCol;
+    }
+    drawHighway(tMs, DATA.notes, pressed);
+    const idx = Math.min(DATA.n_samples - 1, Math.floor(tMs / DATA.stride_ms));
+    const i0 = Math.max(0, idx - 119);
+    drawTraces(
+      [0,1,2,3].map(ln => m.v_dn[ln].slice(i0, idx + 1)),
+      [0,1,2,3].map(ln => m.x_joint[ln].slice(i0, idx + 1)),
+      dnNames
+    );
+    drawEyes(idx);
+    document.getElementById("timeNow").textContent = (tMs / 1000).toFixed(2) + "s";
+    document.getElementById("scrubber").value = Math.floor(tMs);
+  } else {
+    for (let ln = 0; ln < 4; ln++) {
+      document.getElementById("kcard" + ln).classList.toggle("down", sb.pressed[ln]);
+      const jel = document.getElementById("kjudg" + ln);
+      jel.textContent = sb.judg[ln] || "—";
+      jel.style.color = sb.pressed[ln] ? "#07131a" : sb.judgCol[ln];
+    }
+    drawHighway(sb.t, sb.notes, sb.pressed);
+    drawTraces(sb.vHist, sb.xHist, dnNames);
+    updateStats();
+  }
+}
+
+function tick(ts) {
+  if (lastTs === null) lastTs = ts;
+  const rawDt = Math.min(50, ts - lastTs);
+  lastTs = ts;
+  const speed = parseFloat(document.getElementById("speedSel").value);
+  if (playing && DATA) {
+    if (tab === "replay") {
+      tMs += rawDt * speed;
+      if (tMs >= DATA.duration_ms) tMs = 0;
+    } else {
+      stepSandbox(rawDt * speed);
+    }
+    renderFrame();
+  }
+  requestAnimationFrame(tick);
+}
+
+// UI Wiring
+document.getElementById("playBtn").onclick = () => {
+  playing = !playing;
+  document.getElementById("playBtn").textContent = playing ? "Pause" : "Play";
+};
+document.getElementById("scrubber").oninput = e => {
+  tMs = parseFloat(e.target.value);
+  renderFrame();
+};
+document.querySelectorAll("#modeBtns button").forEach(btn => {
+  btn.onclick = () => {
+    modeKey = btn.dataset.mode;
+    document.querySelectorAll("#modeBtns button").forEach(b => b.classList.toggle("active", b === btn));
+    updateStats();
+    renderFrame();
+  };
+});
+document.getElementById("tabReplay").onclick = () => {
+  tab = "replay";
+  document.getElementById("tabReplay").classList.add("active");
+  document.getElementById("tabSandbox").classList.remove("active");
+  document.getElementById("scrubRow").style.display = "flex";
+  document.getElementById("sandboxBar").style.display = "none";
+  updateStats(); renderFrame();
+};
+document.getElementById("tabSandbox").onclick = () => {
+  tab = "sandbox";
+  document.getElementById("tabSandbox").classList.add("active");
+  document.getElementById("tabReplay").classList.remove("active");
+  document.getElementById("scrubRow").style.display = "none";
+  document.getElementById("sandboxBar").style.display = "flex";
+  if (!playing) { playing = true; document.getElementById("playBtn").textContent = "Pause"; }
+  updateStats(); renderFrame();
+};
+function spawnNote(ln, delayMs = 950) {
+  sb.notes.push({ tHit: sb.t + delayMs, lane: ln, judged: false });
+}
+hwCanvas.onclick = e => {
+  if (tab !== "sandbox") return;
+  const rect = hwCanvas.getBoundingClientRect();
+  const ln = Math.min(3, Math.max(0, Math.floor(((e.clientX - rect.left) / rect.width) * 4)));
+  spawnNote(ln);
+};
+window.addEventListener("keydown", e => {
+  if (tab !== "sandbox") return;
+  const idx = LANE_KEYS.indexOf(e.key.toLowerCase());
+  if (idx >= 0) spawnNote(idx);
+});
+document.getElementById("btnChord").onclick = () => {
+  const a = Math.floor(Math.random() * 4);
+  const b = (a + 1 + Math.floor(Math.random() * 3)) % 4;
+  spawnNote(a, 950); spawnNote(b, 950);
+};
+document.getElementById("btnBurst").onclick = () => {
+  [0, 1, 2, 3].forEach((ln, i) => spawnNote(ln, 900 + i * 200));
+};
+document.getElementById("btnClear").onclick = () => {
+  sb.notes = []; sb.hits = 0; sb.total = 0; sb.downs = 0; updateStats();
+};
+
+fetch("demo/song_7201_demo.json")
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    document.getElementById("scrubber").max = d.duration_ms;
+    document.getElementById("timeEnd").textContent = (d.duration_ms / 1000).toFixed(2) + "s";
+    buildKeyCards(d.dn_by_lane);
+    buildPrefMatrix(d.learned_lane_to_dn_matrix, d.dn_by_lane);
+    updateStats();
+    renderFrame();
+    playing = true;
+    document.getElementById("playBtn").textContent = "Pause";
+    requestAnimationFrame(tick);
+  })
+  .catch(err => {
+    document.getElementById("rightTitle").textContent = "Failed to load demo/song_7201_demo.json: " + err;
+  });
+</script>
+</body>
+</html>
