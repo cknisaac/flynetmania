@@ -6,6 +6,12 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-19 · `main` · Built [Undertow](game/README.md), a standalone human four-key rhythm game in [game/index.html](game/index.html). [Plan](game/PLAN.md) at `2ccb31b`, engine at `e43fcb5`, offline player at `438764a`, [tests](game/test.cjs) at `e7aff38`. Original music, two charts, D/F/J/K and touch pads, local native 4K .osz import, OD9 taps and hold endpoints, custom combo and score. No changes to experimental code or the local native probe.
+
+All seven Node tests passed. Headless Chrome ran the built-in track and generated WAV, MP3 and Ogg beatmap fixtures. Checked difficulty filtering, pause/resume, simultaneous notes, release, intentional miss, results and replay. Constant scroll only. No custom sample playback or full client equivalence claimed. Next, check a user-supplied native 4K map and calibrate offset on physical audio hardware.
+
+## Previous game review
+
 2026-12-19 · `main` · Game-only review. All 11 [synthetic gameplay tests](tests/test_gameplay.py) passed. The [gameplay scope](research/GAMEPLAY.md) covers isolated OD9 taps, four lanes and two-key chords. Browser sandbox keys spawn notes. No human-scored song mode found. Commit `69b1732` added an 84-case native tap comparison. Local `native/Program.cs` replaces its fixture reader with an exploratory hold probe, so the native comparison was not rerun. No implementation edits. Next, preserve the probe separately before rebuilding and checking native tap and hold behavior.
 
 ## Repository review
