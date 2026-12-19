@@ -1,5 +1,17 @@
 "use strict";
 const Four = (() => {
+  // AudioContext.currentTime is the render cursor, ahead of the speakers.
+  // DOM events and AudioTimestamp.performanceTime share a millisecond clock.
+  function songTime(ctx, origin, offset, now, eventTime=now, resumedAt=0) {
+    const stamp=ctx.getOutputTimestamp?.();
+    const at=eventTime>0 && eventTime<=now ? Math.max(resumedAt,eventTime) : now;
+    if (stamp?.contextTime>0 && stamp.performanceTime>resumedAt &&
+        Math.abs(now-stamp.performanceTime)<250) {
+      return (stamp.contextTime-origin)*1000 + (at-stamp.performanceTime) - offset;
+    }
+    const latency=(ctx.baseLatency||0)+(ctx.outputLatency||0);
+    return (ctx.currentTime-origin-latency)*1000 + (at-now) - offset;
+  }
   const names = ["Perfect","Great","Good","OK","Meh","Miss"];
   const limits = [15.5,37.5,70.5,100.5,124.5,161.5];
   const grade = (ms, scale=1) => limits.findIndex(w => Math.abs(ms) <= w*scale);
@@ -154,6 +166,6 @@ const Four = (() => {
     if (!charts.length) throw Error(failure||"Choose a native 4K .osz with a song and at least one chart.");
     return charts;
   }
-  return {names,grade,Run,parse,unpack};
+  return {names,grade,Run,parse,unpack,songTime};
 })();
 if (typeof module!=="undefined") module.exports=Four;

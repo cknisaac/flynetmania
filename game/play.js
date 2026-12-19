@@ -5,7 +5,7 @@ const colors=["#82efd1","#ffaf84","#ffaf84","#82efd1"];
 const feedback=["#82efd1","#9ee2ff","#b7baff","#ffce87","#fd9c78","#ff6983"];
 const field=$("field"), pen=field.getContext("2d");
 let charts,chart,run,ctx,gain,music,buffer,origin,finish;
-let mode="ready",shown=0,lastFlash=-Infinity,clock=0;
+let mode="ready",shown=0,lastFlash=-Infinity,clock=0,resumedAt=0;
 const pointers=new Map();
 
 function state(next) {
@@ -53,16 +53,21 @@ $("file").onchange=e=>{ openFile(e.target.files[0]); e.target.value="" };
 $("reset").onclick=()=>library([studio(false),studio(true)]);
 window.ondragover=e=>e.preventDefault();
 window.ondrop=e=>{e.preventDefault();openFile(e.dataTransfer.files[0])};
+const offsetKey="undertow.manualOffsetMs";
+try { $("offset").value=localStorage.getItem(offsetKey) || "0" } catch {}
 for (const id of ["speed","offset","volume"]) {
   const slider=$(id);
   slider.oninput=()=>{
     $(id+"Out").textContent=slider.value+({speed:"×",offset:" ms",volume:"%"})[id];
     if (gain) gain.gain.value=+$("volume").value/100;
+    if (id==="offset") {
+      try { localStorage.setItem(offsetKey,slider.value) } catch {}
+    }
   };
   slider.oninput();
 }
-function time() {
-  return 1000*(ctx.currentTime-origin)-Number($("offset").value);
+function time(eventTime) {
+  return Four.songTime(ctx,origin,Number($("offset").value),performance.now(),eventTime,resumedAt);
 }
 async function start() {
   if(mode==="loading") return;
@@ -76,6 +81,7 @@ async function start() {
       $("volume").oninput();
     }
     if (music) music.stop();
+    resumedAt=performance.now();
     await ctx.resume();
     if (!buffer) buffer=chart.load ? await ctx.decodeAudioData((await chart.load()).buffer) : soundtrack(ctx,chart.roots);
     finish=Math.max(finish,buffer.duration*1000-Number($("offset").value));
@@ -106,6 +112,7 @@ function pause() {
 function toggle() {
   if(mode==="playing") pause();
   else if(mode==="paused") {
+    resumedAt=performance.now();
     ctx.resume();
     state("playing");
     document.activeElement.blur();
@@ -116,19 +123,19 @@ $("retry").onclick=start;
 window.onblur=pause;
 document.onvisibilitychange=()=>{ if(document.hidden) pause() };
 
-function press(k,down) {
+function press(k,down,eventTime) {
   if (mode==="paused" && !down && run.keys.has(k)) {
     run.input(k,false,clock);
     return;
   }
   if(mode!=="playing") return;
-  run.input(k,down,time());
+  run.input(k,down,time(eventTime));
   stats();
 }
 window.onkeydown=e=>{
   if (e.ctrlKey||e.altKey||e.metaKey || e.repeat) return;
   const k=keys.indexOf(e.code);
-  if(k>=0) press(k,true);
+  if(k>=0) press(k,true,e.timeStamp);
   if(e.code==="Escape") pause();
   if(e.code==="KeyR" && mode!=="loading") start();
   if(e.code==="Space" && !["SELECT","BUTTON"].includes(e.target.tagName)) {
@@ -136,7 +143,7 @@ window.onkeydown=e=>{
     toggle();
   }
 };
-window.onkeyup=e=>{const k=keys.indexOf(e.code);if(k>=0)press(k,false)};
+window.onkeyup=e=>{const k=keys.indexOf(e.code);if(k>=0)press(k,false,e.timeStamp)};
 keys.forEach((key,k)=>{
   const pad=document.createElement("button");
   pad.style.setProperty("--color",colors[k]);
@@ -145,9 +152,11 @@ keys.forEach((key,k)=>{
     e.preventDefault();
     pad.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,k);
-    press(k,true);
+    press(k,true,e.timeStamp);
   };
-  pad.onlostpointercapture=e=>{ if(pointers.delete(e.pointerId)) press(k,false) };
+  pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
+    if(pointers.delete(e.pointerId)) press(k,false,e.timeStamp);
+  };
   $("pads").append(pad);
 });
 Four.names.forEach((name,i)=>{
