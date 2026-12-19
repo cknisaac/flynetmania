@@ -1,0 +1,56 @@
+{
+  "name": "level5-spiking-dan-no-001",
+  "git": "51344fdba5f0c3d598a9db534b36f9b0baa379f0",
+  "dev_seeds": [
+    7201,
+    7202,
+    7203
+  ],
+  "oos_seeds": [
+    7301,
+    7302,
+    7303
+  ],
+  "all_seeds": [
+    7201,
+    7202,
+    7203,
+    7301,
+    7302,
+    7303
+  ],
+  "connectome_npz": "results\\level5-spiking-dan-no-001\\dan_micro_connectome.npz",
+  "connectome_sha256": "e45df177d73909d04d6f236abb2cb81624aeaba1070daa4ed486b3195519bc72",
+  "dan_no_params": {
+    "n_dan_per_pool": 4,
+    "dg_ahp_dan_ns": 0.25,
+    "dan_ref_steps": 5,
+    "g_pace_dan_ns": 0.56,
+    "dan_bg_exc_hz": 150.0,
+    "dan_bg_inh_hz": 150.0,
+    "g_dan_bg_ns": 0.06,
+    "tau_dan_syn_ms": 10.0,
+    "tau_us_ms": 65.0,
+    "g_us_exc_ns": 7.5,
+    "g_m11_to_ppl1_ns": 0.28,
+    "g_m17_to_dan_ns": 0.1,
+    "g_fbn_to_dan_ns": 0.2,
+    "g_kc_to_dan_ns": 0.08,
+    "g_dan_to_dan_ns": 0.25,
+    "da_u0": 0.045,
+    "tau_da_fac_ms": 250.0,
+    "tau_da_rec_ms": 800.0,
+    "gamma_da_max_uM": 0.068,
+    "ddat_km_uM": 0.25,
+    "ddat_vmax_uM_s": 0.19,
+    "ddat_k_diff_s": 0.05,
+    "ddat_scale": 1.0,
+    "nos_scale": 1.0,
+    "tau_nos_s": 1.5,
+    "k_no_half_hz": 12.0,
+    "tau_cgmp_s": 18.0,
+    "k_no_opp": 0.09,
+    "no_ab_scale": 0.2
+  },
+  "wall_s": 1118.42
+}
