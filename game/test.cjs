@@ -1,7 +1,25 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {Run,grade,parse,unpack}=require("./engine");
+const {Run,grade,parse,unpack,songTime}=require("./engine");
 const note=(k,t,end=t)=>({k,t,end});
+
+test("output timestamp aligns the note and press without double-counting latency",()=>{
+  const ctx={currentTime:2.06,baseLatency:.01,outputLatency:.04,
+    getOutputTimestamp:()=>({contextTime:2,performanceTime:1000})};
+  assert.equal(songTime(ctx,1,0,1010),1010);
+  assert.equal(songTime(ctx,1,0,1040,1000),1000);
+  assert.equal(songTime(ctx,1,17,1040,1017),1000);
+  assert.equal(songTime(ctx,1,-12,1040,988),1000);
+});
+test("missing, zero or stale output timestamps use estimated delay",()=>{
+  const ctx={currentTime:2.05,baseLatency:.01,outputLatency:.04};
+  for (const stamp of [undefined,{contextTime:0,performanceTime:0},
+    {contextTime:1,performanceTime:200},{contextTime:1,performanceTime:980}]) {
+    ctx.getOutputTimestamp=()=>stamp;
+    assert.ok(Math.abs(songTime(ctx,1,0,1000,995,990)-995)<.001);
+  }
+  assert.equal(songTime({currentTime:2},1,0,1000),1000);
+});
 
 test("OD9 inclusive absolute limits for taps and releases",()=>{
   for(const scale of [1,1.5]) for(const sign of [-1,1]) {
