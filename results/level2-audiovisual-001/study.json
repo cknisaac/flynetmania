@@ -1,0 +1,51 @@
+{
+  "name": "level2-audiovisual-001",
+  "git": "26d16828e44acbd92e70cd0b42ba011985513850",
+  "dev_seeds": [
+    7201,
+    7202,
+    7203
+  ],
+  "oos_seeds": [
+    7301,
+    7302,
+    7303
+  ],
+  "n_noise_draws": 3,
+  "part_a_arms": [
+    "vision_only",
+    "sync_audio",
+    "shifted_187ms",
+    "antiphase_250ms"
+  ],
+  "part_b_arms": [
+    "av_trained_sync",
+    "av_trained_shifted_187ms",
+    "av_trained_antiphase_250ms",
+    "av_trained_muted"
+  ],
+  "shift_187ms": 187,
+  "antiphase_250ms": 250,
+  "coba_6seed_npz": "runs\\level2-audiovisual-001\\coba_states_6seed.npz",
+  "coba_6seed_sha256": "9576b22283f45ce50843603b8ddc6baeec2fa211b7637beef051cbeb426e569c",
+  "av_plasticity_params": {
+    "n_aud_relays": 24,
+    "aud_gains": [
+      0.75,
+      0.95,
+      1.15,
+      1.35
+    ],
+    "g_aud_drive_ns": 16.0,
+    "tau_aud_ad_s": 0.06,
+    "g_aud_ad": 1.15,
+    "dg_aud_sfa_ns": 0.55,
+    "aud_ref_steps": 3,
+    "tau_aud_syn_ms": 15.0,
+    "aud_syn_scale": 0.1,
+    "g_aud_mbon_exc_ns": 0.8,
+    "g_aud_mbon_inh_ns": 1.0657142857142858,
+    "l2_w_aud_exc_scale": 200.0,
+    "l2_w_aud_inh_scale": 92.22527472527473
+  }
+}
