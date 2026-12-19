@@ -454,8 +454,7 @@ def main():
         )
     elif args.level == 2:
         z = np.load("runs/level2-audiovisual-001/part_a/s7201_d0.npz")
-        # Find sync_audio arm index cleanly
-        dn_arr = z["dn_spikes"]
+        dn_arr = z["dn"]
         dn_spikes = dn_arr[:, :, 1] if dn_arr.ndim == 3 else dn_arr
         render_3d_embodied_level(
             Path("results/level2-audiovisual-001/level2_7201.mp4"),
