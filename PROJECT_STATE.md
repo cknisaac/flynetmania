@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-19 · `main` · [Undertow](game/README.md) display change at `7495eef`. Live judgments and totals now use 300+, 300, 200, 100, 50 and 0. Hit offsets show signed milliseconds. Timing and score weights unchanged. Nine Node tests passed. Checked all six tiers, both signs, zero and blank miss offsets in Chrome. Next check readability during dense play. No experimental code changes.
+
+## Output timing
+
 2026-12-19 · `main` · [Undertow timing](game/PLAN.md#output-timing-correction). Headless Chrome showed a 43–53 ms render lead. Switched rendering and keyboard/touch judgments to estimated audio output and event timestamps, with latency fallback and saved fine offset (`a17f47d`). All nine [tests](game/test.cjs) passed (`c680623`). Chrome fixture inputs landed within 9 ms of output-clock targets, including a hold release. Confirmed intentional miss, pause/replay, WAV/MP3/Ogg playback and offset persistence. Physical output latency remains unmeasured. Next check a familiar chart at 0 ms on the user's audio device. Game-only changes.
 
 ## Standalone player
