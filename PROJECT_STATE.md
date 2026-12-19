@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-19 · `main` · Scroll-speed review at `1c156ce`, matching origin/main. Traced [unified Level 5](synapses/level5_unified_bio.py#L4087) through the [bilateral loader](synapses/bio_fly_6seed_coba.py#L63) to the [lane renderer](behavior/lanes.py#L65). Both cohorts use 4 pixels per 5 ms frame (800 px/s). The [Undertow slider](game/play.js#L197) is separate. No evidence of variable-speed evaluation for this model. Code inspection only. No experiments or tests run. Next check frozen weights on fresh matched charts at several rendered speeds before deciding whether mixed-speed training is needed.
+
+## Cross-device review
+
 2026-12-19 · `main` · GitHub status review. After fetch, local and remote main matched at `c85df90`, eight commits after `29217a6`. Checked the [unified Level 5 report](results/level5-unified-bio-001/README.md), [audio transfer findings](results/level2-audiovisual-001/README.md) and [Level 1 feedback study](results/level1-world-001/README.md). Pages tip `90534be` includes the unified video and index entry. No newer branch handoff. No tests or simulations rerun. Left the existing native edit untouched. Next investigate why the trained beat advantage in the smaller circuit did not transfer to the embodied whole brain.
 
 ## Unified Level 5 checkpoint
