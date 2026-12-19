@@ -1,8 +1,9 @@
 # Rhythm Swarm · Session Handoff (`2026-12-19`)
 
-**Latest on main** · Options A and B now have a [frozen three-seed pilot](results/sensory-ladder-001/README.md) at `37b6620` and a [downstream audit](research/WORLD_SENSES.md) at `4df00e8`. See [PROJECT_STATE.md](PROJECT_STATE.md) before continuing. The deployment and 305-test baseline below describe the earlier sprint. No new deployment was made for these local replays.
-
-The first Great+ counts were 58/636 with vision, 61 with synchronized audio, 62 with delayed audio and 57 with background senses. No clear evidence of beat-specific improvement. Use fresh paired stimuli and additional noise draws for follow-up. Do not treat the selected synthetic sensory populations as a complete living world.
+**Latest on main** · **ALL 5 BIOLOGICAL REALISM LAYERS (`5 → 4 → 3 → 2 → 1`) ARE NOW COMPLETE & VERIFIED** (`329` total repository tests; `516` legacy episodes verified):
+- **Level 1 (`level1-world-001`, `26d1682`):** Resolved all 5 pilot issues — un-saturated `APL` (`143 → 24.45 Hz`, `+36%` odor surge), `4,056` 100%-connected FlyWire afferents (`53` glomeruli, `50` sweet + `16` bitter GRNs, `424` wind, `1,295` clean bristles), real **DoOR 2.0** ecological odorant profiles with 6 isolated single-sense arms, and **closed-loop MuJoCo leg → `139k` brain Ascending Neuron (`AN`) feedback** (`131` `AN`s, `5 ms` chunks) lifting full-world song accuracy `32.72% → 35.27%` (`512` misses vs `549`). See [results/level1-world-001/README.md](results/level1-world-001/README.md).
+- **Level 2 (`level2-audiovisual-001`, `d072c08`):** 6-seed (`7201–7203 + 7301–7303`) × 3-draw (`18` paired replicates) frozen phase-controls + genuine **audio-visual plasticity** (`JO-A/B` 120 BPM beat under local Dop1R1/Dop1R2). In **Level 5**, `av_trained_sync` hit **`44.25%` acc / `23.73%` exact / `45.0 ms` `|dt|`**, significantly beating `shifted_187ms` (`+2.45%`, `6/6` seeds, `p = 0.03125`) and `antiphase_250ms` (`+0.62%`, `6/6` seeds, `p = 0.03125`); naive transplant into the noisy `139k` brain did not transfer (`30.30%` vs `32.40%` shifted) because native FlyWire `AMMC→WED → MBON` edges are predominantly inhibitory (`250` inh vs `62` exc). See [results/level2-audiovisual-001/README.md](results/level2-audiovisual-001/README.md).
+- Prior pilot [sensory-ladder-001](results/sensory-ladder-001/README.md) (`37b6620`) & [WORLD_SENSES.md](research/WORLD_SENSES.md) (`4df00e8`) remain preserved untouched. See [PROJECT_STATE.md](PROJECT_STATE.md) for the full chronological ledger.
 
 ---
 
