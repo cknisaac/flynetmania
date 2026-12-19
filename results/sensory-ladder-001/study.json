@@ -1,0 +1,42 @@
+{
+  "name": "sensory-ladder-001",
+  "implementation_commit": "4ad5ee3",
+  "stage": "post-practice frozen evaluation",
+  "trained": false,
+  "seeds": [
+    7201,
+    7202,
+    7203
+  ],
+  "phase": "song",
+  "steps_ms": 65600,
+  "background_hz": 2,
+  "shared_noise": true,
+  "noise_seed": "seed * 100 + 99",
+  "audio_seed": "seed",
+  "world_seed": "seed + 10000",
+  "shift_ms": 187,
+  "checkpoint": "practice_{seed}.npz",
+  "hardware": "CUDA",
+  "versions": {
+    "mujoco": "4.2.0",
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "torch": "2.8.0+cu128",
+    "pandas": "2.3.3",
+    "numba": "0.68.1"
+  },
+  "sha256": {
+    "synapses/sensory_ladder.py": "af75541b120e939f1829d03acfb9baf90cc20bd298bd417087c17fd9c620d48a",
+    "synapses/sensory_records.py": "ba913bc9464a2ce26ded4be17b49e4c3052ad02856e3ab112316be8c8e2e322f",
+    "synapses/sensory_summary.py": "3a5fcca89e7af96c872eeb1b64eac2edb0f99018cceaabf0c8e9e8aae39bc150",
+    "synapses/jon_audio.py": "5843de75587fb071291112c6e913a18ff908be14f5290e5128ecaf6bdb9de607",
+    "synapses/world_senses.py": "dde436fe47404a329cf73c44b7e160e25959cbbc32dbd220d0cbff6a9f683b97",
+    "synapses/whole_brain_139k.py": "e6c2c2aec0280a14d389870321456ae4df508c8855b8e9eb47afc983cbc28141",
+    "synapses/embodied_fly_leg.py": "189a6b4e9555e2a1291944d56adfae587feee85cbd08e289d71f4d6a6a7cadfb"
+  },
+  "flywire": {
+    "neurons_tsv_sha256": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd",
+    "connections_csv_gz_sha256": "445f996bf6c4b1803b9ba186189138a3061ff8623aa94c0abcf38af30a5bd48b"
+  }
+}
