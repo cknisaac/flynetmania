@@ -306,9 +306,14 @@ def render_1d_brain_level(
     x_joint = np.zeros((T, 4), dtype=np.float32)
     key_on = np.zeros((T, 4), dtype=bool)
     for k in range(4):
-        sw = simulate_vnc_premotor_switch(dn_spikes_1ms[:T, k].astype(np.uint8), record_traces=True)
-        x_joint[:, k] = sw["x_joint"][:T]
-        key_on[:, k] = sw["key_down"][:T]
+        sw = simulate_vnc_premotor_switch(dn_spikes_1ms[:T, k].astype(np.float64))
+        x_joint[:, k] = sw["x_joint_1ms"][:T]
+        downs = np.asarray(sw["downs"], dtype=np.int64)
+        ups = np.asarray(sw["ups"], dtype=np.int64)
+        for i_d, d_ms in enumerate(downs):
+            u_ms = int(ups[i_d]) if i_d < len(ups) else T
+            if d_ms < T:
+                key_on[int(d_ms):min(T, u_ms), k] = True
 
     f_title = _load_font(21, bold=True)
     f_sub = _load_font(14, bold=False)
@@ -467,27 +472,9 @@ def main():
             with_audio=True,
         )
     elif args.level == 3:
-        # Replay exact Seed 7201 Level 3 whole-brain 2 Hz trained DN spikes on GPU
-        import torch
-        from synapses import whole_brain_139k as wb
-        device = torch.device("cuda")
-        csr = wb.load_flywire_v783_csr()
-        cmap = wb.build_circuit_index_map(csr)
-        exc, inh = wb.split_exc_inh_csr(csr)
-        with np.load(wb.COBA_STATES_NPZ) as zc:
-            st = tuple(zc[f"s7201_pr_{i}"] for i in range(8))
-        w_exc, _ = wb.transplant_kc_mbon_weights(exc, cmap, st)
-        vis = wb.prepare_causal_visual_inputs(7201, "song", cmap)
-        res = wb.run_whole_brain_batched(
-            wb._to_gpu_csr(w_exc, device),
-            wb._to_gpu_csr(inh, device),
-            cmap,
-            n_frames=vis["n_frames"],
-            bg_hz_list=[2.0],
-            vis_inputs_per_arm=[(vis["vis_mat"], vis["vis_idx"])],
-            rng_seed=7201 * 100 + 99,
-        )
-        dn_spikes = res["dn_spikes"][:, :, 0]
+        # Exact cached Seed 7201 Level 3 whole-brain (139,248 neurons @ 2 Hz noise, vision-only arm 0)
+        z = np.load("runs/level2-audiovisual-001/part_a/s7201_d0.npz")
+        dn_spikes = z["dn"][:, :, 0]
         render_1d_brain_level(
             Path("results/whole-brain-139k-001/whole_brain_7201.mp4"),
             dn_spikes,
