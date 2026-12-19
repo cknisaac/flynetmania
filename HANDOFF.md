@@ -1,6 +1,8 @@
 # Rhythm Swarm · Session Handoff (`2026-12-19`)
 
-Use this file to resume cleanly in a new session. Everything from our biological-realism sprint is **verified (`305 passed`), committed, and pushed** to GitHub (`main` + `gh-pages`).
+**Latest on main** · Options A and B now have a [frozen three-seed pilot](results/sensory-ladder-001/README.md) at `37b6620` and a [downstream audit](research/WORLD_SENSES.md) at `4df00e8`. See [PROJECT_STATE.md](PROJECT_STATE.md) before continuing. The deployment and 305-test baseline below describe the earlier sprint. No new deployment was made for these local replays.
+
+The first Great+ counts were 58/636 with vision, 61 with synchronized audio, 62 with delayed audio and 57 with background senses. No clear evidence of beat-specific improvement. Use fresh paired stimuli and additional noise draws for follow-up. Do not treat the selected synthetic sensory populations as a complete living world.
 
 ---
 
@@ -30,8 +32,8 @@ All levels share the **exact same learned bilateral `KCg-d → MBON` weights** s
 | **Level 5** *(Circuit-Core / Psychological Limit)* | Clean bilateral `FlyVis` → `306` spiking VPNs → `295` COBA `KCg-d` (`KC↔KC` `6,039` syn, bilateral `DPM` 5-HT, Hill-APL) → `11` COBA-2C γ1–γ5 MBONs → molecular `Ca²⁺/Rutabaga/cAMP/dunce/PKA` → `18` real FlyWire `LAL/PS` INs → `4` real DNs (`DNp42_L, DNg13_L, DNa03_R, DNa02_R`) → 1D VNC/FeCO | **✅ DONE** *(~88–90% bio fidelity)* | **43.90% / 15.22%** *(deep MB)* · **43.59% / 23.64%** *(6-seed OOS COBA-2C)* · **37.74% / 15.76%** *(1-ch Global DA + real LAL/PS)* | [bio-fly-6seed-coba-001](results/bio-fly-6seed-coba-001/README.md) · [lal-premotor-001](results/lal-premotor-001/README.md) · [deep-mb-biochem-001](results/deep-mb-biochem-001/README.md) |
 | **Level 4** *(Physical Fly Limit / Layer 2)* | Exact same Level 5 trained brain driving **4 articulated 3-joint MuJoCo `4.2.0` fly legs + 2 stabilizers** stomping 4 physical spring-damper keycaps (`28 ms` latency, `16 Hz` single-leg ceiling = `64 NPS`, real MuJoCo FeCO + Campaniform Sensilla load) | **✅ DONE** | **40.67% / 18.30%** *(compliant thorax, `2.97°/3.77°` recoil)* · **40.54% / 18.30%** *(tethered)* | [embodied-leg-001](results/embodied-leg-001/README.md) · [synapses/embodied_fly_leg.py](synapses/embodied_fly_leg.py) · [embodied_7201.mp4](results/embodied-leg-001/embodied_7201.mp4) |
 | **Level 3** *(Full Living Brain + Endogenous Noise / Layer 1)* | **All `139,248` neurons & `3,673,673` signed fast-NT FlyWire v783 edges** live on RTX 3080 (Shiu et al. 2024 COBA LIF), transplanting ONLY `1,000` (`0.0272%`) learned edges; `0→2→5→10 Hz` arousal curve + full `1,303`-DN off-target census (`DNa03_L` #1 mirror DN) | **✅ DONE** | **36.90% / 11.96%** *(`2 Hz` waking noise; `0` runaway; `visual_off = 7.79%`)* | [whole-brain-139k-001](results/whole-brain-139k-001/README.md) · [synapses/whole_brain_139k.py](synapses/whole_brain_139k.py) |
-| **Level 2** *(Relevant Senses Whole Fly)* | **Level 3 (`139k` brain) + Level 4 (`3D` MuJoCo legs) + Audio (`JON` antennal ear)** hearing the actual song beat/rhythm alongside `FlyVis` vision | **⬜ NEXT** | — | See Section 4A below |
-| **Level 1** *(Full Multi-Sensory Living World)* | **Level 2 + ALL irrelevant peripheral transducers active** (olfactory `ORN`/DoOR plumes competing in MB, gustatory `GRN` feeding loops, wind/tactile bristles triggering grooming/escape competition) | **⬜ NEXT** | — | See Section 4B below |
+| **Level 2** | Whole brain + compliant legs + JO-A/B driven by an original 120 BPM backing track | Pilot | 32.89% / 7.79% | [Timing controls](results/sensory-ladder-001/README.md) |
+| **Level 1** | Level 2 + 132 selected odor, taste, wind, bristle and grooming-related afferents | Partial pilot | 33.86% / 8.15% | [Scope and limits](research/WORLD_SENSES.md) |
 
 ---
 
@@ -67,7 +69,9 @@ All levels share the **exact same learned bilateral `KCg-d → MBON` weights** s
 
 ---
 
-## 4. Recommended Next Tracks to Resume From Here
+## 4. Original tracks and remaining work
+
+Sections A and B describe the original scope. The initial paired run used a rhythmic backing track, synthetic plumes and annotated anatomical paths. Remaining work includes calibrated DoOR response profiles, isolating each sense in separate controls, testing actual song recordings and validating feeding or escape behavior independently of neural firing.
 
 ### Option A · Build **Level 2 (Vision + Audio `JON` Antennal Ear + Embodied `139k` Whole Fly)**
 1. Extract real FlyWire FAFB v783 **Johnston's Organ (`JON-A/B`) → `AMMC` → `WED`** auditory root IDs from `.cache/visual-002/neurons.tsv` & `connections_princeton.csv.gz`.

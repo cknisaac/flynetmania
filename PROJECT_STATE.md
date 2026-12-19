@@ -6,6 +6,16 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-19 · `main` · Options A and B from [HANDOFF.md](HANDOFF.md). Completed a [three-seed frozen pilot](results/sensory-ladder-001/README.md) with 21 portable replays at `37b6620` and [downstream population audit](research/WORLD_SENSES.md) at `4df00e8`. Reused post-practice COBA states and compared all five levels. Paired 139,248-neuron simulations share visual inputs, nominal 2 Hz noise draws and compliant MuJoCo legs. No training, closed-test changes, game edits or modifications to the pre-existing local `native/Program.cs` edit.
+
+**Finding** · First Great+ / 636 was 58 vision alone, 61 with JO-A/B audio, 62 with 187 ms delayed audio, and 57 with background stimuli. Median absolute hit errors were 65, 65, 65 and 60 ms. No clear synchronization benefit. The [audio](research/JON_AUDIO.md) is an original grid-based backing track. Level 1 is a partial pilot using 132 selected afferents, synthetic pulses and proxy motor rates. Avoid inferring real behaviors or odor-specific competition. The leg feedback loop closes in the VNC only.
+
+**Verified** · Full suite with `VISUAL_KC_CACHE=.cache/visual-002` passed 318 tests with one warning. Baseline verifier confirmed 516 episodes. Re-scored all 21 saved recordings and checked play, pause, seek and first crossing in local Chrome using [the viewer](tools/sensory_replay.html). All 32 data hashes matched fetched Git blobs. GPU jobs and tests finished. Raw counts remain under ignored `runs/sensory-ladder-001/`.
+
+**Next** · Pre-register repeated noise draws and matched phase controls on fresh development charts. Isolate individual distractors before fitting DoOR response profiles. Keep the archived outputs immutable.
+
+## Numeric feedback
+
 2026-12-19 · `main` · Completed four deep biological-realism tracks covering **Level 5 (upgraded circuit core)**, **Level 4 / Layer 2 (3D articulated MuJoCo fly legs)**, and **Level 3 / Layer 1 (full `139,248`-neuron FlyWire FAFB v783 living brain on RTX 3080)**: **[embodied-leg-001](results/embodied-leg-001/README.md)**, **[lal-premotor-001](results/lal-premotor-001/README.md)**, **[deep-mb-biochem-001](results/deep-mb-biochem-001/README.md)**, and **[whole-brain-139k-001](results/whole-brain-139k-001/README.md)** — leaving `behavior/`, `game/`, `results/local-001/`, `results/keys-001/`, `results/sequence-001/`, closed OD9 test sets, prior archives, and unstaged `native/Program.cs` untouched. Full repository test suite with `VISUAL_KC_CACHE=.cache/visual-002` passed **`305` tests** (`285` prior + `20` new), and `behavior.verify results/local-001` verified `516` episodes.
 
 - **Level 5 Upgrade #1 · Real FlyWire 18-IN `LAL/PS` Inhibitory Premotor Circuit & Direct `DN↔DN` Coupling ([lal-premotor-001](results/lal-premotor-001/README.md), `synapses/lal_premotor_connectome.py`, `6b3c7b1`):**
