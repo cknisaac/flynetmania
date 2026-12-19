@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Undertow • Rhythm Swarm</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i>///</i> UNDERTOW</strong><span>RHYTHM SWARM &nbsp; / &nbsp; 04</span></header>
+<main>
+<section id="deck">
+<div class="art">
+<svg viewBox="0 0 320 180" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#312e65"/><stop offset=".7" stop-color="#ff806e"/><stop offset="1" stop-color="#ffd195"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#258f96"/><stop offset="1" stop-color="#072433"/></linearGradient>
+<pattern id="ripples" width="43" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)"><path d="M3 1h14m10 4h5M12 7h22" stroke="#c8ffe6" opacity=".35"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h320v180H0z"/>
+<circle cx="203" cy="91" r="60" fill="#ffdb98"/><circle cx="203" cy="91" r="68" fill="none" stroke="#ffdb98" opacity=".6"/>
+<path fill="#49395b" d="M0 79l30-16 30 14 22-5 45 27 22 6 70 16 101-31v90H0"/>
+<path fill="url(#sea)" d="M0 117h320v63H0z"/>
+<path fill="url(#ripples)" d="M0 117h320v63H0z"/>
+<path stroke="#ffcb8a" stroke-width="2" d="M151 119h104m-80 4h45m-39 4h54m-47 5h23m-27 7h38m-28 6h15m-21 9h30"/>
+<path fill="#102033" d="M0 76l22 15 34 4 26 18 45 6-127 6M320 66l-23 16-17 2-18 20-35 13 93 7M0 137l52 14 37-2 46 31H0M320 139l-32 22-30 6-19 13h81"/>
+<path fill="none" stroke="#24253d" stroke-width="2" d="M110 51q6-2 11 4 3-7 11-8m-47 13q4 0 8 4 2-5 6-6m41-23q5 1 7 4 3-5 8-5"/>
+</svg>
+</div>
+<div class="label" id="source">STUDIO TRACK</div>
+<h1 id="title">Low Tide</h1><p id="artist"></p>
+<select id="chart" aria-label="Choose difficulty"></select>
+<div class="pair"><button id="importer">↑ Import .osz</button><button id="reset">Demo</button></div>
+<input type="file" id="file" accept=".osz,.zip" hidden>
+<p role="alert" id="error"></p>
+<div id="settings">
+<label>Scroll speed <output id="speedOut"></output><input type="range" id="speed" min="0.5" max="3" step=".1" value="1"></label>
+<label>Hit offset <output id="offsetOut"></output><input type="range" id="offset" min="-250" max="250" step="5" value="0"></label>
+<label>Volume <output id="volumeOut"></output><input type="range" id="volume" min="0" max="100" value="65"></label>
+</div>
+</section>
+<section id="stage">
+<canvas id="field"></canvas>
+<div id="prompts"><b id="cue"></b><small id="hint"></small></div>
+<div id="pads"></div>
+</section>
+<section id="panel">
+<div class="label" id="status">READY</div>
+<div id="score">0000000</div>
+<progress id="progress" max="1" value="0"></progress>
+<div class="stats"><div><small>ACCURACY</small><b id="accuracy">100.00%</b></div><div><small id="comboLabel">COMBO</small><b id="combo">0×</b></div></div>
+<div id="grades"></div>
+<div id="commands">
+<button id="play">▶ &nbsp; Play track</button>
+<button id="retry" hidden>Restart</button>
+</div>
+<p id="tip">Tap on the line. Hold long bars until the tail reaches it, then release.</p>
+<small>SPACE &nbsp; Play / pause &nbsp; · &nbsp; R &nbsp; Retry</small>
+</section>
+</main>
+<script src="engine.js"></script><script src="track.js"></script><script src="play.js"></script>
+</html>
