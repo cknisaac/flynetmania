@@ -1,0 +1,377 @@
+{
+  "schema": "door-2.0-flywire-v783-v1",
+  "source": "M\u00fcnch & Galizia 2016, DoOR 2.0 (Scientific Reports 6:21841, doi:10.1038/srep21841)",
+  "n_connected_orns": 2271,
+  "n_glomeruli": 53,
+  "glomerulus_orn_counts": {
+    "ORN_DM2": 54,
+    "ORN_VM5d": 67,
+    "ORN_VA7m": 22,
+    "ORN_DA3": 30,
+    "ORN_DA2": 39,
+    "ORN_VA1d": 95,
+    "ORN_VM5v": 23,
+    "ORN_DL5": 42,
+    "ORN_DM5": 42,
+    "ORN_VL1": 78,
+    "ORN_VA6": 60,
+    "ORN_VM3": 37,
+    "ORN_VM7d": 33,
+    "ORN_VC5": 25,
+    "ORN_VC4": 23,
+    "ORN_DM3": 61,
+    "ORN_VM4": 75,
+    "ORN_DL3": 79,
+    "ORN_VA5": 12,
+    "ORN_DM1": 68,
+    "ORN_V": 67,
+    "ORN_DL1": 69,
+    "ORN_DA4l": 40,
+    "ORN_VA1v": 92,
+    "ORN_DA1": 126,
+    "ORN_DL4": 52,
+    "ORN_DC1": 39,
+    "ORN_VA2": 67,
+    "ORN_VM1": 25,
+    "ORN_VL2a": 71,
+    "ORN_VM6l": 21,
+    "ORN_DP1l": 24,
+    "ORN_VM6m": 33,
+    "ORN_VC1": 26,
+    "ORN_VC2": 29,
+    "ORN_DM6": 52,
+    "ORN_DC4": 22,
+    "ORN_VA3": 29,
+    "ORN_DP1m": 32,
+    "ORN_VA7l": 16,
+    "ORN_DM4": 40,
+    "ORN_D": 31,
+    "ORN_DA4m": 40,
+    "ORN_VC3": 31,
+    "ORN_VA4": 31,
+    "ORN_DL2v": 18,
+    "ORN_DC2": 20,
+    "ORN_VL2p": 27,
+    "ORN_DC3": 33,
+    "ORN_DL2d": 14,
+    "ORN_VM2": 37,
+    "ORN_VM7v": 26,
+    "ORN_VM6v": 26
+  },
+  "odorants": {
+    "apple_cider_vinegar_ethyl_acetate": {
+      "display_name": "Apple cider vinegar / Ethyl acetate",
+      "ecological_valence": "attractive_food_fermentation",
+      "references": [
+        "M\u00fcnch & Galizia 2016 (DoOR 2.0, Sci. Rep. 6:21841)",
+        "Semmelhack & Wang 2009 (Curr. Biol. 19:1349)",
+        "Hallem & Carlson 2006 (Cell 125:143)"
+      ],
+      "active_glomeruli_receptors": {
+        "ORN_DM1": {
+          "receptor": "Or42b",
+          "norm_response": 0.95
+        },
+        "ORN_DM2": {
+          "receptor": "Or22a/b",
+          "norm_response": 0.85
+        },
+        "ORN_DM4": {
+          "receptor": "Or59b",
+          "norm_response": 0.82
+        },
+        "ORN_VA2": {
+          "receptor": "Or92a",
+          "norm_response": 0.78
+        },
+        "ORN_VM2": {
+          "receptor": "Or43b",
+          "norm_response": 0.68
+        },
+        "ORN_DP1m": {
+          "receptor": "Ir75a/d",
+          "norm_response": 0.55
+        },
+        "ORN_VM7d": {
+          "receptor": "Or42a",
+          "norm_response": 0.5
+        },
+        "ORN_VC3": {
+          "receptor": "Or35a",
+          "norm_response": 0.45
+        },
+        "ORN_DM3": {
+          "receptor": "Or47a",
+          "norm_response": 0.42
+        },
+        "ORN_VM3": {
+          "receptor": "Or9a",
+          "norm_response": 0.4
+        },
+        "ORN_VM5d": {
+          "receptor": "Or85b",
+          "norm_response": 0.38
+        },
+        "ORN_DM6": {
+          "receptor": "Or67a",
+          "norm_response": 0.35
+        },
+        "ORN_DL1": {
+          "receptor": "Or10a",
+          "norm_response": 0.28
+        }
+      },
+      "full_53_glomerulus_profile": {
+        "ORN_D": 0.0,
+        "ORN_DA1": 0.0,
+        "ORN_DA2": 0.0,
+        "ORN_DA3": 0.0,
+        "ORN_DA4l": 0.0,
+        "ORN_DA4m": 0.0,
+        "ORN_DC1": 0.0,
+        "ORN_DC2": 0.0,
+        "ORN_DC3": 0.0,
+        "ORN_DC4": 0.0,
+        "ORN_DL1": 0.28,
+        "ORN_DL2d": 0.0,
+        "ORN_DL2v": 0.0,
+        "ORN_DL3": 0.0,
+        "ORN_DL4": 0.0,
+        "ORN_DL5": 0.0,
+        "ORN_DM1": 0.95,
+        "ORN_DM2": 0.85,
+        "ORN_DM3": 0.42,
+        "ORN_DM4": 0.82,
+        "ORN_DM5": 0.0,
+        "ORN_DM6": 0.35,
+        "ORN_DP1l": 0.0,
+        "ORN_DP1m": 0.55,
+        "ORN_V": 0.0,
+        "ORN_VA1d": 0.0,
+        "ORN_VA1v": 0.0,
+        "ORN_VA2": 0.78,
+        "ORN_VA3": 0.0,
+        "ORN_VA4": 0.0,
+        "ORN_VA5": 0.0,
+        "ORN_VA6": 0.0,
+        "ORN_VA7l": 0.0,
+        "ORN_VA7m": 0.0,
+        "ORN_VC1": 0.0,
+        "ORN_VC2": 0.0,
+        "ORN_VC3": 0.45,
+        "ORN_VC4": 0.0,
+        "ORN_VC5": 0.0,
+        "ORN_VL1": 0.0,
+        "ORN_VL2a": 0.0,
+        "ORN_VL2p": 0.0,
+        "ORN_VM1": 0.0,
+        "ORN_VM2": 0.68,
+        "ORN_VM3": 0.4,
+        "ORN_VM4": 0.0,
+        "ORN_VM5d": 0.38,
+        "ORN_VM5v": 0.0,
+        "ORN_VM6l": 0.0,
+        "ORN_VM6m": 0.0,
+        "ORN_VM6v": 0.0,
+        "ORN_VM7d": 0.5,
+        "ORN_VM7v": 0.0
+      }
+    },
+    "geosmin_co2": {
+      "display_name": "Geosmin / CO2",
+      "ecological_valence": "aversive_mold_and_stress_alarm",
+      "references": [
+        "M\u00fcnch & Galizia 2016 (DoOR 2.0, Sci. Rep. 6:21841)",
+        "Stensmyr et al. 2012 (Cell 151:1345; Or56a -> DA2)",
+        "Suh et al. 2004 (Nature 431:854; Gr21a/Gr63a -> V)"
+      ],
+      "active_glomeruli_receptors": {
+        "ORN_DA2": {
+          "receptor": "Or56a",
+          "norm_response": 0.98
+        },
+        "ORN_V": {
+          "receptor": "Gr21a/Gr63a",
+          "norm_response": 0.92
+        },
+        "ORN_DC4": {
+          "receptor": "Ir64a",
+          "norm_response": 0.15
+        },
+        "ORN_DL4": {
+          "receptor": "Or85f",
+          "norm_response": 0.12
+        }
+      },
+      "full_53_glomerulus_profile": {
+        "ORN_D": 0.0,
+        "ORN_DA1": 0.0,
+        "ORN_DA2": 0.98,
+        "ORN_DA3": 0.0,
+        "ORN_DA4l": 0.0,
+        "ORN_DA4m": 0.0,
+        "ORN_DC1": 0.0,
+        "ORN_DC2": 0.0,
+        "ORN_DC3": 0.0,
+        "ORN_DC4": 0.15,
+        "ORN_DL1": 0.0,
+        "ORN_DL2d": 0.0,
+        "ORN_DL2v": 0.0,
+        "ORN_DL3": 0.0,
+        "ORN_DL4": 0.12,
+        "ORN_DL5": 0.0,
+        "ORN_DM1": 0.0,
+        "ORN_DM2": 0.0,
+        "ORN_DM3": 0.0,
+        "ORN_DM4": 0.0,
+        "ORN_DM5": 0.0,
+        "ORN_DM6": 0.0,
+        "ORN_DP1l": 0.0,
+        "ORN_DP1m": 0.0,
+        "ORN_V": 0.92,
+        "ORN_VA1d": 0.0,
+        "ORN_VA1v": 0.0,
+        "ORN_VA2": 0.0,
+        "ORN_VA3": 0.0,
+        "ORN_VA4": 0.0,
+        "ORN_VA5": 0.0,
+        "ORN_VA6": 0.0,
+        "ORN_VA7l": 0.0,
+        "ORN_VA7m": 0.0,
+        "ORN_VC1": 0.0,
+        "ORN_VC2": 0.0,
+        "ORN_VC3": 0.0,
+        "ORN_VC4": 0.0,
+        "ORN_VC5": 0.0,
+        "ORN_VL1": 0.0,
+        "ORN_VL2a": 0.0,
+        "ORN_VL2p": 0.0,
+        "ORN_VM1": 0.0,
+        "ORN_VM2": 0.0,
+        "ORN_VM3": 0.0,
+        "ORN_VM4": 0.0,
+        "ORN_VM5d": 0.0,
+        "ORN_VM5v": 0.0,
+        "ORN_VM6l": 0.0,
+        "ORN_VM6m": 0.0,
+        "ORN_VM6v": 0.0,
+        "ORN_VM7d": 0.0,
+        "ORN_VM7v": 0.0
+      }
+    },
+    "benzaldehyde_1_octen_3_ol": {
+      "display_name": "Benzaldehyde / 1-Octen-3-ol",
+      "ecological_valence": "aversive_repellent_and_fungal",
+      "references": [
+        "M\u00fcnch & Galizia 2016 (DoOR 2.0, Sci. Rep. 6:21841)",
+        "Hallem & Carlson 2006 (Cell 125:143)",
+        "Knaden et al. 2012 (Cell Rep. 1:392)"
+      ],
+      "active_glomeruli_receptors": {
+        "ORN_DC2": {
+          "receptor": "Or13a",
+          "norm_response": 0.88
+        },
+        "ORN_DL1": {
+          "receptor": "Or10a",
+          "norm_response": 0.85
+        },
+        "ORN_DL5": {
+          "receptor": "Or7a",
+          "norm_response": 0.78
+        },
+        "ORN_VA3": {
+          "receptor": "Or67b",
+          "norm_response": 0.65
+        },
+        "ORN_DM5": {
+          "receptor": "Or85a",
+          "norm_response": 0.6
+        },
+        "ORN_VC3": {
+          "receptor": "Or35a",
+          "norm_response": 0.45
+        },
+        "ORN_DL4": {
+          "receptor": "Or85f",
+          "norm_response": 0.4
+        },
+        "ORN_DM2": {
+          "receptor": "Or22a/b",
+          "norm_response": 0.35
+        },
+        "ORN_VA5": {
+          "receptor": "Or49b",
+          "norm_response": 0.32
+        },
+        "ORN_DM1": {
+          "receptor": "Or42b",
+          "norm_response": 0.3
+        },
+        "ORN_VA7l": {
+          "receptor": "Or46a",
+          "norm_response": 0.28
+        },
+        "ORN_VA7m": {
+          "receptor": "Or59c",
+          "norm_response": 0.25
+        }
+      },
+      "full_53_glomerulus_profile": {
+        "ORN_D": 0.0,
+        "ORN_DA1": 0.0,
+        "ORN_DA2": 0.0,
+        "ORN_DA3": 0.0,
+        "ORN_DA4l": 0.0,
+        "ORN_DA4m": 0.0,
+        "ORN_DC1": 0.0,
+        "ORN_DC2": 0.88,
+        "ORN_DC3": 0.0,
+        "ORN_DC4": 0.0,
+        "ORN_DL1": 0.85,
+        "ORN_DL2d": 0.0,
+        "ORN_DL2v": 0.0,
+        "ORN_DL3": 0.0,
+        "ORN_DL4": 0.4,
+        "ORN_DL5": 0.78,
+        "ORN_DM1": 0.3,
+        "ORN_DM2": 0.35,
+        "ORN_DM3": 0.0,
+        "ORN_DM4": 0.0,
+        "ORN_DM5": 0.6,
+        "ORN_DM6": 0.0,
+        "ORN_DP1l": 0.0,
+        "ORN_DP1m": 0.0,
+        "ORN_V": 0.0,
+        "ORN_VA1d": 0.0,
+        "ORN_VA1v": 0.0,
+        "ORN_VA2": 0.0,
+        "ORN_VA3": 0.65,
+        "ORN_VA4": 0.0,
+        "ORN_VA5": 0.32,
+        "ORN_VA6": 0.0,
+        "ORN_VA7l": 0.28,
+        "ORN_VA7m": 0.25,
+        "ORN_VC1": 0.0,
+        "ORN_VC2": 0.0,
+        "ORN_VC3": 0.45,
+        "ORN_VC4": 0.0,
+        "ORN_VC5": 0.0,
+        "ORN_VL1": 0.0,
+        "ORN_VL2a": 0.0,
+        "ORN_VL2p": 0.0,
+        "ORN_VM1": 0.0,
+        "ORN_VM2": 0.0,
+        "ORN_VM3": 0.0,
+        "ORN_VM4": 0.0,
+        "ORN_VM5d": 0.0,
+        "ORN_VM5v": 0.0,
+        "ORN_VM6l": 0.0,
+        "ORN_VM6m": 0.0,
+        "ORN_VM6v": 0.0,
+        "ORN_VM7d": 0.0,
+        "ORN_VM7v": 0.0
+      }
+    }
+  }
+}
