@@ -6,6 +6,10 @@ The experiments through Stage 10 have run. Timing transfers at group level in th
 
 ## Latest session
 
+2026-12-19 · `main` · Reviewed [Level 5 plasticity](synapses/level5_unified_bio.py#L3475) at `d9c3ccc`, matching GitHub. The update equations are specified in code. Training changes fast and slow visual and auditory synaptic weights. [Evaluation](synapses/level5_unified_bio.py#L3967) disables those updates. [Handler et al.](https://doi.org/10.1016/j.cell.2019.05.040) support timing-dependent dopamine plasticity in fly olfactory learning. The game feedback mapping is a modeling assumption. Inspection only, no tests or training. Next check frozen transfer across scroll speeds.
+
+## Scroll-speed review
+
 2026-12-19 · `main` · Scroll-speed review at `1c156ce`, matching origin/main. Traced [unified Level 5](synapses/level5_unified_bio.py#L4087) through the [bilateral loader](synapses/bio_fly_6seed_coba.py#L63) to the [lane renderer](behavior/lanes.py#L65). Both cohorts use 4 pixels per 5 ms frame (800 px/s). The [Undertow slider](game/play.js#L197) is separate. No evidence of variable-speed evaluation for this model. Code inspection only. No experiments or tests run. Next check frozen weights on fresh matched charts at several rendered speeds before deciding whether mixed-speed training is needed.
 
 ## Cross-device review
