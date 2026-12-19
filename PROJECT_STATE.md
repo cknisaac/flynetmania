@@ -1,10 +1,37 @@
 # Rhythm Swarm · Project state
 
-**Last handoff · 2026-12-18 · main**
+**Last handoff · 2026-12-19 · main**
 
 The experiments through Stage 10 have run. Timing transfers at group level in the one-key task. The four-key player learned single notes but still struggles with simultaneous presses and continuous music. All recorded test sets are closed. Keep the original [local controller](results/local-001/README.md) and projection as the working reference.
 
 ## Latest session
+
+2026-12-19 · `main` · Completed all three remaining biological/generalization frontiers in parallel (**[bilateral-cohort-001](results/bilateral-cohort-001/README.md)**, **[global-practice-001](results/global-practice-001/README.md)**, **[spiking-vpn-coba-001](results/spiking-vpn-coba-001/README.md)**), verified zero-retuning generalization across a **6-seed out-of-sample cohort (`7201–7203` dev + untouched `7301–7303` OOS)** (**[bio-fly-6seed-coba-001](results/bio-fly-6seed-coba-001/README.md)**), and shipped a **live interactive browser brain demo** (`demo.html` + `demo/song_7201_demo.json` + `synapses/interactive_demo.py`), leaving `behavior/`, `results/local-001/`, `results/keys-001/`, `results/sequence-001/`, closed OD9 test sets, prior archives, and unstaged `native/Program.cs` untouched. Full test suite with `VISUAL_KC_CACHE=.cache/visual-002` passed **`285` tests** (`267` baseline + `18` new), and `behavior.verify results/local-001` verified `516` episodes.
+
+- **Track A · Untouched 3-seed bilateral OOS cohort (`7301–7303`) & raw `306`-VPN streams ([bilateral-cohort-001](results/bilateral-cohort-001/README.md), `vision/bilateral_cohort_streams.py`, `a3be45f`):**
+  - Rendered and checksum-verified `30` fresh unseen GPU streams (`runs/bio-lanes-002/` left + `runs/bio-lanes-bilateral-002/` right & per-DN `dn4`, `7301–7303 × 5 phases`, `100.00%` hit-window / `99.92%` early-approach 4-lane linear decode).
+  - Exported Seed `7201` pre-KC active lobula/medulla VPN streams (`runs/bio-lanes-vpn-001/`: `117` left + `189` right = `306` active FlyWire v783 VPNs for `singles, chords, song` + `vpn_connectome.npz`), algebraically matching archived KC streams within `< 6.4e-8`.
+- **Track B · 1-channel `global_da` dense-practice collapse solved ([global-practice-001](results/global-practice-001/README.md), `synapses/global_practice_fix.py`, `c70ee8e`):**
+  - Diagnosed the dense-practice dip (`song` `24.4% → 11.8%`): fixed wall-clock `r_target_hz = 0.36 Hz` treated `2.48×` denser `practice` (`0.776 Hz/lane`) as over-firing (`Δh_syn = −0.182` to `−0.47`), silencing the fly (`252 → 101` downs), compounded by underdamped `tau_rate = 4.0 s, eta = 0.005`.
+  - Replaced with critically damped **sensory-density-normalized Turrigiano homeostasis** (`sensory_vis_homeo`: `r_target_k = 1.95 * r_vis_dn_ema[k]`, `tau_rate_s = 2.0 s`, `eta_h_syn = 0.0015`, zero per-key reward wires, identical parameters across `singles_train` & `practice`): lifted dev 3-seed `song trained` from **`11.80% → 31.42%`** (`17.75%` exact) and `chords_post` from **`12.74% → 28.55%`** (`visual_off = 0.00%`).
+- **Track C · Conductance-based two-compartment (COBA-2C) dendrites & `1 ms` spiking lobula/VPN layer ([spiking-vpn-coba-001](results/spiking-vpn-coba-001/README.md), `synapses/coba_spiking_vpn.py`, `937a642`):**
+  - Passed **`5/5` biophysical gates** (`7/7` tests): unconditionally stable `1 ms` semi-implicit COBA-2C neurons (`E_exc = 0 mV, E_inh = −70 mV, E_L = −55 mV, E_K = −80 mV`, natural Ohm's-law chord shunting ratio `1.4545 < 1.75`, zero ad-hoc L2 division on MBON dendrites) + `1 ms` spiking LIF lobula/VPN layer (`99.50%` 4-lane decode, `0` steady-state stripe spikes).
+- **Six-Seed Out-of-Sample Generalization Study ([bio-fly-6seed-coba-001](results/bio-fly-6seed-coba-001/README.md), `synapses/bio_fly_6seed_coba.py`, `d1cb0f3`):**
+  - *Direct raw `306`-VPN spiking check (Seed `7201` singles):* `117 L + 189 R` spiking VPNs (`5.49 / 5.19 Hz`) → `W_vpn_kc` → `295` COBA KCs (`1.00 / 1.08 Hz`) achieved **`100.00%` bilateral 4-lane decode**.
+  - *Engine 1 (`coba_spiking_vpn`, compartment DA — zero retuning on `7301–7303`):*
+    - `singles`: dev `47.79% / 44.25%` | **OOS `47.65% / 46.42%`** | **all-6 `47.72%` acc / `45.33%` exact (`9.8×` rot `4.62%`, positive `+0.012` utility!)** | `visual_off` `0.11%`.
+    - `chords` (zero-shot): dev `38.03% / 13.33%` | **OOS `39.86% / 14.50%`** | **all-6 `38.95%` acc / `13.92%` exact (`5.3×` rot `2.58%`, `43/1200` dual FG+)** (`chords_post`: `36.44% / 13.50%`).
+    - `song trained`: dev `42.04% / 21.38%` | **OOS `45.14% / 25.91%`** | **all-6 `43.59%` acc / `23.64%` exact (`5.8×` rot `4.08%`, `−0.033` utility)** | `visual_off` `0.24%`.
+  - *Engine 2 (`global_da_fixed`, ONE scalar animal-level DA, zero per-key reward wires — zero retuning on `7301–7303`):*
+    - `singles`: dev `32.02% / 31.00%` | **OOS `26.47% / 36.58%`** | **all-6 `29.25%` acc / `33.79%` exact (`3.4×` rot `10.04%`)** | `visual_off` `0.00%`.
+    - `chords_post`: dev `28.55% / 10.33%` | **OOS `25.09% / 15.33%` (`15.3×` rot `1.00%`)** | **all-6 `26.82%` acc / `12.83%` exact (`3.7×` rot `3.50%`)**.
+    - `song trained`: dev `31.42% / 17.75%` | **OOS `23.58% / 17.03%`** | **all-6 `27.50%` acc / `17.39%` exact (`1.7×` rot `10.51%`, beats rotated on 6/6 seeds)** | `visual_off` `0.00%`.
+- **Interactive Live Browser Brain Demo (`demo.html`, `demo/song_7201_demo.json`, `synapses/interactive_demo.py`, `watch.html`):**
+  - Standalone Canvas/JS web app published to GitHub Pages (`demo.html`, linked from `watch.html`) featuring (1) **Recorded Unseen Song** mode switching live across `COBA-2C + Spiking VPN`, `1-Channel Global DA`, `Untrained`, and `Visual Off` using real Seed `7201` 40 Hz telemetry (`212` song notes, DN `V_m`, VNC `x_joint`, KC/MBON activity), and (2) **Interactive Sandbox** mode where pressing `D/F/J/K` or clicking lanes drops live notes/chords into a real-time JS COBA-2C + VNC simulator driven by the exported learned `4×4` lane→DN weight matrix.
+
+**What to avoid & next step** Keep `results/local-001/`, `results/keys-001/`, `results/sequence-001/`, closed OD9 test sets, and unstaged `native/Program.cs` untouched; preserve the honest note that `compartment_da` (`coba_spiking_vpn`: `47.7%` singles / `43.6%` song) still leads single-scalar `global_da_fixed` (`29.2%` singles / `27.5%` song) on raw osu!lazer accuracy and dual-key chord Great+ timing (`43/1200` vs `2/1200`), and that `demo.html` Interactive Sandbox uses an exported `4×4` learned lane→DN projection for real-time 60 fps browser play while Recorded Song mode replays exact Python COBA-2C/VNC telemetry. All major biological fidelity milestones are now complete; future work can focus purely on longer training/curriculum scaling for raw accuracy if desired.
+
+## Unified bilateral brain checkpoint
 
 2026-12-19 · `main` · Completed four parallel biological upgrade tracks (**[bilateral-vision-001](results/bilateral-vision-001/README.md)**, **[global-credit-001](results/global-credit-001/README.md)**, **[vnc-premotor-001](results/vnc-premotor-001/README.md)**, **[multicomp-mb-001](results/multicomp-mb-001/README.md)**) and integrated all four validated components into **ONE Unified Bilateral Adult Female *Drosophila melanogaster* Brain** (**[bio-fly-bilateral-001](results/bio-fly-bilateral-001/README.md)**), leaving `behavior/`, `results/local-001/`, `results/keys-001/`, `results/sequence-001/`, closed OD9 test sets, prior archives, and unstaged `native/Program.cs` untouched. Full test suite with `VISUAL_KC_CACHE=.cache/visual-002` passed **`267` tests** (`242` baseline + `25` new), and `behavior.verify results/local-001` verified `516` episodes.
 
