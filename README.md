@@ -4,7 +4,7 @@
 update (19/12/2026):
 level 5 (the most simplified fly wiring - designed to find the learning and processing limits of this fruit fly) is bascially completely biologically recreated*! now currently training and crafting a non-vibecoded report :)
 
-*~95% recreated, trying to go further would lead to massive diminishing returns. although if anyone specialising in this does come across this repo, please contact me about anything I missed c:
+*~95% recreated, trying to go further would lead to massive diminishing returns. although if anyone with more experience in this does come across this repo, please contact me about anything I missed c:
 
 
 
