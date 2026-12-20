@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fly-vs-Human 4K osu!mania Arena</title>
+<style>
+  :root {
+    --bg: #070a12;
+    --panel: #0e1422;
+    --panel-2: #141c2e;
+    --border: #25344f;
+    --text: #eef4fc;
+    --dim: #8ea0bc;
+    --muted: #586985;
+    --cyan: #30e0ff;
+    --amber: #ffb834;
+    --emerald: #4aea86;
+    --blue: #52acff;
+    --purple: #c276ff;
+    --crimson: #ff4c62;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 0%, #111b33 0%, var(--bg) 65%);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* Top Arena Header */
+  .topbar {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    background: rgba(10, 15, 26, 0.92);
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    min-width: 0;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, var(--cyan), #6d7cff);
+    color: #06101c;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .song-title {
+    font-weight: 700; font-size: 14px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .song-meta {
+    font-size: 12px; color: var(--dim);
+    white-space: nowrap;
+  }
+  .top-progress {
+    flex: 1;
+    max-width: 360px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .prog-track {
+    flex: 1; height: 8px; border-radius: 99px;
+    background: #172033; border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--emerald));
+  }
+  .prog-time {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px; color: var(--dim); min-width: 88px; text-align: right;
+  }
+  .top-actions {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.14s, border-color 0.14s, transform 0.08s;
+  }
+  button:hover { background: #1b2740; border-color: #3d5682; }
+  button:active { transform: translateY(1px); }
+  button.primary {
+    background: linear-gradient(135deg, #22c7e8, #2d7dff);
+    border-color: #5ee9ff;
+    color: #05101b;
+    font-weight: 800;
+  }
+  button.primary:hover { filter: brightness(1.08); }
+  button.danger { border-color: #6b2938; color: #ff8a99; }
+
+  /* Main Split-Screen Arena */
+  .arena {
+    height: calc(100vh - 52px);
+    display: grid;
+    grid-template-columns: minmax(290px, 1fr) minmax(320px, 430px) minmax(290px, 1fr);
+    gap: 12px;
+    padding: 10px 14px;
+    max-width: 1580px;
+    margin: 0 auto;
+  }
+  .highway-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .panel-hdr {
+    height: 44px;
+    padding: 0 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(18, 26, 44, 0.9);
+    border-bottom: 1px solid var(--border);
+  }
+  .player-tag {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 13px; letter-spacing: 0.05em;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dot.human { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  .dot.fly { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  .hdr-stats {
+    display: flex; align-items: baseline; gap: 12px;
+    font-family: Consolas, "Courier New", monospace;
+  }
+  .stat-acc { font-size: 17px; font-weight: 800; color: var(--cyan); }
+  .fly-panel .stat-acc { color: var(--amber); }
+  .stat-combo { font-size: 13px; color: var(--dim); }
+  .canvas-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    background: #060911;
+    min-height: 0;
+  }
+  canvas.hw-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Center VS Column */
+  .vs-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+  .vs-card {
+    background: #0a0f1c;
+    border: 1px solid #1e2b42;
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .vs-title {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 7px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .tug-scores {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 6px;
+    font-family: Consolas, "Courier New", monospace;
+  }
+  .tug-scores .h { color: var(--cyan); font-size: 18px; font-weight: 800; }
+  .tug-scores .lead { font-size: 11px; font-weight: 700; color: var(--dim); }
+  .tug-scores .f { color: var(--amber); font-size: 18px; font-weight: 800; }
+  .tug-bar {
+    height: 12px; border-radius: 99px;
+    background: #172136; overflow: hidden;
+    display: flex; position: relative;
+    border: 1px solid #263652;
+  }
+  .tug-human { background: linear-gradient(90deg, #1b9ec2, var(--cyan)); width: 50%; transition: width 0.12s linear; }
+  .tug-fly { background: linear-gradient(90deg, var(--amber), #f57c25); flex: 1; }
+  .tug-mid {
+    position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+    background: rgba(255,255,255,0.65); transform: translateX(-50%);
+  }
+
+  /* Judgment Tally Comparison Table */
+  .j-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+  }
+  .j-table th, .j-table td {
+    padding: 3px 6px;
+    text-align: center;
+    border-bottom: 1px solid #151e30;
+  }
+  .j-table th { font-size: 10px; color: var(--muted); font-weight: 700; }
+  .j-table td:first-child { text-align: right; color: var(--text); font-weight: 700; }
+  .j-table td:last-child { text-align: left; color: var(--text); font-weight: 700; }
+  .j-pill {
+    display: inline-block; min-width: 48px; padding: 1px 6px; border-radius: 4px;
+    font-weight: 800; font-size: 11px;
+  }
+
+  /* Neural HUD */
+  .neural-card {
+    flex: 1;
+    display: flex; flex-direction: column;
+    min-height: 0;
+  }
+  .neural-canvas-wrap {
+    flex: 1;
+    min-height: 150px;
+    position: relative;
+  }
+  canvas#neuralCanvas {
+    width: 100%; height: 100%; display: block;
+  }
+
+  /* Overlays & Modals */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(5, 8, 15, 0.84);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px;
+    z-index: 50;
+  }
+  .overlay.hidden { display: none; }
+  .modal {
+    background: #0d1424;
+    border: 1px solid #2b3e60;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    width: 100%;
+    max-width: 860px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 20px 24px;
+  }
+  .modal-hdr {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-hdr h2 { font-size: 19px; font-weight: 800; }
+  .tabs {
+    display: flex; gap: 8px; margin-bottom: 14px;
+  }
+  .tab-btn {
+    flex: 1; padding: 9px 12px; font-size: 13px; border-radius: 8px;
+    background: #10192b; color: var(--dim);
+  }
+  .tab-btn.active {
+    background: #172742; color: var(--cyan); border-color: var(--cyan);
+  }
+  .lobby-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+  }
+  @media (max-width: 820px) {
+    .lobby-grid { grid-template-columns: 1fr; }
+    .arena { grid-template-columns: 1fr 290px 1fr; }
+  }
+  .map-list {
+    display: flex; flex-direction: column; gap: 7px;
+    max-height: 310px; overflow-y: auto; padding-right: 4px;
+  }
+  .map-item {
+    border: 1px solid var(--border);
+    background: #101829;
+    border-radius: 8px;
+    padding: 9px 11px;
+    cursor: pointer;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .map-item:hover { border-color: #466596; background: #141f35; }
+  .map-item.selected { border-color: var(--cyan); background: #142640; }
+  .map-item-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 13px;
+  }
+  .star-pill {
+    font-size: 11px; font-weight: 800; color: var(--amber);
+    background: rgba(255, 184, 52, 0.12);
+    border: 1px solid rgba(255, 184, 52, 0.35);
+    padding: 1px 7px; border-radius: 99px;
+    flex-shrink: 0;
+  }
+  .map-item-sub {
+    margin-top: 3px; font-size: 11px; color: var(--dim);
+    display: flex; justify-content: space-between; gap: 8px;
+  }
+  .dropzone {
+    border: 2px dashed #344d75;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    background: #0b111e;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .dropzone.dragover { border-color: var(--cyan); background: #122238; }
+  .dropzone p { font-size: 12px; color: var(--dim); margin-top: 4px; }
+
+  .cfg-box {
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .field label {
+    display: flex; justify-content: space-between;
+    font-size: 11px; font-weight: 700; color: var(--dim);
+    margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  select, input[type="range"] { width: 100%; }
+  select {
+    background: #101829; color: var(--text);
+    border: 1px solid var(--border); border-radius: 7px;
+    padding: 7px 9px; font-size: 12px;
+  }
+  .speed-pills {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px;
+  }
+  .spd-pill {
+    padding: 4px 8px; font-size: 11px; border-radius: 6px;
+  }
+  .spd-pill.cached { border-color: #2c6f59; color: #84f2c2; }
+  .spd-pill.active { background: var(--cyan); color: #05101c; border-color: var(--cyan); font-weight: 800; }
+
+  .seg-toggle {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  .seg-btn {
+    padding: 7px 8px; font-size: 11px; text-align: center;
+  }
+  .seg-btn.active {
+    background: #162b47; border-color: var(--cyan); color: var(--cyan);
+  }
+  .keybinds-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .kb-btn {
+    padding: 8px 4px; font-family: Consolas, monospace; font-size: 13px; font-weight: 800;
+    text-align: center;
+  }
+  .kb-btn.listening {
+    border-color: var(--amber); color: var(--amber);
+    box-shadow: 0 0 10px rgba(255, 184, 52, 0.35);
+  }
+  .kb-sub { display: block; font-size: 9px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+  .check-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--text);
+    background: #101829; border: 1px solid var(--border);
+    padding: 8px 10px; border-radius: 8px;
+  }
+  .lobby-footer {
+    margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .status-msg { font-size: 12px; color: var(--dim); }
+  .status-msg.err { color: var(--crimson); }
+
+  /* Countdown & Pause Banner */
+  .countdown-overlay {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 40;
+  }
+  .countdown-overlay.hidden { display: none; }
+  .countdown-num {
+    font-size: 92px; font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 32px rgba(48, 224, 255, 0.75);
+  }
+
+  /* Summary Modal */
+  .winner-banner {
+    text-align: center; padding: 14px; border-radius: 10px; margin-bottom: 14px;
+    background: linear-gradient(135deg, rgba(48,224,255,0.12), rgba(255,184,52,0.12));
+    border: 1px solid #35527d;
+  }
+  .winner-banner h3 { font-size: 26px; font-weight: 900; letter-spacing: 0.04em; }
+  .summary-table {
+    width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px;
+    font-family: Consolas, "Courier New", monospace;
+  }
+  .summary-table th, .summary-table td {
+    padding: 7px 10px; border-bottom: 1px solid #1b2840; text-align: center;
+  }
+  .summary-table th { color: var(--dim); font-size: 11px; text-transform: uppercase; }
+  .summary-table td:nth-child(2) { color: var(--dim); font-family: inherit; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">FLY vs HUMAN</span>
+    <div>
+      <div class="song-title" id="hdrSongTitle">Select a Beatmap</div>
+      <div class="song-meta" id="hdrSongMeta">4K osu!mania OD9 · Ready</div>
+    </div>
+  </div>
+  <div class="top-progress">
+    <div class="prog-track"><div class="prog-fill" id="topProgFill"></div></div>
+    <div class="prog-time" id="topProgTime">0:00 / 0:00</div>
+  </div>
+  <div class="top-actions">
+    <label style="font-size:11px;color:var(--dim);display:flex;align-items:center;gap:5px;">
+      Vol <input type="range" id="volSlider" min="0" max="100" value="75" style="width:68px;" />
+    </label>
+    <button id="btnPause" disabled>Pause</button>
+    <button id="btnOpenLobby">Lobby / Maps</button>
+  </div>
+</header>
+
+<main class="arena">
+  <!-- LEFT: HUMAN HIGHWAY -->
+  <section class="highway-panel human-panel">
+    <div class="panel-hdr">
+      <div class="player-tag"><span class="dot human"></span><span id="humanLabel">HUMAN</span></div>
+      <div class="hdr-stats">
+        <span class="stat-combo" id="humanComboHdr">0x</span>
+        <span class="stat-acc" id="humanAccHdr">100.00%</span>
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas class="hw-canvas" id="humanCanvas"></canvas>
+    </div>
+  </section>
+
+  <!-- CENTER: VS & NEURAL TELEMETRY HUD -->
+  <section class="vs-panel">
+    <div class="vs-card">
+      <div class="vs-title">
+        <span>HEAD-TO-HEAD ACCURACY</span>
+        <span id="vsLeadText">EVEN</span>
+      </div>
+      <div class="tug-scores">
+        <span class="h" id="vsHumanAcc">100.00%</span>
+        <span class="lead">VS</span>
+        <span class="f" id="vsFlyAcc">100.00%</span>
+      </div>
+      <div class="tug-bar">
+        <div class="tug-human" id="tugHumanBar"></div>
+        <div class="tug-fly"></div>
+        <div class="tug-mid"></div>
+      </div>
+    </div>
+
+    <div class="vs-card">
+      <div class="vs-title">
+        <span>OD9 JUDGMENT BREAKDOWN</span>
+        <span id="vsEngineBadge">Level 5 v2 COBA</span>
+      </div>
+      <table class="j-table">
+        <thead>
+          <tr><th>HUMAN</th><th>JUDGE</th><th>FLY</th></tr>
+        </thead>
+        <tbody id="judgeTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="vs-card neural-card">
+      <div class="vs-title">
+        <span>4-DN NEURAL &amp; FORCE HUD</span>
+        <span id="forceModeBadge">50 Hz Telemetry</span>
+      </div>
+      <div class="neural-canvas-wrap">
+        <canvas id="neuralCanvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: BIOLOGICAL FLY HIGHWAY -->
+  <section class="highway-panel fly-panel">
+    <div class="panel-hdr">
+      <div class="player-tag"><span class="dot fly"></span><span id="flyLabel">BIOLOGICAL FLY</span></div>
+      <div class="hdr-stats">
+        <span class="stat-combo" id="flyComboHdr">0x</span>
+        <span class="stat-acc" id="flyAccHdr">100.00%</span>
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas class="hw-canvas" id="flyCanvas"></canvas>
+    </div>
+  </section>
+</main>
+
+<!-- COUNTDOWN -->
+<div class="countdown-overlay hidden" id="countdownOverlay">
+  <div class="countdown-num" id="countdownNum">3</div>
+</div>
+
+<!-- PRE-MATCH LOBBY MODAL -->
+<div class="overlay" id="lobbyOverlay">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2>4K osu!mania Arena — Match Lobby</h2>
+      <button id="btnCloseLobby" class="hidden">Return to Arena</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabPool">Practiced Pool (7 Maps)</button>
+      <button class="tab-btn" id="tabUnseen">Unseen Human-Pick (Drop .osu)</button>
+    </div>
+
+    <div class="lobby-grid">
+      <div>
+        <div id="dropzoneWrap" class="hidden">
+          <div class="dropzone" id="dropzone">
+            <strong>Drop ANY 4K <code>.osu</code> file here or click to browse</strong>
+            <p>Sight-read causally at your chosen scroll speed (20–30).</p>
+            <input type="file" id="osuFileInput" accept=".osu,.txt" class="hidden" />
+          </div>
+        </div>
+        <div class="map-list" id="mapList"></div>
+      </div>
+
+      <div class="cfg-box">
+        <div class="field">
+          <label>
+            <span>Scroll Speed (<span id="lblSpeed">28</span>)</span>
+            <span id="lblApproach" style="color:var(--cyan);">490 ms approach</span>
+          </label>
+          <input type="range" id="speedSlider" min="20" max="30" step="1" value="28" />
+          <div class="speed-pills" id="speedPills"></div>
+        </div>
+
+        <div class="field">
+          <label><span>Biological Fly Engine</span></label>
+          <div class="seg-toggle">
+            <button class="seg-btn active" data-engine="level5_v2_fast" id="engFast">Level 5 v2 COBA<br><span style="color:var(--dim);font-weight:400;">Fast CPU (~2–10s)</span></button>
+            <button class="seg-btn" data-engine="manc_3d" id="engManc">MANC v1.2.3 + 3D<br><span style="color:var(--dim);font-weight:400;">1,394 VNC + MuJoCo</span></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label><span>Brain Weights (.npz)</span></label>
+          <select id="weightsSelect"></select>
+        </div>
+
+        <div class="field">
+          <label>
+            <span>Audio Offset (<span id="lblOffset">0</span> ms)</span>
+            <span style="font-weight:400;text-transform:none;">Compensates audio latency</span>
+          </label>
+          <input type="range" id="offsetSlider" min="-100" max="100" step="1" value="0" />
+        </div>
+
+        <div class="field">
+          <label>
+            <span>4K Keybinds (Left → Right)</span>
+            <a href="#" id="btnResetKeys" style="color:var(--cyan);text-decoration:none;text-transform:none;">Reset D F J K</a>
+          </label>
+          <div class="keybinds-row" id="keybindsRow"></div>
+        </div>
+
+        <label class="check-row">
+          <span>Watch Only / Auto-Demo (Hands-Free)</span>
+          <input type="checkbox" id="chkAutoDemo" />
+        </label>
+      </div>
+    </div>
+
+    <div class="lobby-footer">
+      <div class="status-msg" id="lobbyStatus">Loading catalog...</div>
+      <button class="primary" id="btnStartMatch" style="padding:10px 22px;font-size:14px;">START MATCH</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAUSE MODAL -->
+<div class="overlay hidden" id="pauseOverlay">
+  <div class="modal" style="max-width:400px;text-align:center;">
+    <h2 style="margin-bottom:8px;">Match Paused</h2>
+    <p style="font-size:12px;color:var(--dim);margin-bottom:18px;">Press Esc or click Resume to continue.</p>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <button class="primary" id="btnResume">Resume Match</button>
+      <button id="btnRestart">Restart Match</button>
+      <button class="danger" id="btnQuitLobby">Quit to Lobby</button>
+    </div>
+  </div>
+</div>
+
+<!-- POST-MATCH WINNER SUMMARY MODAL -->
+<div class="overlay hidden" id="summaryOverlay">
+  <div class="modal" style="max-width:700px;">
+    <div class="modal-hdr">
+      <h2>Server-Verified OD9 Results</h2>
+      <span id="summaryMapMeta" style="font-size:12px;color:var(--dim);"></span>
+    </div>
+    <div class="winner-banner" id="winnerBanner">
+      <h3 id="winnerText">MATCH COMPLETE</h3>
+      <p id="winnerSub" style="font-size:12px;color:var(--dim);margin-top:4px;"></p>
+    </div>
+    <table class="summary-table">
+      <thead>
+        <tr><th>HUMAN</th><th>METRIC</th><th>BIOLOGICAL FLY</th></tr>
+      </thead>
+      <tbody id="summaryTbody"></tbody>
+    </table>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button id="btnSummaryLobby">Back to Lobby</button>
+      <button id="btnRematch">Rematch</button>
+      <button class="primary" id="btnNextMap">Next Map</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const DEFAULT_KEYS = ["KeyD", "KeyF", "KeyJ", "KeyK"];
+  const LANE_OUTER_INNER_COL = ["#30e0ff", "#ffb834", "#ffb834", "#30e0ff"];
+  const LANE_BRIGHT_COL = ["#c4f8ff", "#ffeaa6", "#ffeaa6", "#c4f8ff"];
+  const LANE_BODY_COL = ["#166d87", "#8a5c14", "#8a5c14", "#166d87"];
+  const J_NAMES = ["300+", "300", "200", "100", "50", "MISS"];
+  const J_COLORS = ["#60f5ff", "#ffd440", "#4aea86", "#52acff", "#c276ff", "#ff4c62"];
+  const DN_COLORS = ["#f8608e", "#ffc63e", "#2ee6b8", "#44aeff"];
+
+  // App state
+  const state = {
+    catalog: null,
+    mode: "pool", // "pool" | "unseen"
+    selectedMapId: "01_aiae_nm",
+    scrollSpeed: 28,
+    engine: "level5_v2_fast",
+    weightsPath: null,
+    audioOffsetMs: Number(localStorage.getItem("fvh_offset_ms") || 0),
+    keybinds: loadKeybinds(),
+    autoDemo: false,
+    rebindingLane: null,
+
+    match: null,
+    audioCtx: null,
+    audioBuffer: null,
+    audioSource: null,
+    gainNode: null,
+    audioStartCtxTime: 0,
+
+    phase: "idle", // "idle" | "countdown" | "playing" | "paused" | "finished"
+    tMs: 0,
+    lastRafPerfMs: 0,
+    countdownLeftMs: 0,
+    rafId: null,
+
+    // Human live tracking
+    humanDownKeys: [false, false, false, false],
+    humanActivePressStart: [null, null, null, null],
+    humanRecordedEvents: [], // {lane, down_ms, up_ms}
+    humanSim: null,
+    demoSchedule: null, // for Auto-Demo mode
+
+    // Fly live cursor
+    flyCursor: {
+      counts: [0, 0, 0, 0, 0, 0],
+      combo: 0,
+      acc: 1.0,
+      lastPopup: null, // {t_ms, code, dt_ms}
+      errorTicks: [],  // {t_ms, dt_ms, code}
+      jIdx: 0,
+    },
+  };
+
+  function loadKeybinds() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("fvh_keybinds") || "null");
+      if (Array.isArray(saved) && saved.length === 4) return saved;
+    } catch (_) {}
+    return [...DEFAULT_KEYS];
+  }
+
+  function keyCodeLabel(code) {
+    if (code.startsWith("Key")) return code.slice(3);
+    if (code.startsWith("Digit")) return code.slice(5);
+    if (code === "Space") return "SPC";
+    if (code === "Semicolon") return ";";
+    if (code === "Quote") return "'";
+    if (code === "Comma") return ",";
+    if (code === "Period") return ".";
+    if (code === "Slash") return "/";
+    return code.slice(0, 5).toUpperCase();
+  }
+
+  // DOM helpers
+  const $ = (id) => document.getElementById(id);
+  const humanCanvas = $("humanCanvas");
+  const flyCanvas = $("flyCanvas");
+  const neuralCanvas = $("neuralCanvas");
+  const hCtx = humanCanvas.getContext("2d");
+  const fCtx = flyCanvas.getContext("2d");
+  const nCtx = neuralCanvas.getContext("2d");
+
+  // Build static OD9 judgment comparison rows
+  function initJudgeTable() {
+    const tb = $("judgeTbody");
+    tb.innerHTML = J_NAMES.map((lbl, i) => `
+      <tr>
+        <td id="jH_${i}">0</td>
+        <td><span class="j-pill" style="color:${J_COLORS[i]};border:1px solid ${J_COLORS[i]}44;background:${J_COLORS[i]}14;">${lbl}</span></td>
+        <td id="jF_${i}">0</td>
+      </tr>
+    `).join("");
+  }
+  initJudgeTable();
+
+  // Resize canvases crisply on DPR
+  function resizeCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const c of [humanCanvas, flyCanvas, neuralCanvas]) {
+      const r = c.parentElement.getBoundingClientRect();
+      const w = Math.max(120, Math.floor(r.width * dpr));
+      const h = Math.max(120, Math.floor(r.height * dpr));
+      if (c.width !== w || c.height !== h) {
+        c.width = w;
+        c.height = h;
+      }
+    }
+  }
+  window.addEventListener("resize", () => {
+    resizeCanvases();
+    if (state.phase === "idle" || state.phase === "paused") renderAll(state.tMs);
+  });
+
+  // -------------------------------------------------------------------------
+  // Lobby & Catalog
+  // -------------------------------------------------------------------------
+  async function loadCatalog() {
+    try {
+      const res = await fetch("/api/catalog");
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Failed to load catalog");
+      state.catalog = data;
+      if (!state.weightsPath && data.default_weights) {
+        state.weightsPath = data.default_weights;
+      }
+      renderLobby();
+      $("lobbyStatus").textContent = "Ready. Pick a map and click START MATCH.";
+      $("lobbyStatus").classList.remove("err");
+    } catch (err) {
+      $("lobbyStatus").textContent = "Error: " + err.message;
+      $("lobbyStatus").classList.add("err");
+    }
+  }
+
+  function currentMapList() {
+    if (!state.catalog) return [];
+    return state.mode === "pool" ? state.catalog.pool_maps : state.catalog.unseen_maps;
+  }
+
+  function selectedMapObj() {
+    const all = [...(state.catalog?.pool_maps || []), ...(state.catalog?.unseen_maps || [])];
+    return all.find((m) => m.id === state.selectedMapId) || all[0] || null;
+  }
+
+  function renderLobby() {
+    if (!state.catalog) return;
+    $("tabPool").classList.toggle("active", state.mode === "pool");
+    $("tabUnseen").classList.toggle("active", state.mode === "unseen");
+    $("dropzoneWrap").classList.toggle("hidden", state.mode !== "unseen");
+
+    const list = currentMapList();
+    if (!list.some((m) => m.id === state.selectedMapId) && list.length > 0) {
+      state.selectedMapId = list[0].id;
+    }
+
+    $("mapList").innerHTML = list.map((m) => {
+      const sel = m.id === state.selectedMapId ? "selected" : "";
+      const stars = m.stars != null ? `${m.stars.toFixed(2)}★` : (m.category === "uploaded" ? "CUSTOM" : "UNSEEN");
+      const durS = Math.round(m.duration_ms / 1000);
+      const durStr = `${Math.floor(durS / 60)}:${String(durS % 60).padStart(2, "0")}`;
+      const spdStr = m.available_speeds.length ? `Cached S=${m.available_speeds.join(",")}` : "GPU encode on start";
+      return `
+        <div class="map-item ${sel}" data-map-id="${m.id}">
+          <div class="map-item-top">
+            <span>${escapeHtml(m.artist)} - ${escapeHtml(m.title)} [${escapeHtml(m.version)}]</span>
+            <span class="star-pill">${stars}</span>
+          </div>
+          <div class="map-item-sub">
+            <span>${m.notes} notes (${m.taps} tap, ${m.lns} LN) · ${m.bpm} BPM · ${durStr}</span>
+            <span>${spdStr}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    document.querySelectorAll(".map-item").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.selectedMapId = el.dataset.mapId;
+        const m = selectedMapObj();
+        if (m && m.available_speeds.length && !m.available_speeds.includes(state.scrollSpeed)) {
+          state.scrollSpeed = m.default_speed;
+        }
+        renderLobby();
+      });
+    });
+
+    // Weights dropdown
+    const ws = $("weightsSelect");
+    ws.innerHTML = (state.catalog.weights || []).map((w) => {
+      const sel = w.path === state.weightsPath ? "selected" : "";
+      return `<option value="${escapeHtml(w.path)}" ${sel}>${escapeHtml(w.label)}</option>`;
+    }).join("");
+
+    // Speed slider & pills
+    $("speedSlider").value = state.scrollSpeed;
+    $("lblSpeed").textContent = state.scrollSpeed;
+    const approachMs = Math.round(13720 / state.scrollSpeed);
+    const m = selectedMapObj();
+    const cachedSet = new Set(m ? m.available_speeds : []);
+    const isCached = cachedSet.has(Number(state.scrollSpeed));
+    $("lblApproach").textContent = `${approachMs} ms · ${isCached ? "Cached CPU" : "GPU Sight-Read"}`;
+
+    const speeds = state.catalog.known_speeds || [20, 22, 25, 27, 28, 30];
+    $("speedPills").innerHTML = speeds.map((s) => {
+      const c = cachedSet.has(s) ? "cached" : "";
+      const a = Number(state.scrollSpeed) === s ? "active" : "";
+      return `<button class="spd-pill ${c} ${a}" data-spd="${s}">S=${s}</button>`;
+    }).join("");
+    document.querySelectorAll(".spd-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.scrollSpeed = Number(b.dataset.spd);
+        renderLobby();
+      });
+    });
+
+    // Offset & AutoDemo & Keybinds
+    $("offsetSlider").value = state.audioOffsetMs;
+    $("lblOffset").textContent = (state.audioOffsetMs >= 0 ? "+" : "") + state.audioOffsetMs;
+    $("chkAutoDemo").checked = state.autoDemo;
+
+    $("keybindsRow").innerHTML = state.keybinds.map((code, ln) => {
+      const listening = state.rebindingLane === ln ? "listening" : "";
+      const txt = state.rebindingLane === ln ? "..." : keyCodeLabel(code);
+      return `<button class="kb-btn ${listening}" data-lane="${ln}">${txt}<span class="kb-sub">Lane ${ln + 1}</span></button>`;
+    }).join("");
+    document.querySelectorAll(".kb-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.rebindingLane = Number(btn.dataset.lane);
+        renderLobby();
+      });
+    });
+
+    $("engFast").classList.toggle("active", state.engine === "level5_v2_fast");
+    $("engManc").classList.toggle("active", state.engine === "manc_3d");
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (ch) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]
+    ));
+  }
+
+  // Lobby event listeners
+  $("tabPool").addEventListener("click", () => { state.mode = "pool"; renderLobby(); });
+  $("tabUnseen").addEventListener("click", () => { state.mode = "unseen"; renderLobby(); });
+  $("speedSlider").addEventListener("input", (e) => {
+    state.scrollSpeed = Number(e.target.value);
+    renderLobby();
+  });
+  $("weightsSelect").addEventListener("change", (e) => { state.weightsPath = e.target.value; });
+  $("offsetSlider").addEventListener("input", (e) => {
+    state.audioOffsetMs = Number(e.target.value);
+    localStorage.setItem("fvh_offset_ms", String(state.audioOffsetMs));
+    $("lblOffset").textContent = (state.audioOffsetMs >= 0 ? "+" : "") + state.audioOffsetMs;
+  });
+  $("chkAutoDemo").addEventListener("change", (e) => { state.autoDemo = e.target.checked; });
+  $("engFast").addEventListener("click", () => { state.engine = "level5_v2_fast"; renderLobby(); });
+  $("engManc").addEventListener("click", () => { state.engine = "manc_3d"; renderLobby(); });
+  $("btnResetKeys").addEventListener("click", (e) => {
+    e.preventDefault();
+    state.keybinds = [...DEFAULT_KEYS];
+    localStorage.setItem("fvh_keybinds", JSON.stringify(state.keybinds));
+    state.rebindingLane = null;
+    renderLobby();
+  });
+
+  // Upload .osu handler
+  const dz = $("dropzone");
+  const fileInput = $("osuFileInput");
+  dz.addEventListener("click", () => fileInput.click());
+  dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dz.classList.remove("dragover");
+    if (e.dataTransfer.files?.length) handleOsuUpload(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener("change", () => {
+    if (fileInput.files?.length) handleOsuUpload(fileInput.files[0]);
+    fileInput.value = "";
+  });
+
+  async function handleOsuUpload(file) {
+    $("lobbyStatus").textContent = `Parsing ${file.name}...`;
+    $("lobbyStatus").classList.remove("err");
+    try {
+      const osuText = await file.text();
+      const res = await fetch("/api/upload_osu", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          filename: file.name,
+          osu_text: osuText,
+          scroll_speed: state.scrollSpeed,
+        }),
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Upload failed");
+      await loadCatalog();
+      state.mode = "unseen";
+      state.selectedMapId = data.id;
+      renderLobby();
+      $("lobbyStatus").textContent = `Loaded custom 4K map: ${data.title} (${data.notes} notes).`;
+    } catch (err) {
+      $("lobbyStatus").textContent = "Upload error: " + err.message;
+      $("lobbyStatus").classList.add("err");
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Match Preparation & Audio Setup
+  // -------------------------------------------------------------------------
+  $("btnStartMatch").addEventListener("click", () => startPreparedFlow());
+  $("btnOpenLobby").addEventListener("click", () => {
+    if (state.phase === "playing" || state.phase === "countdown") pauseMatch();
+    $("lobbyOverlay").classList.remove("hidden");
+    $("btnCloseLobby").classList.toggle("hidden", !state.match);
+  });
+  $("btnCloseLobby").addEventListener("click", () => {
+    $("lobbyOverlay").classList.add("hidden");
+  });
+
+  async function startPreparedFlow() {
+    const btn = $("btnStartMatch");
+    btn.disabled = true;
+    const engName = state.engine === "manc_3d" ? "MANC v1.2.3 + 3D MuJoCo" : "Level 5 v2 COBA";
+    $("lobbyStatus").textContent = `Simulating ${engName} brain causally...`;
+    $("lobbyStatus").classList.remove("err");
+
+    try {
+      if (!state.audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          state.audioCtx = new AudioCtx();
+          state.gainNode = state.audioCtx.createGain();
+          state.gainNode.gain.value = Number($("volSlider").value) / 100;
+          state.gainNode.connect(state.audioCtx.destination);
+        }
+      }
+      if (state.audioCtx && state.audioCtx.state === "suspended") {
+        await state.audioCtx.resume();
+      }
+
+      const res = await fetch("/api/prepare_match", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          map_id: state.selectedMapId,
+          scroll_speed: state.scrollSpeed,
+          engine: state.engine,
+          weights_path: state.weightsPath,
+        }),
+      });
+      const match = await res.json();
+      if (!match.ok) throw new Error(match.error || "Failed to prepare match");
+      state.match = match;
+
+      $("lobbyStatus").textContent = "Loading 44.1 kHz synced audio...";
+      const audioRes = await fetch(match.audio_url);
+      const wavBuf = await audioRes.arrayBuffer();
+      if (state.audioCtx) {
+        state.audioBuffer = await state.audioCtx.decodeAudioData(wavBuf);
+      }
+
+      $("lobbyOverlay").classList.add("hidden");
+      $("lobbyStatus").textContent = `Prepared in ${match.prep_wall_s}s (${match.audio_source}).`;
+      beginMatchPlayback();
+    } catch (err) {
+      $("lobbyStatus").textContent = "Match error: " + err.message;
+      $("lobbyStatus").classList.add("err");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  $("volSlider").addEventListener("input", (e) => {
+    if (state.gainNode) state.gainNode.gain.value = Number(e.target.value) / 100;
+  });
+
+  // -------------------------------------------------------------------------
+  // Live Client-Side OD9 Human Scorer (matches `score_osu_4k` windows)
+  // -------------------------------------------------------------------------
+  function createHumanSim(match) {
+    const notesByLane = [[], [], [], []];
+    for (const n of match.notes) {
+      notesByLane[n.lane].push({ ...n, headDone: false, tailDone: !n.is_ln, matchedDownMs: null });
+    }
+    return {
+      notesByLane,
+      nextIdx: [0, 0, 0, 0],
+      activeHoldNote: [null, null, null, null],
+      counts: [0, 0, 0, 0, 0, 0],
+      combo: 0,
+      acc: 1.0,
+      lastPopup: null,
+      errorTicks: [],
+      od9: match.od9_windows,
+      lnTail: match.ln_tail_windows,
+      weights: match.lazer_weights,
+    };
+  }
+
+  function judgeDelta(absDt, windows) {
+    for (let i = 0; i < 5; i++) {
+      if (absDt <= windows[i]) return i;
+    }
+    return 5;
+  }
+
+  function recordHumanJudgment(sim, code, tNowMs, dtMs) {
+    sim.counts[code] += 1;
+    sim.combo = code < 5 ? sim.combo + 1 : 0;
+    let tot = 0, weighted = 0;
+    for (let i = 0; i < 6; i++) {
+      tot += sim.counts[i];
+      weighted += sim.counts[i] * sim.weights[i];
+    }
+    sim.acc = weighted / (305.0 * Math.max(tot, 1));
+    sim.lastPopup = { t_ms: tNowMs, code, dt_ms: dtMs };
+    if (dtMs != null) {
+      sim.errorTicks.push({ t_ms: tNowMs, dt_ms: dtMs, code });
+      if (sim.errorTicks.length > 48) sim.errorTicks.shift();
+    }
+  }
+
+  function handleHumanPressDown(lane, rawTMs) {
+    const sim = state.humanSim;
+    if (!sim || !state.match) return;
+    const tJudge = rawTMs - state.audioOffsetMs;
+    state.humanDownKeys[lane] = true;
+    state.humanActivePressStart[lane] = tJudge;
+
+    const laneNotes = sim.notesByLane[lane];
+    let ptr = sim.nextIdx[lane];
+    while (ptr < laneNotes.length && laneNotes[ptr].hit_ms < tJudge - sim.od9[5]) {
+      // Expire missed note
+      if (!laneNotes[ptr].headDone) {
+        laneNotes[ptr].headDone = true;
+        recordHumanJudgment(sim, 5, rawTMs, null);
+        if (laneNotes[ptr].is_ln && !laneNotes[ptr].tailDone) {
+          laneNotes[ptr].tailDone = true;
+          recordHumanJudgment(sim, 5, rawTMs, null);
+        }
+      }
+      ptr += 1;
+    }
+    sim.nextIdx[lane] = ptr;
+
+    if (ptr < laneNotes.length) {
+      const note = laneNotes[ptr];
+      if (tJudge >= note.hit_ms - sim.od9[5] && tJudge <= note.hit_ms + sim.od9[4]) {
+        // Jack guard matching `score_osu_4k`
+        let stealNext = false;
+        if (ptr + 1 < laneNotes.length) {
+          const tNext = laneNotes[ptr + 1].hit_ms;
+          if ((tNext - note.hit_ms) < 250 && tJudge > 0.5 * (note.hit_ms + tNext) && Math.abs(tJudge - tNext) < Math.abs(tJudge - note.hit_ms)) {
+            stealNext = true;
+          }
+        }
+        if (!stealNext) {
+          const dtH = tJudge - note.hit_ms;
+          const code = judgeDelta(Math.abs(dtH), sim.od9);
+          note.headDone = true;
+          note.matchedDownMs = tJudge;
+          sim.nextIdx[lane] = ptr + 1;
+          recordHumanJudgment(sim, code, rawTMs, dtH);
+          if (note.is_ln) {
+            sim.activeHoldNote[lane] = code < 5 ? note : null;
+          }
+        }
+      }
+    }
+  }
+
+  function handleHumanReleaseUp(lane, rawTMs) {
+    const sim = state.humanSim;
+    if (!state.humanDownKeys[lane]) return;
+    const tJudge = rawTMs - state.audioOffsetMs;
+    const dMs = state.humanActivePressStart[lane];
+    state.humanDownKeys[lane] = false;
+    state.humanActivePressStart[lane] = null;
+
+    if (dMs != null) {
+      state.humanRecordedEvents.push({
+        lane,
+        down_ms: Number(dMs.toFixed(2)),
+        up_ms: Number(Math.max(dMs + 1, tJudge).toFixed(2)),
+      });
+    }
+
+    if (sim && sim.activeHoldNote[lane]) {
+      const note = sim.activeHoldNote[lane];
+      sim.activeHoldNote[lane] = null;
+      if (!note.tailDone) {
+        note.tailDone = true;
+        const dtT = tJudge - note.end_hit_ms;
+        const codeT = Math.abs(dtT) <= sim.lnTail[4] ? judgeDelta(Math.abs(dtT), sim.lnTail) : 5;
+        recordHumanJudgment(sim, codeT, rawTMs, dtT);
+      }
+    }
+  }
+
+  function stepHumanExpirations(rawTMs) {
+    const sim = state.humanSim;
+    if (!sim) return;
+    const tJudge = rawTMs - state.audioOffsetMs;
+    for (let ln = 0; ln < 4; ln++) {
+      const laneNotes = sim.notesByLane[ln];
+      let ptr = sim.nextIdx[ln];
+      while (ptr < laneNotes.length && tJudge > laneNotes[ptr].hit_ms + sim.od9[4]) {
+        const note = laneNotes[ptr];
+        if (!note.headDone) {
+          note.headDone = true;
+          recordHumanJudgment(sim, 5, rawTMs, null);
+          if (note.is_ln && !note.tailDone) {
+            note.tailDone = true;
+            recordHumanJudgment(sim, 5, rawTMs, null);
+          }
+        }
+        ptr += 1;
+      }
+      sim.nextIdx[ln] = ptr;
+
+      const held = sim.activeHoldNote[ln];
+      if (held && !held.tailDone && tJudge > held.end_hit_ms + sim.lnTail[4]) {
+        held.tailDone = true;
+        sim.activeHoldNote[ln] = null;
+        recordHumanJudgment(sim, 5, rawTMs, null);
+      }
+    }
+  }
+
+  // Auto-Demo generator for Watch Only mode
+  function buildAutoDemoSchedule(match) {
+    const downs = [];
+    const ups = [];
+    for (const n of match.notes) {
+      // Slight realistic human micro-jitter (~ +/- 6 ms)
+      const jit = ((n.id * 73) % 13) - 6;
+      const d = n.hit_ms + jit;
+      const u = n.is_ln ? (n.end_hit_ms + jit) : (d + 44);
+      downs.push({ lane: n.lane, t: d, done: false });
+      ups.push({ lane: n.lane, t: u, done: false });
+    }
+    downs.sort((a, b) => a.t - b.t);
+    ups.sort((a, b) => a.t - b.t);
+    return { downs, ups, dPtr: 0, uPtr: 0 };
+  }
+
+  function stepAutoDemo(tMs) {
+    const sch = state.demoSchedule;
+    if (!sch) return;
+    while (sch.dPtr < sch.downs.length && sch.downs[sch.dPtr].t <= tMs) {
+      const ev = sch.downs[sch.dPtr++];
+      if (!state.humanDownKeys[ev.lane]) handleHumanPressDown(ev.lane, ev.t);
+    }
+    while (sch.uPtr < sch.ups.length && sch.ups[sch.uPtr].t <= tMs) {
+      const ev = sch.ups[sch.uPtr++];
+      if (state.humanDownKeys[ev.lane]) handleHumanReleaseUp(ev.lane, ev.t);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Playback Lifecycle (Countdown -> Playing -> Pause -> Finish)
+  // -------------------------------------------------------------------------
+  function stopAudioSource() {
+    if (state.audioSource) {
+      try { state.audioSource.stop(); } catch (_) {}
+      try { state.audioSource.disconnect(); } catch (_) {}
+      state.audioSource = null;
+    }
+  }
+
+  function beginMatchPlayback() {
+    if (state.rafId) cancelAnimationFrame(state.rafId);
+    stopAudioSource();
+    resizeCanvases();
+
+    const m = state.match;
+    const starsStr = m.stars != null ? ` · ${m.stars.toFixed(2)}★` : "";
+    $("hdrSongTitle").textContent = `${m.artist} - ${m.title} [${m.version}]${starsStr}`;
+    $("hdrSongMeta").textContent = `${m.bpm} BPM · OD${m.od} · S=${m.scroll_speed} (${m.approach_ms}ms)`;
+    $("humanLabel").textContent = state.autoDemo ? "HUMAN (AUTO-DEMO)" : "HUMAN";
+    $("vsEngineBadge").textContent = m.engine === "manc_3d" ? "MANC v1.2.3 + 3D MuJoCo" : "Level 5 v2 COBA";
+    $("forceModeBadge").textContent = m.telemetry.contact_force_mode === "mujoco_3d" ? "50 Hz · MuJoCo 3D (N)" : "50 Hz · 1D VNC Force";
+
+    state.humanDownKeys = [false, false, false, false];
+    state.humanActivePressStart = [null, null, null, null];
+    state.humanRecordedEvents = [];
+    state.humanSim = createHumanSim(m);
+    state.demoSchedule = state.autoDemo ? buildAutoDemoSchedule(m) : null;
+    state.flyCursor = {
+      counts: [0, 0, 0, 0, 0, 0],
+      combo: 0,
+      acc: 1.0,
+      lastPopup: null,
+      errorTicks: [],
+      jIdx: 0,
+    };
+
+    state.phase = "countdown";
+    state.countdownLeftMs = 1800;
+    state.tMs = -1800;
+    state.lastRafPerfMs = performance.now();
+    $("pauseOverlay").classList.add("hidden");
+    $("summaryOverlay").classList.add("hidden");
+    $("countdownOverlay").classList.remove("hidden");
+    $("btnPause").disabled = false;
+
+    state.rafId = requestAnimationFrame(tickFrame);
+  }
+
+  function startAudioAtZero() {
+    if (!state.audioCtx || !state.audioBuffer) return;
+    stopAudioSource();
+    const src = state.audioCtx.createBufferSource();
+    src.buffer = state.audioBuffer;
+    src.connect(state.gainNode);
+    const nowCtx = state.audioCtx.currentTime;
+    src.start(nowCtx, 0);
+    state.audioSource = src;
+    state.audioStartCtxTime = nowCtx;
+  }
+
+  async function pauseMatch() {
+    if (state.phase !== "playing" && state.phase !== "countdown") return;
+    state._pausedFrom = state.phase;
+    state.phase = "paused";
+    if (state.audioCtx && state.audioCtx.state === "running") {
+      await state.audioCtx.suspend();
+    }
+    $("countdownOverlay").classList.add("hidden");
+    $("pauseOverlay").classList.remove("hidden");
+  }
+
+  async function resumeMatch() {
+    if (state.phase !== "paused") return;
+    $("pauseOverlay").classList.add("hidden");
+    state.phase = state._pausedFrom || "playing";
+    state.lastRafPerfMs = performance.now();
+    if (state.phase === "countdown") {
+      $("countdownOverlay").classList.remove("hidden");
+    } else if (state.audioCtx && state.audioCtx.state === "suspended") {
+      await state.audioCtx.resume();
+    }
+    state.rafId = requestAnimationFrame(tickFrame);
+  }
+
+  $("btnPause").addEventListener("click", () => {
+    if (state.phase === "paused") resumeMatch();
+    else pauseMatch();
+  });
+  $("btnResume").addEventListener("click", () => resumeMatch());
+  $("btnRestart").addEventListener("click", () => beginMatchPlayback());
+  $("btnQuitLobby").addEventListener("click", () => {
+    stopAudioSource();
+    state.phase = "idle";
+    $("pauseOverlay").classList.add("hidden");
+    $("lobbyOverlay").classList.remove("hidden");
+    $("btnCloseLobby").classList.toggle("hidden", !state.match);
+  });
+
+  // Keyboard handling
+  window.addEventListener("keydown", (e) => {
+    // Rebinding mode in Lobby
+    if (state.rebindingLane !== null) {
+      e.preventDefault();
+      if (e.code !== "Escape") {
+        state.keybinds[state.rebindingLane] = e.code;
+        localStorage.setItem("fvh_keybinds", JSON.stringify(state.keybinds));
+      }
+      state.rebindingLane = null;
+      renderLobby();
+      return;
+    }
+
+    // Pause shortcut: Escape always; Space only if not bound as gameplay key
+    const spaceIsGameplay = state.keybinds.includes("Space");
+    if (e.code === "Escape" || (e.code === "Space" && !spaceIsGameplay)) {
+      if (state.phase === "playing" || state.phase === "countdown") {
+        e.preventDefault();
+        pauseMatch();
+        return;
+      } else if (state.phase === "paused") {
+        e.preventDefault();
+        resumeMatch();
+        return;
+      }
+    }
+
+    if (e.repeat || state.autoDemo) return;
+    if (state.phase !== "playing" && state.phase !== "countdown") return;
+    const lane = state.keybinds.indexOf(e.code);
+    if (lane !== -1) {
+      e.preventDefault();
+      if (!state.humanDownKeys[lane]) {
+        handleHumanPressDown(lane, state.tMs);
+      }
+    }
+  });
+
+  window.addEventListener("keyup", (e) => {
+    if (state.autoDemo) return;
+    const lane = state.keybinds.indexOf(e.code);
+    if (lane !== -1 && state.humanDownKeys[lane]) {
+      handleHumanReleaseUp(lane, state.tMs);
+    }
+  });
+
+  // -------------------------------------------------------------------------
+  // Main Animation Frame Loop
+  // -------------------------------------------------------------------------
+  function tickFrame(perfNow) {
+    if (state.phase === "paused" || state.phase === "idle" || state.phase === "finished") return;
+
+    const dtPerf = Math.min(50, Math.max(0, perfNow - state.lastRafPerfMs));
+    state.lastRafPerfMs = perfNow;
+
+    if (state.phase === "countdown") {
+      state.countdownLeftMs -= dtPerf;
+      state.tMs = -state.countdownLeftMs;
+      const num = Math.max(1, Math.ceil(state.countdownLeftMs / 600));
+      $("countdownNum").textContent = String(num);
+      if (state.countdownLeftMs <= 0) {
+        $("countdownOverlay").classList.add("hidden");
+        state.phase = "playing";
+        state.tMs = 0;
+        startAudioAtZero();
+      }
+    } else if (state.phase === "playing") {
+      if (state.audioCtx && state.audioSource && state.audioCtx.state === "running") {
+        const audioMs = (state.audioCtx.currentTime - state.audioStartCtxTime) * 1000.0;
+        state.tMs = Math.max(state.tMs, audioMs);
+      } else {
+        state.tMs += dtPerf;
+      }
+      if (state.autoDemo) stepAutoDemo(state.tMs);
+      stepHumanExpirations(state.tMs);
+      stepFlyTimeline(state.tMs);
+    }
+
+    renderAll(state.tMs);
+
+    if (state.phase === "playing" && state.tMs >= state.match.duration_ms + 250) {
+      finishMatch();
+      return;
+    }
+    state.rafId = requestAnimationFrame(tickFrame);
+  }
+
+  function stepFlyTimeline(tMs) {
+    const js = state.match.fly_judgments;
+    const fc = state.flyCursor;
+    while (fc.jIdx < js.length && js[fc.jIdx].t_ms <= tMs) {
+      const ev = js[fc.jIdx++];
+      fc.counts = ev.counts;
+      fc.combo = ev.combo;
+      fc.acc = ev.acc;
+      fc.lastPopup = { t_ms: ev.t_ms, code: ev.code, dt_ms: ev.dt_ms };
+      if (ev.dt_ms != null) {
+        fc.errorTicks.push({ t_ms: ev.t_ms, dt_ms: ev.dt_ms, code: ev.code });
+        if (fc.errorTicks.length > 48) fc.errorTicks.shift();
+      }
+    }
+  }
+
+  async function finishMatch() {
+    state.phase = "finished";
+    stopAudioSource();
+    $("btnPause").disabled = true;
+
+    // Close any keys still held
+    for (let ln = 0; ln < 4; ln++) {
+      if (state.humanDownKeys[ln]) handleHumanReleaseUp(ln, state.match.duration_ms);
+    }
+
+    try {
+      const res = await fetch("/api/score_human", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          match_id: state.match.match_id,
+          events: state.humanRecordedEvents,
+        }),
+      });
+      const scored = await res.json();
+      if (!scored.ok) throw new Error(scored.error || "Scoring failed");
+      showSummaryModal(scored);
+    } catch (err) {
+      alert("Error scoring match: " + err.message);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Canvas Renderers (Highways + Timing Error Bar + Neural HUD)
+  // -------------------------------------------------------------------------
+  function renderAll(tMs) {
+    if (!state.match) return;
+    const m = state.match;
+
+    // Top bar progress
+    const clampT = Math.max(0, Math.min(m.duration_ms, tMs));
+    $("topProgFill").style.width = `${(clampT / Math.max(1, m.duration_ms)) * 100}%`;
+    $("topProgTime").textContent = `${fmtTime(clampT)} / ${fmtTime(m.duration_ms)}`;
+
+    // Live Human & Fly highways
+    const flyPressed = [false, false, false, false];
+    for (let ln = 0; ln < 4; ln++) {
+      flyPressed[ln] = isFlyKeyPressedAt(m.fly_events_by_lane[ln], tMs);
+    }
+
+    renderHighway(hCtx, humanCanvas, {
+      tMs,
+      notes: m.notes,
+      approachMs: m.approach_ms,
+      pressedLanes: state.humanDownKeys,
+      sim: state.humanSim,
+      keyLabels: state.keybinds.map(keyCodeLabel),
+      isHuman: true,
+    });
+
+    renderHighway(fCtx, flyCanvas, {
+      tMs,
+      notes: m.notes,
+      approachMs: m.approach_ms,
+      pressedLanes: flyPressed,
+      sim: state.flyCursor,
+      keyLabels: ["J", "D", "K", "F"],
+      isHuman: false,
+    });
+
+    // Center VS Tug-of-War & Tallies
+    const hAcc = state.humanSim ? state.humanSim.acc * 100 : 100;
+    const fAcc = state.flyCursor.acc * 100;
+    $("humanAccHdr").textContent = `${hAcc.toFixed(2)}%`;
+    $("humanComboHdr").textContent = `${state.humanSim ? state.humanSim.combo : 0}x`;
+    $("flyAccHdr").textContent = `${fAcc.toFixed(2)}%`;
+    $("flyComboHdr").textContent = `${state.flyCursor.combo}x`;
+
+    $("vsHumanAcc").textContent = `${hAcc.toFixed(2)}%`;
+    $("vsFlyAcc").textContent = `${fAcc.toFixed(2)}%`;
+    const diff = hAcc - fAcc;
+    if (Math.abs(diff) < 0.05) {
+      $("vsLeadText").textContent = "TIED";
+      $("vsLeadText").style.color = "var(--dim)";
+    } else if (diff > 0) {
+      $("vsLeadText").textContent = `+${diff.toFixed(2)}% HUMAN`;
+      $("vsLeadText").style.color = "var(--cyan)";
+    } else {
+      $("vsLeadText").textContent = `+${(-diff).toFixed(2)}% FLY`;
+      $("vsLeadText").style.color = "var(--amber)";
+    }
+    const barPct = Math.max(8, Math.min(92, 50 + diff * 1.4));
+    $("tugHumanBar").style.width = `${barPct}%`;
+
+    const hc = state.humanSim ? state.humanSim.counts : [0, 0, 0, 0, 0, 0];
+    const fc = state.flyCursor.counts;
+    for (let i = 0; i < 6; i++) {
+      $("jH_" + i).textContent = hc[i];
+      $("jF_" + i).textContent = fc[i];
+    }
+
+    renderNeuralHud(tMs);
+  }
+
+  function isFlyKeyPressedAt(laneObj, tMs) {
+    const downs = laneObj.downs_ms;
+    const ups = laneObj.ups_ms;
+    // Binary search for latest down <= tMs
+    let lo = 0, hi = downs.length - 1, idx = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (downs[mid] <= tMs) { idx = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    if (idx < 0) return false;
+    const u = idx < ups.length ? ups[idx] : 1e12;
+    return tMs < u;
+  }
+
+  function renderHighway(ctx, canvas, opts) {
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Highway column geometry centered cleanly
+    const hwW = Math.min(W * 0.88, 390 * (W / 420));
+    const x0 = (W - hwW) * 0.5;
+    const laneW = hwW / 4;
+    const topY = 12;
+    const keycapH = Math.max(46, Math.min(64, H * 0.1));
+    const errBarH = 20;
+    const judgeY = H - keycapH - errBarH - 14;
+    const approachPx = Math.max(120, judgeY - topY);
+    const vPxPerMs = approachPx / opts.approachMs;
+
+    // Background playfield
+    ctx.fillStyle = "#070b14";
+    ctx.fillRect(x0, topY, hwW, judgeY - topY + keycapH + 4);
+    ctx.strokeStyle = "#24344f";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x0, topY, hwW, judgeY - topY + keycapH + 4);
+
+    // Lane dividers & active press glow columns
+    for (let ln = 0; ln < 4; ln++) {
+      const lx = x0 + ln * laneW;
+      if (opts.pressedLanes[ln]) {
+        const g = ctx.createLinearGradient(0, judgeY - approachPx * 0.45, 0, judgeY);
+        g.addColorStop(0, "rgba(0,0,0,0)");
+        g.addColorStop(1, LANE_OUTER_INNER_COL[ln] + "38");
+        ctx.fillStyle = g;
+        ctx.fillRect(lx + 1, judgeY - approachPx * 0.45, laneW - 2, approachPx * 0.45);
+      }
+      if (ln > 0) {
+        ctx.strokeStyle = "#182338";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(lx, topY);
+        ctx.lineTo(lx, judgeY);
+        ctx.stroke();
+      }
+    }
+
+    // Judgment receptor line
+    ctx.fillStyle = "#dbeafe";
+    ctx.fillRect(x0, judgeY - 2, hwW, 4);
+
+    // Falling notes
+    const visHi = opts.tMs + opts.approachMs + 40;
+    const visLo = opts.tMs - 170;
+    const notePad = Math.max(5, laneW * 0.1);
+    const noteH = Math.max(14, Math.min(20, H * 0.028));
+
+    // Binary search first note near visHi and scan backwards (or simple lower bound)
+    const notes = opts.notes;
+    let lo = 0, hi = notes.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (notes[mid].hit_ms < visLo - 5000) lo = mid + 1;
+      else hi = mid;
+    }
+
+    for (let i = lo; i < notes.length; i++) {
+      const n = notes[i];
+      if (n.hit_ms > visHi) break;
+      if (n.end_hit_ms < visLo) continue;
+
+      const ln = n.lane;
+      const nx0 = x0 + ln * laneW + notePad;
+      const nw = laneW - notePad * 2;
+      const yHead = judgeY - (n.hit_ms - opts.tMs) * vPxPerMs;
+      const col = LANE_OUTER_INNER_COL[ln];
+      const bright = LANE_BRIGHT_COL[ln];
+
+      if (n.is_ln) {
+        const yTail = judgeY - (n.end_hit_ms - opts.tMs) * vPxPerMs;
+        const bodyTop = Math.max(topY, yTail);
+        const bodyBot = Math.min(judgeY + 4, yHead);
+        if (bodyBot > bodyTop) {
+          const held = opts.pressedLanes[ln] && opts.tMs >= n.hit_ms - 125 && opts.tMs <= n.end_hit_ms + 90;
+          ctx.fillStyle = held ? col : LANE_BODY_COL[ln];
+          ctx.fillRect(nx0 + nw * 0.16, bodyTop, nw * 0.68, bodyBot - bodyTop);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(nx0 + nw * 0.16, bodyTop, nw * 0.68, bodyBot - bodyTop);
+        }
+        if (yTail >= topY && yTail <= judgeY + 6) {
+          drawRoundRect(ctx, nx0 + 4, yTail - 5, nw - 8, 10, 4, bright, col);
+        }
+      }
+
+      if (yHead >= topY - 12 && yHead <= judgeY + 10) {
+        drawRoundRect(ctx, nx0, yHead - noteH * 0.5, nw, noteH, 5, col, "#ffffff");
+      }
+    }
+
+    // Keycaps below judgment line
+    for (let ln = 0; ln < 4; ln++) {
+      const kx = x0 + ln * laneW + 4;
+      const kw = laneW - 8;
+      const p = opts.pressedLanes[ln];
+      const dep = p ? 5 : 0;
+      const ky = judgeY + 6 + dep;
+      const col = LANE_OUTER_INNER_COL[ln];
+      drawRoundRect(ctx, kx, ky, kw, keycapH - 8, 7, p ? col : "#121b2d", p ? "#ffffff" : col);
+      ctx.fillStyle = p ? "#060b14" : col;
+      ctx.font = `800 ${Math.max(13, Math.floor(keycapH * 0.34))}px Consolas, monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(opts.keyLabels[ln], kx + kw * 0.5, ky + (keycapH - 8) * 0.5);
+    }
+
+    // Live Timing Error Bar (-125 ms .. +125 ms) at bottom
+    const errY = judgeY + keycapH + 10;
+    const errCx = x0 + hwW * 0.5;
+    const errHalfW = hwW * 0.46;
+    ctx.fillStyle = "#101828";
+    ctx.fillRect(errCx - errHalfW, errY, errHalfW * 2, 10);
+    // OD9 window ticks
+    ctx.fillStyle = "rgba(96,245,255,0.22)";
+    const w300p = (15.5 / 125.0) * errHalfW;
+    ctx.fillRect(errCx - w300p, errY + 1, w300p * 2, 8);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(errCx - 1, errY - 2, 2, 14);
+    if (opts.sim) {
+      for (const tk of opts.sim.errorTicks) {
+        const age = opts.tMs - tk.t_ms;
+        if (age < 0 || age > 2200) continue;
+        const alpha = Math.max(0.15, 1 - age / 2200);
+        const tx = errCx + Math.max(-1, Math.min(1, tk.dt_ms / 125.0)) * errHalfW;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = J_COLORS[tk.code];
+        ctx.fillRect(tx - 1.5, errY - 1, 3, 12);
+      }
+      ctx.globalAlpha = 1.0;
+    }
+
+    // Live Combo & Floating Judgment Popup
+    const hwCx = x0 + hwW * 0.5;
+    if (opts.sim && opts.sim.combo > 0) {
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = `900 ${Math.max(26, Math.floor(H * 0.065))}px "Segoe UI", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(opts.sim.combo), hwCx, judgeY * 0.34);
+      ctx.fillStyle = "#8ea0bc";
+      ctx.font = `700 10px "Segoe UI", sans-serif`;
+      ctx.fillText("COMBO", hwCx, judgeY * 0.34 + 24);
+    }
+    if (opts.sim && opts.sim.lastPopup) {
+      const dtPop = opts.tMs - opts.sim.lastPopup.t_ms;
+      if (dtPop >= 0 && dtPop <= 340) {
+        const jc = opts.sim.lastPopup.code;
+        const col = J_COLORS[jc];
+        const lift = 12 * (dtPop / 340);
+        const py = judgeY * 0.64 - lift;
+        const lbl = J_NAMES[jc];
+        drawRoundRect(ctx, hwCx - 46, py - 17, 92, 34, 8, "#0b101d", col);
+        ctx.fillStyle = col;
+        ctx.font = "900 18px Consolas, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(lbl, hwCx, py);
+      }
+    }
+  }
+
+  function drawRoundRect(ctx, x, y, w, h, r, fill, stroke) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+  }
+
+  // 4-DN Neural Firing + Contact Force Oscilloscope HUD
+  function renderNeuralHud(tMs) {
+    const W = neuralCanvas.width;
+    const H = neuralCanvas.height;
+    nCtx.clearRect(0, 0, W, H);
+    const tel = state.match?.telemetry;
+    if (!tel) return;
+
+    const dtBin = tel.dt_ms;
+    const winMs = 3000;
+    const nWin = Math.max(10, Math.floor(winMs / dtBin));
+    const curIdx = Math.min(tel.n_samples - 1, Math.max(0, Math.floor(Math.max(0, tMs) / dtBin)));
+    const i0 = Math.max(0, curIdx - nWin + 1);
+
+    const channels = tel.channels; // [DNa02_R, DNa03_R, DNp42_L, DNg13_L]
+    const rowH = H / 4;
+    const labelW = Math.min(118, W * 0.34);
+    const plotX0 = labelW + 6;
+    const plotW = Math.max(40, W - plotX0 - 8);
+
+    // Compute dynamic peak across visible window
+    let dnMax = 120;
+    let cfMax = 15;
+    for (let r = 0; r < 4; r++) {
+      const k = channels[r].key_idx;
+      const dArr = tel.dn_hz_by_key[k];
+      const cArr = tel.contact_n_by_key[k];
+      for (let j = i0; j <= curIdx; j++) {
+        if (dArr[j] > dnMax) dnMax = dArr[j];
+        if (cArr[j] > cfMax) cfMax = cArr[j];
+      }
+    }
+
+    for (let r = 0; r < 4; r++) {
+      const ch = channels[r];
+      const k = ch.key_idx;
+      const col = DN_COLORS[r];
+      const ry0 = r * rowH + 3;
+      const rh = rowH - 6;
+      const dArr = tel.dn_hz_by_key[k];
+      const cArr = tel.contact_n_by_key[k];
+
+      const curHz = dArr[curIdx] || 0;
+      const curN = cArr[curIdx] || 0;
+
+      nCtx.fillStyle = col;
+      nCtx.font = "800 11px Consolas, monospace";
+      nCtx.textAlign = "left";
+      nCtx.textBaseline = "top";
+      nCtx.fillText(`${ch.dn_name} (${ch.arena_key})`, 2, ry0 + 2);
+
+      nCtx.fillStyle = "#9eb0cb";
+      nCtx.font = "600 10px Consolas, monospace";
+      nCtx.fillText(`${curHz.toFixed(0)}Hz · ${curN.toFixed(1)}N`, 2, ry0 + 16);
+
+      // Baseline
+      nCtx.strokeStyle = "#1a253b";
+      nCtx.lineWidth = 1;
+      nCtx.beginPath();
+      nCtx.moveTo(plotX0, ry0 + rh);
+      nCtx.lineTo(plotX0 + plotW, ry0 + rh);
+      nCtx.stroke();
+
+      // Plot DN Hz trace (top fill) + Contact Force dashed/bright overlay
+      const count = curIdx - i0 + 1;
+      const padLeft = nWin - count;
+      if (count >= 2) {
+        nCtx.beginPath();
+        for (let idx = 0; idx < count; idx++) {
+          const x = plotX0 + ((padLeft + idx) / (nWin - 1)) * plotW;
+          const v = Math.min(1, dArr[i0 + idx] / (dnMax * 1.05));
+          const y = ry0 + rh - v * (rh - 2);
+          if (idx === 0) nCtx.moveTo(x, y);
+          else nCtx.lineTo(x, y);
+        }
+        nCtx.strokeStyle = col;
+        nCtx.lineWidth = 1.6;
+        nCtx.stroke();
+
+        // Contact Force trace (white/cyan accent)
+        nCtx.beginPath();
+        for (let idx = 0; idx < count; idx++) {
+          const x = plotX0 + ((padLeft + idx) / (nWin - 1)) * plotW;
+          const v = Math.min(1, cArr[i0 + idx] / (cfMax * 1.05));
+          const y = ry0 + rh - v * (rh - 2);
+          if (idx === 0) nCtx.moveTo(x, y);
+          else nCtx.lineTo(x, y);
+        }
+        nCtx.strokeStyle = "rgba(255,255,255,0.62)";
+        nCtx.lineWidth = 1.1;
+        nCtx.stroke();
+      }
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Post-Match Winner Summary Modal
+  // -------------------------------------------------------------------------
+  function showSummaryModal(scored) {
+    const h = scored.human_score;
+    const f = scored.fly_score;
+    const m = state.match;
+    $("summaryMapMeta").textContent = `${m.title} [${m.version}] · S=${m.scroll_speed}`;
+
+    const banner = $("winnerBanner");
+    if (scored.winner === "human") {
+      $("winnerText").textContent = state.autoDemo ? "AUTO-DEMO WINS!" : "HUMAN VICTORY!";
+      $("winnerText").style.color = "var(--cyan)";
+      banner.style.borderColor = "var(--cyan)";
+    } else if (scored.winner === "fly") {
+      $("winnerText").textContent = "BIOLOGICAL FLY VICTORY!";
+      $("winnerText").style.color = "var(--amber)";
+      banner.style.borderColor = "var(--amber)";
+    } else {
+      $("winnerText").textContent = "EXACT DRAW!";
+      $("winnerText").style.color = "var(--emerald)";
+      banner.style.borderColor = "var(--emerald)";
+    }
+    $("winnerSub").textContent = `Margin: ${(Math.abs(scored.margin_acc) * 100).toFixed(2)}% Lazer Accuracy · Graded identically with score_osu_4k (OD9)`;
+
+    const fmtPct = (v) => v == null ? "—" : `${(v * 100).toFixed(2)}%`;
+    const fmtMs = (v) => v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(2)} ms`;
+    const hj = h.judgment_counts;
+    const fj = f.judgment_counts;
+    const rows = [
+      ["Combined Accuracy", fmtPct(h.combined_lazer_acc), fmtPct(f.combined_lazer_acc)],
+      ["Exact Keys", fmtPct(h.exact_keys), fmtPct(f.exact_keys)],
+      ["Tap Accuracy", fmtPct(h.tap_lazer_acc), fmtPct(f.tap_lazer_acc)],
+      ["LN Hold Coverage", fmtPct(h.ln_hold_coverage), fmtPct(f.ln_hold_coverage)],
+      ["Mean Timing Offset", fmtMs(h.mean_dt_ms), fmtMs(f.mean_dt_ms)],
+      ["Median |Error|", h.median_abs_ms == null ? "—" : `${h.median_abs_ms.toFixed(2)} ms`, f.median_abs_ms == null ? "—" : `${f.median_abs_ms.toFixed(2)} ms`],
+      ["300+ / 300 / 200", `${hj[0]} / ${hj[1]} / ${hj[2]}`, `${fj[0]} / ${fj[1]} / ${fj[2]}`],
+      ["100 / 50 / Miss", `${hj[3]} / ${hj[4]} / ${hj[5]}`, `${fj[3]} / ${fj[4]} / ${fj[5]}`],
+    ];
+    $("summaryTbody").innerHTML = rows.map(([lbl, hv, fv]) => `
+      <tr>
+        <td style="color:var(--cyan);font-weight:700;">${hv}</td>
+        <td>${lbl}</td>
+        <td style="color:var(--amber);font-weight:700;">${fv}</td>
+      </tr>
+    `).join("");
+
+    $("summaryOverlay").classList.remove("hidden");
+  }
+
+  $("btnRematch").addEventListener("click", () => {
+    $("summaryOverlay").classList.add("hidden");
+    beginMatchPlayback();
+  });
+  $("btnSummaryLobby").addEventListener("click", () => {
+    $("summaryOverlay").classList.add("hidden");
+    $("lobbyOverlay").classList.remove("hidden");
+    $("btnCloseLobby").classList.toggle("hidden", !state.match);
+  });
+  $("btnNextMap").addEventListener("click", () => {
+    $("summaryOverlay").classList.add("hidden");
+    const list = currentMapList();
+    if (list.length > 0) {
+      const idx = list.findIndex((m) => m.id === state.selectedMapId);
+      const next = list[(idx + 1) % list.length];
+      state.selectedMapId = next.id;
+    }
+    renderLobby();
+    $("lobbyOverlay").classList.remove("hidden");
+  });
+
+  function fmtTime(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  // Init
+  resizeCanvases();
+  loadCatalog();
+})();
+</script>
+</body>
+</html>
