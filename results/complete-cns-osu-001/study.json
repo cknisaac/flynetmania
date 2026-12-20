@@ -1,0 +1,19 @@
+{
+  "study": "complete-cns-osu-001",
+  "module": "synapses/complete_cns_osu_benchmark.py",
+  "tests": "tests/test_complete_cns_osu_benchmark.py",
+  "train_slugs": [
+    "01_aiae_nm",
+    "04_cc_omega"
+  ],
+  "eval_slugs": [
+    "01_aiae_nm",
+    "04_cc_omega",
+    "02_fd_normal",
+    "unseen_human_pick"
+  ],
+  "unseen_isolated": true,
+  "gates_passed": true,
+  "wall_s": 1475.4,
+  "git_sha": "238dc50"
+}
