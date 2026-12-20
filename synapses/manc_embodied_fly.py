@@ -589,6 +589,11 @@ class MancEmbodiedBody:
         self._sens_vel_buf.fill(0.0)
         self._sens_acc_buf.fill(0.0)
         self._sens_load_buf.fill(0.0)
+        self._prev_vel.fill(0.0)
+        self._sens_pos.fill(0.0)
+        self._sens_vel.fill(0.0)
+        self._sens_acc.fill(0.0)
+        self._sens_load.fill(0.0)
         self._sn_phase.fill(0.0)
 
         sdata = self.mj_data.sensordata

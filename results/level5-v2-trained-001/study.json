@@ -1,0 +1,106 @@
+{
+  "name": "level5-v2-trained-001",
+  "git": "0834e8e7deb08c52ab60c8d78b91c16cb2c76c58",
+  "dev_seeds": [
+    7201,
+    7202,
+    7203
+  ],
+  "oos_seeds": [
+    7301,
+    7302,
+    7303
+  ],
+  "all_seeds": [
+    7201,
+    7202,
+    7203,
+    7301,
+    7302,
+    7303
+  ],
+  "train_splits": [
+    "singles_train",
+    "practice"
+  ],
+  "eval_splits": [
+    "singles",
+    "chords",
+    "song"
+  ],
+  "max_workers": 4,
+  "schedules": {
+    "compartment_da": {
+      "n_passes": 8,
+      "rate_schedule": [
+        8.0,
+        6.5,
+        5.0,
+        4.0,
+        3.0,
+        2.5,
+        2.0,
+        1.5
+      ],
+      "end_on": "singles_train",
+      "eval_passes": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "rest": {
+        "rest_s": 120.0,
+        "dpm_5ht_rest": 0.55,
+        "rest_anchor_scale": 0.8,
+        "rest_homeo_scale": 1.0
+      }
+    },
+    "global_da": {
+      "n_passes": 6,
+      "rate_schedule": [
+        12.0,
+        9.5,
+        7.5,
+        5.5,
+        4.0,
+        3.0
+      ],
+      "eta_h_schedule": [
+        0.002,
+        0.0015,
+        0.0011,
+        0.0008,
+        0.0006,
+        0.0004
+      ],
+      "end_on": "practice",
+      "eval_passes": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "rest": {
+        "rest_s": 60.0,
+        "dpm_5ht_rest": 0.5,
+        "rest_anchor_scale": 1.0,
+        "rest_homeo_scale": 1.0
+      }
+    }
+  },
+  "connectomes": {
+    "unified_npz": "results\\level5-unified-bio-001\\unified_level5_connectome.npz",
+    "unified_sha256": "d0cd19ff100e02ff19986d4e0ade8e53db78354c4b640ab2dabede888b395850",
+    "dan_npz": "results\\level5-spiking-dan-no-001\\dan_micro_connectome.npz",
+    "dan_sha256": "e45df177d73909d04d6f236abb2cb81624aeaba1070daa4ed486b3195519bc72",
+    "cx_npz": "results\\level5-cx-pfl3-001\\cx_pfl3_connectome.npz",
+    "cx_sha256": "60488817d1fce4e967672d85b5582a0082b48f70bc1d52e4428361594ac80b93",
+    "manc_npz": "results\\manc-vnc-001\\manc_v12_leg_connectome.npz",
+    "manc_sha256": "08136ad940019d3d83cbb1e762f963ed7f2707a6dc060bbdf8329829cf029588"
+  },
+  "weights_npz": "results\\level5-v2-trained-001\\trained_v2_weights.npz",
+  "weights_sha256": "9b759fb306fbf6164297cfcf386e7ef8216e8156b303939cd460093ccc4564b1",
+  "wall_s": 6410.62
+}

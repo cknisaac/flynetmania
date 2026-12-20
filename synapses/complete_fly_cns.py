@@ -662,8 +662,8 @@ def verify_open_loop_gates(
         early_an_brain = 0
         for f in range(n_rt_frames):
             out_f = cns_rt.step_5ms(vis_pulse[f], learn=False)
-            if f < 3:  # t < 15 ms (before DN -> 5ms neck -> MANC -> 5ms NMJ -> 3D -> 5ms FeCO -> MANC AN -> 5ms neck)
-                early_an_brain += int(out_f["next_an_5x131"].sum()) if f < 2 else 0
+            if f < 2:  # t < 10 ms (before DN -> 5ms neck -> MANC -> 5ms NMJ -> 3D -> 5ms FeCO -> MANC AN -> 5ms neck)
+                early_an_brain += int(out_f["next_an_5x131"].sum())
         mr = cns_rt.get_metrics()
         bdr = mr["body_metrics"]
         rt_res["an_on" if closed else "an_off"] = dict(

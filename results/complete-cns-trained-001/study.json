@@ -1,0 +1,11 @@
+{
+  "study": "complete-cns-trained-001",
+  "module": "synapses/complete_cns_online_training.py",
+  "tests": "tests/test_complete_cns_online_training.py",
+  "weights_file": "results\\complete-cns-trained-001\\cns_online_weights.npz",
+  "weights_bytes": 18488,
+  "status": "phase1_stop_clause_honest_diagnosis",
+  "all_gates_passed": true,
+  "seed_evaluated": 7201,
+  "git_sha": "0834e8e"
+}

@@ -645,7 +645,7 @@ def _v2_brain_substep_1ms(
             if sj > 1e-6:
                 w_jm = m17_to_m17_signed[j, m]
                 if w_jm != 0.0:
-                    g_x = g_m2m_ns if j < 7 else g_ab_m2m_ns
+                    g_x = g_m2m_ns if j < 11 else g_ab_m2m_ns
                     if w_jm > 0.0:
                         ce += g_x * w_jm * sj
                     else:
@@ -670,10 +670,11 @@ def _v2_brain_substep_1ms(
             if sj > 1e-6:
                 w_jm = m17_to_m17_signed[j, 7 + r]
                 if w_jm != 0.0:
+                    g_x = g_m2m_ns if j < 11 else g_ab_m2m_ns
                     if w_jm > 0.0:
-                        ce += g_ab_m2m_ns * w_jm * sj
+                        ce += g_x * w_jm * sj
                     else:
-                        ci += g_ab_m2m_ns * (-w_jm) * sj
+                        ci += g_x * (-w_jm) * sj
         vd_mbr[r], vs_mbr[r], ahp_mbr[r], ref_mbr[r], sp = coba_2c_step_1ms(
             vd_mbr[r], vs_mbr[r], ahp_mbr[r], ref_mbr[r],
             ge_mbr[r] + ce, gi_mbr[r] + ci, 0.0, 0.0, mbon_coba_coeffs,
@@ -1499,6 +1500,10 @@ def _v2_brain_frame_plasticity_5ms(
                 if p4 > 0.0:
                     dp += rate * p4 * (w_max - awpf_l[m, ua]) / w_max
                     dn -= rate * p4 * awnf_l[m, ua] / w_max
+                if no_dt_g > 0.0:
+                    nog = no_dt_g * (0.25 + 0.75 * aef_l[m, ua])
+                    dp += nog * (cgn * (w_max - awpf_l[m, ua]) - cgp * awpf_l[m, ua])
+                    dn += nog * (cgp * (w_max - awnf_l[m, ua]) - cgn * awnf_l[m, ua])
                 dp += h_step * (w_mid - awpf_l[m, ua]) + anc_g * (awps_l[m, ua] - awpf_l[m, ua])
                 dn += h_step * (w_mid - awnf_l[m, ua]) + anc_g * (awns_l[m, ua] - awnf_l[m, ua])
                 wp = awpf_l[m, ua] + dp
@@ -1585,6 +1590,10 @@ def _v2_brain_frame_plasticity_5ms(
                 if p4 > 0.0:
                     dp += rate * p4 * (w_max - awpf_r[r, ua]) / w_max
                     dn -= rate * p4 * awnf_r[r, ua] / w_max
+                if no_dt_g > 0.0:
+                    nog = no_dt_g * (0.25 + 0.75 * aef_r[r, ua])
+                    dp += nog * (cgn * (w_max - awpf_r[r, ua]) - cgp * awpf_r[r, ua])
+                    dn += nog * (cgp * (w_max - awnf_r[r, ua]) - cgn * awnf_r[r, ua])
                 dp += h_step * (w_mid - awpf_r[r, ua]) + anc_g * (awps_r[r, ua] - awpf_r[r, ua])
                 dn += h_step * (w_mid - awnf_r[r, ua]) + anc_g * (awns_r[r, ua] - awnf_r[r, ua])
                 wp = awpf_r[r, ua] + dp
@@ -1644,6 +1653,47 @@ def _v2_brain_frame_plasticity_5ms(
                 wnf_a[a, u] = w_max if wn > w_max else (0.0 if wn < 0.0 else wn)
                 wps_a[a, u] = qc * wps_a[a, u] + (1.0 - qc) * wpf_a[a, u]
                 wns_a[a, u] = qc * wns_a[a, u] + (1.0 - qc) * wnf_a[a, u]
+
+            if audio_scale > 0.0:
+                for ua in range(n_aud):
+                    if is_global_da:
+                        zk = aet_a[a, ua] - pk * aef_a[a, ua]
+                        zt = zk if zk > 0.0 else 0.0
+                        zw = (-zk) if (zk < 0.0 and any_dn_cd > 0) else 0.0
+                    else:
+                        zt = aet_a[a, ua]
+                        zw = aew_a[a, ua]
+                    acpt_a[a, ua] = q_camp * acpt_a[a, ua] + (1.0 - q_camp) * ((k_rut * zt * gp + b_p) * inv_dnc)
+                    acpw_a[a, ua] = q_camp * acpw_a[a, ua] + (1.0 - q_camp) * ((k_rut * zw * gp + b_p) * inv_dnc)
+                    acnt_a[a, ua] = q_camp * acnt_a[a, ua] + (1.0 - q_camp) * ((k_rut * zt * gn + b_n) * inv_dnc)
+                    acnw_a[a, ua] = q_camp * acnw_a[a, ua] + (1.0 - q_camp) * ((k_rut * zw * gn + b_n) * inv_dnc)
+                    dp = 0.0; dn = 0.0
+                    p1 = acpt_a[a, ua] - theta_pka; p2 = acpw_a[a, ua] - theta_pka
+                    p3 = acnt_a[a, ua] - theta_pka; p4 = acnw_a[a, ua] - theta_pka
+                    if p1 > 0.0:
+                        dp += rate * p1 * (w_max - awpf_a[a, ua]) / w_max
+                        dn -= rate * p1 * awnf_a[a, ua] / w_max
+                    if p2 > 0.0:
+                        dp -= rate * p2 * awpf_a[a, ua] / w_max
+                        dn += rate * p2 * (w_max - awnf_a[a, ua]) / w_max
+                    if p3 > 0.0:
+                        dp -= rate * p3 * awpf_a[a, ua] / w_max
+                        dn += rate * p3 * (w_max - awnf_a[a, ua]) / w_max
+                    if p4 > 0.0:
+                        dp += rate * p4 * (w_max - awpf_a[a, ua]) / w_max
+                        dn -= rate * p4 * awnf_a[a, ua] / w_max
+                    if no_dt_ab > 0.0:
+                        nog = no_dt_ab * (0.25 + 0.75 * aef_a[a, ua])
+                        dp += nog * (cgn * (w_max - awpf_a[a, ua]) - cgp * awpf_a[a, ua])
+                        dn += nog * (cgp * (w_max - awnf_a[a, ua]) - cgn * awnf_a[a, ua])
+                    dp += h_step * (w_mid - awpf_a[a, ua]) + anc_ab * (awps_a[a, ua] - awpf_a[a, ua])
+                    dn += h_step * (w_mid - awnf_a[a, ua]) + anc_ab * (awns_a[a, ua] - awnf_a[a, ua])
+                    wp = awpf_a[a, ua] + dp
+                    awpf_a[a, ua] = w_max if wp > w_max else (0.0 if wp < 0.0 else wp)
+                    wn = awnf_a[a, ua] + dn
+                    awnf_a[a, ua] = w_max if wn > w_max else (0.0 if wn < 0.0 else wn)
+                    awps_a[a, ua] = qc * awps_a[a, ua] + (1.0 - qc) * awpf_a[a, ua]
+                    awns_a[a, ua] = qc * awns_a[a, ua] + (1.0 - qc) * awnf_a[a, ua]
 
 
 @njit(cache=True)

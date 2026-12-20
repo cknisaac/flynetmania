@@ -1047,7 +1047,7 @@ class WholeBrain139kV2Plastic:
         gd2 = c_pos / (c_pos + ec50_d2)
         q2 = torch.where(gd2 > self.gq_pool, self.q_gq_up, self.q_gq_dn)
         self.gq_pool.copy_(q2 * self.gq_pool + (1.0 - q2) * gd2)
-        exc2 = 0.5 * ((self.gq_pool[:4] - float(p["gq_basal"])) + (self.gq_pool[4:] - float(p["gq_basal"])))
+        exc2 = 0.5 * ((self.gq_pool[:4] - self.g2_0) + (self.gq_pool[4:] - self.g2_0))
         d2_boost = 1.0 + float(p["dop1r2_homeo_gain"]) * exc2.clamp(min=0.0)
 
         # 4. DPM 5-HT consolidation gate (pure GPU, zero CPU syncs)
@@ -1143,7 +1143,7 @@ class WholeBrain139kV2Plastic:
 
         _update_edges(self.kc_meta, self.kc_state, self.rcam_kc, apply_no=True)
         if self.enable_audio_plasticity and self.aud_meta["n"] > 0:
-            _update_edges(self.aud_meta, self.aud_state, self.aud_aef, apply_no=False)
+            _update_edges(self.aud_meta, self.aud_state, self.aud_aef, apply_no=True)
 
         self._apply_plastic_weights_to_csr()
 
