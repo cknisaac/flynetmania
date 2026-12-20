@@ -1,0 +1,15 @@
+{
+  "study": "level5-v2-fast-001",
+  "engine_module": "synapses/level5_v2_fast_engine.py",
+  "baseline_reference": "synapses/level5_v2_unified.py",
+  "test_module": "tests/test_level5_v2_fast_engine.py",
+  "all_gates_passed": true,
+  "seeds": [
+    7201,
+    7202,
+    7203,
+    7301,
+    7302,
+    7303
+  ]
+}
