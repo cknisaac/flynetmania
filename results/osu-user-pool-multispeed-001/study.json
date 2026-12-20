@@ -1,0 +1,2623 @@
+{
+  "name": "osu-user-pool-multispeed-001",
+  "git": "fb6aeda3b055055ef81430bcd1da0f36d85e556b",
+  "anchor_speeds": [
+    20.0,
+    25.0,
+    28.0,
+    30.0
+  ],
+  "interp_speeds": [
+    22.0,
+    27.0
+  ],
+  "unseen_speed_ladder": [
+    20.0,
+    22.0,
+    25.0,
+    27.0,
+    28.0,
+    30.0
+  ],
+  "engine": "Level5V2CudaSRAM",
+  "chunk_frames": 1000,
+  "max_chunk_replay_s": 0.3568,
+  "kc_substeps_per_ms": 1,
+  "column_to_key_mapping": {
+    "lane_to_key": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "lane_names": [
+      "J",
+      "D",
+      "K",
+      "F"
+    ],
+    "key_labels": [
+      "D",
+      "F",
+      "J",
+      "K"
+    ]
+  },
+  "pool_maps": [
+    {
+      "slug": "01_aiae_nm",
+      "filename": "01_aiae_nm.osu",
+      "stars": 1.76
+    },
+    {
+      "slug": "02_fd_normal",
+      "filename": "02_fd_normal.osu",
+      "stars": 2.01
+    },
+    {
+      "slug": "03_aiae_hd",
+      "filename": "03_aiae_hd.osu",
+      "stars": 2.89
+    },
+    {
+      "slug": "04_cc_omega",
+      "filename": "04_cc_omega.osu",
+      "stars": 3.23
+    },
+    {
+      "slug": "05_fd_another",
+      "filename": "05_fd_another.osu",
+      "stars": 3.82
+    },
+    {
+      "slug": "06_cc_insane",
+      "filename": "06_cc_insane.osu",
+      "stars": 4.08
+    },
+    {
+      "slug": "07_planet_shaper",
+      "filename": "07_planet_shaper.osu",
+      "stars": 6.03
+    }
+  ],
+  "arm_specs": [
+    {
+      "name": "ms_8pass_rot_multi_std",
+      "label": "8-Pass Rotating Speeds/Map (multiscale init, MISS_REDUCED_CFG)",
+      "init_weights": "multiscale",
+      "speed_ordering": "rotating_per_map",
+      "cfg_overrides": {},
+      "schedule": [
+        {
+          "pass": 1,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 9.0,
+          "omission_drive": 0.18,
+          "miss_drive": 0.1,
+          "speeds_per_map": [
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 2,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 7.5,
+          "omission_drive": 0.2,
+          "miss_drive": 0.12,
+          "speeds_per_map": [
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 3,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 6.0,
+          "omission_drive": 0.22,
+          "miss_drive": 0.14,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 4,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 4.8,
+          "omission_drive": 0.24,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 5,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 3.6,
+          "omission_drive": 0.25,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 6,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 2.5,
+          "omission_drive": 0.26,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 7,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.8,
+          "omission_drive": 0.27,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 8,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.2,
+          "omission_drive": 0.28,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ms_8pass_rot_missred_std",
+      "label": "8-Pass Rotating Speeds/Map (miss_reduced_s28 init, MISS_REDUCED_CFG)",
+      "init_weights": "miss_reduced_s28",
+      "speed_ordering": "rotating_per_map",
+      "cfg_overrides": {},
+      "schedule": [
+        {
+          "pass": 1,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 7.5,
+          "omission_drive": 0.18,
+          "miss_drive": 0.1,
+          "speeds_per_map": [
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 2,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 6.0,
+          "omission_drive": 0.2,
+          "miss_drive": 0.12,
+          "speeds_per_map": [
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 3,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 4.8,
+          "omission_drive": 0.22,
+          "miss_drive": 0.14,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 4,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 3.8,
+          "omission_drive": 0.24,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 5,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 2.8,
+          "omission_drive": 0.25,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 6,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 2.0,
+          "omission_drive": 0.26,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 7,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.4,
+          "omission_drive": 0.27,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 8,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.0,
+          "omission_drive": 0.28,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ms_8pass_seq_multi_std",
+      "label": "8-Pass Sequential 20->25->28->30 (multiscale init, MISS_REDUCED_CFG)",
+      "init_weights": "multiscale",
+      "speed_ordering": "seq_20_25_28_30",
+      "cfg_overrides": {},
+      "schedule": [
+        {
+          "pass": 1,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 9.0,
+          "omission_drive": 0.18,
+          "miss_drive": 0.1,
+          "speeds_per_map": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 2,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 7.5,
+          "omission_drive": 0.2,
+          "miss_drive": 0.12,
+          "speeds_per_map": [
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 3,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 6.0,
+          "omission_drive": 0.22,
+          "miss_drive": 0.14,
+          "speeds_per_map": [
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 4,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 4.8,
+          "omission_drive": 0.24,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 5,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 3.6,
+          "omission_drive": 0.25,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 6,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 2.5,
+          "omission_drive": 0.26,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 7,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.8,
+          "omission_drive": 0.27,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 8,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.2,
+          "omission_drive": 0.28,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ms_8pass_seq_missred_std",
+      "label": "8-Pass Sequential 20->25->28->30 (miss_reduced_s28 init, MISS_REDUCED_CFG)",
+      "init_weights": "miss_reduced_s28",
+      "speed_ordering": "seq_20_25_28_30",
+      "cfg_overrides": {},
+      "schedule": [
+        {
+          "pass": 1,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 7.5,
+          "omission_drive": 0.18,
+          "miss_drive": 0.1,
+          "speeds_per_map": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 2,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 6.0,
+          "omission_drive": 0.2,
+          "miss_drive": 0.12,
+          "speeds_per_map": [
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 3,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 4.8,
+          "omission_drive": 0.22,
+          "miss_drive": 0.14,
+          "speeds_per_map": [
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 4,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 3.8,
+          "omission_drive": 0.24,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 5,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 2.8,
+          "omission_drive": 0.25,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 6,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 2.0,
+          "omission_drive": 0.26,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 7,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.4,
+          "omission_drive": 0.27,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 8,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.0,
+          "omission_drive": 0.28,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ms_6pass_rot_missred_fast",
+      "label": "6-Pass Rotating Speeds/Map (miss_reduced_s28 init, fast consolidate)",
+      "init_weights": "miss_reduced_s28",
+      "speed_ordering": "rotating_per_map",
+      "cfg_overrides": {
+        "homeo_rate": 0.0014,
+        "ltm_anchor_rate": 0.03
+      },
+      "schedule": [
+        {
+          "pass": 1,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 8.0,
+          "omission_drive": 0.18,
+          "miss_drive": 0.1,
+          "speeds_per_map": [
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 2,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 6.2,
+          "omission_drive": 0.2,
+          "miss_drive": 0.12,
+          "speeds_per_map": [
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 3,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 4.5,
+          "omission_drive": 0.22,
+          "miss_drive": 0.14,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 4,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 3.2,
+          "omission_drive": 0.24,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 5,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 2.0,
+          "omission_drive": 0.26,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 6,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.2,
+          "omission_drive": 0.28,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ms_6pass_rot_multi_lowom",
+      "label": "6-Pass Rotating Speeds/Map Low-Omission (multiscale init)",
+      "init_weights": "multiscale",
+      "speed_ordering": "rotating_per_map",
+      "cfg_overrides": {
+        "homeo_rate": 0.0013,
+        "ltm_anchor_rate": 0.028
+      },
+      "schedule": [
+        {
+          "pass": 1,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 9.5,
+          "omission_drive": 0.14,
+          "miss_drive": 0.09,
+          "speeds_per_map": [
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 2,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 7.5,
+          "omission_drive": 0.16,
+          "miss_drive": 0.11,
+          "speeds_per_map": [
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 3,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 5.5,
+          "omission_drive": 0.18,
+          "miss_drive": 0.12,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 4,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 4.0,
+          "omission_drive": 0.2,
+          "miss_drive": 0.13,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 5,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 2.5,
+          "omission_drive": 0.22,
+          "miss_drive": 0.14,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 6,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.4,
+          "omission_drive": 0.24,
+          "miss_drive": 0.14,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ms_8pass_rot_multi_clean_dn95",
+      "label": "8-Pass Rotating + g_vis_dn=0.95 & Stage-3 Omission 0.34 (multiscale init)",
+      "init_weights": "multiscale",
+      "speed_ordering": "rotating_per_map",
+      "cfg_overrides": {
+        "g_vis_dn_ns": 0.95,
+        "homeo_rate": 0.0015
+      },
+      "schedule": [
+        {
+          "pass": 1,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 9.0,
+          "omission_drive": 0.2,
+          "miss_drive": 0.12,
+          "speeds_per_map": [
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 2,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 7.5,
+          "omission_drive": 0.22,
+          "miss_drive": 0.13,
+          "speeds_per_map": [
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 3,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 6.0,
+          "omission_drive": 0.25,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 4,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 4.8,
+          "omission_drive": 0.27,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 5,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 3.6,
+          "omission_drive": 0.29,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 6,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 2.5,
+          "omission_drive": 0.32,
+          "miss_drive": 0.17,
+          "speeds_per_map": [
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 7,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.8,
+          "omission_drive": 0.34,
+          "miss_drive": 0.18,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 8,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.2,
+          "omission_drive": 0.34,
+          "miss_drive": 0.18,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ms_8pass_rot_missred_clean_dn90",
+      "label": "8-Pass Rotating + g_vis_dn=0.90 & Stage-3 Omission 0.38 (miss_reduced_s28 init)",
+      "init_weights": "miss_reduced_s28",
+      "speed_ordering": "rotating_per_map",
+      "cfg_overrides": {
+        "g_vis_dn_ns": 0.9,
+        "homeo_rate": 0.0014
+      },
+      "schedule": [
+        {
+          "pass": 1,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 7.5,
+          "omission_drive": 0.2,
+          "miss_drive": 0.12,
+          "speeds_per_map": [
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 2,
+          "stage": "stage1_hit_first",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "rate": 6.0,
+          "omission_drive": 0.22,
+          "miss_drive": 0.13,
+          "speeds_per_map": [
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 3,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 4.8,
+          "omission_drive": 0.25,
+          "miss_drive": 0.15,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 4,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 3.8,
+          "omission_drive": 0.28,
+          "miss_drive": 0.16,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 5,
+          "stage": "stage2_tighten_timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "rate": 2.8,
+          "omission_drive": 0.31,
+          "miss_drive": 0.17,
+          "speeds_per_map": [
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 6,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 2.0,
+          "omission_drive": 0.35,
+          "miss_drive": 0.18,
+          "speeds_per_map": [
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 7,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.4,
+          "omission_drive": 0.38,
+          "miss_drive": 0.18,
+          "speeds_per_map": [
+            28.0,
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        },
+        {
+          "pass": 8,
+          "stage": "stage3_od9_polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "rate": 1.0,
+          "omission_drive": 0.38,
+          "miss_drive": 0.18,
+          "speeds_per_map": [
+            30.0,
+            20.0,
+            25.0,
+            28.0,
+            30.0,
+            20.0,
+            25.0
+          ],
+          "rest": {
+            "rest_s": 120.0,
+            "dpm_5ht_rest": 0.55,
+            "rest_anchor_scale": 0.8,
+            "rest_homeo_scale": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "winning_arm": "ms_6pass_rot_missred_fast",
+  "winning_cfg": {
+    "g_vpn_drive_ns": 260.0,
+    "tau_vpn_ad_s": 0.045,
+    "g_vpn_ad": 0.9,
+    "dg_vpn_sfa_ns": 0.3,
+    "g_vpn_to_kc_ns": 0.75,
+    "g_apl_max_ns": 1.5,
+    "k_apl_sat": 0.12,
+    "dg_kc_sfa_ns": 0.35,
+    "kc_syn_scale": 0.28,
+    "dn4_own_mix": 0.98,
+    "dn4_scales": [
+      0.0004,
+      0.0038,
+      0.0085,
+      0.0006
+    ],
+    "g_vpn_dn_drive_ns": 1.6,
+    "g_vis_dn_ns": 1.05,
+    "rate": 8.0,
+    "cost": 0.01,
+    "omission_drive": 0.55,
+    "miss_drive": 0.55,
+    "tau_tag_ms": 50.0,
+    "tau_cap_tap_ms": 100.0,
+    "tau_cap_wait_ms": 120.0,
+    "c_wait": 0.16,
+    "k_inh": 12.0,
+    "da_burst_uM": 0.45,
+    "da_ves_u": 0.55,
+    "tau_ves_rec_s": 1.5,
+    "tau_camp_s": 0.35,
+    "theta_dnc": 1e-05,
+    "ltm_anchor_rate": 0.03,
+    "homeo_rate": 0.0014,
+    "g_fb": 0.5,
+    "tau_mbon_s": 0.05,
+    "w_max": 1.25,
+    "tau_syn_ms": 10.0,
+    "ref_steps": 10,
+    "dg_ahp_mbon_ns": 0.0,
+    "dg_ahp_dn_ns": 0.45,
+    "g_mbon_base_ns": 0.58,
+    "g_kc_mbon_exc_ns": 6.0,
+    "g_kc_mbon_inh_ns": 7.992857142857144,
+    "g_m2m_ns": 0.05,
+    "g_m20_base_ns": 0.2,
+    "g_mbon05L_to_m20_ns": 2.7,
+    "g_mbon05R_to_m20_ns": 1.35,
+    "g_mbon09L_to_m20_ns": 1.9,
+    "g_lal_base_ns": 1.15,
+    "g_mbon32L_to_lal_ns": 3.4,
+    "g_mbon32R_to_lal_ns": 1.7,
+    "g_mbon27L_to_lal_ns": 0.4,
+    "g_dn0_base_ns": 0.64,
+    "g_m20_to_dn0_ns": 3.0,
+    "g_dn1_base_ns": 0.0,
+    "g_mbon35L_to_dn1_ns": 1.3,
+    "g_mbon09R_to_dn1_ns": 0.65,
+    "g_dn2_base_ns": 0.0,
+    "g_mbon27L_to_dn2_ns": 1.7,
+    "g_mbon27R_to_dn2_ns": 0.85,
+    "g_mbon32L_to_dn2_ns": 0.65,
+    "g_dn3_base_ns": 0.0,
+    "g_lal_to_dn3_ns": 1.3,
+    "g_mbon32L_to_dn3_ns": 0.7,
+    "bg_exc_hz": 200.0,
+    "bg_inh_hz": 200.0,
+    "g_bg_exc_ns": 0.065,
+    "g_bg_inh_ns": 0.54,
+    "kcabp_scale": 1.0,
+    "g_kcabp_drive_ns": 0.72,
+    "g_kcabp_raw_drive_ns": 1.2,
+    "g_kcabp_rec_ns": 0.04,
+    "g_kcabp_ab_exc_ns": 4.0,
+    "g_kcabp_ab_inh_ns": 5.328571428571429,
+    "g_kcabp_mbon11_ns": 0.12,
+    "kc_kc_scale": 1.0,
+    "g_kc_kc_ns": 0.08,
+    "dpm_scale": 1.0,
+    "g_dpm_to_kc_ns": 0.14,
+    "g_dpm_to_kcabp_ns": 0.12,
+    "g_dpm_to_apl": 0.08,
+    "g_dpm_to_mbon11_ns": 0.22,
+    "k_5ht": 0.18,
+    "dpm_cons_leak": 0.04,
+    "g_ab_base_ns": 0.28,
+    "g_ab_m2m_ns": 0.2,
+    "ltm_anchor_rate_ab": 0.015,
+    "fbn_dan_scale": 1.0,
+    "g_fbn_base_ns": 0.5,
+    "g_m17_fbn_ns": 0.65,
+    "g_fbn_fbn_ns": 0.2,
+    "g_mbon11_to_ppl101": 0.6,
+    "g_kc_to_dan": 0.025,
+    "g_fbn_to_dan": 0.22,
+    "audio_scale": 1.0,
+    "n_aud_relays": 24,
+    "aud_gains": [
+      0.75,
+      0.95,
+      1.15,
+      1.35
+    ],
+    "g_aud_drive_ns": 16.0,
+    "tau_aud_ad_s": 0.06,
+    "g_aud_ad": 1.15,
+    "dg_aud_sfa_ns": 0.55,
+    "aud_ref_steps": 3,
+    "tau_aud_syn_ms": 15.0,
+    "aud_syn_scale": 0.18,
+    "g_aud_mbon_exc_ns": 0.75,
+    "g_aud_mbon_inh_ns": 0.999107142857143,
+    "enable_lal": true,
+    "tau_ca_ms": 50.0,
+    "k_ca": 1.4,
+    "tau_cam_prime_ms": 50.0,
+    "tau_d1_des_ms": 90.0,
+    "d1_des_frac": 0.92,
+    "k_rut": 1.5,
+    "k_basal_ac": 0.014,
+    "k_dunce": 1.0,
+    "theta_pka": 0.0025,
+    "dop1r2_homeo_gain": 0.4,
+    "gda_rate": 12.0,
+    "gda_da_burst_uM": 0.65,
+    "gda_da_ves_u": 0.4,
+    "gda_tau_ves_rec_s": 0.7,
+    "gda_omission_drive": 0.28,
+    "gda_miss_drive": 0.15,
+    "gda_tau_cap_tap_ms": 45.0,
+    "gda_cd_frames": 10,
+    "gda_ltm_anchor_rate": 0.015,
+    "gda_homeo_rate": 0.0005,
+    "gda_k_vis_target": 1.95,
+    "gda_damped_tau_rate_s": 2.0,
+    "gda_damped_eta_h_syn": 0.001,
+    "gda_h_syn_min": -0.35,
+    "gda_h_syn_max": 0.35,
+    "gda_tau_p_s": 5.0,
+    "n_dan_per_pool": 4,
+    "dg_ahp_dan_ns": 0.25,
+    "dan_ref_steps": 5,
+    "g_pace_dan_ns": 0.56,
+    "dan_bg_exc_hz": 150.0,
+    "dan_bg_inh_hz": 150.0,
+    "g_dan_bg_ns": 0.06,
+    "tau_dan_syn_ms": 10.0,
+    "tau_us_ms": 65.0,
+    "g_us_exc_ns": 7.5,
+    "g_m11_to_ppl1_ns": 0.28,
+    "g_m17_to_dan_ns": 0.1,
+    "g_fbn_to_dan_ns": 0.2,
+    "g_kc_to_dan_ns": 0.08,
+    "g_dan_to_dan_ns": 0.25,
+    "da_u0": 0.045,
+    "tau_da_fac_ms": 250.0,
+    "tau_da_rec_ms": 800.0,
+    "gamma_da_max_uM": 0.068,
+    "ddat_km_uM": 0.25,
+    "ddat_vmax_uM_s": 0.19,
+    "ddat_k_diff_s": 0.05,
+    "ddat_scale": 1.0,
+    "nos_scale": 1.0,
+    "tau_nos_s": 1.5,
+    "k_no_half_hz": 12.0,
+    "tau_cgmp_s": 18.0,
+    "k_no_opp": 0.09,
+    "no_ab_scale": 0.2,
+    "use_spiking_dan": true,
+    "gap_scale": 1.0,
+    "g_gap_apl_dpm_ns": 0.035,
+    "g_gap_kcgd_ns": 0.025,
+    "g_gap_kcabp_ns": 0.015,
+    "c_apl_pf": 20.0,
+    "g_l_apl_ns": 1.0,
+    "g_kc_to_apl_ns": 2.0,
+    "c_dpm_pf": 25.0,
+    "g_l_dpm_ns": 1.0,
+    "g_kc_to_dpm_coba_ns": 0.4,
+    "g_apl_to_dpm_chem_ns": 0.0,
+    "shaker_scale": 1.0,
+    "g_bar_a_kc_ns": 7.0,
+    "g_bar_a_dn_ns": 6.0,
+    "shaker_v_half_m_mv": -40.0,
+    "shaker_k_m_mv": 8.0,
+    "shaker_tau_m_ms": 1.5,
+    "shaker_v_half_h_mv": -65.0,
+    "shaker_k_h_mv": 6.0,
+    "shaker_tau_h_ms": 20.0,
+    "kc_substeps_per_ms": 1,
+    "cac_scale": 1.0,
+    "cac_v_half_mv": -18.0,
+    "cac_k_mv": 6.0,
+    "cac_tau_m_ms": 1.0,
+    "e_ca_mv": 80.0,
+    "v_ap_peak_mv": 15.0,
+    "g_bar_ca_ns": 0.4,
+    "cac_ca_per_mv_ms": 0.029046715833074332,
+    "enable_cx_pfl3": true,
+    "dg_ahp_cx_ns": 0.5,
+    "cx_ref_steps": 5,
+    "cx_tau_syn_ms": 10.0,
+    "cx_epg_base_hz": 4.0,
+    "cx_epg_bump_hz": 48.0,
+    "cx_fc2_base_hz": 18.0,
+    "cx_hdelta_base_hz": 10.0,
+    "g_fb_base_ns": 0.5,
+    "g_m17_to_fb_ns": 0.95,
+    "g_fb_to_col_ns": 0.22,
+    "g_col_base_ns": 0.0,
+    "g_col_to_col_ns": 0.005,
+    "g_epg_to_pfl3_ns": 0.58,
+    "g_col_to_pfl3_ns": 0.38,
+    "g_fb_to_pfl3_ns": 0.22,
+    "g_pfl3_to_pfl3_ns": 0.0,
+    "g_pfl3_base_ns": 0.0,
+    "g_pfl3_to_dn_ns": 0.008,
+    "g_pfl3_to_lal_ns": 0.03,
+    "g_lc10_dn_ns": 12.0,
+    "g_lc10_vnc_sustain": 0.12,
+    "tonic_hold_thresh": 0.24,
+    "tonic_ref": 0.3538
+  },
+  "connectomes": {
+    "unified_npz": "results\\level5-unified-bio-001\\unified_level5_connectome.npz",
+    "dan_npz": "results\\level5-spiking-dan-no-001\\dan_micro_connectome.npz",
+    "cx_npz": "results\\level5-cx-pfl3-001\\cx_pfl3_connectome.npz",
+    "manc_npz": "results\\manc-vnc-001\\manc_v12_leg_connectome.npz"
+  },
+  "weights_npz": "results\\osu-user-pool-multispeed-001\\multispeed_pool_20_30_weights.npz",
+  "weights_sha256": "dad1b10ac8a83f326a91ed838298c55291abde15e741566189307fe05c2ef4ba",
+  "wall_s": 1190.13
+}
