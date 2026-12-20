@@ -1,0 +1,232 @@
+{
+  "study": "level5-v2-cuda-sram-001",
+  "title": "Level 5 v2 __shared__ SRAM + block=512 + VRAM-Preload RTX 3080 CUDA Engine & FlyVis AMP Study",
+  "all_gates_passed": true,
+  "gates": {
+    "zero_spontaneous_b1": true,
+    "zero_spontaneous_b6": true,
+    "voltage_bounds": true,
+    "parity_vs_batched_gpu_song": true,
+    "b6_clones_bit_identical": true,
+    "heterogeneous_b6_non_contamination": true,
+    "causality": true,
+    "streaming_fallback_equivalence": true,
+    "visual_off_0_percent": true,
+    "tdr_safe_max_replay_lt_0_5s": true
+  },
+  "tdr_safety": {
+    "chunk_frames": 2000,
+    "max_replay_b1_s": 0.3526,
+    "max_replay_b6_s": 0.3917,
+    "max_replay_b32_s": 0.3565,
+    "max_replay_b64_s": 0.4303,
+    "max_replay_6seed_train_s": 0.3623,
+    "limit_s": 0.5
+  },
+  "speedup_summary": {
+    "B=1": {
+      "batched_gpu_wall_s": 4.799,
+      "cuda_sram_wall_s": 2.3001,
+      "cuda_sram_x_rt_agg": 28.52,
+      "cuda_sram_x_rt_per_fly": 28.52,
+      "speedup_vs_batched_gpu": 2.09,
+      "speedup_vs_base_1ms": 2.1,
+      "speedup_vs_base_05ms": 2.68,
+      "max_chunk_replay_s": 0.3526
+    },
+    "B=6": {
+      "batched_gpu_wall_s": 5.2737,
+      "cuda_sram_wall_s": 2.4368,
+      "cuda_sram_x_rt_agg": 161.52,
+      "cuda_sram_x_rt_per_fly": 26.92,
+      "speedup_vs_batched_gpu": 2.16,
+      "speedup_vs_base_1ms": 11.88,
+      "speedup_vs_base_05ms": 15.17,
+      "max_chunk_replay_s": 0.3917
+    },
+    "B=16": {
+      "batched_gpu_wall_s": 5.0414,
+      "cuda_sram_wall_s": 2.4203,
+      "cuda_sram_x_rt_agg": 433.67,
+      "cuda_sram_x_rt_per_fly": 27.1,
+      "speedup_vs_batched_gpu": 2.08,
+      "speedup_vs_base_1ms": 31.9,
+      "speedup_vs_base_05ms": 40.74,
+      "max_chunk_replay_s": 0.3588
+    },
+    "B=32": {
+      "batched_gpu_wall_s": 5.0884,
+      "cuda_sram_wall_s": 2.494,
+      "cuda_sram_x_rt_agg": 841.7,
+      "cuda_sram_x_rt_per_fly": 26.3,
+      "speedup_vs_batched_gpu": 2.04,
+      "speedup_vs_base_1ms": 61.92,
+      "speedup_vs_base_05ms": 79.06,
+      "max_chunk_replay_s": 0.3565
+    },
+    "B=64": {
+      "batched_gpu_wall_s": 6.5094,
+      "cuda_sram_wall_s": 2.9857,
+      "cuda_sram_x_rt_agg": 1406.17,
+      "cuda_sram_x_rt_per_fly": 21.97,
+      "speedup_vs_batched_gpu": 2.18,
+      "speedup_vs_base_1ms": 103.45,
+      "speedup_vs_base_05ms": 132.09,
+      "max_chunk_replay_s": 0.4303
+    }
+  },
+  "six_seed_timings": {
+    "singles_train_wall_s": 136.746,
+    "singles_train_max_chunk_replay_s": 0.3623,
+    "practice_wall_s": 11.213,
+    "eval_wall_s": 71.681,
+    "total_wall_s": 219.64,
+    "speedup_vs_batched_gpu_total": 1.53,
+    "speedup_vs_batched_gpu_train": 1.81,
+    "speedup_vs_seq_cpu_total": 12.75,
+    "speedup_vs_seq_cpu_train": 13.0
+  },
+  "six_seed_agg": {
+    "singles": {
+      "initial": {
+        "lazer_acc": 0.183183,
+        "exact_keys": 0.1075,
+        "all_first_great": 0.052083
+      },
+      "trained": {
+        "lazer_acc": 0.407548,
+        "exact_keys": 0.371667,
+        "all_first_great": 0.18
+      },
+      "rotated": {
+        "lazer_acc": 0.132439,
+        "exact_keys": 0.0375,
+        "all_first_great": 0.047917
+      },
+      "visual_off": {
+        "lazer_acc": 0.0,
+        "exact_keys": 0.0,
+        "all_first_great": 0.0
+      }
+    },
+    "chords": {
+      "initial": {
+        "lazer_acc": 0.248818,
+        "exact_keys": 0.118333,
+        "all_first_great": 0.0025
+      },
+      "trained": {
+        "lazer_acc": 0.356954,
+        "exact_keys": 0.1275,
+        "all_first_great": 0.025833
+      },
+      "rotated": {
+        "lazer_acc": 0.266189,
+        "exact_keys": 0.035833,
+        "all_first_great": 0.005
+      },
+      "visual_off": {
+        "lazer_acc": 0.00041,
+        "exact_keys": 0.0,
+        "all_first_great": 0.0
+      }
+    },
+    "chords_post": {
+      "trained": {
+        "lazer_acc": 0.374665,
+        "exact_keys": 0.12,
+        "all_first_great": 0.023333
+      },
+      "rotated": {
+        "lazer_acc": 0.303374,
+        "exact_keys": 0.044167,
+        "all_first_great": 0.005833
+      },
+      "visual_off": {
+        "lazer_acc": 0.00041,
+        "exact_keys": 0.0,
+        "all_first_great": 0.0
+      }
+    },
+    "song": {
+      "initial": {
+        "lazer_acc": 0.267296,
+        "exact_keys": 0.092391,
+        "all_first_great": 0.092391
+      },
+      "av_sync": {
+        "lazer_acc": 0.411718,
+        "exact_keys": 0.186594,
+        "all_first_great": 0.139493
+      },
+      "rotated": {
+        "lazer_acc": 0.264654,
+        "exact_keys": 0.080616,
+        "all_first_great": 0.07971
+      },
+      "av_shifted_187ms": {
+        "lazer_acc": 0.410158,
+        "exact_keys": 0.186594,
+        "all_first_great": 0.139493
+      },
+      "visual_off": {
+        "lazer_acc": 0.000129,
+        "exact_keys": 0.0,
+        "all_first_great": 0.0
+      }
+    }
+  },
+  "flyvis_amp_benchmark": {
+    "chart": "runs/osu-user-maps/pool/04_cc_omega.osu",
+    "scroll_speed": 25.0,
+    "frames": 17199,
+    "sim_s": 85.995,
+    "unique_tiles": 16658,
+    "modes": {
+      "fp32": {
+        "wall_s": 32.6902,
+        "s_per_60s_chart": 22.8085,
+        "speedup_vs_fp32": 1.0,
+        "kc_l_max_abs_diff": 0.0,
+        "kc_r_max_abs_diff": 0.0,
+        "dn4_max_abs_diff": 0.0,
+        "kc_l_pearson_r": 1.0,
+        "kc_r_pearson_r": 1.0,
+        "dn4_pearson_r": 1.0,
+        "closed_loop_lazer_acc": 0.20504,
+        "closed_loop_exact_keys": 0.069492,
+        "closed_loop_misses": 769
+      },
+      "bfloat16": {
+        "wall_s": 25.5433,
+        "s_per_60s_chart": 17.822,
+        "speedup_vs_fp32": 1.2798,
+        "kc_l_max_abs_diff": 0.09498753398656845,
+        "kc_r_max_abs_diff": 0.056026067584753036,
+        "dn4_max_abs_diff": 0.026239760220050812,
+        "kc_l_pearson_r": 0.97833741,
+        "kc_r_pearson_r": 0.98148919,
+        "dn4_pearson_r": 0.96856481,
+        "closed_loop_lazer_acc": 0.194158,
+        "closed_loop_exact_keys": 0.055932,
+        "closed_loop_misses": 788,
+        "lazer_acc_abs_diff": 0.010882
+      },
+      "float16": {
+        "wall_s": 28.7029,
+        "s_per_60s_chart": 20.0264,
+        "speedup_vs_fp32": 1.1389,
+        "kc_l_max_abs_diff": 0.013495438732206821,
+        "kc_r_max_abs_diff": 0.006366339512169361,
+        "dn4_max_abs_diff": 0.0017680986784398556,
+        "kc_l_pearson_r": 0.99993152,
+        "kc_r_pearson_r": 0.99995299,
+        "dn4_pearson_r": 0.99991708,
+        "closed_loop_lazer_acc": 0.203107,
+        "closed_loop_exact_keys": 0.072881,
+        "closed_loop_misses": 779,
+        "lazer_acc_abs_diff": 0.001933
+      }
+    }
+  }
+}
