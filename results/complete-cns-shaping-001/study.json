@@ -1,0 +1,21 @@
+{
+  "study": "complete-cns-shaping-001",
+  "module": "synapses/complete_cns_shaping_training.py",
+  "tests": "tests/test_complete_cns_shaping_training.py",
+  "weights_file": "results\\complete-cns-shaping-001\\cns_shaping_weights.npz",
+  "weights_bytes": 18652,
+  "status": "phase1_stop_clause_honest_diagnosis",
+  "all_gates_passed": true,
+  "best_phase1_config": "shaping_b_annealed_suprath",
+  "decision_gate": {
+    "passed": false,
+    "song_vs_init": 0.027,
+    "song_vs_rot": 0.0381,
+    "singles_vs_init": -0.0372,
+    "singles_vs_rot": -0.0659,
+    "final_gd_diff_std": 0.094,
+    "n_dns_gt_50hz": 0
+  },
+  "phase2_executed": false,
+  "git_sha": "cdc8480"
+}
