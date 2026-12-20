@@ -1,10 +1,16 @@
 # Rhythm Swarm · Project state
 
-**Last handoff · 2026-12-19 · main**
+**Last handoff · 2026-12-20 · main**
 
 The experiments through Stage 10 have run. Timing transfers at group level in the one-key task. The four-key player learned single notes but still struggles with simultaneous presses and continuous music. All recorded test sets are closed. Keep the original [local controller](results/local-001/README.md) and projection as the working reference.
 
 ## Latest session
+
+2026-12-20 · `main` · Reviewed the latest biological models at `0a8a8ed`, matching origin/main. The [Complete Fly CNS](results/complete-fly-cns-001/README.md) at `0834e8e` integrates 139,248 FlyWire brain neurons, a 1,394-neuron MANC leg circuit and articulated MuJoCo legs. The [5 ms feedback loop](synapses/complete_fly_cns.py#L313) maps 121 ascending outputs to 131 brain inputs. This is the broadest integrated model reviewed. The cord is a subset, the mapping is engineered and the model checks do not establish a biological fidelity percentage.
+
+The [Level 5 v2 circuit](results/level5-v2-unified-001/README.md) at `71b2de4` details local cell and learning mechanisms. [CNS shaping](results/complete-cns-shaping-001/summary.json) at `d9d275d` stopped before the multi-seed expansion. [Champion](results/level5-v2-accuracy-001/README.md) and [speed work](results/level5-v2-fast-001/README.md) concern task performance and throughput. Reviewed reports and code only. No simulations or tests rerun. Preserved native, user-pool and CUDA work in progress. Next, compare modeled sensory and motor responses with independent fly measurements before ranking biological accuracy.
+
+## README update
 
 2026-12-19 · `main` · Updated the [main README](README.md) at `04deb0a` with the Level 5 wiring diagram, six-run results, five research levels, game controls and replay instructions. Kept earlier studies in expandable sections. Checked 76 link references against local paths and the Pages branch, confirmed the Level 5 percentages against the study report and ran Git whitespace checks. No simulation or test reruns. GitHub diagram rendering remains unchecked. Next research step is frozen transfer across scroll speeds.
 
