@@ -1,0 +1,295 @@
+{
+  "name": "level5-v2-accuracy-001",
+  "git": "d9d275dcad1a9f05ebc13dd2730e63a03161c949",
+  "dev_seeds": [
+    7201,
+    7202,
+    7203
+  ],
+  "oos_seeds": [
+    7301,
+    7302,
+    7303
+  ],
+  "all_seeds": [
+    7201,
+    7202,
+    7203,
+    7301,
+    7302,
+    7303
+  ],
+  "train_splits": [
+    "singles_train",
+    "practice"
+  ],
+  "eval_splits": [
+    "singles",
+    "chords",
+    "song"
+  ],
+  "max_workers": 3,
+  "champion_v2_patch": {
+    "g_mbon_base_ns": 0.58,
+    "g_ab_base_ns": 0.28,
+    "kc_syn_scale": 0.28,
+    "g_kc_mbon_exc_ns": 6.0,
+    "g_kc_mbon_inh_ns": 7.992857142857144,
+    "g_kcabp_ab_exc_ns": 4.0,
+    "g_kcabp_ab_inh_ns": 5.328571428571429,
+    "g_ab_m2m_ns": 0.2,
+    "g_m2m_ns": 0.05,
+    "g_dn0_base_ns": 0.64,
+    "g_m20_to_dn0_ns": 3.0,
+    "g_mbon05L_to_m20_ns": 2.7,
+    "g_mbon05R_to_m20_ns": 1.35,
+    "g_mbon09L_to_m20_ns": 1.9,
+    "g_mbon35L_to_dn1_ns": 1.3,
+    "g_mbon09R_to_dn1_ns": 0.65,
+    "g_mbon27L_to_dn2_ns": 1.7,
+    "g_mbon27R_to_dn2_ns": 0.85,
+    "g_mbon32L_to_dn2_ns": 0.65,
+    "g_lal_to_dn3_ns": 1.3,
+    "g_mbon32L_to_dn3_ns": 0.7,
+    "g_mbon32L_to_lal_ns": 3.4,
+    "g_mbon32R_to_lal_ns": 1.7,
+    "g_mbon27L_to_lal_ns": 0.4,
+    "g_bg_inh_ns": 0.54,
+    "dn4_own_mix": 0.92,
+    "g_vis_dn_ns": 0.58,
+    "aud_syn_scale": 0.18,
+    "g_aud_mbon_exc_ns": 0.75,
+    "g_aud_mbon_inh_ns": 0.999107142857143,
+    "w_max": 1.25,
+    "homeo_rate": 0.0018,
+    "gda_damped_eta_h_syn": 0.001,
+    "gda_h_syn_min": -0.35,
+    "gda_h_syn_max": 0.35
+  },
+  "schedules": {
+    "compartment_da": {
+      "name": "champion_A3_3pass_shaping",
+      "stages": [
+        {
+          "name": "stage1_hit_first",
+          "label": "Stage 1: Hit Notes First",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.82,
+            0.58,
+            0.38,
+            -1.0
+          ],
+          "passes": [
+            {
+              "rate": 9.0,
+              "omission_drive": 0.22,
+              "miss_drive": 0.38,
+              "run_practice": true,
+              "rest": {
+                "rest_s": 120.0,
+                "dpm_5ht_rest": 0.55,
+                "rest_anchor_scale": 0.8,
+                "rest_homeo_scale": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "name": "stage2_tighten_timing",
+          "label": "Stage 2: Tighten Timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "passes": [
+            {
+              "rate": 5.5,
+              "omission_drive": 0.35,
+              "miss_drive": 0.48,
+              "run_practice": true,
+              "rest": {
+                "rest_s": 120.0,
+                "dpm_5ht_rest": 0.55,
+                "rest_anchor_scale": 0.8,
+                "rest_homeo_scale": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "name": "stage3_od9_polish",
+          "label": "Stage 3: OD9 Precision Polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "passes": [
+            {
+              "rate": 2.5,
+              "omission_drive": 0.5,
+              "miss_drive": 0.55,
+              "run_practice": true,
+              "rest": {
+                "rest_s": 120.0,
+                "dpm_5ht_rest": 0.55,
+                "rest_anchor_scale": 0.8,
+                "rest_homeo_scale": 1.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "global_da": {
+      "name": "champion_B3_3pass_gda",
+      "stages": [
+        {
+          "name": "stage1_hit_first",
+          "label": "Stage 1: Hit Notes First",
+          "windows_5": [
+            22.5,
+            50.5,
+            88.5,
+            124.5,
+            160.5
+          ],
+          "utility_6": [
+            1.0,
+            0.95,
+            0.8,
+            0.55,
+            0.3,
+            -1.0
+          ],
+          "passes": [
+            {
+              "rate": 12.0,
+              "eta_h": 0.001,
+              "omission_drive": 0.24,
+              "miss_drive": 0.12,
+              "run_practice": true,
+              "rest": {
+                "rest_s": 60.0,
+                "dpm_5ht_rest": 0.5,
+                "rest_anchor_scale": 1.0,
+                "rest_homeo_scale": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "name": "stage2_tighten_timing",
+          "label": "Stage 2: Tighten Timing",
+          "windows_5": [
+            17.5,
+            42.5,
+            76.5,
+            108.5,
+            136.5
+          ],
+          "utility_6": [
+            1.0,
+            0.88,
+            0.6,
+            0.28,
+            0.12,
+            -1.0
+          ],
+          "passes": [
+            {
+              "rate": 7.5,
+              "eta_h": 0.0007,
+              "omission_drive": 0.28,
+              "miss_drive": 0.15,
+              "run_practice": true,
+              "rest": {
+                "rest_s": 60.0,
+                "dpm_5ht_rest": 0.5,
+                "rest_anchor_scale": 1.0,
+                "rest_homeo_scale": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "name": "stage3_od9_polish",
+          "label": "Stage 3: OD9 Precision Polish",
+          "windows_5": [
+            15.5,
+            37.5,
+            70.5,
+            100.5,
+            124.5
+          ],
+          "utility_6": [
+            1.0,
+            0.8,
+            0.5,
+            0.2,
+            0.05,
+            -1.0
+          ],
+          "passes": [
+            {
+              "rate": 3.5,
+              "eta_h": 0.0004,
+              "omission_drive": 0.3,
+              "miss_drive": 0.16,
+              "run_practice": true,
+              "rest": {
+                "rest_s": 60.0,
+                "dpm_5ht_rest": 0.5,
+                "rest_anchor_scale": 1.0,
+                "rest_homeo_scale": 1.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "connectomes": {
+    "unified_npz": "results\\level5-unified-bio-001\\unified_level5_connectome.npz",
+    "unified_sha256": "d0cd19ff100e02ff19986d4e0ade8e53db78354c4b640ab2dabede888b395850",
+    "dan_npz": "results\\level5-spiking-dan-no-001\\dan_micro_connectome.npz",
+    "dan_sha256": "e45df177d73909d04d6f236abb2cb81624aeaba1070daa4ed486b3195519bc72",
+    "cx_npz": "results\\level5-cx-pfl3-001\\cx_pfl3_connectome.npz",
+    "cx_sha256": "60488817d1fce4e967672d85b5582a0082b48f70bc1d52e4428361594ac80b93",
+    "manc_npz": "results\\manc-vnc-001\\manc_v12_leg_connectome.npz",
+    "manc_sha256": "08136ad940019d3d83cbb1e762f963ed7f2707a6dc060bbdf8329829cf029588"
+  },
+  "weights_npz": "results\\level5-v2-accuracy-001\\champion_v2_weights.npz",
+  "weights_sha256": "32591d7dced458f1dff988030be41481253da91dee33b5d7b5fe9851a44a15a4",
+  "wall_s": 5480.78
+}
