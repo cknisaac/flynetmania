@@ -1,0 +1,6734 @@
+{
+  "study": "unified-complete-fly-001",
+  "git_sha": "b52adb6",
+  "wall_s": 2192.5,
+  "device": "NVIDIA GeForce RTX 3080",
+  "scroll_speed": 28.0,
+  "architecture": {
+    "n_total_neurons": 140827,
+    "n_optic_coba_neurons": 185,
+    "n_brain_flywire_neurons": 139248,
+    "n_vnc_manc_neurons": 1394,
+    "n_peripheral_afferents": 4546,
+    "n_jo_ab_auditory": 359,
+    "n_world_senses": 4056,
+    "n_orn": 2271,
+    "n_grn": 66,
+    "n_wind_jo_ce": 424,
+    "n_bristle_bm": 1295,
+    "n_an_brain": 131,
+    "n_an_manc": 121,
+    "optic_lobe": "185-cell COBA histamine microcircuit (zero v7 filter)",
+    "weights_source": "runs/complete-cns-pinnacle-001/cns_pinnacle_winner.npz",
+    "bg_hz": 0.5,
+    "use_cuda_graph": true,
+    "g_manc_lc10_hold_tethered_ns": 6.0,
+    "g_manc_lc10_hold_compliant_ns": 7.5,
+    "g_manc_l2_off_ext_ns": 6.0,
+    "kc_to_apl_scale": 0.1,
+    "dg_ahp_apl": 0.85
+  },
+  "gates": {
+    "passed": true,
+    "n_total_neurons": 140827,
+    "coba_optic_dark_zero_press": {
+      "passed": true,
+      "tethered": {
+        "mujoco_mode": "tethered",
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "coba_blank_exact_zero": true,
+        "downs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total_downs": 0,
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 36.4,
+        "dn_hz": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apl_hz": 32.3,
+        "kcgd_hz": 0.01,
+        "kcabp_hz": 0.022,
+        "v_bounds_mv": [
+          -74.65,
+          -29.24
+        ],
+        "realtime_speedup_x": 2.09,
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.504,
+              "max_hz": 2.0,
+              "total_spikes": 5723
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.518,
+              "max_hz": 1.6,
+              "total_spikes": 171
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.524,
+              "max_hz": 1.4,
+              "total_spikes": 131
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.5,
+              "max_hz": 1.6,
+              "total_spikes": 40
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.524,
+              "max_hz": 1.4,
+              "total_spikes": 1111
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.509,
+              "max_hz": 1.8,
+              "total_spikes": 3295
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 0.472,
+              "max_hz": 1.8,
+              "total_spikes": 848
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 0.524,
+              "max_hz": 1.4,
+              "total_spikes": 343
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.238,
+              "max_hz": 160.4,
+              "total_spikes": 26608
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.864,
+              "max_hz": 14.0,
+              "total_spikes": 20155
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 0.01,
+              "max_hz": 1.6,
+              "total_spikes": 15
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.022,
+              "max_hz": 0.2,
+              "total_spikes": 14
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 32.3,
+              "max_hz": 46.6,
+              "total_spikes": 323
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 0.769,
+              "max_hz": 2.0,
+              "total_spikes": 50
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 2.191,
+              "max_hz": 7.8,
+              "total_spikes": 252
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.159,
+              "max_hz": 158.0,
+              "total_spikes": 5159
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.593,
+              "max_hz": 2.2,
+              "total_spikes": 264
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.34,
+              "max_hz": 8.2,
+              "total_spikes": 167
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.393,
+              "max_hz": 36.4,
+              "total_spikes": 17338
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 0.0,
+              "max_hz": 0.0,
+              "total_spikes": 0
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 0,
+            "brain_an_injected_spikes": 0,
+            "manc_an_recorded_spikes": 0
+          }
+        }
+      },
+      "compliant": {
+        "mujoco_mode": "compliant",
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "coba_blank_exact_zero": true,
+        "downs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total_downs": 0,
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 34.4,
+        "dn_hz": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apl_hz": 32.2,
+        "kcgd_hz": 0.009,
+        "kcabp_hz": 0.034,
+        "v_bounds_mv": [
+          -74.69,
+          -25.59
+        ],
+        "realtime_speedup_x": 2.08,
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.496,
+              "max_hz": 2.2,
+              "total_spikes": 5630
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.461,
+              "max_hz": 1.2,
+              "total_spikes": 152
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.448,
+              "max_hz": 1.2,
+              "total_spikes": 112
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.5,
+              "max_hz": 1.0,
+              "total_spikes": 40
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.519,
+              "max_hz": 1.6,
+              "total_spikes": 1101
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.512,
+              "max_hz": 2.0,
+              "total_spikes": 3316
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 0.492,
+              "max_hz": 1.6,
+              "total_spikes": 883
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 0.505,
+              "max_hz": 1.4,
+              "total_spikes": 331
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.289,
+              "max_hz": 161.0,
+              "total_spikes": 26711
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.893,
+              "max_hz": 15.0,
+              "total_spikes": 20816
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 0.009,
+              "max_hz": 1.4,
+              "total_spikes": 14
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.034,
+              "max_hz": 0.4,
+              "total_spikes": 22
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 32.2,
+              "max_hz": 46.8,
+              "total_spikes": 322
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 0.769,
+              "max_hz": 2.6,
+              "total_spikes": 50
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 2.226,
+              "max_hz": 7.2,
+              "total_spikes": 256
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.214,
+              "max_hz": 159.4,
+              "total_spikes": 5214
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.663,
+              "max_hz": 2.8,
+              "total_spikes": 295
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.16,
+              "max_hz": 9.0,
+              "total_spikes": 158
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.338,
+              "max_hz": 34.4,
+              "total_spikes": 16656
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 0.0,
+              "max_hz": 0.0,
+              "total_spikes": 0
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 0,
+            "brain_an_injected_spikes": 0,
+            "manc_an_recorded_spikes": 0
+          }
+        }
+      }
+    },
+    "full_5level_multisensory_rest_gate": {
+      "passed": true,
+      "mujoco_mode": "compliant",
+      "n_total_neurons": 140827,
+      "downs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total_downs": 0,
+      "n_dns_gt_50hz": 0,
+      "all_dn_max_hz": 34.6,
+      "dn_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "apl_hz": 33.6,
+      "v_bounds_mv": [
+        -74.66,
+        -27.29
+      ],
+      "realtime_speedup_x": 1.98,
+      "all_modalities_active": true,
+      "sensory_telemetry": {
+        "peripherals": {
+          "ORN": {
+            "n_neurons": 2271,
+            "mean_hz": 8.416,
+            "max_hz": 29.0,
+            "total_spikes": 95564
+          },
+          "GRN_total": {
+            "n_neurons": 66,
+            "mean_hz": 5.17,
+            "max_hz": 8.2,
+            "total_spikes": 1706
+          },
+          "sweet_GRN": {
+            "n_neurons": 50,
+            "mean_hz": 5.116,
+            "max_hz": 8.2,
+            "total_spikes": 1279
+          },
+          "bitter_GRN": {
+            "n_neurons": 16,
+            "mean_hz": 5.338,
+            "max_hz": 7.6,
+            "total_spikes": 427
+          },
+          "wind_JO_CE": {
+            "n_neurons": 424,
+            "mean_hz": 7.922,
+            "max_hz": 11.6,
+            "total_spikes": 16794
+          },
+          "bristle_BM": {
+            "n_neurons": 1295,
+            "mean_hz": 3.487,
+            "max_hz": 6.4,
+            "total_spikes": 22580
+          },
+          "JO_AB": {
+            "n_neurons": 359,
+            "mean_hz": 17.819,
+            "max_hz": 28.8,
+            "total_spikes": 31985
+          },
+          "AN_brain": {
+            "n_neurons": 131,
+            "mean_hz": 0.515,
+            "max_hz": 1.2,
+            "total_spikes": 337
+          }
+        },
+        "downstream_brain": {
+          "PN": {
+            "n_neurons": 402,
+            "mean_hz": 15.144,
+            "max_hz": 164.8,
+            "total_spikes": 30439
+          },
+          "KC_olf": {
+            "n_neurons": 4664,
+            "mean_hz": 1.263,
+            "max_hz": 17.2,
+            "total_spikes": 29460
+          },
+          "KCg_d": {
+            "n_neurons": 295,
+            "mean_hz": 0.021,
+            "max_hz": 3.2,
+            "total_spikes": 31
+          },
+          "KCab_p": {
+            "n_neurons": 128,
+            "mean_hz": 0.023,
+            "max_hz": 0.2,
+            "total_spikes": 15
+          },
+          "APL": {
+            "n_neurons": 2,
+            "mean_hz": 33.6,
+            "max_hz": 48.2,
+            "total_spikes": 336
+          },
+          "MBON_13": {
+            "n_neurons": 13,
+            "mean_hz": 0.954,
+            "max_hz": 4.2,
+            "total_spikes": 62
+          },
+          "MBON_17grp": {
+            "n_neurons": 23,
+            "mean_hz": 2.878,
+            "max_hz": 9.6,
+            "total_spikes": 331
+          },
+          "sweet_posts": {
+            "n_neurons": 200,
+            "mean_hz": 7.19,
+            "max_hz": 203.2,
+            "total_spikes": 7190
+          },
+          "bitter_posts": {
+            "n_neurons": 89,
+            "mean_hz": 1.56,
+            "max_hz": 7.6,
+            "total_spikes": 694
+          },
+          "AMMC_WED_mbon_relays": {
+            "n_neurons": 10,
+            "mean_hz": 3.78,
+            "max_hz": 8.2,
+            "total_spikes": 189
+          },
+          "AN_targets": {
+            "n_neurons": 2490,
+            "mean_hz": 1.678,
+            "max_hz": 34.6,
+            "total_spikes": 20892
+          },
+          "target_4_DNs": {
+            "n_neurons": 4,
+            "mean_hz": 0.0,
+            "max_hz": 0.0,
+            "total_spikes": 0
+          }
+        },
+        "an_loop": {
+          "manc_an_emitted_spikes": 0,
+          "brain_an_injected_spikes": 0,
+          "manc_an_recorded_spikes": 0
+        }
+      },
+      "cross_modal_delta_vs_dark_rest": {
+        "PN_hz_delta": 1.855,
+        "KC_olf_hz_delta": 0.37,
+        "APL_hz_delta": 1.4,
+        "MBON_13_hz_delta": 0.185,
+        "sweet_posts_hz_delta": 1.976,
+        "bitter_posts_hz_delta": 0.897
+      }
+    },
+    "cuda_graph_parity": {
+      "passed": true,
+      "n_frames": 100,
+      "dn_bit_exact": true,
+      "all_139k_neurons_bit_exact": true,
+      "max_spike_count_diff": 0,
+      "active_periph_spikes": {
+        "audio": 2783,
+        "world": 12857,
+        "an": 1315
+      }
+    }
+  },
+  "arms": {
+    "L3_coba_tethered": {
+      "05_fd_another": {
+        "slug": "05_fd_another",
+        "stars": 3.82,
+        "rng_seed": 8101,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "tethered",
+        "g_manc_lc10_hold_ns": 6.0,
+        "audio_mode": "muted",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 3024,
+        "taps": 2990,
+        "lns": 34,
+        "total_judged": 3058,
+        "lazer_acc": 0.98049,
+        "exact_keys": 0.94553,
+        "tap_lazer_acc": 0.98006,
+        "ln_head_acc": 0.99904,
+        "ln_tail_acc": 1.0,
+        "ln_hold_coverage": 0.99013,
+        "concurrent_ln_retention": 1.0,
+        "ln_tail_median_ms": 3.0,
+        "max_combo": 290,
+        "miss_rate": 0.01079,
+        "misses": 33,
+        "judgment_counts": [
+          2879,
+          107,
+          12,
+          11,
+          16,
+          33
+        ],
+        "downs_per_key": [
+          905,
+          629,
+          661,
+          922
+        ],
+        "total_downs": 3117,
+        "excess_per_note": 0.035,
+        "rotated_acc": 0.30005,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.68044,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.081,
+          "v_max_mv": -5.791,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.815,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5432
+        },
+        "kcgd_hz": 3.29,
+        "kcabp_hz": 2.6,
+        "apl_hz": 30.2,
+        "pam_hz": 0.54,
+        "ppl1_hz": 0.52,
+        "dn_hz": [
+          10.125,
+          3.674,
+          4.181,
+          8.19
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.63,
+        "manc_in_hz": 7.36,
+        "manc_mn_hz": 2.6,
+        "manc_an_spikes": 161016,
+        "brain_an_targets_hz": 1.6,
+        "peak_contact_n": 27.77,
+        "max_abs_pitch_deg": 0.0,
+        "max_abs_roll_deg": 0.0,
+        "v_bounds_mv": [
+          -74.45,
+          -5.79
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.499,
+              "max_hz": 0.66,
+              "total_spikes": 297116
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.495,
+              "max_hz": 0.63,
+              "total_spikes": 8571
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.494,
+              "max_hz": 0.63,
+              "total_spikes": 6474
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.5,
+              "max_hz": 0.55,
+              "total_spikes": 2097
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.5,
+              "max_hz": 0.65,
+              "total_spikes": 55580
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.499,
+              "max_hz": 0.66,
+              "total_spikes": 169229
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 0.499,
+              "max_hz": 0.63,
+              "total_spikes": 46991
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 4.591,
+              "max_hz": 36.93,
+              "total_spikes": 157644
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.325,
+              "max_hz": 161.17,
+              "total_spikes": 1404152
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.898,
+              "max_hz": 14.39,
+              "total_spikes": 1098236
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.285,
+              "max_hz": 24.56,
+              "total_spikes": 254057
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 2.596,
+              "max_hz": 7.84,
+              "total_spikes": 87117
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.198,
+              "max_hz": 43.71,
+              "total_spikes": 15832
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 23.993,
+              "max_hz": 68.67,
+              "total_spikes": 81762
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 15.682,
+              "max_hz": 68.67,
+              "total_spikes": 94550
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.213,
+              "max_hz": 159.26,
+              "total_spikes": 273294
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.633,
+              "max_hz": 2.71,
+              "total_spikes": 14767
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.833,
+              "max_hz": 8.12,
+              "total_spikes": 10048
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.598,
+              "max_hz": 35.63,
+              "total_spikes": 1042845
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 6.542,
+              "max_hz": 10.12,
+              "total_spikes": 6860
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 161016,
+            "brain_an_injected_spikes": 165410,
+            "manc_an_recorded_spikes": 161016
+          }
+        },
+        "sim_s": 262.13,
+        "wall_s": 128.74,
+        "realtime_speedup_x": 2.04,
+        "dn_census_summary": {
+          "mean_hz": 1.44,
+          "median_hz": 0.55,
+          "p95_hz": 5.58,
+          "max_hz": 35.63,
+          "n_gt_5hz": 86,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      },
+      "04_cc_omega": {
+        "slug": "04_cc_omega",
+        "stars": 3.23,
+        "rng_seed": 8104,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "tethered",
+        "g_manc_lc10_hold_ns": 6.0,
+        "audio_mode": "muted",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 807,
+        "taps": 469,
+        "lns": 338,
+        "total_judged": 1145,
+        "lazer_acc": 0.98303,
+        "exact_keys": 0.95932,
+        "tap_lazer_acc": 0.98556,
+        "ln_head_acc": 0.97997,
+        "ln_tail_acc": 0.98259,
+        "ln_hold_coverage": 0.95017,
+        "concurrent_ln_retention": 0.98225,
+        "ln_tail_median_ms": 6.0,
+        "max_combo": 545,
+        "miss_rate": 0.01135,
+        "misses": 13,
+        "judgment_counts": [
+          1070,
+          53,
+          3,
+          3,
+          3,
+          13
+        ],
+        "downs_per_key": [
+          205,
+          201,
+          218,
+          211
+        ],
+        "total_downs": 835,
+        "excess_per_note": 0.036,
+        "rotated_acc": 0.27189,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.71115,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.093,
+          "v_max_mv": -5.762,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.057,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.552,
+          "v_vs_median_px_ms": 0.5444
+        },
+        "kcgd_hz": 3.76,
+        "kcabp_hz": 3.14,
+        "apl_hz": 30.08,
+        "pam_hz": 0.55,
+        "ppl1_hz": 0.51,
+        "dn_hz": [
+          8.384,
+          3.896,
+          4.372,
+          7.0
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.83,
+        "manc_in_hz": 7.79,
+        "manc_mn_hz": 8.2,
+        "manc_an_spikes": 50366,
+        "brain_an_targets_hz": 1.61,
+        "peak_contact_n": 29.195,
+        "max_abs_pitch_deg": 0.0,
+        "max_abs_roll_deg": 0.0,
+        "v_bounds_mv": [
+          -74.77,
+          -5.76
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.498,
+              "max_hz": 0.86,
+              "total_spikes": 97211
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.485,
+              "max_hz": 0.67,
+              "total_spikes": 2751
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.471,
+              "max_hz": 0.67,
+              "total_spikes": 2025
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.528,
+              "max_hz": 0.67,
+              "total_spikes": 726
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.499,
+              "max_hz": 0.73,
+              "total_spikes": 18184
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.494,
+              "max_hz": 0.78,
+              "total_spikes": 55029
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 0.499,
+              "max_hz": 0.76,
+              "total_spikes": 15390
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 4.465,
+              "max_hz": 31.3,
+              "total_spikes": 50296
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.316,
+              "max_hz": 160.88,
+              "total_spikes": 460338
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.9,
+              "max_hz": 14.49,
+              "total_spikes": 361053
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.756,
+              "max_hz": 29.35,
+              "total_spikes": 95280
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 3.139,
+              "max_hz": 9.27,
+              "total_spikes": 34547
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.083,
+              "max_hz": 43.71,
+              "total_spikes": 5174
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 26.696,
+              "max_hz": 75.8,
+              "total_spikes": 29844
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 17.272,
+              "max_hz": 75.8,
+              "total_spikes": 34163
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.198,
+              "max_hz": 159.15,
+              "total_spikes": 89397
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.641,
+              "max_hz": 2.9,
+              "total_spikes": 4909
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.763,
+              "max_hz": 8.01,
+              "total_spikes": 3236
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.613,
+              "max_hz": 35.83,
+              "total_spikes": 345312
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 5.913,
+              "max_hz": 8.38,
+              "total_spikes": 2034
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 50366,
+            "brain_an_injected_spikes": 52047,
+            "manc_an_recorded_spikes": 50366
+          }
+        },
+        "sim_s": 86.0,
+        "wall_s": 42.21,
+        "realtime_speedup_x": 2.04,
+        "dn_census_summary": {
+          "mean_hz": 1.44,
+          "median_hz": 0.57,
+          "p95_hz": 5.59,
+          "max_hz": 35.83,
+          "n_gt_5hz": 87,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      },
+      "01_aiae_nm": {
+        "slug": "01_aiae_nm",
+        "stars": 1.76,
+        "rng_seed": 8103,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "tethered",
+        "g_manc_lc10_hold_ns": 6.0,
+        "audio_mode": "muted",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 880,
+        "taps": 877,
+        "lns": 3,
+        "total_judged": 883,
+        "lazer_acc": 0.95776,
+        "exact_keys": 0.9122,
+        "tap_lazer_acc": 0.95975,
+        "ln_head_acc": 0.66667,
+        "ln_tail_acc": 0.66667,
+        "ln_hold_coverage": 0.666,
+        "concurrent_ln_retention": 0.66667,
+        "ln_tail_median_ms": 2.5,
+        "max_combo": 209,
+        "miss_rate": 0.03737,
+        "misses": 33,
+        "judgment_counts": [
+          788,
+          54,
+          6,
+          2,
+          0,
+          33
+        ],
+        "downs_per_key": [
+          213,
+          218,
+          249,
+          247
+        ],
+        "total_downs": 927,
+        "excess_per_note": 0.083,
+        "rotated_acc": 0.17925,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.77851,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.077,
+          "v_max_mv": -5.798,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5463
+        },
+        "kcgd_hz": 1.7,
+        "kcabp_hz": 0.87,
+        "apl_hz": 31.06,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.52,
+        "dn_hz": [
+          2.702,
+          1.226,
+          1.797,
+          2.432
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.34,
+        "manc_in_hz": 2.46,
+        "manc_mn_hz": 0.8,
+        "manc_an_spikes": 47308,
+        "brain_an_targets_hz": 1.48,
+        "peak_contact_n": 26.986,
+        "max_abs_pitch_deg": 0.0,
+        "max_abs_roll_deg": 0.0,
+        "v_bounds_mv": [
+          -74.63,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.499,
+              "max_hz": 0.64,
+              "total_spikes": 268078
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.507,
+              "max_hz": 0.61,
+              "total_spikes": 7918
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.503,
+              "max_hz": 0.61,
+              "total_spikes": 5953
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.519,
+              "max_hz": 0.6,
+              "total_spikes": 1965
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.497,
+              "max_hz": 0.66,
+              "total_spikes": 49873
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.498,
+              "max_hz": 0.64,
+              "total_spikes": 152476
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 0.498,
+              "max_hz": 0.63,
+              "total_spikes": 42317
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 1.858,
+              "max_hz": 10.21,
+              "total_spikes": 57567
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.316,
+              "max_hz": 160.43,
+              "total_spikes": 1265898
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.891,
+              "max_hz": 14.71,
+              "total_spikes": 982593
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 1.696,
+              "max_hz": 13.85,
+              "total_spikes": 118331
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.869,
+              "max_hz": 3.4,
+              "total_spikes": 26304
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 31.062,
+              "max_hz": 44.88,
+              "total_spikes": 14691
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 13.265,
+              "max_hz": 37.59,
+              "total_spikes": 40779
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 9.384,
+              "max_hz": 37.59,
+              "total_spikes": 51038
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.19,
+              "max_hz": 158.72,
+              "total_spikes": 245440
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.636,
+              "max_hz": 2.66,
+              "total_spikes": 13375
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.561,
+              "max_hz": 7.81,
+              "total_spikes": 8422
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.478,
+              "max_hz": 35.34,
+              "total_spikes": 870298
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 2.039,
+              "max_hz": 2.7,
+              "total_spikes": 1929
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 47308,
+            "brain_an_injected_spikes": 48713,
+            "manc_an_recorded_spikes": 47308
+          }
+        },
+        "sim_s": 236.47,
+        "wall_s": 115.12,
+        "realtime_speedup_x": 2.05,
+        "dn_census_summary": {
+          "mean_hz": 1.37,
+          "median_hz": 0.55,
+          "p95_hz": 5.37,
+          "max_hz": 35.34,
+          "n_gt_5hz": 76,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      },
+      "unseen_human_pick": {
+        "slug": "unseen_human_pick",
+        "stars": 9.0,
+        "rng_seed": 8105,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "tethered",
+        "g_manc_lc10_hold_ns": 6.0,
+        "audio_mode": "muted",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 262,
+        "taps": 225,
+        "lns": 37,
+        "total_judged": 299,
+        "lazer_acc": 0.97171,
+        "exact_keys": 0.91707,
+        "tap_lazer_acc": 0.9624,
+        "ln_head_acc": 1.0,
+        "ln_tail_acc": 1.0,
+        "ln_hold_coverage": 0.98983,
+        "concurrent_ln_retention": 1.0,
+        "ln_tail_median_ms": 5.0,
+        "max_combo": 110,
+        "miss_rate": 0.02007,
+        "misses": 6,
+        "judgment_counts": [
+          283,
+          6,
+          1,
+          3,
+          0,
+          6
+        ],
+        "downs_per_key": [
+          59,
+          68,
+          74,
+          69
+        ],
+        "total_downs": 270,
+        "excess_per_note": 0.05,
+        "rotated_acc": 0.23181,
+        "rotated_exact_keys": 0.00976,
+        "delta_vs_rotated": 0.7399,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.078,
+          "v_max_mv": -5.801,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -64.735,
+          "mi1_max_mv": -22.191,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.609,
+          "v_vs_median_px_ms": 0.5439
+        },
+        "kcgd_hz": 2.42,
+        "kcabp_hz": 1.4,
+        "apl_hz": 30.85,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.5,
+        "dn_hz": [
+          3.897,
+          2.1,
+          2.827,
+          3.634
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.51,
+        "manc_in_hz": 4.21,
+        "manc_mn_hz": 3.31,
+        "manc_an_spikes": 15415,
+        "brain_an_targets_hz": 1.54,
+        "peak_contact_n": 28.602,
+        "max_abs_pitch_deg": 0.0,
+        "max_abs_roll_deg": 0.0,
+        "v_bounds_mv": [
+          -74.72,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.502,
+              "max_hz": 0.83,
+              "total_spikes": 56473
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.51,
+              "max_hz": 0.77,
+              "total_spikes": 1668
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.512,
+              "max_hz": 0.77,
+              "total_spikes": 1269
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.503,
+              "max_hz": 0.65,
+              "total_spikes": 399
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.503,
+              "max_hz": 0.89,
+              "total_spikes": 10559
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.498,
+              "max_hz": 0.81,
+              "total_spikes": 31938
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 0.495,
+              "max_hz": 0.87,
+              "total_spikes": 8803
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 2.621,
+              "max_hz": 15.91,
+              "total_spikes": 17006
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.319,
+              "max_hz": 161.2,
+              "total_spikes": 265192
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.893,
+              "max_hz": 14.38,
+              "total_spikes": 206378
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 2.418,
+              "max_hz": 17.4,
+              "total_spikes": 35329
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 1.401,
+              "max_hz": 5.09,
+              "total_spikes": 8884
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.85,
+              "max_hz": 44.3,
+              "total_spikes": 3056
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 18.076,
+              "max_hz": 50.15,
+              "total_spikes": 11639
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 12.197,
+              "max_hz": 50.15,
+              "total_spikes": 13895
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.211,
+              "max_hz": 159.16,
+              "total_spikes": 51623
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.628,
+              "max_hz": 2.56,
+              "total_spikes": 2767
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.648,
+              "max_hz": 7.71,
+              "total_spikes": 1807
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.537,
+              "max_hz": 35.51,
+              "total_spikes": 189547
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 3.114,
+              "max_hz": 3.9,
+              "total_spikes": 617
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 15415,
+            "brain_an_injected_spikes": 15990,
+            "manc_an_recorded_spikes": 15415
+          }
+        },
+        "sim_s": 49.53,
+        "wall_s": 24.11,
+        "realtime_speedup_x": 2.05,
+        "dn_census_summary": {
+          "mean_hz": 1.41,
+          "median_hz": 0.59,
+          "p95_hz": 5.61,
+          "max_hz": 35.51,
+          "n_gt_5hz": 79,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      }
+    },
+    "L3_coba_compliant": {
+      "05_fd_another": {
+        "slug": "05_fd_another",
+        "stars": 3.82,
+        "rng_seed": 8101,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "muted",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 3024,
+        "taps": 2990,
+        "lns": 34,
+        "total_judged": 3058,
+        "lazer_acc": 0.97439,
+        "exact_keys": 0.94187,
+        "tap_lazer_acc": 0.97395,
+        "ln_head_acc": 0.98746,
+        "ln_tail_acc": 1.0,
+        "ln_hold_coverage": 0.98297,
+        "concurrent_ln_retention": 1.0,
+        "ln_tail_median_ms": 3.0,
+        "max_combo": 190,
+        "miss_rate": 0.01439,
+        "misses": 44,
+        "judgment_counts": [
+          2770,
+          192,
+          22,
+          9,
+          21,
+          44
+        ],
+        "downs_per_key": [
+          905,
+          625,
+          670,
+          919
+        ],
+        "total_downs": 3119,
+        "excess_per_note": 0.037,
+        "rotated_acc": 0.29585,
+        "rotated_exact_keys": 0.00041,
+        "delta_vs_rotated": 0.67853,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.081,
+          "v_max_mv": -5.791,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.815,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5432
+        },
+        "kcgd_hz": 3.28,
+        "kcabp_hz": 2.59,
+        "apl_hz": 30.32,
+        "pam_hz": 0.54,
+        "ppl1_hz": 0.52,
+        "dn_hz": [
+          10.136,
+          3.67,
+          4.299,
+          8.114
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.89,
+        "manc_in_hz": 7.48,
+        "manc_mn_hz": 2.64,
+        "manc_an_spikes": 161635,
+        "brain_an_targets_hz": 1.6,
+        "peak_contact_n": 29.187,
+        "max_abs_pitch_deg": 2.862,
+        "max_abs_roll_deg": 4.207,
+        "v_bounds_mv": [
+          -74.96,
+          -5.79
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.499,
+              "max_hz": 0.66,
+              "total_spikes": 297116
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.495,
+              "max_hz": 0.63,
+              "total_spikes": 8571
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.494,
+              "max_hz": 0.63,
+              "total_spikes": 6474
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.5,
+              "max_hz": 0.55,
+              "total_spikes": 2097
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.5,
+              "max_hz": 0.65,
+              "total_spikes": 55580
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.499,
+              "max_hz": 0.66,
+              "total_spikes": 169229
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 0.499,
+              "max_hz": 0.63,
+              "total_spikes": 46991
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 4.617,
+              "max_hz": 36.81,
+              "total_spikes": 158558
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.33,
+              "max_hz": 161.24,
+              "total_spikes": 1404649
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.899,
+              "max_hz": 14.39,
+              "total_spikes": 1099492
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.283,
+              "max_hz": 24.54,
+              "total_spikes": 253910
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 2.593,
+              "max_hz": 7.85,
+              "total_spikes": 87011
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.32,
+              "max_hz": 43.79,
+              "total_spikes": 15896
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 23.982,
+              "max_hz": 68.63,
+              "total_spikes": 81725
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 15.697,
+              "max_hz": 68.63,
+              "total_spikes": 94638
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.218,
+              "max_hz": 159.22,
+              "total_spikes": 273577
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.634,
+              "max_hz": 2.77,
+              "total_spikes": 14788
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.786,
+              "max_hz": 7.93,
+              "total_spikes": 9924
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.6,
+              "max_hz": 35.89,
+              "total_spikes": 1044517
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 6.555,
+              "max_hz": 10.14,
+              "total_spikes": 6873
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 161635,
+            "brain_an_injected_spikes": 166298,
+            "manc_an_recorded_spikes": 161635
+          }
+        },
+        "sim_s": 262.13,
+        "wall_s": 129.76,
+        "realtime_speedup_x": 2.02,
+        "dn_census_summary": {
+          "mean_hz": 1.44,
+          "median_hz": 0.55,
+          "p95_hz": 5.58,
+          "max_hz": 35.89,
+          "n_gt_5hz": 86,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      },
+      "04_cc_omega": {
+        "slug": "04_cc_omega",
+        "stars": 3.23,
+        "rng_seed": 8104,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "muted",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 807,
+        "taps": 469,
+        "lns": 338,
+        "total_judged": 1145,
+        "lazer_acc": 0.97645,
+        "exact_keys": 0.9322,
+        "tap_lazer_acc": 0.97179,
+        "ln_head_acc": 0.98021,
+        "ln_tail_acc": 0.97914,
+        "ln_hold_coverage": 0.93691,
+        "concurrent_ln_retention": 0.97929,
+        "ln_tail_median_ms": 7.0,
+        "max_combo": 236,
+        "miss_rate": 0.0131,
+        "misses": 15,
+        "judgment_counts": [
+          1040,
+          72,
+          6,
+          8,
+          4,
+          15
+        ],
+        "downs_per_key": [
+          205,
+          204,
+          210,
+          216
+        ],
+        "total_downs": 835,
+        "excess_per_note": 0.043,
+        "rotated_acc": 0.2629,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.71355,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.093,
+          "v_max_mv": -5.762,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.057,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.552,
+          "v_vs_median_px_ms": 0.5444
+        },
+        "kcgd_hz": 3.76,
+        "kcabp_hz": 3.14,
+        "apl_hz": 30.13,
+        "pam_hz": 0.55,
+        "ppl1_hz": 0.5,
+        "dn_hz": [
+          8.384,
+          3.826,
+          4.43,
+          7.198
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.71,
+        "manc_in_hz": 7.88,
+        "manc_mn_hz": 8.38,
+        "manc_an_spikes": 50314,
+        "brain_an_targets_hz": 1.61,
+        "peak_contact_n": 30.436,
+        "max_abs_pitch_deg": 2.62,
+        "max_abs_roll_deg": 4.645,
+        "v_bounds_mv": [
+          -74.72,
+          -5.76
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.498,
+              "max_hz": 0.86,
+              "total_spikes": 97211
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.485,
+              "max_hz": 0.67,
+              "total_spikes": 2751
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.471,
+              "max_hz": 0.67,
+              "total_spikes": 2025
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.528,
+              "max_hz": 0.67,
+              "total_spikes": 726
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.499,
+              "max_hz": 0.73,
+              "total_spikes": 18184
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.494,
+              "max_hz": 0.78,
+              "total_spikes": 55029
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 0.499,
+              "max_hz": 0.76,
+              "total_spikes": 15390
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 4.47,
+              "max_hz": 31.26,
+              "total_spikes": 50357
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.314,
+              "max_hz": 160.92,
+              "total_spikes": 460261
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.897,
+              "max_hz": 14.48,
+              "total_spikes": 359761
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.758,
+              "max_hz": 29.35,
+              "total_spikes": 95340
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 3.141,
+              "max_hz": 9.29,
+              "total_spikes": 34579
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.13,
+              "max_hz": 43.75,
+              "total_spikes": 5182
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 26.667,
+              "max_hz": 75.93,
+              "total_spikes": 29812
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 17.239,
+              "max_hz": 75.93,
+              "total_spikes": 34097
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.193,
+              "max_hz": 159.1,
+              "total_spikes": 89313
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.639,
+              "max_hz": 2.83,
+              "total_spikes": 4889
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.797,
+              "max_hz": 8.24,
+              "total_spikes": 3265
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.613,
+              "max_hz": 35.71,
+              "total_spikes": 345362
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 5.96,
+              "max_hz": 8.38,
+              "total_spikes": 2050
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 50314,
+            "brain_an_injected_spikes": 52059,
+            "manc_an_recorded_spikes": 50314
+          }
+        },
+        "sim_s": 86.0,
+        "wall_s": 43.78,
+        "realtime_speedup_x": 1.96,
+        "dn_census_summary": {
+          "mean_hz": 1.43,
+          "median_hz": 0.57,
+          "p95_hz": 5.53,
+          "max_hz": 35.71,
+          "n_gt_5hz": 86,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      },
+      "01_aiae_nm": {
+        "slug": "01_aiae_nm",
+        "stars": 1.76,
+        "rng_seed": 8103,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "muted",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 880,
+        "taps": 877,
+        "lns": 3,
+        "total_judged": 883,
+        "lazer_acc": 0.96794,
+        "exact_keys": 0.93008,
+        "tap_lazer_acc": 0.96772,
+        "ln_head_acc": 1.0,
+        "ln_tail_acc": 1.0,
+        "ln_hold_coverage": 0.99667,
+        "concurrent_ln_retention": 1.0,
+        "ln_tail_median_ms": 2.0,
+        "max_combo": 141,
+        "miss_rate": 0.02718,
+        "misses": 24,
+        "judgment_counts": [
+          776,
+          77,
+          3,
+          3,
+          0,
+          24
+        ],
+        "downs_per_key": [
+          213,
+          225,
+          243,
+          243
+        ],
+        "total_downs": 924,
+        "excess_per_note": 0.072,
+        "rotated_acc": 0.18306,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.78488,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.077,
+          "v_max_mv": -5.798,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5463
+        },
+        "kcgd_hz": 1.7,
+        "kcabp_hz": 0.87,
+        "apl_hz": 31.09,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.52,
+        "dn_hz": [
+          2.702,
+          1.286,
+          1.725,
+          2.33
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.33,
+        "manc_in_hz": 2.48,
+        "manc_mn_hz": 0.83,
+        "manc_an_spikes": 47559,
+        "brain_an_targets_hz": 1.48,
+        "peak_contact_n": 24.548,
+        "max_abs_pitch_deg": 2.555,
+        "max_abs_roll_deg": 2.927,
+        "v_bounds_mv": [
+          -74.63,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.499,
+              "max_hz": 0.64,
+              "total_spikes": 268078
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.507,
+              "max_hz": 0.61,
+              "total_spikes": 7918
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.503,
+              "max_hz": 0.61,
+              "total_spikes": 5953
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.519,
+              "max_hz": 0.6,
+              "total_spikes": 1965
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.497,
+              "max_hz": 0.66,
+              "total_spikes": 49873
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.498,
+              "max_hz": 0.64,
+              "total_spikes": 152476
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 0.498,
+              "max_hz": 0.63,
+              "total_spikes": 42317
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 1.866,
+              "max_hz": 10.25,
+              "total_spikes": 57820
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.308,
+              "max_hz": 160.66,
+              "total_spikes": 1265110
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.888,
+              "max_hz": 14.7,
+              "total_spikes": 979854
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 1.697,
+              "max_hz": 13.87,
+              "total_spikes": 118379
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.867,
+              "max_hz": 3.39,
+              "total_spikes": 26247
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 31.088,
+              "max_hz": 44.85,
+              "total_spikes": 14703
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 13.278,
+              "max_hz": 37.63,
+              "total_spikes": 40818
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 9.374,
+              "max_hz": 37.63,
+              "total_spikes": 50984
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.184,
+              "max_hz": 158.66,
+              "total_spikes": 245164
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.632,
+              "max_hz": 2.61,
+              "total_spikes": 13293
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.561,
+              "max_hz": 7.66,
+              "total_spikes": 8421
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.481,
+              "max_hz": 35.33,
+              "total_spikes": 872052
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 2.011,
+              "max_hz": 2.7,
+              "total_spikes": 1902
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 47559,
+            "brain_an_injected_spikes": 48983,
+            "manc_an_recorded_spikes": 47559
+          }
+        },
+        "sim_s": 236.47,
+        "wall_s": 116.55,
+        "realtime_speedup_x": 2.03,
+        "dn_census_summary": {
+          "mean_hz": 1.37,
+          "median_hz": 0.55,
+          "p95_hz": 5.32,
+          "max_hz": 35.33,
+          "n_gt_5hz": 76,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      },
+      "unseen_human_pick": {
+        "slug": "unseen_human_pick",
+        "stars": 9.0,
+        "rng_seed": 8105,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "muted",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 262,
+        "taps": 225,
+        "lns": 37,
+        "total_judged": 299,
+        "lazer_acc": 0.96524,
+        "exact_keys": 0.93659,
+        "tap_lazer_acc": 0.95388,
+        "ln_head_acc": 0.99956,
+        "ln_tail_acc": 1.0,
+        "ln_hold_coverage": 0.98257,
+        "concurrent_ln_retention": 1.0,
+        "ln_tail_median_ms": 5.0,
+        "max_combo": 169,
+        "miss_rate": 0.02341,
+        "misses": 7,
+        "judgment_counts": [
+          275,
+          13,
+          0,
+          1,
+          3,
+          7
+        ],
+        "downs_per_key": [
+          59,
+          68,
+          80,
+          72
+        ],
+        "total_downs": 279,
+        "excess_per_note": 0.08,
+        "rotated_acc": 0.23225,
+        "rotated_exact_keys": 0.00976,
+        "delta_vs_rotated": 0.73299,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.078,
+          "v_max_mv": -5.801,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -64.735,
+          "mi1_max_mv": -22.191,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.609,
+          "v_vs_median_px_ms": 0.5439
+        },
+        "kcgd_hz": 2.42,
+        "kcabp_hz": 1.39,
+        "apl_hz": 31.04,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.49,
+        "dn_hz": [
+          3.897,
+          1.938,
+          2.645,
+          3.796
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.37,
+        "manc_in_hz": 4.19,
+        "manc_mn_hz": 3.4,
+        "manc_an_spikes": 15380,
+        "brain_an_targets_hz": 1.52,
+        "peak_contact_n": 29.909,
+        "max_abs_pitch_deg": 2.563,
+        "max_abs_roll_deg": 3.37,
+        "v_bounds_mv": [
+          -74.72,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.502,
+              "max_hz": 0.83,
+              "total_spikes": 56473
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.51,
+              "max_hz": 0.77,
+              "total_spikes": 1668
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.512,
+              "max_hz": 0.77,
+              "total_spikes": 1269
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.503,
+              "max_hz": 0.65,
+              "total_spikes": 399
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.503,
+              "max_hz": 0.89,
+              "total_spikes": 10559
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.498,
+              "max_hz": 0.81,
+              "total_spikes": 31938
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 0.495,
+              "max_hz": 0.87,
+              "total_spikes": 8803
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 2.622,
+              "max_hz": 15.99,
+              "total_spikes": 17010
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.303,
+              "max_hz": 160.73,
+              "total_spikes": 264868
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.886,
+              "max_hz": 14.4,
+              "total_spikes": 204711
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 2.422,
+              "max_hz": 17.28,
+              "total_spikes": 35392
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 1.39,
+              "max_hz": 5.09,
+              "total_spikes": 8812
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 31.042,
+              "max_hz": 44.92,
+              "total_spikes": 3075
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 18.134,
+              "max_hz": 50.64,
+              "total_spikes": 11676
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 12.206,
+              "max_hz": 50.64,
+              "total_spikes": 13905
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.218,
+              "max_hz": 159.3,
+              "total_spikes": 51686
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.631,
+              "max_hz": 2.71,
+              "total_spikes": 2780
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.749,
+              "max_hz": 7.83,
+              "total_spikes": 1857
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.524,
+              "max_hz": 35.37,
+              "total_spikes": 187969
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 3.069,
+              "max_hz": 3.9,
+              "total_spikes": 608
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 15380,
+            "brain_an_injected_spikes": 15977,
+            "manc_an_recorded_spikes": 15380
+          }
+        },
+        "sim_s": 49.53,
+        "wall_s": 24.34,
+        "realtime_speedup_x": 2.03,
+        "dn_census_summary": {
+          "mean_hz": 1.39,
+          "median_hz": 0.59,
+          "p95_hz": 5.47,
+          "max_hz": 35.37,
+          "n_gt_5hz": 79,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      }
+    },
+    "L2_coba_audiovisual_sync": {
+      "05_fd_another": {
+        "slug": "05_fd_another",
+        "stars": 3.82,
+        "rng_seed": 8101,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 3024,
+        "taps": 2990,
+        "lns": 34,
+        "total_judged": 3058,
+        "lazer_acc": 0.97964,
+        "exact_keys": 0.94472,
+        "tap_lazer_acc": 0.9812,
+        "ln_head_acc": 0.9108,
+        "ln_tail_acc": 0.91176,
+        "ln_hold_coverage": 0.89889,
+        "concurrent_ln_retention": 0.91177,
+        "ln_tail_median_ms": 3.0,
+        "max_combo": 548,
+        "miss_rate": 0.01308,
+        "misses": 40,
+        "judgment_counts": [
+          2821,
+          165,
+          13,
+          5,
+          14,
+          40
+        ],
+        "downs_per_key": [
+          905,
+          627,
+          659,
+          925
+        ],
+        "total_downs": 3116,
+        "excess_per_note": 0.037,
+        "rotated_acc": 0.30108,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.67857,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.081,
+          "v_max_mv": -5.791,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.815,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5432
+        },
+        "kcgd_hz": 3.28,
+        "kcabp_hz": 2.6,
+        "apl_hz": 30.28,
+        "pam_hz": 0.54,
+        "ppl1_hz": 0.52,
+        "dn_hz": [
+          10.113,
+          3.727,
+          4.234,
+          8.255
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 36.98,
+        "manc_in_hz": 7.53,
+        "manc_mn_hz": 2.59,
+        "manc_an_spikes": 162210,
+        "brain_an_targets_hz": 1.68,
+        "peak_contact_n": 29.148,
+        "max_abs_pitch_deg": 2.736,
+        "max_abs_roll_deg": 4.178,
+        "v_bounds_mv": [
+          -75.02,
+          -5.79
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.499,
+              "max_hz": 0.66,
+              "total_spikes": 297116
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.495,
+              "max_hz": 0.63,
+              "total_spikes": 8571
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.494,
+              "max_hz": 0.63,
+              "total_spikes": 6474
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.5,
+              "max_hz": 0.55,
+              "total_spikes": 2097
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.5,
+              "max_hz": 0.65,
+              "total_spikes": 55580
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.499,
+              "max_hz": 0.66,
+              "total_spikes": 169229
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 29.312,
+              "max_hz": 43.18,
+              "total_spikes": 2758408
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 4.631,
+              "max_hz": 36.66,
+              "total_spikes": 159041
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.322,
+              "max_hz": 161.18,
+              "total_spikes": 1403848
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.899,
+              "max_hz": 14.43,
+              "total_spikes": 1098532
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.284,
+              "max_hz": 24.56,
+              "total_spikes": 253982
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 2.603,
+              "max_hz": 7.85,
+              "total_spikes": 87341
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.276,
+              "max_hz": 43.8,
+              "total_spikes": 15873
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 23.975,
+              "max_hz": 68.71,
+              "total_spikes": 81700
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 15.686,
+              "max_hz": 68.71,
+              "total_spikes": 94571
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.203,
+              "max_hz": 159.38,
+              "total_spikes": 272752
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.633,
+              "max_hz": 2.73,
+              "total_spikes": 14774
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.747,
+              "max_hz": 7.9,
+              "total_spikes": 9821
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.683,
+              "max_hz": 36.98,
+              "total_spikes": 1098394
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 6.582,
+              "max_hz": 10.11,
+              "total_spikes": 6902
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 162210,
+            "brain_an_injected_spikes": 166934,
+            "manc_an_recorded_spikes": 162210
+          }
+        },
+        "sim_s": 262.13,
+        "wall_s": 132.26,
+        "realtime_speedup_x": 1.98,
+        "dn_census_summary": {
+          "mean_hz": 1.57,
+          "median_hz": 0.55,
+          "p95_hz": 6.16,
+          "max_hz": 36.98,
+          "n_gt_5hz": 102,
+          "n_gt_20hz": 3,
+          "n_gt_50hz": 0
+        }
+      },
+      "04_cc_omega": {
+        "slug": "04_cc_omega",
+        "stars": 3.23,
+        "rng_seed": 8104,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 807,
+        "taps": 469,
+        "lns": 338,
+        "total_judged": 1145,
+        "lazer_acc": 0.97755,
+        "exact_keys": 0.95254,
+        "tap_lazer_acc": 0.97553,
+        "ln_head_acc": 0.9788,
+        "ln_tail_acc": 0.9791,
+        "ln_hold_coverage": 0.94226,
+        "concurrent_ln_retention": 0.97929,
+        "ln_tail_median_ms": 6.0,
+        "max_combo": 276,
+        "miss_rate": 0.01747,
+        "misses": 20,
+        "judgment_counts": [
+          1037,
+          80,
+          4,
+          2,
+          2,
+          20
+        ],
+        "downs_per_key": [
+          205,
+          206,
+          208,
+          209
+        ],
+        "total_downs": 828,
+        "excess_per_note": 0.033,
+        "rotated_acc": 0.26343,
+        "rotated_exact_keys": 0.00169,
+        "delta_vs_rotated": 0.71412,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.093,
+          "v_max_mv": -5.762,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.057,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.552,
+          "v_vs_median_px_ms": 0.5444
+        },
+        "kcgd_hz": 3.75,
+        "kcabp_hz": 3.15,
+        "apl_hz": 30.17,
+        "pam_hz": 0.55,
+        "ppl1_hz": 0.51,
+        "dn_hz": [
+          8.407,
+          3.849,
+          4.314,
+          6.907
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 36.78,
+        "manc_in_hz": 7.81,
+        "manc_mn_hz": 8.34,
+        "manc_an_spikes": 50378,
+        "brain_an_targets_hz": 1.67,
+        "peak_contact_n": 30.646,
+        "max_abs_pitch_deg": 2.761,
+        "max_abs_roll_deg": 4.636,
+        "v_bounds_mv": [
+          -74.85,
+          -5.76
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.498,
+              "max_hz": 0.86,
+              "total_spikes": 97211
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.485,
+              "max_hz": 0.67,
+              "total_spikes": 2751
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.471,
+              "max_hz": 0.67,
+              "total_spikes": 2025
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.528,
+              "max_hz": 0.67,
+              "total_spikes": 726
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.499,
+              "max_hz": 0.73,
+              "total_spikes": 18184
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.494,
+              "max_hz": 0.78,
+              "total_spikes": 55029
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 20.993,
+              "max_hz": 31.47,
+              "total_spikes": 648106
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 4.473,
+              "max_hz": 31.39,
+              "total_spikes": 50392
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.328,
+              "max_hz": 161.09,
+              "total_spikes": 460760
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.9,
+              "max_hz": 14.58,
+              "total_spikes": 360978
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.755,
+              "max_hz": 29.41,
+              "total_spikes": 95250
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 3.15,
+              "max_hz": 9.26,
+              "total_spikes": 34669
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.17,
+              "max_hz": 43.77,
+              "total_spikes": 5189
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 26.595,
+              "max_hz": 75.49,
+              "total_spikes": 29731
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 17.22,
+              "max_hz": 75.49,
+              "total_spikes": 34060
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.184,
+              "max_hz": 159.09,
+              "total_spikes": 89164
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.64,
+              "max_hz": 2.73,
+              "total_spikes": 4897
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.739,
+              "max_hz": 8.09,
+              "total_spikes": 3215
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.669,
+              "max_hz": 36.78,
+              "total_spikes": 357306
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 5.87,
+              "max_hz": 8.41,
+              "total_spikes": 2019
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 50378,
+            "brain_an_injected_spikes": 52087,
+            "manc_an_recorded_spikes": 50378
+          }
+        },
+        "sim_s": 86.0,
+        "wall_s": 43.37,
+        "realtime_speedup_x": 1.98,
+        "dn_census_summary": {
+          "mean_hz": 1.53,
+          "median_hz": 0.57,
+          "p95_hz": 6.16,
+          "max_hz": 36.78,
+          "n_gt_5hz": 102,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      },
+      "01_aiae_nm": {
+        "slug": "01_aiae_nm",
+        "stars": 1.76,
+        "rng_seed": 8103,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 880,
+        "taps": 877,
+        "lns": 3,
+        "total_judged": 883,
+        "lazer_acc": 0.96441,
+        "exact_keys": 0.93659,
+        "tap_lazer_acc": 0.96418,
+        "ln_head_acc": 0.99454,
+        "ln_tail_acc": 1.0,
+        "ln_hold_coverage": 0.98667,
+        "concurrent_ln_retention": 1.0,
+        "ln_tail_median_ms": 2.0,
+        "max_combo": 133,
+        "miss_rate": 0.02718,
+        "misses": 24,
+        "judgment_counts": [
+          766,
+          82,
+          5,
+          4,
+          2,
+          24
+        ],
+        "downs_per_key": [
+          213,
+          239,
+          240,
+          244
+        ],
+        "total_downs": 936,
+        "excess_per_note": 0.082,
+        "rotated_acc": 0.17489,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.78952,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.077,
+          "v_max_mv": -5.798,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5463
+        },
+        "kcgd_hz": 1.69,
+        "kcabp_hz": 0.87,
+        "apl_hz": 30.98,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.52,
+        "dn_hz": [
+          2.702,
+          1.345,
+          1.717,
+          2.457
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 36.56,
+        "manc_in_hz": 2.56,
+        "manc_mn_hz": 0.84,
+        "manc_an_spikes": 48492,
+        "brain_an_targets_hz": 1.56,
+        "peak_contact_n": 28.423,
+        "max_abs_pitch_deg": 2.644,
+        "max_abs_roll_deg": 2.832,
+        "v_bounds_mv": [
+          -74.63,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.499,
+              "max_hz": 0.64,
+              "total_spikes": 268078
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.507,
+              "max_hz": 0.61,
+              "total_spikes": 7918
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.503,
+              "max_hz": 0.61,
+              "total_spikes": 5953
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.519,
+              "max_hz": 0.6,
+              "total_spikes": 1965
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.497,
+              "max_hz": 0.66,
+              "total_spikes": 49873
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.498,
+              "max_hz": 0.64,
+              "total_spikes": 152476
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 23.791,
+              "max_hz": 35.37,
+              "total_spikes": 2019768
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 1.893,
+              "max_hz": 10.25,
+              "total_spikes": 58633
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.307,
+              "max_hz": 160.47,
+              "total_spikes": 1265016
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.89,
+              "max_hz": 14.64,
+              "total_spikes": 981258
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 1.694,
+              "max_hz": 13.92,
+              "total_spikes": 118185
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.865,
+              "max_hz": 3.39,
+              "total_spikes": 26186
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.982,
+              "max_hz": 44.75,
+              "total_spikes": 14653
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 13.303,
+              "max_hz": 37.5,
+              "total_spikes": 40895
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 9.379,
+              "max_hz": 37.5,
+              "total_spikes": 51009
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.17,
+              "max_hz": 158.75,
+              "total_spikes": 244514
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.632,
+              "max_hz": 2.57,
+              "total_spikes": 13306
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.55,
+              "max_hz": 7.56,
+              "total_spikes": 8395
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.557,
+              "max_hz": 36.56,
+              "total_spikes": 916676
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 2.055,
+              "max_hz": 2.7,
+              "total_spikes": 1944
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 48492,
+            "brain_an_injected_spikes": 49961,
+            "manc_an_recorded_spikes": 48492
+          }
+        },
+        "sim_s": 236.47,
+        "wall_s": 118.65,
+        "realtime_speedup_x": 1.99,
+        "dn_census_summary": {
+          "mean_hz": 1.48,
+          "median_hz": 0.55,
+          "p95_hz": 5.95,
+          "max_hz": 36.56,
+          "n_gt_5hz": 92,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      },
+      "unseen_human_pick": {
+        "slug": "unseen_human_pick",
+        "stars": 9.0,
+        "rng_seed": 8105,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 262,
+        "taps": 225,
+        "lns": 37,
+        "total_judged": 299,
+        "lazer_acc": 0.979,
+        "exact_keys": 0.93171,
+        "tap_lazer_acc": 0.97217,
+        "ln_head_acc": 0.99956,
+        "ln_tail_acc": 1.0,
+        "ln_hold_coverage": 0.97974,
+        "concurrent_ln_retention": 1.0,
+        "ln_tail_median_ms": 5.0,
+        "max_combo": 61,
+        "miss_rate": 0.01672,
+        "misses": 5,
+        "judgment_counts": [
+          276,
+          16,
+          1,
+          1,
+          0,
+          5
+        ],
+        "downs_per_key": [
+          59,
+          69,
+          73,
+          72
+        ],
+        "total_downs": 273,
+        "excess_per_note": 0.057,
+        "rotated_acc": 0.23285,
+        "rotated_exact_keys": 0.00976,
+        "delta_vs_rotated": 0.74615,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.078,
+          "v_max_mv": -5.801,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -64.735,
+          "mi1_max_mv": -22.191,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.609,
+          "v_vs_median_px_ms": 0.5439
+        },
+        "kcgd_hz": 2.42,
+        "kcabp_hz": 1.38,
+        "apl_hz": 30.75,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.49,
+        "dn_hz": [
+          3.897,
+          1.958,
+          2.544,
+          3.634
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 36.26,
+        "manc_in_hz": 4.14,
+        "manc_mn_hz": 3.39,
+        "manc_an_spikes": 15254,
+        "brain_an_targets_hz": 1.59,
+        "peak_contact_n": 29.478,
+        "max_abs_pitch_deg": 2.582,
+        "max_abs_roll_deg": 3.226,
+        "v_bounds_mv": [
+          -74.86,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.502,
+              "max_hz": 0.83,
+              "total_spikes": 56473
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.51,
+              "max_hz": 0.77,
+              "total_spikes": 1668
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.512,
+              "max_hz": 0.77,
+              "total_spikes": 1269
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.503,
+              "max_hz": 0.65,
+              "total_spikes": 399
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.503,
+              "max_hz": 0.89,
+              "total_spikes": 10559
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.498,
+              "max_hz": 0.81,
+              "total_spikes": 31938
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 20.765,
+              "max_hz": 31.03,
+              "total_spikes": 369234
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 2.606,
+              "max_hz": 15.73,
+              "total_spikes": 16909
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.309,
+              "max_hz": 160.75,
+              "total_spikes": 265001
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.891,
+              "max_hz": 14.4,
+              "total_spikes": 205807
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 2.422,
+              "max_hz": 17.32,
+              "total_spikes": 35387
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 1.383,
+              "max_hz": 4.99,
+              "total_spikes": 8767
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.749,
+              "max_hz": 44.2,
+              "total_spikes": 3046
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 18.137,
+              "max_hz": 51.04,
+              "total_spikes": 11678
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 12.216,
+              "max_hz": 51.04,
+              "total_spikes": 13916
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.185,
+              "max_hz": 159.12,
+              "total_spikes": 51363
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.623,
+              "max_hz": 2.48,
+              "total_spikes": 2747
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.719,
+              "max_hz": 7.73,
+              "total_spikes": 1842
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.592,
+              "max_hz": 36.26,
+              "total_spikes": 196300
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 3.008,
+              "max_hz": 3.9,
+              "total_spikes": 596
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 15254,
+            "brain_an_injected_spikes": 15836,
+            "manc_an_recorded_spikes": 15254
+          }
+        },
+        "sim_s": 49.53,
+        "wall_s": 24.76,
+        "realtime_speedup_x": 2.0,
+        "dn_census_summary": {
+          "mean_hz": 1.49,
+          "median_hz": 0.59,
+          "p95_hz": 5.88,
+          "max_hz": 36.26,
+          "n_gt_5hz": 99,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      }
+    },
+    "L2_coba_audiovisual_shifted187ms": {
+      "05_fd_another": {
+        "slug": "05_fd_another",
+        "stars": 3.82,
+        "rng_seed": 8101,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "shifted_187ms",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 3024,
+        "taps": 2990,
+        "lns": 34,
+        "total_judged": 3058,
+        "lazer_acc": 0.97578,
+        "exact_keys": 0.94512,
+        "tap_lazer_acc": 0.97591,
+        "ln_head_acc": 0.96962,
+        "ln_tail_acc": 0.97059,
+        "ln_hold_coverage": 0.95559,
+        "concurrent_ln_retention": 0.97059,
+        "ln_tail_median_ms": 3.0,
+        "max_combo": 343,
+        "miss_rate": 0.01177,
+        "misses": 36,
+        "judgment_counts": [
+          2780,
+          189,
+          15,
+          12,
+          26,
+          36
+        ],
+        "downs_per_key": [
+          905,
+          625,
+          659,
+          927
+        ],
+        "total_downs": 3116,
+        "excess_per_note": 0.036,
+        "rotated_acc": 0.29507,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.68071,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.081,
+          "v_max_mv": -5.791,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.815,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5432
+        },
+        "kcgd_hz": 3.28,
+        "kcabp_hz": 2.6,
+        "apl_hz": 30.17,
+        "pam_hz": 0.54,
+        "ppl1_hz": 0.52,
+        "dn_hz": [
+          10.136,
+          3.636,
+          4.276,
+          8.351
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 37.05,
+        "manc_in_hz": 7.54,
+        "manc_mn_hz": 2.64,
+        "manc_an_spikes": 161813,
+        "brain_an_targets_hz": 1.68,
+        "peak_contact_n": 29.269,
+        "max_abs_pitch_deg": 2.964,
+        "max_abs_roll_deg": 4.331,
+        "v_bounds_mv": [
+          -74.48,
+          -5.79
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.499,
+              "max_hz": 0.66,
+              "total_spikes": 297116
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.495,
+              "max_hz": 0.63,
+              "total_spikes": 8571
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.494,
+              "max_hz": 0.63,
+              "total_spikes": 6474
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.5,
+              "max_hz": 0.55,
+              "total_spikes": 2097
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.5,
+              "max_hz": 0.65,
+              "total_spikes": 55580
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.499,
+              "max_hz": 0.66,
+              "total_spikes": 169229
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 29.306,
+              "max_hz": 43.17,
+              "total_spikes": 2757876
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 4.619,
+              "max_hz": 36.81,
+              "total_spikes": 158614
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.322,
+              "max_hz": 161.17,
+              "total_spikes": 1403899
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.9,
+              "max_hz": 14.41,
+              "total_spikes": 1100429
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.285,
+              "max_hz": 24.55,
+              "total_spikes": 254021
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 2.596,
+              "max_hz": 7.79,
+              "total_spikes": 87104
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.171,
+              "max_hz": 43.63,
+              "total_spikes": 15818
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 23.995,
+              "max_hz": 68.85,
+              "total_spikes": 81768
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 15.701,
+              "max_hz": 68.85,
+              "total_spikes": 94663
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.2,
+              "max_hz": 159.38,
+              "total_spikes": 272619
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.633,
+              "max_hz": 2.72,
+              "total_spikes": 14777
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.833,
+              "max_hz": 7.95,
+              "total_spikes": 10048
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.684,
+              "max_hz": 37.05,
+              "total_spikes": 1099135
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 6.6,
+              "max_hz": 10.14,
+              "total_spikes": 6920
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 161813,
+            "brain_an_injected_spikes": 166486,
+            "manc_an_recorded_spikes": 161813
+          }
+        },
+        "sim_s": 262.13,
+        "wall_s": 131.81,
+        "realtime_speedup_x": 1.99,
+        "dn_census_summary": {
+          "mean_hz": 1.57,
+          "median_hz": 0.55,
+          "p95_hz": 6.15,
+          "max_hz": 37.05,
+          "n_gt_5hz": 102,
+          "n_gt_20hz": 3,
+          "n_gt_50hz": 0
+        }
+      },
+      "04_cc_omega": {
+        "slug": "04_cc_omega",
+        "stars": 3.23,
+        "rng_seed": 8104,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "shifted_187ms",
+        "world_senses": false,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 807,
+        "taps": 469,
+        "lns": 338,
+        "total_judged": 1145,
+        "lazer_acc": 0.97958,
+        "exact_keys": 0.95593,
+        "tap_lazer_acc": 0.98231,
+        "ln_head_acc": 0.9757,
+        "ln_tail_acc": 0.97968,
+        "ln_hold_coverage": 0.93662,
+        "concurrent_ln_retention": 0.97929,
+        "ln_tail_median_ms": 7.0,
+        "max_combo": 246,
+        "miss_rate": 0.0131,
+        "misses": 15,
+        "judgment_counts": [
+          1049,
+          67,
+          8,
+          3,
+          3,
+          15
+        ],
+        "downs_per_key": [
+          205,
+          202,
+          205,
+          211
+        ],
+        "total_downs": 823,
+        "excess_per_note": 0.027,
+        "rotated_acc": 0.26056,
+        "rotated_exact_keys": 0.00169,
+        "delta_vs_rotated": 0.71902,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.093,
+          "v_max_mv": -5.762,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.057,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.552,
+          "v_vs_median_px_ms": 0.5444
+        },
+        "kcgd_hz": 3.76,
+        "kcabp_hz": 3.15,
+        "apl_hz": 30.12,
+        "pam_hz": 0.54,
+        "ppl1_hz": 0.5,
+        "dn_hz": [
+          8.419,
+          3.977,
+          4.233,
+          7.093
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 37.07,
+        "manc_in_hz": 7.91,
+        "manc_mn_hz": 8.39,
+        "manc_an_spikes": 50662,
+        "brain_an_targets_hz": 1.67,
+        "peak_contact_n": 31.376,
+        "max_abs_pitch_deg": 2.761,
+        "max_abs_roll_deg": 4.75,
+        "v_bounds_mv": [
+          -74.8,
+          -5.76
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 0.498,
+              "max_hz": 0.86,
+              "total_spikes": 97211
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 0.485,
+              "max_hz": 0.67,
+              "total_spikes": 2751
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 0.471,
+              "max_hz": 0.67,
+              "total_spikes": 2025
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 0.528,
+              "max_hz": 0.67,
+              "total_spikes": 726
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 0.499,
+              "max_hz": 0.73,
+              "total_spikes": 18184
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 0.494,
+              "max_hz": 0.78,
+              "total_spikes": 55029
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 20.966,
+              "max_hz": 31.37,
+              "total_spikes": 647272
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 4.492,
+              "max_hz": 31.44,
+              "total_spikes": 50603
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 13.319,
+              "max_hz": 160.92,
+              "total_spikes": 460427
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 0.894,
+              "max_hz": 14.42,
+              "total_spikes": 358751
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.76,
+              "max_hz": 29.39,
+              "total_spikes": 95383
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 3.153,
+              "max_hz": 9.23,
+              "total_spikes": 34711
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 30.124,
+              "max_hz": 43.86,
+              "total_spikes": 5181
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 26.632,
+              "max_hz": 75.82,
+              "total_spikes": 29773
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 17.234,
+              "max_hz": 75.82,
+              "total_spikes": 34087
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 5.185,
+              "max_hz": 159.09,
+              "total_spikes": 89184
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 0.638,
+              "max_hz": 2.88,
+              "total_spikes": 4882
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.783,
+              "max_hz": 8.17,
+              "total_spikes": 3253
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.671,
+              "max_hz": 37.07,
+              "total_spikes": 357852
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 5.931,
+              "max_hz": 8.42,
+              "total_spikes": 2040
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 50662,
+            "brain_an_injected_spikes": 52423,
+            "manc_an_recorded_spikes": 50662
+          }
+        },
+        "sim_s": 86.0,
+        "wall_s": 43.2,
+        "realtime_speedup_x": 1.99,
+        "dn_census_summary": {
+          "mean_hz": 1.53,
+          "median_hz": 0.57,
+          "p95_hz": 6.13,
+          "max_hz": 37.07,
+          "n_gt_5hz": 103,
+          "n_gt_20hz": 2,
+          "n_gt_50hz": 0
+        }
+      }
+    },
+    "L1_coba_full_world_compliant": {
+      "05_fd_another": {
+        "slug": "05_fd_another",
+        "stars": 3.82,
+        "rng_seed": 8101,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 3024,
+        "taps": 2990,
+        "lns": 34,
+        "total_judged": 3058,
+        "lazer_acc": 0.9801,
+        "exact_keys": 0.94756,
+        "tap_lazer_acc": 0.98032,
+        "ln_head_acc": 0.97011,
+        "ln_tail_acc": 0.97059,
+        "ln_hold_coverage": 0.95792,
+        "concurrent_ln_retention": 0.97059,
+        "ln_tail_median_ms": 3.0,
+        "max_combo": 309,
+        "miss_rate": 0.00948,
+        "misses": 29,
+        "judgment_counts": [
+          2806,
+          170,
+          26,
+          15,
+          12,
+          29
+        ],
+        "downs_per_key": [
+          905,
+          613,
+          657,
+          920
+        ],
+        "total_downs": 3095,
+        "excess_per_note": 0.029,
+        "rotated_acc": 0.29537,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.68473,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.081,
+          "v_max_mv": -5.791,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.815,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5432
+        },
+        "kcgd_hz": 3.26,
+        "kcabp_hz": 2.46,
+        "apl_hz": 32.59,
+        "pam_hz": 0.54,
+        "ppl1_hz": 0.53,
+        "dn_hz": [
+          10.064,
+          3.559,
+          4.223,
+          8.362
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 34.97,
+        "manc_in_hz": 7.48,
+        "manc_mn_hz": 2.63,
+        "manc_an_spikes": 160886,
+        "brain_an_targets_hz": 2.02,
+        "peak_contact_n": 27.961,
+        "max_abs_pitch_deg": 2.835,
+        "max_abs_roll_deg": 4.447,
+        "v_bounds_mv": [
+          -74.57,
+          -5.79
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 8.783,
+              "max_hz": 27.33,
+              "total_spikes": 5228475
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 5.452,
+              "max_hz": 6.94,
+              "total_spikes": 94332
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 5.837,
+              "max_hz": 6.94,
+              "total_spikes": 76500
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 4.252,
+              "max_hz": 4.75,
+              "total_spikes": 17832
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 20.93,
+              "max_hz": 25.45,
+              "total_spikes": 2326284
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 4.297,
+              "max_hz": 5.23,
+              "total_spikes": 1458718
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 29.312,
+              "max_hz": 43.18,
+              "total_spikes": 2758408
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 4.598,
+              "max_hz": 36.68,
+              "total_spikes": 157885
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.387,
+              "max_hz": 168.83,
+              "total_spikes": 1621489
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.287,
+              "max_hz": 17.05,
+              "total_spikes": 1573370
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.257,
+              "max_hz": 24.54,
+              "total_spikes": 251838
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 2.458,
+              "max_hz": 7.62,
+              "total_spikes": 82464
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 32.588,
+              "max_hz": 47.56,
+              "total_spikes": 17085
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 23.187,
+              "max_hz": 67.85,
+              "total_spikes": 79017
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 15.904,
+              "max_hz": 67.85,
+              "total_spikes": 95884
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.557,
+              "max_hz": 207.24,
+              "total_spikes": 396167
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.439,
+              "max_hz": 5.12,
+              "total_spikes": 33570
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 4.048,
+              "max_hz": 8.16,
+              "total_spikes": 10611
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 2.024,
+              "max_hz": 34.97,
+              "total_spikes": 1321069
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 6.552,
+              "max_hz": 10.06,
+              "total_spikes": 6870
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 160886,
+            "brain_an_injected_spikes": 165542,
+            "manc_an_recorded_spikes": 160886
+          }
+        },
+        "sim_s": 262.13,
+        "wall_s": 134.74,
+        "realtime_speedup_x": 1.95,
+        "dn_census_summary": {
+          "mean_hz": 1.98,
+          "median_hz": 0.59,
+          "p95_hz": 8.01,
+          "max_hz": 34.97,
+          "n_gt_5hz": 132,
+          "n_gt_20hz": 4,
+          "n_gt_50hz": 0
+        }
+      },
+      "04_cc_omega": {
+        "slug": "04_cc_omega",
+        "stars": 3.23,
+        "rng_seed": 8104,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 807,
+        "taps": 469,
+        "lns": 338,
+        "total_judged": 1145,
+        "lazer_acc": 0.97556,
+        "exact_keys": 0.95254,
+        "tap_lazer_acc": 0.97399,
+        "ln_head_acc": 0.97337,
+        "ln_tail_acc": 0.97992,
+        "ln_hold_coverage": 0.93884,
+        "concurrent_ln_retention": 0.97929,
+        "ln_tail_median_ms": 6.0,
+        "max_combo": 392,
+        "miss_rate": 0.01485,
+        "misses": 17,
+        "judgment_counts": [
+          1028,
+          84,
+          6,
+          5,
+          5,
+          17
+        ],
+        "downs_per_key": [
+          205,
+          201,
+          214,
+          208
+        ],
+        "total_downs": 828,
+        "excess_per_note": 0.03,
+        "rotated_acc": 0.26161,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.71395,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.093,
+          "v_max_mv": -5.762,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.057,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.552,
+          "v_vs_median_px_ms": 0.5444
+        },
+        "kcgd_hz": 3.73,
+        "kcabp_hz": 2.99,
+        "apl_hz": 32.3,
+        "pam_hz": 0.54,
+        "ppl1_hz": 0.51,
+        "dn_hz": [
+          8.314,
+          3.826,
+          4.43,
+          7.035
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.71,
+        "manc_in_hz": 7.84,
+        "manc_mn_hz": 8.35,
+        "manc_an_spikes": 50410,
+        "brain_an_targets_hz": 1.98,
+        "peak_contact_n": 30.037,
+        "max_abs_pitch_deg": 2.642,
+        "max_abs_roll_deg": 4.882,
+        "v_bounds_mv": [
+          -75.01,
+          -5.76
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 7.487,
+              "max_hz": 22.04,
+              "total_spikes": 1462107
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 4.659,
+              "max_hz": 6.31,
+              "total_spikes": 26443
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 4.408,
+              "max_hz": 5.21,
+              "total_spikes": 18953
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 5.444,
+              "max_hz": 6.31,
+              "total_spikes": 7490
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 19.839,
+              "max_hz": 24.51,
+              "total_spikes": 723384
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 3.746,
+              "max_hz": 4.88,
+              "total_spikes": 417157
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 20.993,
+              "max_hz": 31.47,
+              "total_spikes": 648106
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 4.486,
+              "max_hz": 31.08,
+              "total_spikes": 50533
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.038,
+              "max_hz": 160.47,
+              "total_spikes": 519870
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.2,
+              "max_hz": 16.44,
+              "total_spikes": 481244
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.732,
+              "max_hz": 29.34,
+              "total_spikes": 94678
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 2.991,
+              "max_hz": 9.08,
+              "total_spikes": 32922
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 32.298,
+              "max_hz": 47.15,
+              "total_spikes": 5555
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 25.993,
+              "max_hz": 75.06,
+              "total_spikes": 29058
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 17.346,
+              "max_hz": 75.06,
+              "total_spikes": 34309
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.023,
+              "max_hz": 200.72,
+              "total_spikes": 120790
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.606,
+              "max_hz": 6.31,
+              "total_spikes": 12288
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.928,
+              "max_hz": 8.21,
+              "total_spikes": 3378
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.985,
+              "max_hz": 35.71,
+              "total_spikes": 424950
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 5.902,
+              "max_hz": 8.31,
+              "total_spikes": 2030
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 50410,
+            "brain_an_injected_spikes": 52191,
+            "manc_an_recorded_spikes": 50410
+          }
+        },
+        "sim_s": 86.0,
+        "wall_s": 44.46,
+        "realtime_speedup_x": 1.93,
+        "dn_census_summary": {
+          "mean_hz": 1.91,
+          "median_hz": 0.63,
+          "p95_hz": 7.87,
+          "max_hz": 35.71,
+          "n_gt_5hz": 128,
+          "n_gt_20hz": 4,
+          "n_gt_50hz": 0
+        }
+      },
+      "01_aiae_nm": {
+        "slug": "01_aiae_nm",
+        "stars": 1.76,
+        "rng_seed": 8103,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 880,
+        "taps": 877,
+        "lns": 3,
+        "total_judged": 883,
+        "lazer_acc": 0.9547,
+        "exact_keys": 0.90894,
+        "tap_lazer_acc": 0.95439,
+        "ln_head_acc": 1.0,
+        "ln_tail_acc": 1.0,
+        "ln_hold_coverage": 0.99633,
+        "concurrent_ln_retention": 1.0,
+        "ln_tail_median_ms": 7.0,
+        "max_combo": 96,
+        "miss_rate": 0.03851,
+        "misses": 34,
+        "judgment_counts": [
+          763,
+          77,
+          5,
+          2,
+          2,
+          34
+        ],
+        "downs_per_key": [
+          213,
+          217,
+          247,
+          250
+        ],
+        "total_downs": 927,
+        "excess_per_note": 0.085,
+        "rotated_acc": 0.17946,
+        "rotated_exact_keys": 0.00163,
+        "delta_vs_rotated": 0.77524,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.077,
+          "v_max_mv": -5.798,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5463
+        },
+        "kcgd_hz": 1.68,
+        "kcabp_hz": 0.81,
+        "apl_hz": 33.06,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.53,
+        "dn_hz": [
+          2.702,
+          1.226,
+          1.768,
+          2.482
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 34.65,
+        "manc_in_hz": 2.52,
+        "manc_mn_hz": 0.84,
+        "manc_an_spikes": 47949,
+        "brain_an_targets_hz": 1.87,
+        "peak_contact_n": 23.739,
+        "max_abs_pitch_deg": 2.671,
+        "max_abs_roll_deg": 2.849,
+        "v_bounds_mv": [
+          -74.18,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 8.362,
+              "max_hz": 27.65,
+              "total_spikes": 4490714
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 5.523,
+              "max_hz": 7.17,
+              "total_spikes": 86198
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 5.983,
+              "max_hz": 7.17,
+              "total_spikes": 70736
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 4.087,
+              "max_hz": 4.79,
+              "total_spikes": 15462
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 21.204,
+              "max_hz": 25.99,
+              "total_spikes": 2125983
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 3.701,
+              "max_hz": 4.59,
+              "total_spikes": 1133259
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 23.791,
+              "max_hz": 35.37,
+              "total_spikes": 2019768
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 1.88,
+              "max_hz": 10.24,
+              "total_spikes": 58230
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.189,
+              "max_hz": 167.57,
+              "total_spikes": 1443894
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.266,
+              "max_hz": 17.05,
+              "total_spikes": 1396765
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 1.675,
+              "max_hz": 13.93,
+              "total_spikes": 116874
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.806,
+              "max_hz": 3.27,
+              "total_spikes": 24386
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 33.063,
+              "max_hz": 48.01,
+              "total_spikes": 15637
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 12.686,
+              "max_hz": 37.07,
+              "total_spikes": 39000
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 9.731,
+              "max_hz": 37.07,
+              "total_spikes": 52927
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.491,
+              "max_hz": 206.81,
+              "total_spikes": 354296
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.397,
+              "max_hz": 4.79,
+              "total_spikes": 29411
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.771,
+              "max_hz": 7.87,
+              "total_spikes": 8917
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.874,
+              "max_hz": 34.65,
+              "total_spikes": 1103600
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 2.045,
+              "max_hz": 2.7,
+              "total_spikes": 1934
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 47949,
+            "brain_an_injected_spikes": 49427,
+            "manc_an_recorded_spikes": 47949
+          }
+        },
+        "sim_s": 236.47,
+        "wall_s": 121.78,
+        "realtime_speedup_x": 1.94,
+        "dn_census_summary": {
+          "mean_hz": 1.86,
+          "median_hz": 0.6,
+          "p95_hz": 7.42,
+          "max_hz": 34.65,
+          "n_gt_5hz": 116,
+          "n_gt_20hz": 6,
+          "n_gt_50hz": 0
+        }
+      },
+      "unseen_human_pick": {
+        "slug": "unseen_human_pick",
+        "stars": 9.0,
+        "rng_seed": 8105,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": false,
+        "weights_mode": "trained",
+        "notes": 262,
+        "taps": 225,
+        "lns": 37,
+        "total_judged": 299,
+        "lazer_acc": 0.98684,
+        "exact_keys": 0.93659,
+        "tap_lazer_acc": 0.98412,
+        "ln_head_acc": 0.99025,
+        "ln_tail_acc": 1.0,
+        "ln_hold_coverage": 0.98506,
+        "concurrent_ln_retention": 1.0,
+        "ln_tail_median_ms": 5.0,
+        "max_combo": 88,
+        "miss_rate": 0.01003,
+        "misses": 3,
+        "judgment_counts": [
+          279,
+          15,
+          2,
+          0,
+          0,
+          3
+        ],
+        "downs_per_key": [
+          59,
+          68,
+          79,
+          74
+        ],
+        "total_downs": 280,
+        "excess_per_note": 0.076,
+        "rotated_acc": 0.2323,
+        "rotated_exact_keys": 0.00976,
+        "delta_vs_rotated": 0.75454,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.078,
+          "v_max_mv": -5.801,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -64.735,
+          "mi1_max_mv": -22.191,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.609,
+          "v_vs_median_px_ms": 0.5439
+        },
+        "kcgd_hz": 2.4,
+        "kcabp_hz": 1.31,
+        "apl_hz": 32.57,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.51,
+        "dn_hz": [
+          3.876,
+          1.938,
+          2.928,
+          3.574
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 34.91,
+        "manc_in_hz": 4.2,
+        "manc_mn_hz": 3.41,
+        "manc_an_spikes": 15312,
+        "brain_an_targets_hz": 1.92,
+        "peak_contact_n": 28.743,
+        "max_abs_pitch_deg": 2.546,
+        "max_abs_roll_deg": 3.102,
+        "v_bounds_mv": [
+          -74.78,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 7.508,
+              "max_hz": 22.79,
+              "total_spikes": 844533
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 6.449,
+              "max_hz": 8.8,
+              "total_spikes": 21083
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 7.174,
+              "max_hz": 8.8,
+              "total_spikes": 17766
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 4.186,
+              "max_hz": 5.13,
+              "total_spikes": 3317
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 19.779,
+              "max_hz": 25.14,
+              "total_spikes": 415366
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 4.449,
+              "max_hz": 6.08,
+              "total_spikes": 285365
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 20.765,
+              "max_hz": 31.03,
+              "total_spikes": 369234
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 2.618,
+              "max_hz": 16.29,
+              "total_spikes": 16986
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.017,
+              "max_hz": 160.73,
+              "total_spikes": 299000
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.209,
+              "max_hz": 16.58,
+              "total_spikes": 279313
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 2.403,
+              "max_hz": 17.38,
+              "total_spikes": 35118
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 1.312,
+              "max_hz": 4.83,
+              "total_spikes": 8316
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 32.566,
+              "max_hz": 47.37,
+              "total_spikes": 3226
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 17.551,
+              "max_hz": 49.97,
+              "total_spikes": 11301
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 12.39,
+              "max_hz": 49.97,
+              "total_spikes": 14115
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.825,
+              "max_hz": 201.88,
+              "total_spikes": 77516
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.44,
+              "max_hz": 5.39,
+              "total_spikes": 6347
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.911,
+              "max_hz": 8.0,
+              "total_spikes": 1937
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.922,
+              "max_hz": 34.91,
+              "total_spikes": 237099
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 3.079,
+              "max_hz": 3.88,
+              "total_spikes": 610
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 15312,
+            "brain_an_injected_spikes": 15899,
+            "manc_an_recorded_spikes": 15312
+          }
+        },
+        "sim_s": 49.53,
+        "wall_s": 25.52,
+        "realtime_speedup_x": 1.94,
+        "dn_census_summary": {
+          "mean_hz": 1.91,
+          "median_hz": 0.65,
+          "p95_hz": 7.76,
+          "max_hz": 34.91,
+          "n_gt_5hz": 126,
+          "n_gt_20hz": 4,
+          "n_gt_50hz": 0
+        }
+      }
+    },
+    "L1_coba_full_world_naive": {
+      "05_fd_another": {
+        "slug": "05_fd_another",
+        "stars": 3.82,
+        "rng_seed": 8101,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": false,
+        "weights_mode": "naive",
+        "notes": 3024,
+        "taps": 2990,
+        "lns": 34,
+        "total_judged": 3058,
+        "lazer_acc": 0.79968,
+        "exact_keys": 0.75894,
+        "tap_lazer_acc": 0.80529,
+        "ln_head_acc": 0.54773,
+        "ln_tail_acc": 0.55882,
+        "ln_hold_coverage": 0.54464,
+        "concurrent_ln_retention": 0.55882,
+        "ln_tail_median_ms": 3.0,
+        "max_combo": 28,
+        "miss_rate": 0.19555,
+        "misses": 598,
+        "judgment_counts": [
+          2261,
+          178,
+          10,
+          6,
+          5,
+          598
+        ],
+        "downs_per_key": [
+          905,
+          188,
+          450,
+          919
+        ],
+        "total_downs": 2462,
+        "excess_per_note": 0.006,
+        "rotated_acc": 0.23658,
+        "rotated_exact_keys": 0.00041,
+        "delta_vs_rotated": 0.5631,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.081,
+          "v_max_mv": -5.791,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.815,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5432
+        },
+        "kcgd_hz": 3.25,
+        "kcabp_hz": 2.36,
+        "apl_hz": 32.66,
+        "pam_hz": 0.54,
+        "ppl1_hz": 0.52,
+        "dn_hz": [
+          9.98,
+          0.767,
+          1.991,
+          8.045
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.07,
+        "manc_in_hz": 5.55,
+        "manc_mn_hz": 1.76,
+        "manc_an_spikes": 132335,
+        "brain_an_targets_hz": 1.93,
+        "peak_contact_n": 28.55,
+        "max_abs_pitch_deg": 3.273,
+        "max_abs_roll_deg": 3.987,
+        "v_bounds_mv": [
+          -74.94,
+          -5.79
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 8.783,
+              "max_hz": 27.33,
+              "total_spikes": 5228475
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 5.452,
+              "max_hz": 6.94,
+              "total_spikes": 94332
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 5.837,
+              "max_hz": 6.94,
+              "total_spikes": 76500
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 4.252,
+              "max_hz": 4.75,
+              "total_spikes": 17832
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 20.93,
+              "max_hz": 25.45,
+              "total_spikes": 2326284
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 4.297,
+              "max_hz": 5.23,
+              "total_spikes": 1458719
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 29.312,
+              "max_hz": 43.18,
+              "total_spikes": 2758408
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 3.924,
+              "max_hz": 36.47,
+              "total_spikes": 134745
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.395,
+              "max_hz": 168.76,
+              "total_spikes": 1622250
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.284,
+              "max_hz": 17.0,
+              "total_spikes": 1569558
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.251,
+              "max_hz": 24.48,
+              "total_spikes": 251409
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 2.36,
+              "max_hz": 7.49,
+              "total_spikes": 79189
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 32.661,
+              "max_hz": 47.62,
+              "total_spikes": 17123
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 2.436,
+              "max_hz": 8.08,
+              "total_spikes": 8301
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 3.983,
+              "max_hz": 10.4,
+              "total_spikes": 24016
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.558,
+              "max_hz": 207.21,
+              "total_spikes": 396240
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.438,
+              "max_hz": 5.17,
+              "total_spikes": 33539
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.86,
+              "max_hz": 7.91,
+              "total_spikes": 10118
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.933,
+              "max_hz": 35.07,
+              "total_spikes": 1261886
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 5.196,
+              "max_hz": 9.98,
+              "total_spikes": 5448
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 132335,
+            "brain_an_injected_spikes": 136736,
+            "manc_an_recorded_spikes": 132335
+          }
+        },
+        "sim_s": 262.13,
+        "wall_s": 134.26,
+        "realtime_speedup_x": 1.95,
+        "dn_census_summary": {
+          "mean_hz": 1.93,
+          "median_hz": 0.59,
+          "p95_hz": 7.49,
+          "max_hz": 35.07,
+          "n_gt_5hz": 124,
+          "n_gt_20hz": 5,
+          "n_gt_50hz": 0
+        }
+      },
+      "04_cc_omega": {
+        "slug": "04_cc_omega",
+        "stars": 3.23,
+        "rng_seed": 8104,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": false,
+        "weights_mode": "naive",
+        "notes": 807,
+        "taps": 469,
+        "lns": 338,
+        "total_judged": 1145,
+        "lazer_acc": 0.81197,
+        "exact_keys": 0.72712,
+        "tap_lazer_acc": 0.77476,
+        "ln_head_acc": 0.83544,
+        "ln_tail_acc": 0.84014,
+        "ln_hold_coverage": 0.79517,
+        "concurrent_ln_retention": 0.84024,
+        "ln_tail_median_ms": 6.0,
+        "max_combo": 30,
+        "miss_rate": 0.18515,
+        "misses": 212,
+        "judgment_counts": [
+          812,
+          118,
+          2,
+          1,
+          0,
+          212
+        ],
+        "downs_per_key": [
+          205,
+          78,
+          163,
+          209
+        ],
+        "total_downs": 655,
+        "excess_per_note": 0.007,
+        "rotated_acc": 0.20852,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.60345,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.093,
+          "v_max_mv": -5.762,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.057,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.552,
+          "v_vs_median_px_ms": 0.5444
+        },
+        "kcgd_hz": 3.72,
+        "kcabp_hz": 2.92,
+        "apl_hz": 32.46,
+        "pam_hz": 0.54,
+        "ppl1_hz": 0.5,
+        "dn_hz": [
+          8.28,
+          0.895,
+          2.268,
+          7.012
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.82,
+        "manc_in_hz": 6.06,
+        "manc_mn_hz": 7.18,
+        "manc_an_spikes": 41095,
+        "brain_an_targets_hz": 1.89,
+        "peak_contact_n": 30.147,
+        "max_abs_pitch_deg": 2.499,
+        "max_abs_roll_deg": 5.089,
+        "v_bounds_mv": [
+          -74.79,
+          -5.76
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 7.487,
+              "max_hz": 22.04,
+              "total_spikes": 1462107
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 4.659,
+              "max_hz": 6.31,
+              "total_spikes": 26443
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 4.408,
+              "max_hz": 5.21,
+              "total_spikes": 18953
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 5.444,
+              "max_hz": 6.31,
+              "total_spikes": 7490
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 19.839,
+              "max_hz": 24.51,
+              "total_spikes": 723384
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 3.746,
+              "max_hz": 4.88,
+              "total_spikes": 417157
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 20.993,
+              "max_hz": 31.47,
+              "total_spikes": 648106
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 3.813,
+              "max_hz": 30.97,
+              "total_spikes": 42953
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.045,
+              "max_hz": 160.51,
+              "total_spikes": 520115
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.193,
+              "max_hz": 16.34,
+              "total_spikes": 478588
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 3.723,
+              "max_hz": 29.36,
+              "total_spikes": 94448
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 2.921,
+              "max_hz": 8.86,
+              "total_spikes": 32153
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 32.455,
+              "max_hz": 47.33,
+              "total_spikes": 5582
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 2.596,
+              "max_hz": 9.2,
+              "total_spikes": 2902
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 3.88,
+              "max_hz": 9.77,
+              "total_spikes": 7675
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.023,
+              "max_hz": 200.85,
+              "total_spikes": 120793
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.603,
+              "max_hz": 6.31,
+              "total_spikes": 12265
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.783,
+              "max_hz": 7.8,
+              "total_spikes": 3253
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.889,
+              "max_hz": 35.82,
+              "total_spikes": 404547
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 4.614,
+              "max_hz": 8.28,
+              "total_spikes": 1587
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 41095,
+            "brain_an_injected_spikes": 42801,
+            "manc_an_recorded_spikes": 41095
+          }
+        },
+        "sim_s": 86.0,
+        "wall_s": 44.18,
+        "realtime_speedup_x": 1.95,
+        "dn_census_summary": {
+          "mean_hz": 1.85,
+          "median_hz": 0.62,
+          "p95_hz": 7.21,
+          "max_hz": 35.82,
+          "n_gt_5hz": 121,
+          "n_gt_20hz": 4,
+          "n_gt_50hz": 0
+        }
+      },
+      "01_aiae_nm": {
+        "slug": "01_aiae_nm",
+        "stars": 1.76,
+        "rng_seed": 8103,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": false,
+        "weights_mode": "naive",
+        "notes": 880,
+        "taps": 877,
+        "lns": 3,
+        "total_judged": 883,
+        "lazer_acc": 0.68346,
+        "exact_keys": 0.57724,
+        "tap_lazer_acc": 0.68813,
+        "ln_head_acc": 0.0,
+        "ln_tail_acc": 0.0,
+        "ln_hold_coverage": 0.0,
+        "concurrent_ln_retention": 0.0,
+        "ln_tail_median_ms": null,
+        "max_combo": 13,
+        "miss_rate": 0.31257,
+        "misses": 276,
+        "judgment_counts": [
+          513,
+          89,
+          4,
+          1,
+          0,
+          276
+        ],
+        "downs_per_key": [
+          213,
+          72,
+          101,
+          233
+        ],
+        "total_downs": 619,
+        "excess_per_note": 0.013,
+        "rotated_acc": 0.11971,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.56375,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.077,
+          "v_max_mv": -5.798,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5463
+        },
+        "kcgd_hz": 1.68,
+        "kcabp_hz": 0.78,
+        "apl_hz": 33.0,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.53,
+        "dn_hz": [
+          2.702,
+          0.313,
+          0.486,
+          2.372
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 34.71,
+        "manc_in_hz": 1.74,
+        "manc_mn_hz": 0.63,
+        "manc_an_spikes": 37420,
+        "brain_an_targets_hz": 1.83,
+        "peak_contact_n": 21.395,
+        "max_abs_pitch_deg": 2.413,
+        "max_abs_roll_deg": 2.651,
+        "v_bounds_mv": [
+          -74.7,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 8.362,
+              "max_hz": 27.65,
+              "total_spikes": 4490714
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 5.523,
+              "max_hz": 7.17,
+              "total_spikes": 86198
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 5.983,
+              "max_hz": 7.17,
+              "total_spikes": 70736
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 4.087,
+              "max_hz": 4.79,
+              "total_spikes": 15462
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 21.204,
+              "max_hz": 25.99,
+              "total_spikes": 2125983
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 3.701,
+              "max_hz": 4.59,
+              "total_spikes": 1133259
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 23.791,
+              "max_hz": 35.37,
+              "total_spikes": 2019768
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 1.588,
+              "max_hz": 10.25,
+              "total_spikes": 49178
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.201,
+              "max_hz": 167.64,
+              "total_spikes": 1445076
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.268,
+              "max_hz": 17.04,
+              "total_spikes": 1398132
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 1.675,
+              "max_hz": 13.94,
+              "total_spikes": 116881
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.777,
+              "max_hz": 3.21,
+              "total_spikes": 23531
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 33.003,
+              "max_hz": 47.69,
+              "total_spikes": 15609
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 1.517,
+              "max_hz": 3.98,
+              "total_spikes": 4665
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 3.361,
+              "max_hz": 10.38,
+              "total_spikes": 18278
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.487,
+              "max_hz": 206.5,
+              "total_spikes": 354092
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.396,
+              "max_hz": 4.79,
+              "total_spikes": 29383
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.713,
+              "max_hz": 8.06,
+              "total_spikes": 8781
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.828,
+              "max_hz": 34.71,
+              "total_spikes": 1076485
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 1.468,
+              "max_hz": 2.7,
+              "total_spikes": 1389
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 37420,
+            "brain_an_injected_spikes": 38708,
+            "manc_an_recorded_spikes": 37420
+          }
+        },
+        "sim_s": 236.47,
+        "wall_s": 120.32,
+        "realtime_speedup_x": 1.97,
+        "dn_census_summary": {
+          "mean_hz": 1.83,
+          "median_hz": 0.59,
+          "p95_hz": 7.24,
+          "max_hz": 34.71,
+          "n_gt_5hz": 113,
+          "n_gt_20hz": 6,
+          "n_gt_50hz": 0
+        }
+      },
+      "unseen_human_pick": {
+        "slug": "unseen_human_pick",
+        "stars": 9.0,
+        "rng_seed": 8105,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": false,
+        "weights_mode": "naive",
+        "notes": 262,
+        "taps": 225,
+        "lns": 37,
+        "total_judged": 299,
+        "lazer_acc": 0.71342,
+        "exact_keys": 0.63415,
+        "tap_lazer_acc": 0.72597,
+        "ln_head_acc": 0.67479,
+        "ln_tail_acc": 0.67568,
+        "ln_hold_coverage": 0.65941,
+        "concurrent_ln_retention": 0.56522,
+        "ln_tail_median_ms": 5.0,
+        "max_combo": 18,
+        "miss_rate": 0.28428,
+        "misses": 85,
+        "judgment_counts": [
+          192,
+          21,
+          1,
+          0,
+          0,
+          85
+        ],
+        "downs_per_key": [
+          59,
+          20,
+          46,
+          68
+        ],
+        "total_downs": 193,
+        "excess_per_note": 0.011,
+        "rotated_acc": 0.17243,
+        "rotated_exact_keys": 0.00488,
+        "delta_vs_rotated": 0.54098,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.078,
+          "v_max_mv": -5.801,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -64.735,
+          "mi1_max_mv": -22.191,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.609,
+          "v_vs_median_px_ms": 0.5439
+        },
+        "kcgd_hz": 2.4,
+        "kcabp_hz": 1.3,
+        "apl_hz": 32.58,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.5,
+        "dn_hz": [
+          3.897,
+          0.404,
+          1.11,
+          3.533
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.15,
+        "manc_in_hz": 2.91,
+        "manc_mn_hz": 2.39,
+        "manc_an_spikes": 11823,
+        "brain_an_targets_hz": 1.86,
+        "peak_contact_n": 28.942,
+        "max_abs_pitch_deg": 2.378,
+        "max_abs_roll_deg": 3.117,
+        "v_bounds_mv": [
+          -74.83,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 7.508,
+              "max_hz": 22.79,
+              "total_spikes": 844533
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 6.449,
+              "max_hz": 8.8,
+              "total_spikes": 21083
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 7.174,
+              "max_hz": 8.8,
+              "total_spikes": 17766
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 4.186,
+              "max_hz": 5.13,
+              "total_spikes": 3317
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 19.779,
+              "max_hz": 25.14,
+              "total_spikes": 415366
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 4.449,
+              "max_hz": 6.08,
+              "total_spikes": 285365
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 20.765,
+              "max_hz": 31.03,
+              "total_spikes": 369234
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 2.155,
+              "max_hz": 15.75,
+              "total_spikes": 13982
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.019,
+              "max_hz": 160.51,
+              "total_spikes": 299050
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.209,
+              "max_hz": 16.47,
+              "total_spikes": 279349
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 2.398,
+              "max_hz": 17.32,
+              "total_spikes": 35039
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 1.304,
+              "max_hz": 4.76,
+              "total_spikes": 8266
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 32.576,
+              "max_hz": 47.39,
+              "total_spikes": 3227
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 1.884,
+              "max_hz": 5.51,
+              "total_spikes": 1213
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 3.435,
+              "max_hz": 9.83,
+              "total_spikes": 3913
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.837,
+              "max_hz": 201.7,
+              "total_spikes": 77634
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.435,
+              "max_hz": 5.47,
+              "total_spikes": 6327
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.788,
+              "max_hz": 7.97,
+              "total_spikes": 1876
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.86,
+              "max_hz": 35.15,
+              "total_spikes": 229449
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 2.236,
+              "max_hz": 3.9,
+              "total_spikes": 443
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 11823,
+            "brain_an_injected_spikes": 12354,
+            "manc_an_recorded_spikes": 11823
+          }
+        },
+        "sim_s": 49.53,
+        "wall_s": 25.14,
+        "realtime_speedup_x": 1.97,
+        "dn_census_summary": {
+          "mean_hz": 1.88,
+          "median_hz": 0.65,
+          "p95_hz": 7.44,
+          "max_hz": 35.15,
+          "n_gt_5hz": 120,
+          "n_gt_20hz": 4,
+          "n_gt_50hz": 0
+        }
+      }
+    },
+    "L1_coba_full_world_visual_off": {
+      "05_fd_another": {
+        "slug": "05_fd_another",
+        "stars": 3.82,
+        "rng_seed": 8101,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": true,
+        "weights_mode": "trained",
+        "notes": 3024,
+        "taps": 2990,
+        "lns": 34,
+        "total_judged": 3058,
+        "lazer_acc": 0.00032,
+        "exact_keys": 0.0,
+        "tap_lazer_acc": 0.00033,
+        "ln_head_acc": 0.0,
+        "ln_tail_acc": 0.0,
+        "ln_hold_coverage": 0.0,
+        "concurrent_ln_retention": 0.0,
+        "ln_tail_median_ms": null,
+        "max_combo": 1,
+        "miss_rate": 0.99967,
+        "misses": 3057,
+        "judgment_counts": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          3057
+        ],
+        "downs_per_key": [
+          0,
+          2,
+          0,
+          1
+        ],
+        "total_downs": 3,
+        "excess_per_note": 0.0,
+        "rotated_acc": 0.00043,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": -0.00011,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.081,
+          "v_max_mv": -5.791,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.815,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5432
+        },
+        "kcgd_hz": 0.02,
+        "kcabp_hz": 0.03,
+        "apl_hz": 33.58,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.53,
+        "dn_hz": [
+          0.0,
+          0.008,
+          0.0,
+          0.004
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 34.83,
+        "manc_in_hz": 0.03,
+        "manc_mn_hz": 0.3,
+        "manc_an_spikes": 1905,
+        "brain_an_targets_hz": 1.81,
+        "peak_contact_n": 8.97,
+        "max_abs_pitch_deg": 0.405,
+        "max_abs_roll_deg": 1.749,
+        "v_bounds_mv": [
+          -74.75,
+          -5.79
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 8.783,
+              "max_hz": 27.33,
+              "total_spikes": 5228475
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 5.452,
+              "max_hz": 6.94,
+              "total_spikes": 94332
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 5.837,
+              "max_hz": 6.94,
+              "total_spikes": 76500
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 4.252,
+              "max_hz": 4.75,
+              "total_spikes": 17832
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 20.93,
+              "max_hz": 25.45,
+              "total_spikes": 2326284
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 4.297,
+              "max_hz": 5.23,
+              "total_spikes": 1458718
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 29.312,
+              "max_hz": 43.18,
+              "total_spikes": 2758408
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 0.557,
+              "max_hz": 1.7,
+              "total_spikes": 19119
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.397,
+              "max_hz": 168.63,
+              "total_spikes": 1622517
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.278,
+              "max_hz": 17.02,
+              "total_spikes": 1562407
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 0.021,
+              "max_hz": 3.11,
+              "total_spikes": 1592
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.027,
+              "max_hz": 0.05,
+              "total_spikes": 896
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 33.58,
+              "max_hz": 48.62,
+              "total_spikes": 17605
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 0.955,
+              "max_hz": 3.78,
+              "total_spikes": 3255
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 3.013,
+              "max_hz": 10.42,
+              "total_spikes": 18163
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.553,
+              "max_hz": 207.18,
+              "total_spikes": 395961
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.436,
+              "max_hz": 5.12,
+              "total_spikes": 33494
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.672,
+              "max_hz": 8.19,
+              "total_spikes": 9626
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.815,
+              "max_hz": 34.83,
+              "total_spikes": 1184438
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 0.003,
+              "max_hz": 0.01,
+              "total_spikes": 3
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 1905,
+            "brain_an_injected_spikes": 1906,
+            "manc_an_recorded_spikes": 1905
+          }
+        },
+        "sim_s": 262.13,
+        "wall_s": 132.5,
+        "realtime_speedup_x": 1.98,
+        "dn_census_summary": {
+          "mean_hz": 1.86,
+          "median_hz": 0.58,
+          "p95_hz": 7.11,
+          "max_hz": 34.83,
+          "n_gt_5hz": 117,
+          "n_gt_20hz": 4,
+          "n_gt_50hz": 0
+        }
+      },
+      "04_cc_omega": {
+        "slug": "04_cc_omega",
+        "stars": 3.23,
+        "rng_seed": 8104,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": true,
+        "weights_mode": "trained",
+        "notes": 807,
+        "taps": 469,
+        "lns": 338,
+        "total_judged": 1145,
+        "lazer_acc": 0.00145,
+        "exact_keys": 0.0,
+        "tap_lazer_acc": 0.0007,
+        "ln_head_acc": 0.00296,
+        "ln_tail_acc": 0.00097,
+        "ln_hold_coverage": 0.00098,
+        "concurrent_ln_retention": 0.0,
+        "ln_tail_median_ms": -125.0,
+        "max_combo": 1,
+        "miss_rate": 0.99738,
+        "misses": 1142,
+        "judgment_counts": [
+          1,
+          0,
+          0,
+          2,
+          0,
+          1142
+        ],
+        "downs_per_key": [
+          0,
+          2,
+          0,
+          3
+        ],
+        "total_downs": 5,
+        "excess_per_note": 0.0,
+        "rotated_acc": 0.00232,
+        "rotated_exact_keys": 0.00169,
+        "delta_vs_rotated": -0.00087,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.093,
+          "v_max_mv": -5.762,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.057,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.552,
+          "v_vs_median_px_ms": 0.5444
+        },
+        "kcgd_hz": 0.02,
+        "kcabp_hz": 0.03,
+        "apl_hz": 33.81,
+        "pam_hz": 0.5,
+        "ppl1_hz": 0.5,
+        "dn_hz": [
+          0.0,
+          0.023,
+          0.0,
+          0.035
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 35.1,
+        "manc_in_hz": 0.06,
+        "manc_mn_hz": 0.31,
+        "manc_an_spikes": 796,
+        "brain_an_targets_hz": 1.77,
+        "peak_contact_n": 8.135,
+        "max_abs_pitch_deg": 0.442,
+        "max_abs_roll_deg": 1.761,
+        "v_bounds_mv": [
+          -74.72,
+          -5.76
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 7.487,
+              "max_hz": 22.04,
+              "total_spikes": 1462107
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 4.659,
+              "max_hz": 6.31,
+              "total_spikes": 26443
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 4.408,
+              "max_hz": 5.21,
+              "total_spikes": 18953
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 5.444,
+              "max_hz": 6.31,
+              "total_spikes": 7490
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 19.839,
+              "max_hz": 24.51,
+              "total_spikes": 723384
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 3.746,
+              "max_hz": 4.88,
+              "total_spikes": 417157
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 20.993,
+              "max_hz": 31.47,
+              "total_spikes": 648106
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 0.563,
+              "max_hz": 1.79,
+              "total_spikes": 6342
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.046,
+              "max_hz": 160.45,
+              "total_spikes": 520135
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.187,
+              "max_hz": 16.42,
+              "total_spikes": 475897
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 0.018,
+              "max_hz": 2.54,
+              "total_spikes": 464
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.026,
+              "max_hz": 0.08,
+              "total_spikes": 288
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 33.81,
+              "max_hz": 48.65,
+              "total_spikes": 5815
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 0.915,
+              "max_hz": 3.58,
+              "total_spikes": 1023
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 2.794,
+              "max_hz": 9.56,
+              "total_spikes": 5526
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.021,
+              "max_hz": 200.66,
+              "total_spikes": 120746
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.597,
+              "max_hz": 6.31,
+              "total_spikes": 12225
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.593,
+              "max_hz": 8.08,
+              "total_spikes": 3090
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.766,
+              "max_hz": 35.1,
+              "total_spikes": 378232
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 0.015,
+              "max_hz": 0.03,
+              "total_spikes": 5
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 796,
+            "brain_an_injected_spikes": 798,
+            "manc_an_recorded_spikes": 796
+          }
+        },
+        "sim_s": 86.0,
+        "wall_s": 43.17,
+        "realtime_speedup_x": 1.99,
+        "dn_census_summary": {
+          "mean_hz": 1.79,
+          "median_hz": 0.6,
+          "p95_hz": 7.17,
+          "max_hz": 35.1,
+          "n_gt_5hz": 117,
+          "n_gt_20hz": 4,
+          "n_gt_50hz": 0
+        }
+      },
+      "01_aiae_nm": {
+        "slug": "01_aiae_nm",
+        "stars": 1.76,
+        "rng_seed": 8103,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": true,
+        "weights_mode": "trained",
+        "notes": 880,
+        "taps": 877,
+        "lns": 3,
+        "total_judged": 883,
+        "lazer_acc": 0.00111,
+        "exact_keys": 0.0,
+        "tap_lazer_acc": 0.00112,
+        "ln_head_acc": 0.0,
+        "ln_tail_acc": 0.0,
+        "ln_hold_coverage": 0.0,
+        "concurrent_ln_retention": 0.0,
+        "ln_tail_median_ms": null,
+        "max_combo": 1,
+        "miss_rate": 0.99773,
+        "misses": 881,
+        "judgment_counts": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          881
+        ],
+        "downs_per_key": [
+          0,
+          5,
+          0,
+          9
+        ],
+        "total_downs": 14,
+        "excess_per_note": 0.0,
+        "rotated_acc": 0.00037,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.00074,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.077,
+          "v_max_mv": -5.798,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -65.159,
+          "mi1_max_mv": -21.786,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.557,
+          "v_vs_median_px_ms": 0.5463
+        },
+        "kcgd_hz": 0.02,
+        "kcabp_hz": 0.03,
+        "apl_hz": 33.61,
+        "pam_hz": 0.51,
+        "ppl1_hz": 0.52,
+        "dn_hz": [
+          0.0,
+          0.021,
+          0.0,
+          0.038
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 34.63,
+        "manc_in_hz": 0.07,
+        "manc_mn_hz": 0.31,
+        "manc_an_spikes": 2739,
+        "brain_an_targets_hz": 1.79,
+        "peak_contact_n": 10.022,
+        "max_abs_pitch_deg": 0.541,
+        "max_abs_roll_deg": 1.653,
+        "v_bounds_mv": [
+          -74.76,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 8.362,
+              "max_hz": 27.65,
+              "total_spikes": 4490714
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 5.523,
+              "max_hz": 7.17,
+              "total_spikes": 86198
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 5.983,
+              "max_hz": 7.17,
+              "total_spikes": 70736
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 4.087,
+              "max_hz": 4.79,
+              "total_spikes": 15462
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 21.204,
+              "max_hz": 25.99,
+              "total_spikes": 2125983
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 3.701,
+              "max_hz": 4.59,
+              "total_spikes": 1133259
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 23.791,
+              "max_hz": 35.37,
+              "total_spikes": 2019768
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 0.588,
+              "max_hz": 2.03,
+              "total_spikes": 18220
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.199,
+              "max_hz": 167.65,
+              "total_spikes": 1444882
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.261,
+              "max_hz": 17.05,
+              "total_spikes": 1391078
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 0.019,
+              "max_hz": 3.17,
+              "total_spikes": 1339
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.026,
+              "max_hz": 0.05,
+              "total_spikes": 776
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 33.608,
+              "max_hz": 48.52,
+              "total_spikes": 15895
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 0.918,
+              "max_hz": 3.77,
+              "total_spikes": 2822
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 2.981,
+              "max_hz": 10.17,
+              "total_spikes": 16212
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.485,
+              "max_hz": 206.54,
+              "total_spikes": 354023
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.397,
+              "max_hz": 4.79,
+              "total_spikes": 29396
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.646,
+              "max_hz": 8.27,
+              "total_spikes": 8621
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.788,
+              "max_hz": 34.63,
+              "total_spikes": 1052811
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 0.015,
+              "max_hz": 0.04,
+              "total_spikes": 14
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 2739,
+            "brain_an_injected_spikes": 2750,
+            "manc_an_recorded_spikes": 2739
+          }
+        },
+        "sim_s": 236.47,
+        "wall_s": 119.87,
+        "realtime_speedup_x": 1.97,
+        "dn_census_summary": {
+          "mean_hz": 1.81,
+          "median_hz": 0.59,
+          "p95_hz": 7.04,
+          "max_hz": 34.63,
+          "n_gt_5hz": 113,
+          "n_gt_20hz": 6,
+          "n_gt_50hz": 0
+        }
+      },
+      "unseen_human_pick": {
+        "slug": "unseen_human_pick",
+        "stars": 9.0,
+        "rng_seed": 8105,
+        "n_total_neurons": 140827,
+        "n_optic_neurons": 185,
+        "n_brain_neurons": 139248,
+        "n_vnc_neurons": 1394,
+        "mujoco_mode": "compliant",
+        "g_manc_lc10_hold_ns": 7.5,
+        "audio_mode": "sync",
+        "world_senses": true,
+        "visual_off": true,
+        "weights_mode": "trained",
+        "notes": 262,
+        "taps": 225,
+        "lns": 37,
+        "total_judged": 299,
+        "lazer_acc": 0.00439,
+        "exact_keys": 0.0,
+        "tap_lazer_acc": 0.00583,
+        "ln_head_acc": 0.0,
+        "ln_tail_acc": 0.0,
+        "ln_hold_coverage": 0.0,
+        "concurrent_ln_retention": 0.0,
+        "ln_tail_median_ms": null,
+        "max_combo": 1,
+        "miss_rate": 0.99331,
+        "misses": 297,
+        "judgment_counts": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          297
+        ],
+        "downs_per_key": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "total_downs": 2,
+        "excess_per_note": 0.0,
+        "rotated_acc": 0.0,
+        "rotated_exact_keys": 0.0,
+        "delta_vs_rotated": 0.00439,
+        "coba_optic": {
+          "n_coba_cells": 185,
+          "v_min_mv": -74.078,
+          "v_max_mv": -5.801,
+          "r_max_mv": -23.817,
+          "r_hist_peak": 0.8061,
+          "l1_min_mv": -64.735,
+          "mi1_max_mv": -22.191,
+          "lc10_max_mv": -6.667,
+          "tm1_max_mv": -14.609,
+          "v_vs_median_px_ms": 0.5439
+        },
+        "kcgd_hz": 0.02,
+        "kcabp_hz": 0.03,
+        "apl_hz": 33.52,
+        "pam_hz": 0.5,
+        "ppl1_hz": 0.5,
+        "dn_hz": [
+          0.0,
+          0.0,
+          0.0,
+          0.04
+        ],
+        "n_dns_gt_50hz": 0,
+        "all_dn_max_hz": 34.54,
+        "manc_in_hz": 0.04,
+        "manc_mn_hz": 0.31,
+        "manc_an_spikes": 299,
+        "brain_an_targets_hz": 1.79,
+        "peak_contact_n": 7.532,
+        "max_abs_pitch_deg": 0.489,
+        "max_abs_roll_deg": 1.611,
+        "v_bounds_mv": [
+          -74.69,
+          -5.8
+        ],
+        "sensory_telemetry": {
+          "peripherals": {
+            "ORN": {
+              "n_neurons": 2271,
+              "mean_hz": 7.508,
+              "max_hz": 22.79,
+              "total_spikes": 844533
+            },
+            "GRN_total": {
+              "n_neurons": 66,
+              "mean_hz": 6.449,
+              "max_hz": 8.8,
+              "total_spikes": 21083
+            },
+            "sweet_GRN": {
+              "n_neurons": 50,
+              "mean_hz": 7.174,
+              "max_hz": 8.8,
+              "total_spikes": 17766
+            },
+            "bitter_GRN": {
+              "n_neurons": 16,
+              "mean_hz": 4.186,
+              "max_hz": 5.13,
+              "total_spikes": 3317
+            },
+            "wind_JO_CE": {
+              "n_neurons": 424,
+              "mean_hz": 19.779,
+              "max_hz": 25.14,
+              "total_spikes": 415366
+            },
+            "bristle_BM": {
+              "n_neurons": 1295,
+              "mean_hz": 4.449,
+              "max_hz": 6.08,
+              "total_spikes": 285365
+            },
+            "JO_AB": {
+              "n_neurons": 359,
+              "mean_hz": 20.765,
+              "max_hz": 31.03,
+              "total_spikes": 369234
+            },
+            "AN_brain": {
+              "n_neurons": 131,
+              "mean_hz": 0.531,
+              "max_hz": 1.51,
+              "total_spikes": 3447
+            }
+          },
+          "downstream_brain": {
+            "PN": {
+              "n_neurons": 402,
+              "mean_hz": 15.027,
+              "max_hz": 160.45,
+              "total_spikes": 299200
+            },
+            "KC_olf": {
+              "n_neurons": 4664,
+              "mean_hz": 1.204,
+              "max_hz": 16.58,
+              "total_spikes": 278172
+            },
+            "KCg_d": {
+              "n_neurons": 295,
+              "mean_hz": 0.019,
+              "max_hz": 2.81,
+              "total_spikes": 276
+            },
+            "KCab_p": {
+              "n_neurons": 128,
+              "mean_hz": 0.025,
+              "max_hz": 0.08,
+              "total_spikes": 160
+            },
+            "APL": {
+              "n_neurons": 2,
+              "mean_hz": 33.515,
+              "max_hz": 48.27,
+              "total_spikes": 3320
+            },
+            "MBON_13": {
+              "n_neurons": 13,
+              "mean_hz": 0.933,
+              "max_hz": 3.57,
+              "total_spikes": 601
+            },
+            "MBON_17grp": {
+              "n_neurons": 23,
+              "mean_hz": 2.868,
+              "max_hz": 9.87,
+              "total_spikes": 3267
+            },
+            "sweet_posts": {
+              "n_neurons": 200,
+              "mean_hz": 7.826,
+              "max_hz": 201.84,
+              "total_spikes": 77520
+            },
+            "bitter_posts": {
+              "n_neurons": 89,
+              "mean_hz": 1.436,
+              "max_hz": 5.43,
+              "total_spikes": 6331
+            },
+            "AMMC_WED_mbon_relays": {
+              "n_neurons": 10,
+              "mean_hz": 3.644,
+              "max_hz": 7.93,
+              "total_spikes": 1805
+            },
+            "AN_targets": {
+              "n_neurons": 2490,
+              "mean_hz": 1.795,
+              "max_hz": 34.54,
+              "total_spikes": 221362
+            },
+            "target_4_DNs": {
+              "n_neurons": 4,
+              "mean_hz": 0.01,
+              "max_hz": 0.04,
+              "total_spikes": 2
+            }
+          },
+          "an_loop": {
+            "manc_an_emitted_spikes": 299,
+            "brain_an_injected_spikes": 300,
+            "manc_an_recorded_spikes": 299
+          }
+        },
+        "sim_s": 49.53,
+        "wall_s": 24.93,
+        "realtime_speedup_x": 1.99,
+        "dn_census_summary": {
+          "mean_hz": 1.85,
+          "median_hz": 0.65,
+          "p95_hz": 7.19,
+          "max_hz": 34.54,
+          "n_gt_5hz": 119,
+          "n_gt_20hz": 4,
+          "n_gt_50hz": 0
+        }
+      }
+    }
+  },
+  "aggregates": {
+    "L3_coba_tethered": {
+      "n_maps": 4,
+      "mean_acc": 0.97325,
+      "mean_exact": 0.93353,
+      "total_misses": 85,
+      "max_combo": 545,
+      "max_dns_gt_50hz": 0,
+      "mean_realtime_x": 2.04
+    },
+    "L3_coba_compliant": {
+      "n_maps": 4,
+      "mean_acc": 0.97101,
+      "mean_exact": 0.93518,
+      "total_misses": 90,
+      "max_combo": 236,
+      "max_dns_gt_50hz": 0,
+      "mean_realtime_x": 2.01
+    },
+    "L2_coba_audiovisual_sync": {
+      "n_maps": 4,
+      "mean_acc": 0.97515,
+      "mean_exact": 0.94139,
+      "total_misses": 89,
+      "max_combo": 548,
+      "max_dns_gt_50hz": 0,
+      "mean_realtime_x": 1.99
+    },
+    "L2_coba_audiovisual_shifted187ms": {
+      "n_maps": 2,
+      "mean_acc": 0.97768,
+      "mean_exact": 0.95052,
+      "total_misses": 51,
+      "max_combo": 343,
+      "max_dns_gt_50hz": 0,
+      "mean_realtime_x": 1.99
+    },
+    "L1_coba_full_world_compliant": {
+      "n_maps": 4,
+      "mean_acc": 0.9743,
+      "mean_exact": 0.93641,
+      "total_misses": 83,
+      "max_combo": 392,
+      "max_dns_gt_50hz": 0,
+      "mean_realtime_x": 1.94
+    },
+    "L1_coba_full_world_naive": {
+      "n_maps": 4,
+      "mean_acc": 0.75213,
+      "mean_exact": 0.67436,
+      "total_misses": 1171,
+      "max_combo": 30,
+      "max_dns_gt_50hz": 0,
+      "mean_realtime_x": 1.96
+    },
+    "L1_coba_full_world_visual_off": {
+      "n_maps": 4,
+      "mean_acc": 0.00182,
+      "mean_exact": 0.0,
+      "total_misses": 5377,
+      "max_combo": 1,
+      "max_dns_gt_50hz": 0,
+      "mean_realtime_x": 1.98
+    },
+    "prior_L3_v7_tethered_mean_acc": 0.92505,
+    "coba_vs_v7_tethered_mean_pp": 4.82,
+    "compliant_vs_tethered_mean_pp": -0.22,
+    "L2_sync_vs_L3_mean_pp": 0.41,
+    "L2_sync_vs_shifted_mean_pp": 0.09,
+    "L1_full_vs_L2_sync_mean_pp": -0.08,
+    "mb_necessity_L1_mean_pp": 22.22,
+    "delta_vs_rotated_L1_mean_pp": 73.21,
+    "visual_off_L1_mean_acc": 0.00182
+  },
+  "prior_level_references": {
+    "L5_coba_1d": {
+      "05_fd_another": {
+        "lazer_acc": 0.99917,
+        "exact_keys": 0.99919,
+        "max_combo": 2175,
+        "misses": 2
+      },
+      "04_cc_omega": {
+        "lazer_acc": 0.9984,
+        "exact_keys": 1.0,
+        "max_combo": 1145,
+        "misses": 0
+      },
+      "07_planet_shaper": {
+        "lazer_acc": 0.99196,
+        "exact_keys": 0.99311,
+        "max_combo": 979,
+        "misses": 41
+      },
+      "unseen_human_pick": {
+        "lazer_acc": 0.99918,
+        "exact_keys": 1.0,
+        "max_combo": 299,
+        "misses": 0
+      }
+    },
+    "L5_v7_1d": {
+      "01_aiae_nm": {
+        "lazer_acc": 0.99679,
+        "exact_keys": 0.99837,
+        "max_combo": 438,
+        "misses": 2
+      },
+      "04_cc_omega": {
+        "lazer_acc": 0.99947,
+        "exact_keys": 1.0,
+        "max_combo": 1145,
+        "misses": 0
+      },
+      "05_fd_another": {
+        "lazer_acc": 0.99965,
+        "exact_keys": 0.99959,
+        "max_combo": 2833,
+        "misses": 1
+      },
+      "unseen_human_pick": {
+        "lazer_acc": 0.9966,
+        "exact_keys": 0.99512,
+        "max_combo": 178,
+        "misses": 1
+      }
+    },
+    "L4_coba_manc3d": {
+      "05_fd_another": {
+        "lazer_acc": 0.99823,
+        "exact_keys": 0.99715,
+        "max_combo": 2833,
+        "misses": 1
+      },
+      "04_cc_omega": {
+        "lazer_acc": 0.99927,
+        "exact_keys": 1.0,
+        "max_combo": 1145,
+        "misses": 0
+      }
+    },
+    "L4_v7_manc3d_comp": {
+      "05_fd_another": {
+        "lazer_acc": 0.99665,
+        "exact_keys": 0.99715,
+        "max_combo": 2833,
+        "misses": 1
+      },
+      "04_cc_omega": {
+        "lazer_acc": 0.99834,
+        "exact_keys": 1.0,
+        "max_combo": 1145,
+        "misses": 0
+      }
+    },
+    "L3_v7_140k": {
+      "05_fd_another": {
+        "trained_tethered": {
+          "lazer_acc": 0.93815,
+          "exact_keys": 0.89756,
+          "max_combo": 116,
+          "misses": 159
+        },
+        "trained_compliant": {
+          "lazer_acc": 0.94366,
+          "exact_keys": 0.90854,
+          "max_combo": 98,
+          "misses": 135
+        },
+        "naive_tethered": {
+          "lazer_acc": 0.71225,
+          "exact_keys": 0.66829,
+          "max_combo": 21,
+          "misses": 875
+        },
+        "visual_off_tethered": {
+          "lazer_acc": 0.00086,
+          "exact_keys": 0.00081,
+          "max_combo": 1,
+          "misses": 3054
+        }
+      },
+      "04_cc_omega": {
+        "trained_tethered": {
+          "lazer_acc": 0.94001,
+          "exact_keys": 0.88983,
+          "max_combo": 102,
+          "misses": 59
+        },
+        "trained_compliant": {
+          "lazer_acc": 0.9478,
+          "exact_keys": 0.90169,
+          "max_combo": 120,
+          "misses": 52
+        },
+        "naive_tethered": {
+          "lazer_acc": 0.68167,
+          "exact_keys": 0.57458,
+          "max_combo": 24,
+          "misses": 362
+        },
+        "visual_off_tethered": {
+          "lazer_acc": 0.00029,
+          "exact_keys": 0.0,
+          "max_combo": 1,
+          "misses": 1144
+        }
+      },
+      "01_aiae_nm": {
+        "trained_tethered": {
+          "lazer_acc": 0.89529,
+          "exact_keys": 0.82439,
+          "max_combo": 43,
+          "misses": 86
+        },
+        "naive_tethered": {
+          "lazer_acc": 0.57024,
+          "exact_keys": 0.45366,
+          "max_combo": 9,
+          "misses": 379
+        },
+        "visual_off_tethered": {
+          "lazer_acc": 0.0039,
+          "exact_keys": 0.00325,
+          "max_combo": 1,
+          "misses": 878
+        }
+      },
+      "unseen_human_pick": {
+        "trained_tethered": {
+          "lazer_acc": 0.92675,
+          "exact_keys": 0.88293,
+          "max_combo": 71,
+          "misses": 21
+        },
+        "naive_tethered": {
+          "lazer_acc": 0.59011,
+          "exact_keys": 0.50732,
+          "max_combo": 7,
+          "misses": 122
+        },
+        "visual_off_tethered": {
+          "lazer_acc": 0.0,
+          "exact_keys": 0.0,
+          "max_combo": 0,
+          "misses": 299
+        }
+      }
+    }
+  }
+}
