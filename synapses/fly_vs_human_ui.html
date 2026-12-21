@@ -281,6 +281,36 @@
   .tab-btn.active {
     background: #172742; color: var(--cyan); border-color: var(--cyan);
   }
+  .tab-btn.boss.active {
+    background: #2b1420; color: #ff7a90; border-color: var(--crimson);
+  }
+  .star-pill.boss {
+    color: #ff8a99;
+    background: rgba(255, 76, 98, 0.14);
+    border-color: rgba(255, 76, 98, 0.4);
+  }
+  .arena-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid #2b4166;
+    background: #111b2e;
+    color: #9ecbff;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .arena-pill.coba {
+    border-color: rgba(194, 118, 255, 0.45);
+    background: rgba(194, 118, 255, 0.12);
+    color: #ddb3ff;
+  }
+  .arena-pill.compliant {
+    border-color: rgba(74, 234, 134, 0.45);
+    background: rgba(74, 234, 134, 0.12);
+    color: #8df5b5;
+  }
   .lobby-grid {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
@@ -535,11 +565,16 @@
 
     <div class="tabs">
       <button class="tab-btn active" id="tabPool">Practiced Pool (7 Maps)</button>
+      <button class="tab-btn boss hidden" id="tabBoss">Boss Gauntlet (Blind 8★–10★!)</button>
       <button class="tab-btn" id="tabUnseen">Unseen Human-Pick (Drop .osu)</button>
     </div>
 
     <div class="lobby-grid">
       <div>
+        <div class="field" style="margin-bottom:8px;">
+          <label><span>Quick Map Select</span><span id="lblMapCount" style="color:var(--dim);font-weight:400;text-transform:none;"></span></label>
+          <select id="mapSelect"></select>
+        </div>
         <div id="dropzoneWrap" class="hidden">
           <div class="dropzone" id="dropzone">
             <strong>Drop ANY 4K <code>.osu</code> file here or click to browse</strong>
@@ -565,6 +600,22 @@
           <div class="seg-toggle">
             <button class="seg-btn active" data-engine="level5_v2_fast" id="engFast">Level 5 v2 COBA<br><span style="color:var(--dim);font-weight:400;">Fast CPU (~2–10s)</span></button>
             <button class="seg-btn" data-engine="manc_3d" id="engManc">MANC v1.2.3 + 3D<br><span style="color:var(--dim);font-weight:400;">1,394 VNC + MuJoCo · LN Hold</span></button>
+          </div>
+        </div>
+
+        <div class="field" id="opticModeField">
+          <label><span>Optic Lobe</span><span style="color:var(--dim);font-weight:400;text-transform:none;">Frontier 3A</span></label>
+          <div class="seg-toggle">
+            <button class="seg-btn active" data-optic="v7" id="optV7">Optic v7 (Fast)<br><span style="color:var(--dim);font-weight:400;">4-Strip Causal</span></button>
+            <button class="seg-btn" data-optic="coba" id="optCoba">185-Cell COBA (Histamine)<br><span style="color:var(--dim);font-weight:400;">1 ms HisCl1 Cl⁻</span></button>
+          </div>
+        </div>
+
+        <div class="field hidden" id="thoraxModeField">
+          <label><span>3D Thorax</span><span style="color:var(--dim);font-weight:400;text-transform:none;">Frontier 3B</span></label>
+          <div class="seg-toggle">
+            <button class="seg-btn active" data-thorax="tethered" id="thxTethered">Tethered Rig<br><span style="color:var(--dim);font-weight:400;">Fixed 3D Mount</span></button>
+            <button class="seg-btn" data-thorax="compliant" id="thxCompliant">Free-Standing (Compliant 2-DoF)<br><span style="color:var(--dim);font-weight:400;">Gravity-Balanced 7.5 nS</span></button>
           </div>
         </div>
 
@@ -656,10 +707,12 @@
   // App state
   const state = {
     catalog: null,
-    mode: "pool", // "pool" | "unseen"
+    mode: "pool", // "pool" | "boss" | "unseen"
     selectedMapId: "01_aiae_nm",
     scrollSpeed: 28,
     engine: "level5_v2_fast",
+    opticMode: "v7",
+    thoraxMode: "tethered",
     weightsPath: null,
     audioOffsetMs: Number(localStorage.getItem("fvh_offset_ms") || 0),
     keybinds: loadKeybinds(),
@@ -780,17 +833,33 @@
 
   function currentMapList() {
     if (!state.catalog) return [];
-    return state.mode === "pool" ? state.catalog.pool_maps : state.catalog.unseen_maps;
+    if (state.mode === "pool") return state.catalog.pool_maps || [];
+    if (state.mode === "boss") return state.catalog.boss_maps || [];
+    return state.catalog.unseen_maps || [];
   }
 
   function selectedMapObj() {
-    const all = [...(state.catalog?.pool_maps || []), ...(state.catalog?.unseen_maps || [])];
+    const all = [
+      ...(state.catalog?.pool_maps || []),
+      ...(state.catalog?.boss_maps || []),
+      ...(state.catalog?.unseen_maps || []),
+    ];
     return all.find((m) => m.id === state.selectedMapId) || all[0] || null;
   }
 
   function renderLobby() {
     if (!state.catalog) return;
+    const poolMaps = state.catalog.pool_maps || [];
+    const bossMaps = state.catalog.boss_maps || [];
+    const unseenMaps = state.catalog.unseen_maps || [];
+    const sightReadMaps = unseenMaps.filter((m) => m.category !== "uploaded");
+    const uploadedMaps = unseenMaps.filter((m) => m.category === "uploaded");
+
+    $("tabBoss").classList.toggle("hidden", bossMaps.length === 0);
+    if (state.mode === "boss" && bossMaps.length === 0) state.mode = "pool";
+
     $("tabPool").classList.toggle("active", state.mode === "pool");
+    $("tabBoss").classList.toggle("active", state.mode === "boss");
     $("tabUnseen").classList.toggle("active", state.mode === "unseen");
     $("dropzoneWrap").classList.toggle("hidden", state.mode !== "unseen");
 
@@ -799,9 +868,32 @@
       state.selectedMapId = list[0].id;
     }
 
+    // Grouped map dropdown with optgroups
+    const mapSel = $("mapSelect");
+    const optGroupHtml = (label, items) => {
+      if (!items.length) return "";
+      const opts = items.map((m) => {
+        const starTxt = m.stars != null ? ` (${m.stars.toFixed(2)}★)` : (m.category === "boss" ? " [BOSS]" : "");
+        return `<option value="${escapeHtml(m.id)}">${escapeHtml(m.artist)} - ${escapeHtml(m.title)} [${escapeHtml(m.version)}]${starTxt}</option>`;
+      }).join("");
+      return `<optgroup label="${escapeHtml(label)}">${opts}</optgroup>`;
+    };
+    mapSel.innerHTML = [
+      optGroupHtml("Practiced Pool (7 Maps)", poolMaps),
+      optGroupHtml("Boss Gauntlet (Blind 8★–10★!)", bossMaps),
+      optGroupHtml("Unseen Sight-Read", sightReadMaps),
+      optGroupHtml("Uploaded Charts", uploadedMaps),
+    ].join("");
+    if (state.selectedMapId) mapSel.value = state.selectedMapId;
+    $("lblMapCount").textContent = `${poolMaps.length + bossMaps.length + unseenMaps.length} maps`;
+
     $("mapList").innerHTML = list.map((m) => {
       const sel = m.id === state.selectedMapId ? "selected" : "";
-      const stars = m.stars != null ? `${m.stars.toFixed(2)}★` : (m.category === "uploaded" ? "CUSTOM" : "UNSEEN");
+      const isBoss = m.category === "boss";
+      const stars = m.stars != null
+        ? `${m.stars.toFixed(2)}★`
+        : (isBoss ? "BOSS 8★–10★" : (m.category === "uploaded" ? "CUSTOM" : "UNSEEN"));
+      const starCls = isBoss ? "star-pill boss" : "star-pill";
       const durS = Math.round(m.duration_ms / 1000);
       const durStr = `${Math.floor(durS / 60)}:${String(durS % 60).padStart(2, "0")}`;
       const spdStr = m.available_speeds.length ? `Cached S=${m.available_speeds.join(",")}` : "GPU encode on start";
@@ -809,7 +901,7 @@
         <div class="map-item ${sel}" data-map-id="${m.id}">
           <div class="map-item-top">
             <span>${escapeHtml(m.artist)} - ${escapeHtml(m.title)} [${escapeHtml(m.version)}]</span>
-            <span class="star-pill">${stars}</span>
+            <span class="${starCls}">${stars}</span>
           </div>
           <div class="map-item-sub">
             <span>${m.notes} notes (${m.taps} tap, ${m.lns} LN) · ${m.bpm} BPM · ${durStr}</span>
@@ -878,6 +970,15 @@
 
     $("engFast").classList.toggle("active", state.engine === "level5_v2_fast");
     $("engManc").classList.toggle("active", state.engine === "manc_3d");
+    $("optV7").classList.toggle("active", state.opticMode === "v7");
+    $("optCoba").classList.toggle("active", state.opticMode === "coba");
+
+    const isManc = state.engine === "manc_3d";
+    $("thoraxModeField").classList.toggle("hidden", !isManc);
+    $("thxTethered").disabled = !isManc;
+    $("thxCompliant").disabled = !isManc;
+    $("thxTethered").classList.toggle("active", state.thoraxMode === "tethered");
+    $("thxCompliant").classList.toggle("active", state.thoraxMode === "compliant");
   }
 
   function escapeHtml(s) {
@@ -888,7 +989,22 @@
 
   // Lobby event listeners
   $("tabPool").addEventListener("click", () => { state.mode = "pool"; renderLobby(); });
+  $("tabBoss").addEventListener("click", () => { state.mode = "boss"; renderLobby(); });
   $("tabUnseen").addEventListener("click", () => { state.mode = "unseen"; renderLobby(); });
+  $("mapSelect").addEventListener("change", (e) => {
+    const id = e.target.value;
+    state.selectedMapId = id;
+    const m = selectedMapObj();
+    if (m) {
+      if (m.category === "pool") state.mode = "pool";
+      else if (m.category === "boss") state.mode = "boss";
+      else state.mode = "unseen";
+      if (m.available_speeds.length && !m.available_speeds.includes(state.scrollSpeed)) {
+        state.scrollSpeed = m.default_speed;
+      }
+    }
+    renderLobby();
+  });
   $("speedSlider").addEventListener("input", (e) => {
     state.scrollSpeed = Number(e.target.value);
     renderLobby();
@@ -902,6 +1018,10 @@
   $("chkAutoDemo").addEventListener("change", (e) => { state.autoDemo = e.target.checked; });
   $("engFast").addEventListener("click", () => { state.engine = "level5_v2_fast"; renderLobby(); });
   $("engManc").addEventListener("click", () => { state.engine = "manc_3d"; renderLobby(); });
+  $("optV7").addEventListener("click", () => { state.opticMode = "v7"; renderLobby(); });
+  $("optCoba").addEventListener("click", () => { state.opticMode = "coba"; renderLobby(); });
+  $("thxTethered").addEventListener("click", () => { state.thoraxMode = "tethered"; renderLobby(); });
+  $("thxCompliant").addEventListener("click", () => { state.thoraxMode = "compliant"; renderLobby(); });
   $("btnResetKeys").addEventListener("click", (e) => {
     e.preventDefault();
     state.keybinds = [...DEFAULT_KEYS];
@@ -995,6 +1115,8 @@
           scroll_speed: state.scrollSpeed,
           engine: state.engine,
           weights_path: state.weightsPath,
+          optic_mode: state.opticMode,
+          thorax_mode: state.thoraxMode,
         }),
       });
       const match = await res.json();
@@ -1225,12 +1347,18 @@
     const m = state.match;
     const starsStr = m.stars != null ? ` · ${m.stars.toFixed(2)}★` : "";
     const audioBadge = m.audio_source === "real_song" ? "Real Audio" : "Synth Audio";
-    $("hdrSongTitle").textContent = `${m.artist} - ${m.title} [${m.version}]${starsStr}`;
+    const opticLabel = m.optic_mode === "coba" ? "185-Cell COBA" : (m.optic_mode === "legacy" ? "Legacy Optic" : "Optic v7");
+    const thoraxLabel = m.engine === "manc_3d" ? (m.thorax_mode === "compliant" ? "Compliant 2-DoF" : "Tethered") : null;
+    const opticPillCls = m.optic_mode === "coba" ? "arena-pill coba" : "arena-pill";
+    const thoraxPillHtml = thoraxLabel ? `<span class="arena-pill ${m.thorax_mode === "compliant" ? "compliant" : ""}">${escapeHtml(thoraxLabel)}</span>` : "";
+    $("hdrSongTitle").innerHTML = `${escapeHtml(m.artist)} - ${escapeHtml(m.title)} [${escapeHtml(m.version)}]${escapeHtml(starsStr)} <span class="${opticPillCls}">${escapeHtml(opticLabel)}</span>${thoraxPillHtml}`;
     $("hdrSongMeta").textContent = `${m.bpm} BPM · OD${m.od} · S=${m.scroll_speed} (${m.approach_ms}ms) · ${audioBadge}`;
     $("humanLabel").textContent = state.autoDemo ? "HUMAN (AUTO-DEMO)" : "HUMAN";
     const engName = m.engine === "manc_3d" ? "MANC v1.2.3 + 3D" : "Level 5 v2 COBA";
-    $("vsEngineBadge").textContent = m.brain_profile ? `${engName} · ${m.brain_profile}` : engName;
-    $("forceModeBadge").textContent = m.telemetry.contact_force_mode === "mujoco_3d" ? "50 Hz · MuJoCo 3D (N)" : "50 Hz · 1D VNC Force";
+    $("vsEngineBadge").textContent = m.brain_profile ? `${engName} · ${opticLabel} · ${m.brain_profile}` : `${engName} · ${opticLabel}`;
+    $("forceModeBadge").textContent = m.telemetry.contact_force_mode === "mujoco_3d"
+      ? (m.thorax_mode === "compliant" ? "50 Hz · MuJoCo 3D Compliant" : "50 Hz · MuJoCo 3D (N)")
+      : "50 Hz · 1D VNC Force";
 
     state.humanDownKeys = [false, false, false, false];
     state.humanActivePressStart = [null, null, null, null];
@@ -1802,7 +1930,9 @@
     const h = scored.human_score;
     const f = scored.fly_score;
     const m = state.match;
-    $("summaryMapMeta").textContent = `${m.title} [${m.version}] · S=${m.scroll_speed}`;
+    const opticTag = m.optic_mode === "coba" ? "185-Cell COBA" : "Optic v7";
+    const thoraxTag = m.engine === "manc_3d" ? ` · ${m.thorax_mode === "compliant" ? "Compliant 2-DoF" : "Tethered"}` : "";
+    $("summaryMapMeta").textContent = `${m.title} [${m.version}] · S=${m.scroll_speed} · ${opticTag}${thoraxTag}`;
 
     const banner = $("winnerBanner");
     if (scored.winner === "human") {

@@ -1,0 +1,23 @@
+{
+  "study": "complete-cns-pinnacle-001",
+  "module": "synapses/complete_cns_pinnacle.py",
+  "tests": "tests/test_complete_cns_pinnacle.py",
+  "train_slugs": [
+    "01_aiae_nm",
+    "04_cc_omega",
+    "05_fd_another"
+  ],
+  "eval_slugs": [
+    "05_fd_another",
+    "04_cc_omega",
+    "01_aiae_nm",
+    "unseen_human_pick"
+  ],
+  "unseen_isolated": true,
+  "winning_arm": "phase8_plus_139k_polish",
+  "gates_passed": true,
+  "mean_mb_gain_vs_naive_pp": 28.65,
+  "mean_delta_vs_rotated_pp": 69.39,
+  "wall_s": 2596.2,
+  "git_sha": "98d18f4"
+}

@@ -43,6 +43,7 @@ import webbrowser
 
 import numpy as np
 
+from .coba_optic_lobe import compute_coba_optic_streams
 from .level5_v2_fast_engine import prepare_fast_connectomes, run_v2_fast_cpu
 from .level5_v2_fast_trainer import fast_asym_l3_sustain, fast_compute_dn4_eff
 from .level5_v2_spaced_training import load_trained_weights_npz
@@ -140,6 +141,21 @@ STREAMS_S28_DIR = USER_MAPS_ROOT / "streams_s28"
 STREAMS_S30_DIR = USER_MAPS_ROOT / "streams_s30"
 STREAMS_INTERP_DIR = USER_MAPS_ROOT / "streams_eval_interp"
 STREAMS_CUSTOM_DIR = USER_MAPS_ROOT / "streams_custom"
+
+BOSS_MAPS_ROOT = Path("runs/osu-boss-maps")
+BOSS_CHARTS_DIR = BOSS_MAPS_ROOT / "charts"
+BOSS_AUDIO_DIR = BOSS_MAPS_ROOT / "audio"
+BOSS_STREAMS_S28_DIR = BOSS_MAPS_ROOT / "streams_s28"
+BOSS_OPTIC_V7_S28_DIR = BOSS_MAPS_ROOT / "optic_v7_s28"
+BOSS_SLUGS: tuple[str, ...] = (
+    "galaxy_collapse",
+    "flamewall",
+    "hall",
+    "deceit_violation",
+    "sendan_130",
+    "sendan_150",
+    "sendan_170",
+)
 
 KNOWN_SPEEDS: tuple[int, ...] = (20, 22, 25, 27, 28, 30)
 TELEMETRY_BIN_MS: int = 20  # 50 Hz downsampled 4-DN firing + contact force HUD
@@ -421,6 +437,7 @@ def _candidate_stream_dirs(scroll_speed: float) -> list[Path]:
     dirs: list[Path] = []
     if abs(float(scroll_speed) - 28.0) < 1e-6:
         dirs.append(_repo_path(STREAMS_S28_DIR))
+        dirs.append(_repo_path(BOSS_STREAMS_S28_DIR))
     elif s_int == 20:
         dirs.append(_repo_path(STREAMS_S20_DIR))
     elif s_int == 25:
@@ -481,7 +498,10 @@ def _load_cached_stream(
     if found is None:
         return None
     cdir, tag = found
-    if abs(float(scroll_speed) - 28.0) < 1e-6 and cdir.resolve() == _repo_path(STREAMS_S28_DIR).resolve():
+    if abs(float(scroll_speed) - 28.0) < 1e-6 and cdir.resolve() in (
+        _repo_path(STREAMS_S28_DIR).resolve(),
+        _repo_path(BOSS_STREAMS_S28_DIR).resolve(),
+    ):
         return load_cached_s28_stream(chart, tag, streams_dir=cdir, verify_sha=verify_sha)
 
     meta = json.loads((cdir / f"{tag}.json").read_text(encoding="utf8"))
@@ -592,15 +612,15 @@ def _encode_uncached_chart_gpu(
 # ---------------------------------------------------------------------------
 
 def _find_extracted_chart_audio(chart: OsuChart, slug: str | None = None, osu_text: str | None = None) -> Path | None:
-    """Locate real song audio in `runs/osu-user-maps/audio/<slug>.{mp3,ogg,wav}` or chart headers."""
+    """Locate real song audio in `runs/osu-user-maps/audio` or `runs/osu-boss-maps/audio` or chart headers."""
     valid_exts = (".mp3", ".ogg", ".wav", ".flac")
     if slug:
-        audio_dir = _repo_path(AUDIO_DIR)
-        if audio_dir.exists():
-            for ext in valid_exts:
-                cand = audio_dir / f"{slug}{ext}"
-                if cand.exists():
-                    return cand
+        for audio_dir in (_repo_path(AUDIO_DIR), _repo_path(BOSS_AUDIO_DIR)):
+            if audio_dir.exists():
+                for ext in valid_exts:
+                    cand = audio_dir / f"{slug}{ext}"
+                    if cand.exists():
+                        return cand
 
     text = osu_text
     src = Path(chart.source_path) if chart.source_path and Path(chart.source_path).exists() else None
@@ -988,6 +1008,7 @@ class MatchBackend:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._pool_charts: dict[str, tuple[OsuChart, float]] = {}
+        self._boss_charts: dict[str, OsuChart] = {}
         self._unseen_chart: OsuChart | None = None
         self._uploaded_charts: dict[str, dict[str, Any]] = {}
 
@@ -1006,6 +1027,16 @@ class MatchBackend:
                 p = pool_dir / fname
                 if p.exists():
                     self._pool_charts[slug] = (parse_osu_4k(p), float(stars))
+        if not self._boss_charts:
+            boss_charts_dir = _repo_path(BOSS_CHARTS_DIR)
+            if boss_charts_dir.exists():
+                for slug in BOSS_SLUGS:
+                    p = boss_charts_dir / f"{slug}.osu"
+                    if p.exists():
+                        try:
+                            self._boss_charts[slug] = parse_osu_4k(p)
+                        except Exception:
+                            continue
         if self._unseen_chart is None:
             up = _repo_path(UNSEEN_MAP_PATH)
             if up.exists():
@@ -1043,15 +1074,25 @@ class MatchBackend:
         scroll_speed: float,
         target_frames: int,
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        try:
-            raw_v7 = load_cached_optic_v7_stream(
-                chart,
-                slug,
-                scroll_speed,
-                cache_dir=_repo_path(OPTIC_V7_DIR),
-                verify_sha=True,
-            )
-        except (FileNotFoundError, ValueError, OSError, KeyError):
+        optic_dirs = [_repo_path(OPTIC_V7_DIR)]
+        if abs(float(scroll_speed) - 28.0) < 1e-6:
+            optic_dirs.append(_repo_path(BOSS_OPTIC_V7_S28_DIR))
+        raw_v7 = None
+        for odir in optic_dirs:
+            if not odir.exists():
+                continue
+            try:
+                raw_v7 = load_cached_optic_v7_stream(
+                    chart,
+                    slug,
+                    scroll_speed,
+                    cache_dir=odir,
+                    verify_sha=True,
+                )
+                break
+            except (FileNotFoundError, ValueError, OSError, KeyError):
+                continue
+        if raw_v7 is None:
             eye = self._ensure_cpu_boxeye()
             raw_v7 = extract_multistrip_from_chart(
                 chart_eval,
@@ -1113,6 +1154,16 @@ class MatchBackend:
             )
             for slug, (chart, stars) in self._pool_charts.items()
         ]
+        boss_items = [
+            self._chart_summary(
+                f"boss:{slug}",
+                chart,
+                stars=None,
+                category="boss",
+                slug_for_streams=slug,
+            )
+            for slug, chart in self._boss_charts.items()
+        ]
         unseen_items: list[dict[str, Any]] = []
         if self._unseen_chart is not None:
             unseen_items.append(
@@ -1139,6 +1190,7 @@ class MatchBackend:
         return {
             "ok": True,
             "pool_maps": pool_items,
+            "boss_maps": boss_items,
             "unseen_maps": unseen_items,
             "weights": weights,
             "default_weights": weights[0]["path"] if weights else None,
@@ -1180,6 +1232,12 @@ class MatchBackend:
         if map_id in self._pool_charts:
             ch, st = self._pool_charts[map_id]
             return map_id, ch, st, None
+        if map_id.startswith("boss:"):
+            bslug = map_id[len("boss:") :]
+            if bslug in self._boss_charts:
+                return bslug, self._boss_charts[bslug], None, None
+        if map_id in self._boss_charts:
+            return map_id, self._boss_charts[map_id], None, None
         if map_id == "unseen_human_pick" and self._unseen_chart is not None:
             return "unseen_human_pick", self._unseen_chart, None, None
         if map_id in self._uploaded_charts:
@@ -1206,10 +1264,16 @@ class MatchBackend:
         engine: str = "level5_v2_fast",
         weights_path: str | None = None,
         max_sim_ms: int | None = None,
+        optic_mode: str = "v7",
+        thorax_mode: str = "tethered",
     ) -> dict[str, Any]:
         t0 = time.perf_counter()
         if engine not in ("level5_v2_fast", "manc_3d"):
             raise ValueError(f"Invalid engine {engine!r}; expected 'level5_v2_fast' or 'manc_3d'")
+        if optic_mode not in ("v7", "coba"):
+            raise ValueError(f"Invalid optic_mode {optic_mode!r}; expected 'v7' or 'coba'")
+        if thorax_mode not in ("tethered", "compliant"):
+            raise ValueError(f"Invalid thorax_mode {thorax_mode!r}; expected 'tethered' or 'compliant'")
 
         spd = float(scroll_speed)
         approach_ms, _v_px_per_ms = scroll_speed_geometry(spd)
@@ -1261,21 +1325,32 @@ class MatchBackend:
         w_seed = _pick_weight_seed(w_path, preferred=7201)
         state = load_trained_weights_npz(w_path, seed=w_seed)
         brain_cfg, transform_fn, brain_profile = resolve_brain_profile(w_path)
+        effective_optic_mode = optic_mode if transform_fn in (_transform_phase8_pinnacle, _transform_phase7_optic_v7) else "legacy"
         if transform_fn in (_transform_phase8_pinnacle, _transform_phase7_optic_v7):
             s_hit, s_pre, s_mid, s_hi = self._load_or_extract_optic_v7(
                 chart, chart_eval, slug, spd, len(dn4)
             )
-            optic_extractor = (
-                extract_optic_v8_cfg
-                if transform_fn is _transform_phase8_pinnacle
-                else extract_optic_v7_cfg
-            )
-            ov7 = compute_optic_v7_streams(
-                dn4, s_hit, s_pre, s_mid, s_hi, optic_extractor(brain_cfg)
-            )
-            dn4_eff = ov7["dn4_eff"]
-            tonic4_eff = ov7["tonic4_signed"]
-            _vs_trace = ov7["v_vs"]
+            if optic_mode == "coba":
+                coba_cfg = {
+                    "dn4_w": float(brain_cfg["dn4_w"]),
+                    "l1_w": float(brain_cfg["l1_w"]),
+                }
+                ov_coba = compute_coba_optic_streams(dn4, s_hit, s_pre, s_mid, s_hi, cfg=coba_cfg)
+                dn4_eff = ov_coba["dn4_eff"]
+                tonic4_eff = ov_coba["tonic4_signed"]
+                _vs_trace = ov_coba["v_vs"]
+            else:
+                optic_extractor = (
+                    extract_optic_v8_cfg
+                    if transform_fn is _transform_phase8_pinnacle
+                    else extract_optic_v7_cfg
+                )
+                ov7 = compute_optic_v7_streams(
+                    dn4, s_hit, s_pre, s_mid, s_hi, optic_extractor(brain_cfg)
+                )
+                dn4_eff = ov7["dn4_eff"]
+                tonic4_eff = ov7["tonic4_signed"]
+                _vs_trace = ov7["v_vs"]
         else:
             dn4_eff, tonic4_eff = transform_fn(dn4, tonic4, brain_cfg)
         r_seed = 8500 + (sum(ord(c) for c in slug) + int(round(spd))) % 100
@@ -1304,15 +1379,24 @@ class MatchBackend:
         )
         dn_1ms = res_1d["dn_spikes_1ms"]
 
+        effective_thorax_mode = thorax_mode if engine == "manc_3d" else "tethered"
+        thorax_pitch_deg = 0.0
+        thorax_roll_deg = 0.0
         if engine == "manc_3d":
             mconn, ro_sel = self._ensure_manc_cpu()
             g_manc_lc10_hold_ns = float(brain_cfg.get("g_manc_lc10_hold_ns", 0.0))
             g_manc_l2_off_ext_ns = float(brain_cfg.get("g_manc_l2_off_ext_ns", 0.0))
+            if thorax_mode == "compliant" and brain_cfg is PINNACLE_V8_CFG:
+                # Frontier 3B calibrated hold/off-extensor gain for free-standing 2-DoF thorax
+                if abs(g_manc_lc10_hold_ns - 6.0) < 1e-6:
+                    g_manc_lc10_hold_ns = 7.5
+                if abs(g_manc_l2_off_ext_ns - 6.0) < 1e-6:
+                    g_manc_l2_off_ext_ns = 7.5
             tonic_hold_thresh = float(brain_cfg.get("tonic_hold_thresh", 0.18))
             tonic_ref = float(brain_cfg.get("tonic_ref", 0.3538))
             body = MancEmbodiedBody(
                 conn=mconn,
-                mode="tethered",
+                mode=thorax_mode,
                 readout_w=ro_sel,
                 g_manc_lc10_hold_ns=g_manc_lc10_hold_ns,
                 g_manc_l2_off_ext_ns=g_manc_l2_off_ext_ns,
@@ -1329,6 +1413,8 @@ class MatchBackend:
                     r5 = body.step_5ms(dn_1ms[f * 5 : (f + 1) * 5])
                 contact_n_5ms[f] = r5["contact_n_5x4"].max(axis=0)
             downs_per_key, ups_per_key = body.finalize_events()
+            thorax_pitch_deg = round(float(body._max_abs_pitch_deg), 4)
+            thorax_roll_deg = round(float(body._max_abs_roll_deg), 4)
             dn_rate_hz_5ms = _dn_ema_5ms_from_1ms(dn_1ms)
             contact_force_mode = "mujoco_3d"
         else:
@@ -1348,6 +1434,11 @@ class MatchBackend:
         )
         telemetry = _downsample_telemetry(dn_rate_hz_5ms, contact_n_5ms, bin_ms=TELEMETRY_BIN_MS)
         telemetry["contact_force_mode"] = contact_force_mode
+        telemetry["optic_mode"] = effective_optic_mode
+        telemetry["thorax_mode"] = effective_thorax_mode
+        if engine == "manc_3d":
+            telemetry["thorax_max_abs_pitch_deg"] = thorax_pitch_deg
+            telemetry["thorax_max_abs_roll_deg"] = thorax_roll_deg
 
         # Align Fly key events from internal key index k -> screen lane 0..3
         fly_events_by_lane: list[dict[str, list[int]]] = []
@@ -1392,6 +1483,8 @@ class MatchBackend:
                 "duration_ms": duration_ms,
                 "scroll_speed": spd,
                 "engine": engine,
+                "optic_mode": effective_optic_mode,
+                "thorax_mode": effective_thorax_mode,
                 "weights_path": _rel_str(w_path),
                 "brain_profile": brain_profile,
                 "fly_score": fly_score,
@@ -1413,6 +1506,8 @@ class MatchBackend:
             "bpm": round(float(chart_eval.bpm), 1),
             "od": round(float(chart_eval.overall_difficulty), 1),
             "engine": engine,
+            "optic_mode": effective_optic_mode,
+            "thorax_mode": effective_thorax_mode,
             "weights_path": _rel_str(w_path),
             "brain_profile": brain_profile,
             "cached_stream": used_cached_stream,
@@ -1610,19 +1705,23 @@ def make_handler_class(backend: MatchBackend) -> type[BaseHTTPRequestHandler]:
                     self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
                 return
 
-            if path == "/api/prepare_match":
+            if path in ("/api/prepare_match", "/api/match/prepare"):
                 try:
                     map_id = str(body.get("map_id", "01_aiae_nm"))
                     scroll_speed = float(body.get("scroll_speed", 28.0))
                     engine = str(body.get("engine", "level5_v2_fast"))
                     weights_path = body.get("weights_path")
                     max_sim_ms = body.get("max_sim_ms")
+                    optic_mode = str(body.get("optic_mode", "v7"))
+                    thorax_mode = str(body.get("thorax_mode", "tethered"))
                     res = backend.prepare_match(
                         map_id=map_id,
                         scroll_speed=scroll_speed,
                         engine=engine,
                         weights_path=str(weights_path) if weights_path else None,
                         max_sim_ms=int(max_sim_ms) if max_sim_ms is not None else None,
+                        optic_mode=optic_mode,
+                        thorax_mode=thorax_mode,
                     )
                     self._send_json(HTTPStatus.OK, res)
                 except KeyError as exc:

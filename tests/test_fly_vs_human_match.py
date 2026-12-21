@@ -7,6 +7,7 @@ os.environ.setdefault("CUDA_VISIBLE_DEVICES", "-1")
 
 import io
 import json
+from pathlib import Path
 import threading
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -16,7 +17,8 @@ import numpy as np
 import pytest
 import torch
 
-from synapses.fly_vs_human_match import create_server, resolve_brain_profile
+import synapses.fly_vs_human_match as fvh_mod
+from synapses.fly_vs_human_match import MatchBackend, create_server, resolve_brain_profile
 from synapses.osu_5k_challenger import CHALLENGER_V7_CFG
 from synapses.osu_accuracy_limit import ACCURACY_LIMIT_CFG
 from synapses.osu_lamina_miss_goal import LAMINA_GOAL_CFG
@@ -42,7 +44,7 @@ def _http_post_json(url: str, payload: dict) -> tuple[int, dict]:
         method="POST",
     )
     try:
-        with urlopen(req, timeout=120) as resp:
+        with urlopen(req, timeout=240) as resp:
             return resp.status, json.loads(resp.read().decode("utf8"))
     except HTTPError as err:
         return err.code, json.loads(err.read().decode("utf8"))
@@ -77,6 +79,14 @@ def test_ui_html_and_catalog(match_server):
     assert "Phase 8" in html
     assert "/api/prepare_match" in html
     assert "/api/score_human" in html
+    assert "Practiced Pool (7 Maps)" in html
+    assert "Boss Gauntlet (Blind 8★–10★!)" in html
+    assert "Unseen Sight-Read" in html
+    assert "Uploaded Charts" in html
+    assert "Optic v7 (Fast)" in html
+    assert "185-Cell COBA (Histamine)" in html
+    assert "Tethered Rig" in html
+    assert "Free-Standing (Compliant 2-DoF)" in html
 
     # 2. GET /api/catalog
     status, _hdrs, c_body = _http_get(f"{base_url}/api/catalog")
@@ -485,4 +495,106 @@ def test_prepare_match_pool_map_real_song_audio(match_server):
     lead_samples = int(round(match["lead_in_ms"] * 44.1))
     assert np.max(np.abs(pcm[:lead_samples])) == 0
     assert np.max(np.abs(pcm[lead_samples:])) > 5000
+    assert not torch.cuda.is_initialized()
+
+
+def test_boss_gauntlet_absent_graceful(monkeypatch, tmp_path):
+    assert not torch.cuda.is_initialized()
+    monkeypatch.setattr(fvh_mod, "BOSS_CHARTS_DIR", tmp_path / "missing_charts")
+    monkeypatch.setattr(fvh_mod, "BOSS_AUDIO_DIR", tmp_path / "missing_audio")
+    monkeypatch.setattr(fvh_mod, "BOSS_STREAMS_S28_DIR", tmp_path / "missing_streams")
+    monkeypatch.setattr(fvh_mod, "BOSS_OPTIC_V7_S28_DIR", tmp_path / "missing_optic")
+
+    be = MatchBackend()
+    cat = be.get_catalog()
+    assert cat["ok"] is True
+    assert cat["boss_maps"] == []
+    assert len(cat["pool_maps"]) == 7
+    assert not torch.cuda.is_initialized()
+
+
+def test_boss_gauntlet_discovery_and_galaxy_collapse(match_server):
+    boss_chart = Path("runs/osu-boss-maps/charts/galaxy_collapse.osu")
+    if not boss_chart.exists():
+        pytest.skip("runs/osu-boss-maps/charts/galaxy_collapse.osu not present")
+
+    base_url, _ = match_server
+    assert not torch.cuda.is_initialized()
+
+    status, _hdrs, c_body = _http_get(f"{base_url}/api/catalog")
+    assert status == 200
+    cat = json.loads(c_body.decode("utf8"))
+    boss_maps = cat.get("boss_maps", [])
+    boss_ids = [m["id"] for m in boss_maps]
+    assert "boss:galaxy_collapse" in boss_ids
+    for bm in boss_maps:
+        assert bm["category"] == "boss"
+        assert 28 in bm["available_speeds"]
+
+    p_status, match = _http_post_json(
+        f"{base_url}/api/prepare_match",
+        {
+            "map_id": "boss:galaxy_collapse",
+            "scroll_speed": 28,
+            "engine": "level5_v2_fast",
+        },
+    )
+    assert p_status == 200
+    assert match["ok"] is True
+    assert match["slug"] == "galaxy_collapse"
+    assert match["cached_stream"] is True
+    assert match["audio_source"] == "real_song"
+    assert match["optic_mode"] == "v7"
+    assert match["thorax_mode"] == "tethered"
+    assert match["fly_score"]["combined_lazer_acc"] > 0.98
+    assert not torch.cuda.is_initialized()
+
+
+def test_frontier3_coba_optic_mode_unseen(match_server):
+    base_url, _ = match_server
+    assert not torch.cuda.is_initialized()
+
+    status, match = _http_post_json(
+        f"{base_url}/api/prepare_match",
+        {
+            "map_id": "unseen_human_pick",
+            "scroll_speed": 28,
+            "engine": "level5_v2_fast",
+            "optic_mode": "coba",
+        },
+    )
+    assert status == 200
+    assert match["ok"] is True
+    assert match["optic_mode"] == "coba"
+    assert match["thorax_mode"] == "tethered"
+    assert match["telemetry"]["optic_mode"] == "coba"
+    assert match["fly_score"]["combined_lazer_acc"] > 0.99
+    assert not torch.cuda.is_initialized()
+
+
+def test_frontier3_compliant_thorax_mode_cc_omega(match_server):
+    base_url, _ = match_server
+    assert not torch.cuda.is_initialized()
+
+    status, match = _http_post_json(
+        f"{base_url}/api/prepare_match",
+        {
+            "map_id": "04_cc_omega",
+            "scroll_speed": 28,
+            "engine": "manc_3d",
+            "thorax_mode": "compliant",
+        },
+    )
+    assert status == 200
+    assert match["ok"] is True
+    assert match["engine"] == "manc_3d"
+    assert match["optic_mode"] == "v7"
+    assert match["thorax_mode"] == "compliant"
+    assert match["telemetry"]["contact_force_mode"] == "mujoco_3d"
+    assert match["telemetry"]["thorax_mode"] == "compliant"
+    assert match["telemetry"]["thorax_max_abs_pitch_deg"] > 0.0
+
+    fs = match["fly_score"]
+    assert fs["combined_lazer_acc"] > 0.99
+    assert fs["ln_hold_coverage"] >= 0.90
     assert not torch.cuda.is_initialized()
