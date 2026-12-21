@@ -35,7 +35,7 @@ import sys
 import tempfile
 import threading
 import time
-from typing import Any
+from typing import Any, Callable
 from urllib.parse import urlparse
 import uuid
 import wave
@@ -44,6 +44,7 @@ import webbrowser
 import numpy as np
 
 from .level5_v2_fast_engine import prepare_fast_connectomes, run_v2_fast_cpu
+from .level5_v2_fast_trainer import fast_asym_l3_sustain, fast_compute_dn4_eff
 from .level5_v2_spaced_training import load_trained_weights_npz
 from .level5_v2_unified import load_v2_connectomes
 from .manc_embodied_fly import MancEmbodiedBody
@@ -53,6 +54,15 @@ from .manc_v12_vnc import (
     PLAYING_DN_NAMES,
     compute_selective_ensemble_readout,
     load_manc_v12_connectome,
+)
+from .osu_accuracy_limit import (
+    ACCURACY_LIMIT_CFG,
+    WEIGHTS_OUT_NPZ as ACCURACY_LIMIT_WEIGHTS_NPZ,
+)
+from .osu_lamina_miss_goal import (
+    LAMINA_GOAL_CFG,
+    WEIGHTS_OUT_NPZ as LAMINA_GOAL_WEIGHTS_NPZ,
+    compute_dn4_eff as lamina_compute_dn4_eff,
 )
 from .osu_mania_fly_arena import (
     KEY_LABELS,
@@ -71,8 +81,29 @@ from .osu_mania_fly_arena import (
     scroll_speed_geometry,
     synthesize_chart_audio_1ms,
 )
-from .osu_miss_reduction import MISS_REDUCED_CFG, WEIGHTS_OUT_NPZ as MISS_REDUCED_WEIGHTS_NPZ
+from .osu_mi1_bandpass_goal import (
+    MI1_BANDPASS_GOAL_CFG,
+    WEIGHTS_OUT_NPZ as MI1_BANDPASS_WEIGHTS_NPZ,
+    compute_tonic4_eff as mi1_compute_tonic4_eff,
+)
+from .osu_miss_limit import (
+    MISS_LIMIT_CFG,
+    WEIGHTS_OUT_NPZ as MISS_LIMIT_WEIGHTS_NPZ,
+)
+from .osu_miss_reduction import (
+    MISS_REDUCED_CFG,
+    WEIGHTS_OUT_NPZ as MISS_REDUCED_WEIGHTS_NPZ,
+)
+from .osu_precision_push import (
+    PREC_CFG_SPECS,
+    WEIGHTS_OUT_NPZ as PRECISION_PUSH_WEIGHTS_NPZ,
+)
+from .osu_sub10_miss_goal import (
+    SUB10_MISS_GOAL_CFG,
+    WEIGHTS_OUT_NPZ as SUB10_MISS_WEIGHTS_NPZ,
+)
 from .osu_user_pool_champion import load_cached_s28_stream
+from .osu_user_pool_multispeed import WEIGHTS_OUT_NPZ as MULTISPEED_WEIGHTS_NPZ
 from .osu_user_pool_trainer import POOL_DIR, UNSEEN_MAP_PATH, USER_POOL_MAPS
 
 
@@ -83,9 +114,9 @@ from .osu_user_pool_trainer import POOL_DIR, UNSEEN_MAP_PATH, USER_POOL_MAPS
 REPO_ROOT = Path(__file__).resolve().parent.parent
 UI_HTML_PATH = Path(__file__).resolve().parent / "fly_vs_human_ui.html"
 
-MULTISPEED_WEIGHTS_NPZ = Path("results/osu-user-pool-multispeed-001/multispeed_pool_20_30_weights.npz")
 RESULTS_DIR = Path("results")
 USER_MAPS_ROOT = Path("runs/osu-user-maps")
+AUDIO_DIR = USER_MAPS_ROOT / "audio"
 STREAMS_S20_DIR = USER_MAPS_ROOT / "streams_s20"
 STREAMS_S25_DIR = USER_MAPS_ROOT / "streams_s25"
 STREAMS_S28_DIR = USER_MAPS_ROOT / "streams_s28"
@@ -96,6 +127,10 @@ STREAMS_CUSTOM_DIR = USER_MAPS_ROOT / "streams_custom"
 KNOWN_SPEEDS: tuple[int, ...] = (20, 22, 25, 27, 28, 30)
 TELEMETRY_BIN_MS: int = 20  # 50 Hz downsampled 4-DN firing + contact force HUD
 MAX_CACHED_MATCHES: int = 12
+MAX_CACHED_AUDIO_PCM: int = 8
+
+_AUDIO_PCM_CACHE: OrderedDict[str, np.ndarray] = OrderedDict()
+_AUDIO_PCM_LOCK = threading.Lock()
 
 # Matches `manc_3d_replay_renderer.py` display order: (key_idx, dn_name, default_key_label, screen_lane)
 DN_HUD_CHANNELS: tuple[dict[str, Any], ...] = tuple(
@@ -133,17 +168,105 @@ def _rel_str(p: Path) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Weight Discovery & Chart / Stream Resolution
+# Weight Discovery, Brain Profile Resolution & Chart / Stream Resolution
 # ---------------------------------------------------------------------------
 
+def _transform_phase6_asym(
+    dn4: np.ndarray, tonic4: np.ndarray, cfg: dict[str, Any]
+) -> tuple[np.ndarray, np.ndarray]:
+    """Causal Phase 5/6A/6B optic-lobe lamina transform (`Mi1` band-pass + asymmetric `L3` sustain)."""
+    dn4_eff = fast_compute_dn4_eff(
+        dn4,
+        tonic4,
+        float(cfg["dn4_w"]),
+        float(cfg["l1_w"]),
+        tau_mi1_ms=float(cfg["tau_mi1_ms"]),
+    )
+    t4_eff = fast_asym_l3_sustain(
+        tonic4,
+        tau_rise_ms=float(cfg["tau_rise_ms"]),
+        tau_fall_ms=float(cfg["tau_fall_ms"]),
+        off_gain=float(cfg["off_gain"]),
+        tau_off_ms=float(cfg["tau_off_ms"]),
+    )
+    return dn4_eff, t4_eff
+
+
+def _transform_phase4_mi1_off(
+    dn4: np.ndarray, tonic4: np.ndarray, cfg: dict[str, Any]
+) -> tuple[np.ndarray, np.ndarray]:
+    """Causal Phase 4 optic-lobe transform (`Mi1` band-pass + `L2 -> Tm1/Tm2` OFF-release)."""
+    dn4_eff = fast_compute_dn4_eff(
+        dn4,
+        tonic4,
+        float(cfg["dn4_w"]),
+        float(cfg["l1_w"]),
+        tau_mi1_ms=float(cfg["tau_mi1_ms"]),
+    )
+    t4_eff = mi1_compute_tonic4_eff(
+        tonic4,
+        off_gain=float(cfg["off_gain"]),
+        tau_off_ms=float(cfg["tau_off_ms"]),
+    )
+    return dn4_eff, t4_eff
+
+
+def _transform_phase3_lamina(
+    dn4: np.ndarray, tonic4: np.ndarray, cfg: dict[str, Any]
+) -> tuple[np.ndarray, np.ndarray]:
+    """Causal Phase 3 two-channel lamina transform (`dn4_w * dn4 - l1_w * tonic4`)."""
+    dn4_eff = lamina_compute_dn4_eff(
+        dn4, tonic4, float(cfg["dn4_w"]), float(cfg["l1_w"])
+    )
+    return dn4_eff, np.asarray(tonic4, dtype=np.float32)
+
+
+def _transform_identity(
+    dn4: np.ndarray, tonic4: np.ndarray, cfg: dict[str, Any]
+) -> tuple[np.ndarray, np.ndarray]:
+    """Pass raw `(dn4, tonic4)` directly for Phase 1/2/legacy brains."""
+    return np.asarray(dn4, dtype=np.float32), np.asarray(tonic4, dtype=np.float32)
+
+
+def resolve_brain_profile(
+    weights_path: Path | str,
+) -> tuple[dict[str, Any], Callable[[np.ndarray, np.ndarray, dict[str, Any]], tuple[np.ndarray, np.ndarray]], str]:
+    """Return `(cfg, transform_fn, label)` matching the biological phase of `weights_path`."""
+    p_norm = Path(weights_path).as_posix().lower()
+    if "accuracy_limit_20_30_weights" in p_norm or "osu-accuracy-limit" in p_norm:
+        return ACCURACY_LIMIT_CFG, _transform_phase6_asym, "Phase 6B Limit (Mi1 + Asym L3 + 300+ Polish)"
+    if "miss_limit_20_30_weights" in p_norm or "osu-miss-limit" in p_norm:
+        return MISS_LIMIT_CFG, _transform_phase6_asym, "Phase 6A Miss-Limit (Mi1 + Asym L3)"
+    if "sub10_miss_20_30_weights" in p_norm or "osu-sub10-miss-goal" in p_norm:
+        return SUB10_MISS_GOAL_CFG, _transform_phase6_asym, "Phase 5 Sub-10 Miss (Mi1 + Asym L3)"
+    if "mi1_bandpass_20_30_weights" in p_norm or "osu-mi1-bandpass-goal" in p_norm:
+        return MI1_BANDPASS_GOAL_CFG, _transform_phase4_mi1_off, "Phase 4 Mi1 Band-Pass + L2 OFF"
+    if "lamina_goal_20_30_weights" in p_norm or "osu-lamina-miss-goal" in p_norm:
+        return LAMINA_GOAL_CFG, _transform_phase3_lamina, "Phase 3 Two-Channel Lamina"
+    if "precision_pool_20_30_weights" in p_norm or "osu-precision-push" in p_norm:
+        prec_cfg = dict(MISS_REDUCED_CFG, **PREC_CFG_SPECS["prec_A_dn4_mix_gentle"])
+        return prec_cfg, _transform_identity, "Phase 3P Precision Push"
+    if "multispeed_pool_20_30_weights" in p_norm or "osu-user-pool-multispeed" in p_norm:
+        return MISS_REDUCED_CFG, _transform_identity, "Phase 1 Multispeed (S=20-30)"
+    if "miss_reduced_s28_weights" in p_norm or "osu-miss-reduction" in p_norm:
+        return MISS_REDUCED_CFG, _transform_identity, "Phase 2 Miss-Reduced (S=28)"
+    return MISS_REDUCED_CFG, _transform_identity, "Legacy S=28 Profile"
+
+
 def discover_weight_files() -> list[dict[str, Any]]:
-    """Discover trained `.npz` weight files, prioritizing multispeed then miss-reduced."""
+    """Discover trained `.npz` weight files, prioritizing Phase 6B Accuracy Limit down to Phase 1/2."""
     candidates: list[Path] = []
     seen: set[Path] = set()
 
     priority = [
+        _repo_path(ACCURACY_LIMIT_WEIGHTS_NPZ),
+        _repo_path(MISS_LIMIT_WEIGHTS_NPZ),
+        _repo_path(SUB10_MISS_WEIGHTS_NPZ),
+        _repo_path(MI1_BANDPASS_WEIGHTS_NPZ),
+        _repo_path(LAMINA_GOAL_WEIGHTS_NPZ),
         _repo_path(MULTISPEED_WEIGHTS_NPZ),
         _repo_path(MISS_REDUCED_WEIGHTS_NPZ),
+        _repo_path(PRECISION_PUSH_WEIGHTS_NPZ),
         _repo_path(Path("results/osu-user-pool-champion-001/champion_pool_s28_weights.npz")),
         _repo_path(Path("results/osu-user-pool-001/user_pool_s28_weights.npz")),
         _repo_path(Path("results/osu-arena-001/multiscale_fly_weights.npz")),
@@ -170,16 +293,14 @@ def discover_weight_files() -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for idx, p in enumerate(candidates):
         rel = _rel_str(p)
-        label = p.stem
-        if p.resolve() == _repo_path(MULTISPEED_WEIGHTS_NPZ).resolve():
-            label = f"{p.stem} (Multispeed 20-30 Recommended)"
-        elif p.resolve() == _repo_path(MISS_REDUCED_WEIGHTS_NPZ).resolve():
-            label = f"{p.stem} (Miss-Reduced S28 Recommended)"
+        _cfg, _tfn, profile_label = resolve_brain_profile(p)
+        suffix = " (Default)" if idx == 0 else ""
         out.append(
             {
                 "id": rel,
                 "name": p.name,
-                "label": label,
+                "label": f"{p.stem} — {profile_label}{suffix}",
+                "brain_profile": profile_label,
                 "path": rel,
                 "is_default": idx == 0,
                 "size_bytes": int(p.stat().st_size),
@@ -374,7 +495,16 @@ def _encode_uncached_chart_gpu(
 # ---------------------------------------------------------------------------
 
 def _find_extracted_chart_audio(chart: OsuChart, slug: str | None = None, osu_text: str | None = None) -> Path | None:
-    """Locate extracted `.mp3/.ogg/.wav/.flac` inside `runs/osu-user-maps/` matching `AudioFilename:`."""
+    """Locate real song audio in `runs/osu-user-maps/audio/<slug>.{mp3,ogg,wav}` or chart headers."""
+    valid_exts = (".mp3", ".ogg", ".wav", ".flac")
+    if slug:
+        audio_dir = _repo_path(AUDIO_DIR)
+        if audio_dir.exists():
+            for ext in valid_exts:
+                cand = audio_dir / f"{slug}{ext}"
+                if cand.exists():
+                    return cand
+
     text = osu_text
     src = Path(chart.source_path) if chart.source_path and Path(chart.source_path).exists() else None
     if text is None and src is not None:
@@ -391,7 +521,6 @@ def _find_extracted_chart_audio(chart: OsuChart, slug: str | None = None, osu_te
     if not audio_name or audio_name.lower() == "virtual.wav":
         return None
 
-    valid_exts = (".mp3", ".ogg", ".wav", ".flac")
     if src is not None:
         cand = src.parent / audio_name
         if cand.exists() and cand.suffix.lower() in valid_exts:
@@ -416,6 +545,55 @@ def _find_extracted_chart_audio(chart: OsuChart, slug: str | None = None, osu_te
     return None
 
 
+def _decode_audio_pcm_44100_stereo(src_audio: Path) -> np.ndarray:
+    """Decode `src_audio` via `imageio_ffmpeg` to cached `(N, 2)` `int16` 44.1 kHz stereo PCM."""
+    key = str(src_audio.resolve())
+    with _AUDIO_PCM_LOCK:
+        cached = _AUDIO_PCM_CACHE.get(key)
+        if cached is not None:
+            _AUDIO_PCM_CACHE.move_to_end(key)
+            return cached
+
+    import imageio_ffmpeg as ffmpeg_io
+
+    ffmpeg_exe = ffmpeg_io.get_ffmpeg_exe()
+    cmd = [
+        ffmpeg_exe,
+        "-v",
+        "error",
+        "-i",
+        str(src_audio),
+        "-f",
+        "s16le",
+        "-acodec",
+        "pcm_s16le",
+        "-ar",
+        "44100",
+        "-ac",
+        "2",
+        "-",
+    ]
+    proc = subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    pcm = np.frombuffer(proc.stdout, dtype=np.int16).reshape(-1, 2).copy()
+
+    with _AUDIO_PCM_LOCK:
+        _AUDIO_PCM_CACHE[key] = pcm
+        _AUDIO_PCM_CACHE.move_to_end(key)
+        while len(_AUDIO_PCM_CACHE) > MAX_CACHED_AUDIO_PCM:
+            _AUDIO_PCM_CACHE.popitem(last=False)
+    return pcm
+
+
+def _pcm16_to_wav_bytes(pcm16: np.ndarray, sr: int = 44100) -> bytes:
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(np.ascontiguousarray(pcm16, dtype=np.int16).tobytes())
+    return buf.getvalue()
+
+
 def build_synced_wav_bytes(
     chart: OsuChart,
     duration_ms: int,
@@ -425,32 +603,25 @@ def build_synced_wav_bytes(
     osu_text: str | None = None,
     seed: int = 8500,
 ) -> tuple[bytes, str]:
-    """Return `(wav_bytes, audio_source_label)` at 44.1 kHz stereo synced to `lead_in_ms`."""
+    """Return `(wav_bytes, audio_source_label)` (`"real_song"` or `"synthesized"`) synced to `lead_in_ms`."""
+    sr = 44100
+    target_samples = max(1, int(round(float(duration_ms) * sr / 1000.0)))
     src_audio = _find_extracted_chart_audio(chart, slug=slug, osu_text=osu_text)
-    clip_dur_s = max(0.1, float(duration_ms) / 1000.0)
 
     if src_audio is not None:
         try:
-            import imageio_ffmpeg as ffmpeg_io
-
-            ffmpeg_exe = ffmpeg_io.get_ffmpeg_exe()
-            fd, tmp_wav = tempfile.mkstemp(suffix=".wav", prefix="fly_audio_")
-            os.close(fd)
-            try:
-                cmd = [ffmpeg_exe, "-y", "-i", str(src_audio), "-t", f"{clip_dur_s:.6f}"]
-                if lead_in_ms > 0:
-                    cmd += ["-af", f"adelay={int(lead_in_ms)}|{int(lead_in_ms)},apad"]
-                cmd += ["-ar", "44100", "-ac", "2", "-acodec", "pcm_s16le", tmp_wav]
-                subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                return Path(tmp_wav).read_bytes(), f"extracted:{src_audio.name}"
-            finally:
-                Path(tmp_wav).unlink(missing_ok=True)
+            pcm = _decode_audio_pcm_44100_stereo(src_audio)
+            pad_samples = max(0, int(round(float(lead_in_ms) * sr / 1000.0)))
+            out_pcm = np.zeros((target_samples, 2), dtype=np.int16)
+            if pad_samples < target_samples and len(pcm) > 0:
+                copy_n = min(len(pcm), target_samples - pad_samples)
+                out_pcm[pad_samples : pad_samples + copy_n] = pcm[:copy_n]
+            return _pcm16_to_wav_bytes(out_pcm, sr=sr), "real_song"
         except Exception:
             pass
 
     # Clean 44.1 kHz stereo percussion track matching `synthesize_chart_audio_1ms` [TimingPoints] grid
-    sr = 44100
-    n_samples = max(1, int(round(clip_dur_s * sr)))
+    n_samples = target_samples
     left = np.zeros(n_samples, dtype=np.float64)
     right = np.zeros(n_samples, dtype=np.float64)
     rng = np.random.default_rng(int(seed))
@@ -504,13 +675,7 @@ def build_synced_wav_bytes(
 
     stereo = np.stack([np.tanh(left * 0.85), np.tanh(right * 0.85)], axis=1)
     pcm16 = (np.clip(stereo, -1.0, 1.0) * 32767.0).astype(np.int16)
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as wf:
-        wf.setnchannels(2)
-        wf.setsampwidth(2)
-        wf.setframerate(sr)
-        wf.writeframes(pcm16.tobytes())
-    return buf.getvalue(), "synthesized_timing_points"
+    return _pcm16_to_wav_bytes(pcm16, sr=sr), "synthesized"
 
 
 # ---------------------------------------------------------------------------
@@ -949,7 +1114,9 @@ class MatchBackend:
         conns, fconn = self._ensure_v2_cpu()
         w_seed = _pick_weight_seed(w_path, preferred=7201)
         state = load_trained_weights_npz(w_path, seed=w_seed)
-        r_seed = 8500 + sum(ord(c) for c in slug) % 100
+        brain_cfg, transform_fn, brain_profile = resolve_brain_profile(w_path)
+        dn4_eff, tonic4_eff = transform_fn(dn4, tonic4, brain_cfg)
+        r_seed = 8500 + (sum(ord(c) for c in slug) + int(round(spd))) % 100
 
         aud_band = synthesize_chart_audio_1ms(
             chart_eval, duration_ms, lead_in_ms=lead_in_ms, seed=r_seed
@@ -958,17 +1125,17 @@ class MatchBackend:
         res_1d = run_v2_fast_cpu(
             kc_l,
             kc_r,
-            dn4,
+            dn4_eff,
             targets,
             seed=r_seed,
             rng_seed=r_seed,
             training=False,
             init_state=state,
-            cfg=MISS_REDUCED_CFG,
+            cfg=brain_cfg,
             connectomes=conns,
             fast_conn=fconn,
             aud_band=aud_band,
-            tonic4=tonic4,
+            tonic4=tonic4_eff,
             ln_intervals_per_key=lns,
             kc_substeps_per_ms=1,
             record_dn=True,
@@ -1048,6 +1215,7 @@ class MatchBackend:
                 "scroll_speed": spd,
                 "engine": engine,
                 "weights_path": _rel_str(w_path),
+                "brain_profile": brain_profile,
                 "fly_score": fly_score,
                 "wav_bytes": wav_bytes,
             }
@@ -1068,6 +1236,7 @@ class MatchBackend:
             "od": round(float(chart_eval.overall_difficulty), 1),
             "engine": engine,
             "weights_path": _rel_str(w_path),
+            "brain_profile": brain_profile,
             "cached_stream": used_cached_stream,
             "audio_source": audio_source,
             "audio_url": f"/api/audio/{match_id}",

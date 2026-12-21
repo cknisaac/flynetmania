@@ -12,11 +12,18 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import wave
 
+import numpy as np
 import pytest
 import torch
 
-from synapses.fly_vs_human_match import create_server
+from synapses.fly_vs_human_match import create_server, resolve_brain_profile
+from synapses.osu_accuracy_limit import ACCURACY_LIMIT_CFG
+from synapses.osu_lamina_miss_goal import LAMINA_GOAL_CFG
 from synapses.osu_mania_fly_arena import LANE_TO_KEY
+from synapses.osu_mi1_bandpass_goal import MI1_BANDPASS_GOAL_CFG
+from synapses.osu_miss_limit import MISS_LIMIT_CFG
+from synapses.osu_miss_reduction import MISS_REDUCED_CFG
+from synapses.osu_sub10_miss_goal import SUB10_MISS_GOAL_CFG
 
 
 def _http_get(url: str) -> tuple[int, dict[str, str], bytes]:
@@ -252,7 +259,102 @@ def test_prepare_match_manc_3d_cpu_only(match_server):
     assert status == 200
     assert match["ok"] is True
     assert match["engine"] == "manc_3d"
+    assert match["audio_source"] == "real_song"
     assert match["telemetry"]["contact_force_mode"] == "mujoco_3d"
     assert len(match["fly_events_by_lane"]) == 4
     assert len(match["notes"]) > 0
+    assert not torch.cuda.is_initialized()
+
+
+def test_default_weights_priority_and_brain_profiles(match_server):
+    base_url, _ = match_server
+    assert not torch.cuda.is_initialized()
+
+    status, _hdrs, c_body = _http_get(f"{base_url}/api/catalog")
+    assert status == 200
+    cat = json.loads(c_body.decode("utf8"))
+    assert cat["default_weights"] == "results/osu-accuracy-limit-001/accuracy_limit_20_30_weights.npz"
+
+    w_paths = [w["path"] for w in cat["weights"]]
+    expected_prefix = [
+        "results/osu-accuracy-limit-001/accuracy_limit_20_30_weights.npz",
+        "results/osu-miss-limit-001/miss_limit_20_30_weights.npz",
+        "results/osu-sub10-miss-goal-001/sub10_miss_20_30_weights.npz",
+        "results/osu-mi1-bandpass-goal-001/mi1_bandpass_20_30_weights.npz",
+        "results/osu-lamina-miss-goal-001/lamina_goal_20_30_weights.npz",
+        "results/osu-user-pool-multispeed-001/multispeed_pool_20_30_weights.npz",
+        "results/osu-miss-reduction-001/miss_reduced_s28_weights.npz",
+    ]
+    assert w_paths[: len(expected_prefix)] == expected_prefix
+    assert cat["weights"][0]["is_default"] is True
+    assert "Phase 6B" in cat["weights"][0]["brain_profile"]
+
+    cfg_6b, _tf_6b, lbl_6b = resolve_brain_profile(cat["default_weights"])
+    assert cfg_6b is ACCURACY_LIMIT_CFG
+    assert "Phase 6B" in lbl_6b
+
+    assert resolve_brain_profile(expected_prefix[1])[0] is MISS_LIMIT_CFG
+    assert resolve_brain_profile(expected_prefix[2])[0] is SUB10_MISS_GOAL_CFG
+    assert resolve_brain_profile(expected_prefix[3])[0] is MI1_BANDPASS_GOAL_CFG
+    assert resolve_brain_profile(expected_prefix[4])[0] is LAMINA_GOAL_CFG
+    assert resolve_brain_profile(expected_prefix[5])[0] is MISS_REDUCED_CFG
+    assert resolve_brain_profile(expected_prefix[6])[0] is MISS_REDUCED_CFG
+    assert not torch.cuda.is_initialized()
+
+
+def test_prepare_match_unseen_phase6b_high_accuracy(match_server):
+    base_url, _ = match_server
+    assert not torch.cuda.is_initialized()
+
+    status, match = _http_post_json(
+        f"{base_url}/api/prepare_match",
+        {
+            "map_id": "unseen_human_pick",
+            "scroll_speed": 28,
+            "engine": "level5_v2_fast",
+        },
+    )
+    assert status == 200
+    assert match["ok"] is True
+    assert match["weights_path"] == "results/osu-accuracy-limit-001/accuracy_limit_20_30_weights.npz"
+    assert "Phase 6B" in match["brain_profile"]
+    assert match["audio_source"] == "synthesized"
+    assert match["fly_score"]["combined_lazer_acc"] >= 0.80
+    assert not torch.cuda.is_initialized()
+
+
+def test_prepare_match_pool_map_real_song_audio(match_server):
+    base_url, _ = match_server
+    assert not torch.cuda.is_initialized()
+
+    status, match = _http_post_json(
+        f"{base_url}/api/prepare_match",
+        {
+            "map_id": "04_cc_omega",
+            "scroll_speed": 28,
+            "engine": "level5_v2_fast",
+        },
+    )
+    assert status == 200
+    assert match["ok"] is True
+    assert match["weights_path"] == "results/osu-accuracy-limit-001/accuracy_limit_20_30_weights.npz"
+    assert "Phase 6B" in match["brain_profile"]
+    assert match["audio_source"] == "real_song"
+    assert match["lead_in_ms"] == 175
+
+    a_status, a_hdrs, wav_bytes = _http_get(f"{base_url}{match['audio_url']}")
+    assert a_status == 200
+    assert "audio/wav" in a_hdrs.get("Content-Type", "")
+    assert wav_bytes[:4] == b"RIFF"
+    with wave.open(io.BytesIO(wav_bytes), "rb") as wf:
+        assert wf.getframerate() == 44100
+        assert wf.getnchannels() == 2
+        assert wf.getsampwidth() == 2
+        n_frames = wf.getnframes()
+        assert n_frames > 44100 * 30
+        pcm = np.frombuffer(wf.readframes(n_frames), dtype=np.int16).reshape(-1, 2)
+
+    lead_samples = int(round(match["lead_in_ms"] * 44.1))
+    assert np.max(np.abs(pcm[:lead_samples])) == 0
+    assert np.max(np.abs(pcm[lead_samples:])) > 5000
     assert not torch.cuda.is_initialized()

@@ -1,10 +1,10 @@
 """3D MuJoCo NeuroMechFly v2 + 4K osu!mania Falling-Notes Split-Screen Replay Renderer.
 
-Renders high-polish `1280x720` @ `60 fps` H.264/AAC MP4 showcase replays of our Phase 2
-Miss-Reduced Level 5 v2 (`FAFB v783` brain) coupled live to the literal `MANC v1.2.3`
-(`1,394`-neuron COBA VNC) + 3D MuJoCo NeuroMechFly v2 biomechanical rig (`MancEmbodiedBody`),
-running **strictly on CPU** (never initializing `torch.cuda` so RTX 3080 GPU training can
-run concurrently in parallel).
+Renders high-polish `1280x720` @ `60 fps` H.264/AAC MP4 showcase replays of our Phase 6B
+Accuracy-Limit Level 5 v2 (`FAFB v783` brain with causal `L1/Mi1 + L3/Tm9` lamina optics)
+coupled live to the literal `MANC v1.2.3` (`1,394`-neuron COBA VNC) + 3D MuJoCo
+NeuroMechFly v2 biomechanical rig (`MancEmbodiedBody`), running **strictly on CPU**
+(never initializing `torch.cuda` so RTX 3080 GPU training can run concurrently in parallel).
 
 Layout (`1280 x 720` @ `60 fps`):
   - **Left (`420 x 720`)**: 4K osu!mania falling-note highway (`J | D | K | F`, exact
@@ -20,9 +20,10 @@ Layout (`1280 x 720` @ `60 fps`):
     `DNg13_L`), `MANC` VNC IN/MN bursts, and physical keycap contact forces (`N`).
 
 CLI Usage:
-  python -m synapses.manc_3d_replay_renderer --map 01_aiae_nm
+  python -m synapses.manc_3d_replay_renderer --showcase
   python -m synapses.manc_3d_replay_renderer --map 05_fd_another --start-s 60 --duration-s 45
-  python -m synapses.manc_3d_replay_renderer --map path/to/chart.osu --weights results/osu-miss-reduction-001/miss_reduced_s28_weights.npz --full
+  python -m synapses.manc_3d_replay_renderer --map 05_fd_another --full
+  python -m synapses.manc_3d_replay_renderer --map path/to/chart.osu --weights results/osu-accuracy-limit-001/accuracy_limit_20_30_weights.npz --full
 """
 from __future__ import annotations
 
@@ -54,6 +55,11 @@ from .embodied_fly_leg import (
     build_fly_mjcf_xml,
 )
 from .level5_v2_fast_engine import prepare_fast_connectomes, run_v2_fast_cpu
+from .level5_v2_fast_trainer import (
+    fast_asym_l3_sustain,
+    fast_compute_dn4_eff,
+    fast_compute_tonic4_eff,
+)
 from .level5_v2_spaced_training import load_trained_weights_npz
 from .level5_v2_unified import load_v2_connectomes
 from .manc_embodied_fly import MancEmbodiedBody
@@ -64,6 +70,11 @@ from .manc_v12_vnc import (
     compute_selective_ensemble_readout,
     load_manc_v12_connectome,
 )
+from .osu_accuracy_limit import (
+    ACCURACY_LIMIT_CFG,
+    WEIGHTS_OUT_NPZ as ACCURACY_LIMIT_WEIGHTS_NPZ,
+)
+from .osu_lamina_miss_goal import LAMINA_GOAL_CFG
 from .osu_mania_fly_arena import (
     KEY_TO_LANE,
     LANE_NAMES,
@@ -77,9 +88,14 @@ from .osu_mania_fly_arena import (
     parse_osu_4k,
     score_osu_4k,
     scroll_speed_geometry,
+    synthesize_chart_audio_1ms,
 )
-from .osu_miss_reduction import MISS_REDUCED_CFG, WEIGHTS_OUT_NPZ
+from .osu_mi1_bandpass_goal import MI1_BANDPASS_GOAL_CFG
+from .osu_miss_limit import MISS_LIMIT_CFG
+from .osu_miss_reduction import MISS_REDUCED_CFG, WEIGHTS_OUT_NPZ as MISS_REDUCED_WEIGHTS_NPZ
+from .osu_sub10_miss_goal import SUB10_MISS_GOAL_CFG
 from .osu_user_pool_champion import load_cached_s28_stream
+from .osu_user_pool_multispeed import build_multispeed_cfg
 from .osu_user_pool_trainer import POOL_DIR, SCROLL_SPEED, STREAMS_S28_DIR, USER_POOL_MAPS
 
 
@@ -166,9 +182,11 @@ J_COLORS = (
     (255, 76, 98),    # MISS (red)
 )
 
+DEFAULT_WEIGHTS_NPZ: Path = ACCURACY_LIMIT_WEIGHTS_NPZ
+DEFAULT_BRAIN_BADGE: str = "Level 5 v2 FAFB (L1/Mi1+L3) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
+
 DEFAULT_SHOWCASE_MAPS: tuple[tuple[str, str, str], ...] = (
-    ("01_aiae_nm", "aiae_nm_manc3d_45s.mp4", "aiae_nm_preview.png"),
-    ("05_fd_another", "fd_another_manc3d_45s.mp4", "fd_another_preview.png"),
+    ("05_fd_another", "fd_another_limit_manc3d_45s.mp4", "fd_another_limit_preview.png"),
 )
 
 
@@ -201,6 +219,7 @@ class ReplayCapture:
     j_cum_counts: np.ndarray        # int32[n_judg, 6]
     j_cum_combo: np.ndarray         # int32[n_judg]
     j_cum_acc: np.ndarray           # float32[n_judg]
+    brain_badge: str = DEFAULT_BRAIN_BADGE
 
 
 # ---------------------------------------------------------------------------
@@ -408,17 +427,125 @@ def _pick_weight_seed(weights_path: Path, preferred: int = 7201) -> int:
     return preferred if preferred in seeds else seeds[0]
 
 
+def resolve_brain_cfg(weights_path: Path, cfg: dict | None = None) -> tuple[dict, str, str]:
+    """Resolve the matching biophysical config and HUD badge for `weights_path`."""
+    if cfg is not None:
+        has_lamina = "dn4_w" in cfg or "tau_rise_ms" in cfg
+        badge = DEFAULT_BRAIN_BADGE if has_lamina else "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
+        return cfg, "custom", badge
+
+    p_norm = str(weights_path).replace("\\", "/").lower()
+    if "accuracy_limit" in p_norm or "osu-accuracy-limit" in p_norm:
+        return (
+            ACCURACY_LIMIT_CFG,
+            "accuracy_limit",
+            "Level 5 v2 FAFB (L1/Mi1+L3) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo",
+        )
+    if "miss_limit" in p_norm or "osu-miss-limit" in p_norm:
+        return (
+            MISS_LIMIT_CFG,
+            "miss_limit",
+            "Level 5 v2 FAFB (Phase 6A L1/Mi1+L3) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo",
+        )
+    if "sub10_miss" in p_norm or "osu-sub10-miss" in p_norm:
+        return (
+            SUB10_MISS_GOAL_CFG,
+            "sub10_miss",
+            "Level 5 v2 FAFB (Phase 5 L1/Mi1+L3) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo",
+        )
+    if "mi1_bandpass" in p_norm or "osu-mi1-bandpass" in p_norm:
+        return (
+            MI1_BANDPASS_GOAL_CFG,
+            "mi1_bandpass",
+            "Level 5 v2 FAFB (Mi1+OFF) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo",
+        )
+    if "lamina_goal" in p_norm or "osu-lamina-miss" in p_norm:
+        return (
+            LAMINA_GOAL_CFG,
+            "lamina_goal",
+            "Level 5 v2 FAFB (2-Ch Lamina) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo",
+        )
+    if "multispeed" in p_norm or "osu-user-pool-multispeed" in p_norm:
+        return (
+            build_multispeed_cfg(),
+            "multispeed",
+            "Level 5 v2 FAFB (Multi-Speed) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo",
+        )
+    if "miss_reduced" in p_norm or "osu-miss-reduction" in p_norm:
+        return (
+            MISS_REDUCED_CFG,
+            "miss_reduced",
+            "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo",
+        )
+
+    summary_path = Path(weights_path).parent / "summary.json"
+    if summary_path.exists():
+        try:
+            summary_data = json.loads(summary_path.read_text(encoding="utf8"))
+            wc = summary_data.get("winning_cfg")
+            if isinstance(wc, dict) and wc:
+                has_lamina = "dn4_w" in wc or "tau_rise_ms" in wc
+                badge = DEFAULT_BRAIN_BADGE if has_lamina else "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
+                return wc, "summary", badge
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    return ACCURACY_LIMIT_CFG, "accuracy_limit", DEFAULT_BRAIN_BADGE
+
+
+def apply_lamina_transforms(
+    dn4: np.ndarray,
+    tonic4: np.ndarray,
+    cfg: dict,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Apply the strictly causal optic-lobe lamina filters required by `cfg`."""
+    dn4_arr = np.ascontiguousarray(dn4, dtype=np.float32)
+    t4_arr = np.ascontiguousarray(tonic4, dtype=np.float32)
+
+    if "dn4_w" in cfg and "l1_w" in cfg:
+        dw = float(cfg["dn4_w"])
+        lw = float(cfg["l1_w"])
+        tau_mi1 = cfg.get("tau_mi1_ms")
+        if tau_mi1 is not None:
+            dn4_eff = fast_compute_dn4_eff(dn4_arr, t4_arr, dw, lw, tau_mi1_ms=float(tau_mi1))
+        else:
+            dn4_eff = (np.float32(dw) * dn4_arr - np.float32(lw) * t4_arr).astype(np.float32)
+    else:
+        dn4_eff = dn4_arr
+
+    if all(k in cfg and cfg[k] is not None for k in ("tau_rise_ms", "tau_fall_ms", "off_gain", "tau_off_ms")):
+        tonic4_eff = fast_asym_l3_sustain(
+            t4_arr,
+            tau_rise_ms=float(cfg["tau_rise_ms"]),
+            tau_fall_ms=float(cfg["tau_fall_ms"]),
+            off_gain=float(cfg["off_gain"]),
+            tau_off_ms=float(cfg["tau_off_ms"]),
+        )
+    elif "off_gain" in cfg and "tau_off_ms" in cfg and float(cfg["off_gain"]) > 0.0:
+        tonic4_eff = fast_compute_tonic4_eff(
+            t4_arr,
+            off_gain=float(cfg["off_gain"]),
+            tau_off_ms=float(cfg["tau_off_ms"]),
+            asym=False,
+        )
+    else:
+        tonic4_eff = t4_arr
+
+    return dn4_eff, tonic4_eff
+
+
 def capture_manc_3d_replay(
     map_arg: str,
     *,
-    weights_path: Path = WEIGHTS_OUT_NPZ,
+    weights_path: Path = DEFAULT_WEIGHTS_NPZ,
     scroll_speed: float = SCROLL_SPEED,
     cfg: dict | None = None,
     max_sim_ms: int | None = None,
     verify_sha: bool = False,
 ) -> ReplayCapture:
     """Run deterministic CPU closed-loop `Level 5 v2 + MANC v1.2.3 + 3D MuJoCo` episode."""
-    cfg_use = MISS_REDUCED_CFG if cfg is None else cfg
+    weights_path = Path(weights_path)
+    cfg_use, _brain_kind, brain_badge = resolve_brain_cfg(weights_path, cfg=cfg)
     slug, stars, chart, enc = resolve_map_and_stream(
         map_arg, scroll_speed=scroll_speed, verify_sha=verify_sha
     )
@@ -433,8 +560,9 @@ def capture_manc_3d_replay(
 
     kc_l = np.asarray(enc["kc_l"][:sim_frames])
     kc_r = np.asarray(enc["kc_r"][:sim_frames])
-    dn4 = np.asarray(enc["dn4"][:sim_frames])
-    tonic4 = np.asarray(enc["tonic4"][:sim_frames])
+    dn4_raw = np.asarray(enc["dn4"][:sim_frames])
+    tonic4_raw = np.asarray(enc["tonic4"][:sim_frames])
+    dn4_eff, tonic4_eff = apply_lamina_transforms(dn4_raw, tonic4_raw, cfg_use)
     targets = [t[t <= sim_ms] for t in enc["targets_per_key"]]
     lns = [
         ln[ln[:, 0] <= sim_ms] if len(ln) else ln
@@ -448,11 +576,15 @@ def capture_manc_3d_replay(
     w_seed = _pick_weight_seed(weights_path, preferred=7201)
     state = load_trained_weights_npz(weights_path, seed=w_seed)
 
-    r_seed = 8500 + sum(ord(c) for c in slug) % 100
+    r_seed = 8500 + (sum(ord(c) for c in slug) + int(round(float(scroll_speed)))) % 100
+    aud_band = synthesize_chart_audio_1ms(
+        chart, sim_ms, lead_in_ms=lead_in_ms, seed=r_seed
+    ).astype(np.float32)
+
     res_1d = run_v2_fast_cpu(
         kc_l,
         kc_r,
-        dn4,
+        dn4_eff,
         targets,
         seed=r_seed,
         rng_seed=r_seed,
@@ -461,7 +593,8 @@ def capture_manc_3d_replay(
         cfg=cfg_use,
         connectomes=conns,
         fast_conn=fconn,
-        tonic4=tonic4,
+        aud_band=aud_band,
+        tonic4=tonic4_eff,
         ln_intervals_per_key=lns,
         kc_substeps_per_ms=1,
         record_dn=True,
@@ -559,6 +692,7 @@ def capture_manc_3d_replay(
         j_cum_counts=j_cum_counts,
         j_cum_combo=j_cum_combo,
         j_cum_acc=j_cum_acc,
+        brain_badge=brain_badge,
     )
 
 
@@ -643,41 +777,81 @@ def _find_extracted_chart_audio(chart: OsuChart) -> Path | None:
     return None
 
 
+def resolve_chart_audio_path(
+    slug: str,
+    chart: OsuChart,
+    *,
+    audio_path: Path | None = None,
+) -> Path | None:
+    """Resolve real song audio from `--audio`, `runs/osu-user-maps/audio/<slug>.{mp3,ogg,wav}`, or `AudioFilename:`."""
+    if audio_path is not None:
+        p = Path(audio_path)
+        if not p.exists():
+            raise FileNotFoundError(f"Audio file not found: {p}")
+        return p
+
+    audio_dir = USER_MAPS_ROOT / "audio"
+    for ext in (".mp3", ".ogg", ".wav", ".flac"):
+        cand = audio_dir / f"{slug}{ext}"
+        if cand.exists():
+            return cand
+
+    return _find_extracted_chart_audio(chart)
+
+
 def prepare_synced_audio_wav(
     cap: ReplayCapture,
     out_wav: Path,
     *,
     start_ms: int,
     end_ms: int,
+    audio_path: Path | None = None,
     seed: int = 8500,
 ) -> Path:
     """Prepare a `44.1 kHz` stereo WAV synced to `lead_in_ms` for `[start_ms, end_ms]`."""
+    sr = 44100
     clip_dur_s = max(0.05, (end_ms - start_ms) / 1000.0)
-    src_audio = _find_extracted_chart_audio(cap.chart)
+    src_audio = resolve_chart_audio_path(cap.slug, cap.chart, audio_path=audio_path)
     if src_audio is not None:
         ffmpeg_exe = ffmpeg_io.get_ffmpeg_exe()
-        # Note timeline in chart starts at t=0, shifted by +lead_in_ms in replay time
-        delay_ms = max(0, cap.lead_in_ms)
-        # Compute trim offset in source audio after accounting for lead_in delay
-        audio_start_s = (start_ms - delay_ms) / 1000.0
-        pad_pre_s = max(0.0, -audio_start_s)
-        seek_s = max(0.0, audio_start_s)
+        # Decode full song to 44.1 kHz stereo PCM, prepend exact lead_in_ms silence,
+        # and slice [start_ms, end_ms] sample-accurately (zero MP3 seek-frame jitter).
         cmd = [
-            ffmpeg_exe, "-y",
-            "-ss", f"{seek_s:.6f}",
+            ffmpeg_exe, "-y", "-loglevel", "error",
             "-i", str(src_audio),
-            "-t", f"{clip_dur_s:.6f}",
+            "-vn",
+            "-ar", str(sr),
+            "-ac", "2",
+            "-f", "s16le",
+            "-acodec", "pcm_s16le",
+            "-",
         ]
-        if pad_pre_s > 0.0:
-            adelay_ms = int(round(pad_pre_s * 1000.0))
-            cmd += ["-af", f"adelay={adelay_ms}|{adelay_ms},apad"]
-        cmd += ["-ar", "44100", "-ac", "2", "-acodec", "pcm_s16le", str(out_wav)]
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        proc = subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        pcm = np.frombuffer(proc.stdout, dtype=np.int16).reshape(-1, 2)
+
+        lead_samples = int(round(max(0, cap.lead_in_ms) * sr / 1000.0))
+        if lead_samples > 0:
+            pcm = np.vstack([np.zeros((lead_samples, 2), dtype=np.int16), pcm])
+
+        n_out = max(1, int(round(clip_dur_s * sr)))
+        s0 = max(0, int(round((start_ms / 1000.0) * sr)))
+        s1 = s0 + n_out
+        out_pcm = np.zeros((n_out, 2), dtype=np.int16)
+        if s0 < len(pcm):
+            avail_end = min(len(pcm), s1)
+            take = avail_end - s0
+            if take > 0:
+                out_pcm[:take] = pcm[s0:avail_end]
+
+        with wave.open(str(out_wav), "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(out_pcm.tobytes())
         return out_wav
 
     # Synthesize crisp 44.1 kHz percussion from `[TimingPoints]` (matching synthesize_chart_audio_1ms)
     # plus subtle soft mechanical keycap clicks on physical keydowns.
-    sr = 44100
     n_samples = max(1, int(round(clip_dur_s * sr)))
     left = np.zeros(n_samples, dtype=np.float64)
     right = np.zeros(n_samples, dtype=np.float64)
@@ -910,10 +1084,13 @@ def _render_frame(
     d = ImageDraw.Draw(im)
 
     # ---- 1. Top-Right 3D MuJoCo Overlay Badges ----
-    d.rounded_rectangle((LEFT_W + 14, 12, LEFT_W + 528, 42), radius=6, fill=(10, 15, 24), outline=(48, 72, 102), width=1)
+    badge_txt = cap.brain_badge or DEFAULT_BRAIN_BADGE
+    badge_bb = d.textbbox((0, 0), badge_txt, font=fonts["sm_b"])
+    badge_x1 = min(VIDEO_W - 162, LEFT_W + 24 + (badge_bb[2] - badge_bb[0]) + 14)
+    d.rounded_rectangle((LEFT_W + 14, 12, badge_x1, 42), radius=6, fill=(10, 15, 24), outline=(48, 72, 102), width=1)
     d.text(
         (LEFT_W + 24, 18),
-        "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC neurons] + 3D MuJoCo",
+        badge_txt,
         fill=(120, 240, 212),
         font=fonts["sm_b"],
     )
@@ -1141,6 +1318,7 @@ def render_replay_video(
     out_mp4: Path,
     *,
     preview_png: Path | None = None,
+    audio_path: Path | None = None,
     start_s: float | None = None,
     duration_s: float | None = 45.0,
     full: bool = False,
@@ -1215,6 +1393,7 @@ def render_replay_video(
     best_rel_f = int(np.argmax(act_score)) if len(act_score) else 0
     preview_target_frame = max(0, min(n_video_frames - 1, int(round((best_rel_f * 5.0) / dt_video_ms))))
 
+    resolved_audio = resolve_chart_audio_path(cap.slug, cap.chart, audio_path=audio_path)
     ffmpeg_exe = ffmpeg_io.get_ffmpeg_exe()
     with tempfile.TemporaryDirectory() as tmp_dir:
         wav_path = prepare_synced_audio_wav(
@@ -1222,6 +1401,7 @@ def render_replay_video(
             Path(tmp_dir) / "audio.wav",
             start_ms=start_ms,
             end_ms=end_ms,
+            audio_path=resolved_audio,
         )
         cmd = [
             ffmpeg_exe,
@@ -1319,7 +1499,9 @@ def render_replay_video(
         size_bytes=int(size_bytes),
         size_mb=round(size_bytes / (1024.0 * 1024.0), 3),
         manc_3d_acc_pct=round(cap.score_full["combined_lazer_acc"] * 100.0, 2),
+        manc_3d_exact_pct=round(cap.score_full["exact_keys"] * 100.0, 2),
         manc_3d_misses=int(cap.score_full["misses"]),
+        audio_source=str(resolved_audio) if resolved_audio is not None else "synthesized",
         wall_s=round(time.perf_counter() - t_wall0, 2),
     )
 
@@ -1336,13 +1518,19 @@ def main(argv: list[str] | None = None) -> int:
         "--map",
         type=str,
         default=None,
-        help="Pool slug (e.g. 01_aiae_nm, 05_fd_another) or path to a 4K .osu file. Omit with --showcase to render both showcase MP4s.",
+        help="Pool slug (e.g. 05_fd_another) or path to a 4K .osu file. Omit with --showcase to render the FREEDOM DiVE showcase MP4.",
     )
     parser.add_argument(
         "--weights",
         type=Path,
-        default=WEIGHTS_OUT_NPZ,
-        help="Trained Level 5 v2 weights NPZ (default: results/osu-miss-reduction-001/miss_reduced_s28_weights.npz).",
+        default=DEFAULT_WEIGHTS_NPZ,
+        help="Trained Level 5 v2 weights NPZ (default: results/osu-accuracy-limit-001/accuracy_limit_20_30_weights.npz).",
+    )
+    parser.add_argument(
+        "--audio",
+        type=Path,
+        default=None,
+        help="Optional override path to song audio (.mp3/.ogg/.wav). Defaults to runs/osu-user-maps/audio/<slug>.{mp3,ogg,wav}.",
     )
     parser.add_argument("--scroll-speed", type=float, default=SCROLL_SPEED, help="Scroll speed S (default: 28.0).")
     parser.add_argument("--start-s", type=float, default=None, help="Clip start time in seconds (default: auto action-packed window).")
@@ -1351,7 +1539,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fps", type=int, default=VIDEO_FPS, help="Output video framerate (default: 60).")
     parser.add_argument("--out", type=Path, default=None, help="Output .mp4 path (default: runs/replays/<slug>_manc3d.mp4).")
     parser.add_argument("--preview", type=Path, default=None, help="Optional preview .png path.")
-    parser.add_argument("--showcase", action="store_true", help="Render both default 45s showcase MP4s + preview PNGs in runs/replays/.")
+    parser.add_argument("--showcase", action="store_true", help="Render the FREEDOM DiVE 45s showcase MP4 + preview PNG in runs/replays/.")
     args = parser.parse_args(argv)
 
     if args.showcase or args.map is None:
@@ -1360,10 +1548,11 @@ def main(argv: list[str] | None = None) -> int:
         for slug, mp4_name, png_name in DEFAULT_SHOWCASE_MAPS:
             print(f"[Replay] Capturing closed-loop MANC v1.2.3 + 3D MuJoCo replay for {slug}...", flush=True)
             cap = capture_manc_3d_replay(slug, weights_path=args.weights, scroll_speed=args.scroll_speed)
-            out_mp4 = OUT_REPLAYS_DIR / mp4_name
-            out_png = OUT_REPLAYS_DIR / png_name
+            out_mp4 = args.out if args.out is not None else (OUT_REPLAYS_DIR / mp4_name)
+            out_png = args.preview if args.preview is not None else (OUT_REPLAYS_DIR / png_name)
             print(
                 f"  {slug}: full acc={cap.score_full['combined_lazer_acc']*100:.2f}% "
+                f"exact={cap.score_full['exact_keys']*100:.2f}% "
                 f"misses={cap.score_full['misses']} ({cap.duration_ms/1000:.1f}s) -> rendering MP4...",
                 flush=True,
             )
@@ -1371,6 +1560,7 @@ def main(argv: list[str] | None = None) -> int:
                 cap,
                 out_mp4,
                 preview_png=out_png,
+                audio_path=args.audio,
                 start_s=args.start_s,
                 duration_s=args.duration_s,
                 full=args.full,
@@ -1388,6 +1578,7 @@ def main(argv: list[str] | None = None) -> int:
         cap,
         out_mp4,
         preview_png=out_png,
+        audio_path=args.audio,
         start_s=args.start_s,
         duration_s=args.duration_s,
         full=args.full,

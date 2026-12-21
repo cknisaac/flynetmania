@@ -1006,7 +1006,7 @@
       }
 
       $("lobbyOverlay").classList.add("hidden");
-      $("lobbyStatus").textContent = `Prepared in ${match.prep_wall_s}s (${match.audio_source}).`;
+      $("lobbyStatus").textContent = `Prepared in ${match.prep_wall_s}s (${match.brain_profile || "Bio"} · ${match.audio_source === "real_song" ? "Real Song Audio" : "Synth Audio"}).`;
       beginMatchPlayback();
     } catch (err) {
       $("lobbyStatus").textContent = "Match error: " + err.message;
@@ -1221,10 +1221,12 @@
 
     const m = state.match;
     const starsStr = m.stars != null ? ` · ${m.stars.toFixed(2)}★` : "";
+    const audioBadge = m.audio_source === "real_song" ? "Real Audio" : "Synth Audio";
     $("hdrSongTitle").textContent = `${m.artist} - ${m.title} [${m.version}]${starsStr}`;
-    $("hdrSongMeta").textContent = `${m.bpm} BPM · OD${m.od} · S=${m.scroll_speed} (${m.approach_ms}ms)`;
+    $("hdrSongMeta").textContent = `${m.bpm} BPM · OD${m.od} · S=${m.scroll_speed} (${m.approach_ms}ms) · ${audioBadge}`;
     $("humanLabel").textContent = state.autoDemo ? "HUMAN (AUTO-DEMO)" : "HUMAN";
-    $("vsEngineBadge").textContent = m.engine === "manc_3d" ? "MANC v1.2.3 + 3D MuJoCo" : "Level 5 v2 COBA";
+    const engName = m.engine === "manc_3d" ? "MANC v1.2.3 + 3D" : "Level 5 v2 COBA";
+    $("vsEngineBadge").textContent = m.brain_profile ? `${engName} · ${m.brain_profile}` : engName;
     $("forceModeBadge").textContent = m.telemetry.contact_force_mode === "mujoco_3d" ? "50 Hz · MuJoCo 3D (N)" : "50 Hz · 1D VNC Force";
 
     state.humanDownKeys = [false, false, false, false];
