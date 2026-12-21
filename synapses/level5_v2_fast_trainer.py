@@ -510,6 +510,77 @@ def _build_shared_stream_cuda_body() -> str:
             "                    size_t aud_base = shared_kc_aud ? (size_t)ms_idx : ((size_t)b * in_stride * 5 + (size_t)ms_idx);\n"
             "                    float xa = in_aud[aud_base * 6 + (ua % 6)];",
         ),
+        (
+            "    __shared__ float g_lc10_dn[4], vnc_drive_5x4[20], switch_val[4], emitted_k[4];",
+            "    __shared__ float g_lc10_dn[4], vnc_drive_5x4[20], vnc_ext_snap[4], switch_val[4], emitted_k[4];",
+        ),
+        (
+            "            float sust = 0.0f, glc = 0.0f;\n"
+            "            if (has_tonic4) {\n"
+            "                float tk = in_tonic4[in_idx_dt * 4 + k];\n"
+            "                if (s_pressed[k] == 1 && tk > s_fc[FC_tonic_hold_thresh]) {\n"
+            "                    float tref = s_fc[FC_tonic_ref] > 1e-6f ? s_fc[FC_tonic_ref] : 1e-6f;\n"
+            "                    float ratio = tk / tref;\n"
+            "                    if (ratio > 1.25f) ratio = 1.25f;\n"
+            "                    glc = s_fc[FC_g_lc10_dn_ns] > 0.0f ? s_fc[FC_g_lc10_dn_ns] * ratio : 0.0f;\n"
+            "                    sust = s_fc[FC_g_lc10_vnc_sustain] > 0.0f ? s_fc[FC_g_lc10_vnc_sustain] * ratio : 0.0f;\n"
+            "                }\n"
+            "            }\n"
+            "            g_lc10_dn[k] = glc;\n"
+            "            for (int si = 0; si < 5; ++si) vnc_drive_5x4[si * 4 + k] = sust;",
+            "            float sust = 0.0f, glc = 0.0f, esnap = 0.0f;\n"
+            "            if (has_tonic4) {\n"
+            "                float tk = in_tonic4[in_idx_dt * 4 + k];\n"
+            "                float tref = s_fc[FC_tonic_ref] > 1e-6f ? s_fc[FC_tonic_ref] : 1e-6f;\n"
+            "                float inv_tref = 1.0f / tref;\n"
+            "                if (s_pressed[k] == 1 && tk > s_fc[FC_tonic_hold_thresh]) {\n"
+            "                    float ratio = tk * inv_tref;\n"
+            "                    if (ratio > 1.25f) ratio = 1.25f;\n"
+            "                    glc = s_fc[FC_g_lc10_dn_ns] > 0.0f ? s_fc[FC_g_lc10_dn_ns] * ratio : 0.0f;\n"
+            "                    sust = s_fc[FC_g_lc10_vnc_sustain] > 0.0f ? s_fc[FC_g_lc10_vnc_sustain] * ratio : 0.0f;\n"
+            "                } else if (s_pressed[k] == 1 && tk < 0.0f && s_fc[FC_g_l2_off_ext_ns] > 0.0f) {\n"
+            "                    float off_ratio = (-tk) * inv_tref;\n"
+            "                    if (off_ratio > 1.5f) off_ratio = 1.5f;\n"
+            "                    esnap = s_fc[FC_g_l2_off_ext_ns] * off_ratio;\n"
+            "                }\n"
+            "            }\n"
+            "            g_lc10_dn[k] = glc;\n"
+            "            vnc_ext_snap[k] = esnap;\n"
+            "            for (int si = 0; si < 5; ++si) vnc_drive_5x4[si * 4 + k] = sust;",
+        ),
+        (
+            "                float s_ie = vc[VCF_Q_PE] * vst[CV_S_IE], v_ie; int r_ie, sp_ie;\n"
+            "                coba_lif_dev(vst[CV_V_IE], (int)vst[CV_REF_IE], vc[VCF_INV_C_IN], vc[VCF_GL_IN],\n"
+            "                             vc[VCF_G_DN_IE] * s_dn, 0.0f, ee, ei, el, vc[VCF_VTH_IE], vr, (int)vc[VCF_IN_REF],\n"
+            "                             &v_ie, &r_ie, &sp_ie);\n"
+            "                if (sp_ie) s_ie += 1.0f;\n"
+            "                vst[CV_V_IE] = v_ie; vst[CV_REF_IE] = (float)r_ie; vst[CV_S_IE] = s_ie;\n\n"
+            "                float s_ii = vc[VCF_Q_PI] * vst[CV_S_II], v_ii; int r_ii, sp_ii;\n"
+            "                coba_lif_dev(vst[CV_V_II], (int)vst[CV_REF_II], vc[VCF_INV_C_IN], vc[VCF_GL_IN],\n"
+            "                             vc[VCF_G_DN_II] * s_dn, vc[VCF_G_FP_II] * fpos, ee, ei, el, vc[VCF_VTH_II], vr, (int)vc[VCF_IN_REF],\n"
+            "                             &v_ii, &r_ii, &sp_ii);",
+            "                float ext_snap_k = vnc_ext_snap[tid];\n"
+            "                float gi_ie_snap = ext_snap_k > 0.0f ? 0.5f * ext_snap_k : 0.0f;\n"
+            "                float gi_ii_snap = ext_snap_k > 0.0f ? ext_snap_k : 0.0f;\n\n"
+            "                float s_ie = vc[VCF_Q_PE] * vst[CV_S_IE], v_ie; int r_ie, sp_ie;\n"
+            "                coba_lif_dev(vst[CV_V_IE], (int)vst[CV_REF_IE], vc[VCF_INV_C_IN], vc[VCF_GL_IN],\n"
+            "                             vc[VCF_G_DN_IE] * s_dn, gi_ie_snap, ee, ei, el, vc[VCF_VTH_IE], vr, (int)vc[VCF_IN_REF],\n"
+            "                             &v_ie, &r_ie, &sp_ie);\n"
+            "                if (sp_ie) s_ie += 1.0f;\n"
+            "                vst[CV_V_IE] = v_ie; vst[CV_REF_IE] = (float)r_ie; vst[CV_S_IE] = s_ie;\n\n"
+            "                float s_ii = vc[VCF_Q_PI] * vst[CV_S_II], v_ii; int r_ii, sp_ii;\n"
+            "                coba_lif_dev(vst[CV_V_II], (int)vst[CV_REF_II], vc[VCF_INV_C_IN], vc[VCF_GL_IN],\n"
+            "                             vc[VCF_G_DN_II] * s_dn, vc[VCF_G_FP_II] * fpos + gi_ii_snap, ee, ei, el, vc[VCF_VTH_II], vr, (int)vc[VCF_IN_REF],\n"
+            "                             &v_ii, &r_ii, &sp_ii);",
+        ),
+        (
+            "                if (ext_on) {\n"
+            "                    coba_lif_dev(v_me, (int)vst[CV_REF_ME], vc[VCF_INV_C_E], vc[VCF_GL_E],\n"
+            "                                 vc[VCF_G_EXT_TONIC] + vc[VCF_G_FP_EXT] * fpos + vc[VCF_G_FV_EXT] * fvel,",
+            "                if (ext_on) {\n"
+            "                    coba_lif_dev(v_me, (int)vst[CV_REF_ME], vc[VCF_INV_C_E], vc[VCF_GL_E],\n"
+            "                                 vc[VCF_G_EXT_TONIC] + vc[VCF_G_FP_EXT] * fpos + vc[VCF_G_FV_EXT] * fvel + gi_ii_snap,",
+        ),
     ]
     for old, new in replacements:
         if old not in src:
@@ -1273,7 +1344,15 @@ class Level5V2SharedStreamGPU:
                 tonic4_per_arm is not None and (isinstance(tonic4_per_arm, (np.ndarray, torch.Tensor)) or tonic4_per_arm[b] is not None)
             )
             has_ton4_list.append(
-                bool(ton_available and not visual_off and (float(cfg.get("g_lc10_dn_ns", 0.0)) > 0.0 or float(cfg.get("g_lc10_vnc_sustain", 0.0)) > 0.0))
+                bool(
+                    ton_available
+                    and not visual_off
+                    and (
+                        float(cfg.get("g_lc10_dn_ns", 0.0)) > 0.0
+                        or float(cfg.get("g_lc10_vnc_sustain", 0.0)) > 0.0
+                        or float(cfg.get("g_l2_off_ext_ns", 0.0)) > 0.0
+                    )
+                )
             )
 
         _fcfg_h, icfg_h, _max_t = self._pack_episode_states(
@@ -1548,7 +1627,11 @@ class Level5V2SharedStreamGPU:
             has_t = bool(
                 ton4 is not None
                 and not visual_off
-                and (float(cfg.get("g_lc10_dn_ns", 0.0)) > 0.0 or float(cfg.get("g_lc10_vnc_sustain", 0.0)) > 0.0)
+                and (
+                    float(cfg.get("g_lc10_dn_ns", 0.0)) > 0.0
+                    or float(cfg.get("g_lc10_vnc_sustain", 0.0)) > 0.0
+                    or float(cfg.get("g_l2_off_ext_ns", 0.0)) > 0.0
+                )
             )
             has_ton4_list.append(has_t)
             ton4_list.append(np.asarray(ton4, dtype=np.float32) if has_t else None)

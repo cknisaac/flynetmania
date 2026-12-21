@@ -1954,7 +1954,7 @@ def _fast_substep_1ms(
 
 
 @njit(cache=True, fastmath=True)
-def _fast_vnc_5ms_f32(vnc_st, vnc_neck, vnc_nmj_s, vnc_nmj_f, vnc_nmj_e, vnc_drive_5x4, vnc_coeffs, vnc_spikes, sf_arr, si_arr):
+def _fast_vnc_5ms_f32(vnc_st, vnc_neck, vnc_nmj_s, vnc_nmj_f, vnc_nmj_e, vnc_drive_5x4, vnc_ext_snap, vnc_coeffs, vnc_spikes, sf_arr, si_arr):
     f0 = np.float32(0.0); f1 = np.float32(1.0)
     v_e_exc = vnc_coeffs[VCF_E_EXC]; v_e_inh = vnc_coeffs[VCF_E_INH]
     v_e_l = vnc_coeffs[VCF_E_L]; v_reset_vnc = vnc_coeffs[VCF_V_RESET]
@@ -1995,10 +1995,14 @@ def _fast_vnc_5ms_f32(vnc_st, vnc_neck, vnc_nmj_s, vnc_nmj_f, vnc_nmj_e, vnc_dri
             fpos = vnc_st[k, CV_FECO_POS] if v_feco_on else f0
             fvel = vnc_st[k, CV_FECO_VEL] if v_feco_on else f0
 
+            ext_snap_k = vnc_ext_snap[k]
+            gi_ie_snap = np.float32(0.5) * ext_snap_k if ext_snap_k > f0 else f0
+            gi_ii_snap = ext_snap_k if ext_snap_k > f0 else f0
+
             s_ie = v_q_pe * vnc_st[k, CV_S_IE]
             v_ie, r_ie, sp_ie = _coba_lif_f32(
                 vnc_st[k, CV_V_IE], int(vnc_st[k, CV_REF_IE]), v_inv_c_in, v_gl_in,
-                v_g_dn_ie * s_dn, f0, v_e_exc, v_e_inh, v_e_l, v_vth_ie, v_reset_vnc, v_in_ref,
+                v_g_dn_ie * s_dn, gi_ie_snap, v_e_exc, v_e_inh, v_e_l, v_vth_ie, v_reset_vnc, v_in_ref,
             )
             if sp_ie: s_ie += f1
             vnc_st[k, CV_V_IE] = v_ie; vnc_st[k, CV_REF_IE] = np.float32(r_ie); vnc_st[k, CV_S_IE] = s_ie
@@ -2006,7 +2010,7 @@ def _fast_vnc_5ms_f32(vnc_st, vnc_neck, vnc_nmj_s, vnc_nmj_f, vnc_nmj_e, vnc_dri
             s_ii = v_q_pi * vnc_st[k, CV_S_II]
             v_ii, r_ii, sp_ii = _coba_lif_f32(
                 vnc_st[k, CV_V_II], int(vnc_st[k, CV_REF_II]), v_inv_c_in, v_gl_in,
-                v_g_dn_ii * s_dn, v_g_fp_ii * fpos, v_e_exc, v_e_inh, v_e_l, v_vth_ii, v_reset_vnc, v_in_ref,
+                v_g_dn_ii * s_dn, v_g_fp_ii * fpos + gi_ii_snap, v_e_exc, v_e_inh, v_e_l, v_vth_ii, v_reset_vnc, v_in_ref,
             )
             if sp_ii: s_ii += f1
             vnc_st[k, CV_V_II] = v_ii; vnc_st[k, CV_REF_II] = np.float32(r_ii); vnc_st[k, CV_S_II] = s_ii
@@ -2025,7 +2029,7 @@ def _fast_vnc_5ms_f32(vnc_st, vnc_neck, vnc_nmj_s, vnc_nmj_f, vnc_nmj_e, vnc_dri
 
             sp_me = 0; v_me = vnc_st[k, CV_V_ME]
             if v_ext_on:
-                ge_e = v_g_ext_tonic + v_g_fp_ext * fpos + v_g_fv_ext * fvel
+                ge_e = v_g_ext_tonic + v_g_fp_ext * fpos + v_g_fv_ext * fvel + gi_ii_snap
                 gi_e = v_g_ii_ext * s_ii
                 v_me, r_me, sp_me = _coba_lif_f32(
                     v_me, int(vnc_st[k, CV_REF_ME]), v_inv_c_e, v_gl_e,
@@ -2555,7 +2559,7 @@ def _fast_plasticity_5ms(
 def _simulate_v2_fast_cpu_5ms(
     n_frames, record_dn,
     x_kc_l, x_kc_r, dn4_vis, tonic4, has_tonic4, aud_band_1ms,
-    g_lc10_dn_ns, g_lc10_vnc_sustain, tonic_hold_thresh, tonic_ref,
+    g_lc10_dn_ns, g_lc10_vnc_sustain, g_l2_off_ext_ns, tonic_hold_thresh, tonic_ref,
     lut_shaker_m, lut_shaker_h, lut_cac_m,
     mptr_l, edge_u_l, edge_dend_l, mptr_r, edge_u_r, edge_dend_r, mptr_a, edge_u_a, edge_dend_a,
     w_shared_kcabp,
@@ -2674,7 +2678,7 @@ def _simulate_v2_fast_cpu_5ms(
     vnc_st, vnc_neck, vnc_nmj_s, vnc_nmj_f, vnc_nmj_e, vnc_spikes,
     pressed, last_up, downs, ups, n_down, n_up,
     j_ptr, ln_ptr, active_ln_end, emitted_k, new_down_k, new_up_k, dn_fired_f,
-    g_lc10_dn, dn_spikes_5x4, vnc_drive_5x4, dn_spikes_1ms_out, switch_val, sf_arr, si_arr,
+    g_lc10_dn, vnc_ext_snap, dn_spikes_5x4, vnc_drive_5x4, dn_spikes_1ms_out, switch_val, sf_arr, si_arr,
 ):
     f0 = np.float32(0.0); feps6 = np.float32(1e-6)
     kc_e_l = kc_coeffs[KC_E_L]; kc_v_reset = kc_coeffs[KC_V_RESET]
@@ -2696,12 +2700,20 @@ def _simulate_v2_fast_cpu_5ms(
                     if ratio > np.float32(1.25): ratio = np.float32(1.25)
                     g_lc10_dn[k] = g_lc10_dn_ns * ratio if g_lc10_dn_ns > f0 else f0
                     vnc_sust_k = g_lc10_vnc_sustain * ratio if g_lc10_vnc_sustain > f0 else f0
+                    vnc_ext_snap[k] = f0
+                elif pressed[k] == 1 and tk < f0 and g_l2_off_ext_ns > f0:
+                    off_ratio = (-tk) * inv_tref
+                    if off_ratio > np.float32(1.5): off_ratio = np.float32(1.5)
+                    g_lc10_dn[k] = f0
+                    vnc_sust_k = f0
+                    vnc_ext_snap[k] = g_l2_off_ext_ns * off_ratio
                 else:
-                    g_lc10_dn[k] = f0; vnc_sust_k = f0
+                    g_lc10_dn[k] = f0; vnc_sust_k = f0; vnc_ext_snap[k] = f0
                 for s_i in range(5): vnc_drive_5x4[s_i, k] = vnc_sust_k
         else:
             for k in range(4):
                 g_lc10_dn[k] = f0
+                vnc_ext_snap[k] = f0
                 for s_i in range(5): vnc_drive_5x4[s_i, k] = f0
 
         _fast_prepare_5ms(
@@ -2829,7 +2841,7 @@ def _simulate_v2_fast_cpu_5ms(
             elif si_arr[SI_ANY_DN_CD] > 0:
                 si_arr[SI_ANY_DN_CD] -= 1
 
-        _fast_vnc_5ms_f32(vnc_st, vnc_neck, vnc_nmj_s, vnc_nmj_f, vnc_nmj_e, vnc_drive_5x4, vnc_coeffs, vnc_spikes, sf_arr, si_arr)
+        _fast_vnc_5ms_f32(vnc_st, vnc_neck, vnc_nmj_s, vnc_nmj_f, vnc_nmj_e, vnc_drive_5x4, vnc_ext_snap, vnc_coeffs, vnc_spikes, sf_arr, si_arr)
         for k in range(4):
             switch_val[k] = vnc_st[k, CV_X_JOINT]
 
@@ -3014,7 +3026,9 @@ def run_v2_fast_cpu(
     d4_in = np.zeros((n, 4), dtype=np.float32) if visual_off else np.ascontiguousarray(dn4, dtype=np.float32)
 
     has_tonic4 = tonic4 is not None and not visual_off and (
-        float(cfg.get("g_lc10_dn_ns", 0.0)) > 0.0 or float(cfg.get("g_lc10_vnc_sustain", 0.0)) > 0.0
+        float(cfg.get("g_lc10_dn_ns", 0.0)) > 0.0
+        or float(cfg.get("g_lc10_vnc_sustain", 0.0)) > 0.0
+        or float(cfg.get("g_l2_off_ext_ns", 0.0)) > 0.0
     )
     t4_in = np.ascontiguousarray(tonic4, dtype=np.float32) if has_tonic4 else np.empty((0, 4), dtype=np.float32)
 
@@ -3196,7 +3210,7 @@ def run_v2_fast_cpu(
     j_ptr = np.zeros(4, dtype=np.int64); ln_ptr = np.zeros(4, dtype=np.int64)
     active_ln_end = np.full(4, -1, dtype=np.int64)
     emitted_k = np.zeros(4, dtype=np.float32); new_down_k = np.zeros(4, dtype=np.int8); new_up_k = np.zeros(4, dtype=np.int8)
-    dn_fired_f = np.zeros(4, dtype=np.int8); g_lc10_dn = np.zeros(4, dtype=np.float32)
+    dn_fired_f = np.zeros(4, dtype=np.int8); g_lc10_dn = np.zeros(4, dtype=np.float32); vnc_ext_snap = np.zeros(4, dtype=np.float32)
     dn_spikes_5x4 = np.zeros((5, 4), dtype=np.float32); vnc_drive_5x4 = np.zeros((5, 4), dtype=np.float32)
     dn_spikes_1ms_out = np.zeros((dur_ms, 4), dtype=np.int8) if record_dn else np.empty((0, 4), dtype=np.int8)
     switch_val = np.zeros(4, dtype=np.float32); vnc_spikes = np.zeros((4, 5), dtype=np.int64)
@@ -3217,6 +3231,7 @@ def run_v2_fast_cpu(
         n, record_dn,
         kl_in, kr_in, d4_in, t4_in, has_tonic4, prep["aud_band"],
         np.float32(cfg.get("g_lc10_dn_ns", 0.0)), np.float32(cfg.get("g_lc10_vnc_sustain", 0.0)),
+        np.float32(cfg.get("g_l2_off_ext_ns", 0.0)),
         np.float32(cfg.get("tonic_hold_thresh", 0.27)), np.float32(cfg.get("tonic_ref", 0.3538)),
         lut_m, lut_h, lut_ca,
         fast_conn["mptr_l"], fast_conn["edge_u_l"], fast_conn["edge_dend_l"],
@@ -3375,7 +3390,7 @@ def run_v2_fast_cpu(
         vnc_st, vnc_neck, vnc_nmj_s, vnc_nmj_f, vnc_nmj_e, vnc_spikes,
         pressed, last_up, downs, ups, n_down, n_up,
         j_ptr, ln_ptr, active_ln_end, emitted_k, new_down_k, new_up_k, dn_fired_f,
-        g_lc10_dn, dn_spikes_5x4, vnc_drive_5x4, dn_spikes_1ms_out, switch_val, sf_arr, si_arr,
+        g_lc10_dn, vnc_ext_snap, dn_spikes_5x4, vnc_drive_5x4, dn_spikes_1ms_out, switch_val, sf_arr, si_arr,
     )
 
     for k in range(4):
@@ -3453,7 +3468,7 @@ _NMJ_LEN_GPU = 6
 
 # Exact FCFG float32 parameter slots (0..226)
 _FCFG_SCALAR_KEYS = [
-    "g_lc10_dn_ns", "g_lc10_vnc_sustain", "tonic_hold_thresh", "tonic_ref",
+    "g_lc10_dn_ns", "g_lc10_vnc_sustain", "g_l2_off_ext_ns", "tonic_hold_thresh", "tonic_ref",
     "shaker_v_half_m_mv", "shaker_k_m_mv", "shaker_v_half_h_mv", "shaker_k_h_mv",
     "cac_v_half_mv", "cac_k_mv",
     "g_vpn_drive_ns", "q_vad", "g_vpn_ad", "kc_syn_scale",
@@ -4091,7 +4106,7 @@ __global__ __launch_bounds__(256) void v2_gpu_chunk_kernel(
     __shared__ float g_dn_inh_lal[4];
     __shared__ float s_apl[2], v_apl_mv[2], v_dpm_mv[2], v_dpm[2], s_dpm_gaba[2], dpm_5ht[2];
     __shared__ float s_pam_pool[4], s_ppl1_pool[4], c_pam[4], c_ppl1[4], g_us_pam[4], g_us_ppl1[4];
-    __shared__ float g_lc10_dn[4], vnc_drive_5x4[20], switch_val[4], emitted_k[4];
+    __shared__ float g_lc10_dn[4], vnc_drive_5x4[20], vnc_ext_snap[4], switch_val[4], emitted_k[4];
     __shared__ float bg_exc_f[4], bg_inh_f[4], dan_bg_exc_f[64], dan_bg_inh_f[64];
     __shared__ int dn_prev_sp[4], dn_fired_f[4], sp_pam_f[4], sp_ppl1_f[4];
     __shared__ int new_down_k[4], new_up_k[4];
@@ -4178,18 +4193,24 @@ __global__ __launch_bounds__(256) void v2_gpu_chunk_kernel(
             dan_bg_inh_f[tid] = poisson_knuth(rng_seed, f_glob, 72 + tid, fc[FC_dan_bg_inh_lam]);
         }
         if (tid < 4) {
-            float sust = 0.0f, glc = 0.0f;
+            float sust = 0.0f, glc = 0.0f, esnap = 0.0f;
             if (has_tonic4) {
                 float tk = in_tonic4[((size_t)b * chunk_len + cf) * 4 + tid];
+                float tref = fc[FC_tonic_ref] > 1e-6f ? fc[FC_tonic_ref] : 1e-6f;
+                float inv_tref = 1.0f / tref;
                 if (is[IS_pressed + tid] == 1 && tk > fc[FC_tonic_hold_thresh]) {
-                    float tref = fc[FC_tonic_ref] > 1e-6f ? fc[FC_tonic_ref] : 1e-6f;
-                    float ratio = tk / tref;
+                    float ratio = tk * inv_tref;
                     if (ratio > 1.25f) ratio = 1.25f;
                     glc = fc[FC_g_lc10_dn_ns] > 0.0f ? fc[FC_g_lc10_dn_ns] * ratio : 0.0f;
                     sust = fc[FC_g_lc10_vnc_sustain] > 0.0f ? fc[FC_g_lc10_vnc_sustain] * ratio : 0.0f;
+                } else if (is[IS_pressed + tid] == 1 && tk < 0.0f && fc[FC_g_l2_off_ext_ns] > 0.0f) {
+                    float off_ratio = (-tk) * inv_tref;
+                    if (off_ratio > 1.5f) off_ratio = 1.5f;
+                    esnap = fc[FC_g_l2_off_ext_ns] * off_ratio;
                 }
             }
             g_lc10_dn[tid] = glc;
+            vnc_ext_snap[tid] = esnap;
             for (int si = 0; si < 5; ++si) vnc_drive_5x4[si * 4 + tid] = sust;
             dn_fired_f[tid] = 0; sp_pam_f[tid] = 0; sp_ppl1_f[tid] = 0;
         }
@@ -5315,16 +5336,20 @@ __global__ __launch_bounds__(256) void v2_gpu_chunk_kernel(
                 float fpos = feco_on ? vst[CV_FECO_POS] : 0.0f;
                 float fvel = feco_on ? vst[CV_FECO_VEL] : 0.0f;
 
+                float ext_snap_k = vnc_ext_snap[tid];
+                float gi_ie_snap = ext_snap_k > 0.0f ? 0.5f * ext_snap_k : 0.0f;
+                float gi_ii_snap = ext_snap_k > 0.0f ? ext_snap_k : 0.0f;
+
                 float s_ie = vc[VCF_Q_PE] * vst[CV_S_IE], v_ie; int r_ie, sp_ie;
                 coba_lif_dev(vst[CV_V_IE], (int)vst[CV_REF_IE], vc[VCF_INV_C_IN], vc[VCF_GL_IN],
-                             vc[VCF_G_DN_IE] * s_dn, 0.0f, ee, ei, el, vc[VCF_VTH_IE], vr, (int)vc[VCF_IN_REF],
+                             vc[VCF_G_DN_IE] * s_dn, gi_ie_snap, ee, ei, el, vc[VCF_VTH_IE], vr, (int)vc[VCF_IN_REF],
                              &v_ie, &r_ie, &sp_ie);
                 if (sp_ie) s_ie += 1.0f;
                 vst[CV_V_IE] = v_ie; vst[CV_REF_IE] = (float)r_ie; vst[CV_S_IE] = s_ie;
 
                 float s_ii = vc[VCF_Q_PI] * vst[CV_S_II], v_ii; int r_ii, sp_ii;
                 coba_lif_dev(vst[CV_V_II], (int)vst[CV_REF_II], vc[VCF_INV_C_IN], vc[VCF_GL_IN],
-                             vc[VCF_G_DN_II] * s_dn, vc[VCF_G_FP_II] * fpos, ee, ei, el, vc[VCF_VTH_II], vr, (int)vc[VCF_IN_REF],
+                             vc[VCF_G_DN_II] * s_dn, vc[VCF_G_FP_II] * fpos + gi_ii_snap, ee, ei, el, vc[VCF_VTH_II], vr, (int)vc[VCF_IN_REF],
                              &v_ii, &r_ii, &sp_ii);
                 if (sp_ii) s_ii += 1.0f;
                 vst[CV_V_II] = v_ii; vst[CV_REF_II] = (float)r_ii; vst[CV_S_II] = s_ii;
@@ -5344,7 +5369,7 @@ __global__ __launch_bounds__(256) void v2_gpu_chunk_kernel(
                 float v_me = vst[CV_V_ME]; int r_me, sp_me = 0;
                 if (ext_on) {
                     coba_lif_dev(v_me, (int)vst[CV_REF_ME], vc[VCF_INV_C_E], vc[VCF_GL_E],
-                                 vc[VCF_G_EXT_TONIC] + vc[VCF_G_FP_EXT] * fpos + vc[VCF_G_FV_EXT] * fvel,
+                                 vc[VCF_G_EXT_TONIC] + vc[VCF_G_FP_EXT] * fpos + vc[VCF_G_FV_EXT] * fvel + gi_ii_snap,
                                  vc[VCF_G_II_EXT] * s_ii, ee, ei, el, vc[VCF_VTH_E], vr, (int)vc[VCF_REF_E],
                                  &v_me, &r_me, &sp_me);
                     vst[CV_V_ME] = v_me; vst[CV_REF_ME] = (float)r_me;
@@ -5961,6 +5986,7 @@ def _pack_episode_fcfg_icfg(
     scalars = {
         "g_lc10_dn_ns": float(cfg.get("g_lc10_dn_ns", 0.0)),
         "g_lc10_vnc_sustain": float(cfg.get("g_lc10_vnc_sustain", 0.0)),
+        "g_l2_off_ext_ns": float(cfg.get("g_l2_off_ext_ns", 0.0)),
         "tonic_hold_thresh": float(cfg.get("tonic_hold_thresh", 0.27)),
         "tonic_ref": float(cfg.get("tonic_ref", 0.3538)),
         "shaker_v_half_m_mv": vhm_a, "shaker_k_m_mv": km_a, "shaker_v_half_h_mv": vhh_a, "shaker_k_h_mv": kh_a,
@@ -6329,7 +6355,11 @@ class Level5V2BatchedGPU:
             ton4 = ep.get("tonic4", None)
             has_ton4 = (
                 ton4 is not None and not visual_off
-                and (float(cfg.get("g_lc10_dn_ns", 0.0)) > 0.0 or float(cfg.get("g_lc10_vnc_sustain", 0.0)) > 0.0)
+                and (
+                    float(cfg.get("g_lc10_dn_ns", 0.0)) > 0.0
+                    or float(cfg.get("g_lc10_vnc_sustain", 0.0)) > 0.0
+                    or float(cfg.get("g_l2_off_ext_ns", 0.0)) > 0.0
+                )
             )
             ton4_list.append(np.asarray(ton4, dtype=np.float32) if has_ton4 else None)
 

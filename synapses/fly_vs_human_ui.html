@@ -428,7 +428,7 @@
     <span class="brand-badge">FLY vs HUMAN</span>
     <div>
       <div class="song-title" id="hdrSongTitle">Select a Beatmap</div>
-      <div class="song-meta" id="hdrSongMeta">4K osu!mania OD9 · Ready</div>
+      <div class="song-meta" id="hdrSongMeta">4K osu!mania OD9 · Phase 7 Optic v7 Ready</div>
     </div>
   </div>
   <div class="top-progress">
@@ -526,7 +526,10 @@
 <div class="overlay" id="lobbyOverlay">
   <div class="modal">
     <div class="modal-hdr">
-      <h2>4K osu!mania Arena — Match Lobby</h2>
+      <div>
+        <h2>4K osu!mania Arena — Match Lobby</h2>
+        <div style="font-size:11px;color:var(--dim);margin-top:2px;">Phase 7 Champion · 88.1% 4-spd · 94.2% unseen · 89.3% FD MANC 3D + concurrent-LN stance hold</div>
+      </div>
       <button id="btnCloseLobby" class="hidden">Return to Arena</button>
     </div>
 
@@ -561,12 +564,12 @@
           <label><span>Biological Fly Engine</span></label>
           <div class="seg-toggle">
             <button class="seg-btn active" data-engine="level5_v2_fast" id="engFast">Level 5 v2 COBA<br><span style="color:var(--dim);font-weight:400;">Fast CPU (~2–10s)</span></button>
-            <button class="seg-btn" data-engine="manc_3d" id="engManc">MANC v1.2.3 + 3D<br><span style="color:var(--dim);font-weight:400;">1,394 VNC + MuJoCo</span></button>
+            <button class="seg-btn" data-engine="manc_3d" id="engManc">MANC v1.2.3 + 3D<br><span style="color:var(--dim);font-weight:400;">1,394 VNC + MuJoCo · LN Hold</span></button>
           </div>
         </div>
 
         <div class="field">
-          <label><span>Brain Weights (.npz)</span></label>
+          <label><span>Brain Weights (.npz)</span><span style="color:var(--cyan);font-weight:600;text-transform:none;">Phase 7 Default</span></label>
           <select id="weightsSelect"></select>
         </div>
 

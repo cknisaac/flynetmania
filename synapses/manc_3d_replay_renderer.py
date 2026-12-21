@@ -1,9 +1,11 @@
 """3D MuJoCo NeuroMechFly v2 + 4K osu!mania Falling-Notes Split-Screen Replay Renderer.
 
-Renders high-polish `1280x720` @ `60 fps` H.264/AAC MP4 showcase replays of our Phase 6B
-Accuracy-Limit Level 5 v2 (`FAFB v783` brain with causal `L1/Mi1 + L3/Tm9` lamina optics)
-coupled live to the literal `MANC v1.2.3` (`1,394`-neuron COBA VNC) + 3D MuJoCo
-NeuroMechFly v2 biomechanical rig (`MancEmbodiedBody`), running **strictly on CPU**
+Renders high-polish `1280x720` @ `60 fps` H.264/AAC MP4 showcase replays of our Phase 7
+Challenger (`FAFB v783` brain with pixels-only causal Optic Lobe v7: `T4/T5 -> VS` speed
+compensation + `L1/Mi1` ON + `LC10` LN hold + `L2 OFF` extensor-snap) — with full
+backwards compatibility for Phase 6B (`L1/Mi1+L3`) and earlier phases — coupled live to
+the literal `MANC v1.2.3` (`1,394`-neuron COBA VNC) + 3D MuJoCo NeuroMechFly v2
+biomechanical rig (`MancEmbodiedBody`), running **strictly on CPU**
 (never initializing `torch.cuda` so RTX 3080 GPU training can run concurrently in parallel).
 
 Layout (`1280 x 720` @ `60 fps`):
@@ -21,7 +23,7 @@ Layout (`1280 x 720` @ `60 fps`):
 
 CLI Usage:
   python -m synapses.manc_3d_replay_renderer --showcase
-  python -m synapses.manc_3d_replay_renderer --map 05_fd_another --start-s 60 --duration-s 45
+  python -m synapses.manc_3d_replay_renderer --map 05_fd_another --start-s 90 --duration-s 45
   python -m synapses.manc_3d_replay_renderer --map 05_fd_another --full
   python -m synapses.manc_3d_replay_renderer --map path/to/chart.osu --weights results/osu-accuracy-limit-001/accuracy_limit_20_30_weights.npz --full
 """
@@ -70,6 +72,12 @@ from .manc_v12_vnc import (
     compute_selective_ensemble_readout,
     load_manc_v12_connectome,
 )
+from .osu_5k_challenger import (
+    CHALLENGER_V7_CFG,
+    WEIGHTS_OUT_NPZ as CHALLENGER_V7_WEIGHTS_NPZ,
+    compute_combo_and_ln_metrics,
+    extract_optic_v7_cfg,
+)
 from .osu_accuracy_limit import (
     ACCURACY_LIMIT_CFG,
     WEIGHTS_OUT_NPZ as ACCURACY_LIMIT_WEIGHTS_NPZ,
@@ -93,6 +101,12 @@ from .osu_mania_fly_arena import (
 from .osu_mi1_bandpass_goal import MI1_BANDPASS_GOAL_CFG
 from .osu_miss_limit import MISS_LIMIT_CFG
 from .osu_miss_reduction import MISS_REDUCED_CFG, WEIGHTS_OUT_NPZ as MISS_REDUCED_WEIGHTS_NPZ
+from .osu_optic_lobe_v7 import (
+    OPTIC_V7_DIR,
+    compute_optic_v7_streams,
+    extract_multistrip_from_chart,
+    load_cached_optic_v7_stream,
+)
 from .osu_sub10_miss_goal import SUB10_MISS_GOAL_CFG
 from .osu_user_pool_champion import load_cached_s28_stream
 from .osu_user_pool_multispeed import build_multispeed_cfg
@@ -182,11 +196,12 @@ J_COLORS = (
     (255, 76, 98),    # MISS (red)
 )
 
-DEFAULT_WEIGHTS_NPZ: Path = ACCURACY_LIMIT_WEIGHTS_NPZ
-DEFAULT_BRAIN_BADGE: str = "Level 5 v2 FAFB (L1/Mi1+L3) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
+DEFAULT_WEIGHTS_NPZ: Path = CHALLENGER_V7_WEIGHTS_NPZ
+DEFAULT_BRAIN_BADGE: str = "Phase 7 FAFB (Optic v7 + MB) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
+LEGACY_6B_BRAIN_BADGE: str = "Level 5 v2 FAFB (L1/Mi1+L3) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
 
 DEFAULT_SHOWCASE_MAPS: tuple[tuple[str, str, str], ...] = (
-    ("05_fd_another", "fd_another_limit_manc3d_45s.mp4", "fd_another_limit_preview.png"),
+    ("05_fd_another", "fd_another_v7_manc3d_45s.mp4", "fd_another_v7_preview.png"),
 )
 
 
@@ -427,19 +442,34 @@ def _pick_weight_seed(weights_path: Path, preferred: int = 7201) -> int:
     return preferred if preferred in seeds else seeds[0]
 
 
+def is_optic_v7_cfg(cfg: dict) -> bool:
+    """Return True when `cfg` specifies Phase 7 Optic-Lobe v7 parameters."""
+    return "vs_comp_gain_px" in cfg or "tau_off_snap_ms" in cfg or "bar_thresh" in cfg
+
+
 def resolve_brain_cfg(weights_path: Path, cfg: dict | None = None) -> tuple[dict, str, str]:
     """Resolve the matching biophysical config and HUD badge for `weights_path`."""
     if cfg is not None:
-        has_lamina = "dn4_w" in cfg or "tau_rise_ms" in cfg
-        badge = DEFAULT_BRAIN_BADGE if has_lamina else "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
+        if is_optic_v7_cfg(cfg):
+            badge = DEFAULT_BRAIN_BADGE
+        elif "dn4_w" in cfg or "tau_rise_ms" in cfg:
+            badge = LEGACY_6B_BRAIN_BADGE
+        else:
+            badge = "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
         return cfg, "custom", badge
 
     p_norm = str(weights_path).replace("\\", "/").lower()
+    if "challenger_v7" in p_norm or "osu-5k-challenger" in p_norm:
+        return (
+            CHALLENGER_V7_CFG,
+            "challenger_v7",
+            DEFAULT_BRAIN_BADGE,
+        )
     if "accuracy_limit" in p_norm or "osu-accuracy-limit" in p_norm:
         return (
             ACCURACY_LIMIT_CFG,
             "accuracy_limit",
-            "Level 5 v2 FAFB (L1/Mi1+L3) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo",
+            LEGACY_6B_BRAIN_BADGE,
         )
     if "miss_limit" in p_norm or "osu-miss-limit" in p_norm:
         return (
@@ -484,13 +514,17 @@ def resolve_brain_cfg(weights_path: Path, cfg: dict | None = None) -> tuple[dict
             summary_data = json.loads(summary_path.read_text(encoding="utf8"))
             wc = summary_data.get("winning_cfg")
             if isinstance(wc, dict) and wc:
-                has_lamina = "dn4_w" in wc or "tau_rise_ms" in wc
-                badge = DEFAULT_BRAIN_BADGE if has_lamina else "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
+                if is_optic_v7_cfg(wc):
+                    badge = DEFAULT_BRAIN_BADGE
+                elif "dn4_w" in wc or "tau_rise_ms" in wc:
+                    badge = LEGACY_6B_BRAIN_BADGE
+                else:
+                    badge = "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
                 return wc, "summary", badge
         except (OSError, json.JSONDecodeError):
             pass
 
-    return ACCURACY_LIMIT_CFG, "accuracy_limit", DEFAULT_BRAIN_BADGE
+    return CHALLENGER_V7_CFG, "challenger_v7", DEFAULT_BRAIN_BADGE
 
 
 def apply_lamina_transforms(
@@ -534,6 +568,45 @@ def apply_lamina_transforms(
     return dn4_eff, tonic4_eff
 
 
+def resolve_optic_drives(
+    chart: OsuChart,
+    slug: str,
+    scroll_speed: float,
+    dn4_raw: np.ndarray,
+    tonic4_raw: np.ndarray,
+    cfg: dict,
+    *,
+    sim_frames: int | None = None,
+    optic_v7_dir: Path = OPTIC_V7_DIR,
+    verify_sha: bool = False,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute `(dn4_eff, tonic4_eff)` via Optic-Lobe v7 (Phase 7) or legacy lamina filters."""
+    if not is_optic_v7_cfg(cfg):
+        return apply_lamina_transforms(dn4_raw, tonic4_raw, cfg)
+
+    try:
+        v7_enc = load_cached_optic_v7_stream(
+            chart,
+            slug,
+            float(scroll_speed),
+            cache_dir=optic_v7_dir,
+            verify_sha=verify_sha,
+        )
+    except (FileNotFoundError, ValueError):
+        v7_enc = extract_multistrip_from_chart(chart, scroll_speed=float(scroll_speed))
+
+    n_f = len(dn4_raw) if sim_frames is None else min(len(dn4_raw), int(sim_frames))
+    ov7 = compute_optic_v7_streams(
+        np.ascontiguousarray(dn4_raw[:n_f], dtype=np.float32),
+        np.ascontiguousarray(v7_enc["s_hit"][:n_f], dtype=np.float32),
+        np.ascontiguousarray(v7_enc["s_pre"][:n_f], dtype=np.float32),
+        np.ascontiguousarray(v7_enc["s_mid"][:n_f], dtype=np.float32),
+        np.ascontiguousarray(v7_enc["s_hi"][:n_f], dtype=np.float32),
+        extract_optic_v7_cfg(cfg),
+    )
+    return ov7["dn4_eff"], ov7["tonic4_signed"]
+
+
 def capture_manc_3d_replay(
     map_arg: str,
     *,
@@ -562,7 +635,16 @@ def capture_manc_3d_replay(
     kc_r = np.asarray(enc["kc_r"][:sim_frames])
     dn4_raw = np.asarray(enc["dn4"][:sim_frames])
     tonic4_raw = np.asarray(enc["tonic4"][:sim_frames])
-    dn4_eff, tonic4_eff = apply_lamina_transforms(dn4_raw, tonic4_raw, cfg_use)
+    dn4_eff, tonic4_eff = resolve_optic_drives(
+        chart,
+        slug,
+        float(scroll_speed),
+        dn4_raw,
+        tonic4_raw,
+        cfg_use,
+        sim_frames=sim_frames,
+        verify_sha=verify_sha,
+    )
     targets = [t[t <= sim_ms] for t in enc["targets_per_key"]]
     lns = [
         ln[ln[:, 0] <= sim_ms] if len(ln) else ln
@@ -602,7 +684,20 @@ def capture_manc_3d_replay(
     dn_1ms = res_1d["dn_spikes_1ms"]
     n_frames = len(dn_1ms) // 5
 
-    body = MancEmbodiedBody(conn=mconn, mode="tethered", readout_w=ro_sel)
+    g_hold = float(cfg_use.get("g_manc_lc10_hold_ns", 0.0))
+    g_off = float(cfg_use.get("g_manc_l2_off_ext_ns", 0.0))
+    tonic_hold_thresh = float(cfg_use.get("tonic_hold_thresh", 0.18))
+    tonic_ref = float(cfg_use.get("tonic_ref", 0.3538))
+
+    body = MancEmbodiedBody(
+        conn=mconn,
+        mode="tethered",
+        readout_w=ro_sel,
+        g_manc_lc10_hold_ns=g_hold,
+        g_manc_l2_off_ext_ns=g_off,
+        tonic_hold_thresh=tonic_hold_thresh,
+        tonic_ref=tonic_ref,
+    )
     nq = int(body.mj_model.nq)
     qpos_5ms = np.empty((n_frames, nq), dtype=np.float32)
     pressed_5ms = np.empty((n_frames, 4), dtype=np.int8)
@@ -623,7 +718,8 @@ def capture_manc_3d_replay(
 
     for f in range(n_frames):
         dn_chunk = dn_1ms[f * 5 : (f + 1) * 5]
-        r5 = body.step_5ms(dn_chunk)
+        ton_row = tonic4_eff[f] if f < len(tonic4_eff) else None
+        r5 = body.step_5ms(dn_chunk, tonic4_row=ton_row)
         qpos_5ms[f] = body.mj_data.qpos
         pressed_5ms[f] = np.asarray(body._pressed_5ms, dtype=np.int8)
         key_norm_5ms[f] = r5["key_norm_5x4"][-1]
@@ -661,6 +757,22 @@ def capture_manc_3d_replay(
                 source_path=chart.source_path,
             )
     score_full = score_osu_4k(chart_eval, downs, ups, lead_in_ms=lead_in_ms)
+    combo_metrics = compute_combo_and_ln_metrics(
+        chart_eval, downs, ups, lead_in_ms=lead_in_ms, rotate=False
+    )
+    score_full.update(
+        {
+            k: combo_metrics[k]
+            for k in (
+                "max_combo",
+                "ln_tail_median_ms",
+                "ln_tail_300p_rate",
+                "concurrent_ln_retention",
+                "tap_median_hold_ms",
+                "per_key_unused",
+            )
+        }
+    )
     j_times, j_lanes, j_codes, j_cum_counts, j_cum_combo, j_cum_acc = _compute_judgment_timeline(
         chart_eval, downs, ups, lead_in_ms=lead_in_ms, duration_ms=duration_ms
     )
@@ -707,6 +819,13 @@ def select_action_packed_window(
 
     note_times = np.array([n.start_ms + cap.lead_in_ms for n in cap.chart.notes], dtype=np.float64)
     note_is_ln = np.array([1.0 if n.is_ln else 0.0 for n in cap.chart.notes], dtype=np.float64)
+    note_is_conc_ln = np.zeros(len(cap.chart.notes), dtype=np.float64)
+    for i, n in enumerate(cap.chart.notes):
+        if n.is_ln and any(
+            (not m.is_ln) and (m.key != n.key) and (n.start_ms < m.start_ms < n.end_ms)
+            for m in cap.chart.notes
+        ):
+            note_is_conc_ln[i] = 1.0
     # Count simultaneous notes (chords)
     chord_bonus = np.zeros(len(note_times), dtype=np.float64)
     for i in range(len(note_times)):
@@ -736,9 +855,10 @@ def select_action_packed_window(
         hit_frac = n_hits / max(len(j_win), 1)
 
         n_lns = float(np.sum(note_is_ln[i0:i1]))
+        n_conc_lns = float(np.sum(note_is_conc_ln[i0:i1]))
         n_chords = float(np.sum(chord_bonus[i0:i1]))
-        # Balance density, LN/chord variety, and solid hit activity (avoid pure miss walls)
-        density_term = n_notes + 1.5 * n_lns + 0.8 * n_chords
+        # Balance density, concurrent-LN/chord variety, and solid hit activity (avoid pure miss walls)
+        density_term = n_notes + 1.5 * n_lns + 18.0 * n_conc_lns + 0.8 * n_chords
         score = density_term * (0.45 + 0.55 * hit_frac)
         if score > best_score:
             best_score = score
@@ -1500,6 +1620,10 @@ def render_replay_video(
         size_mb=round(size_bytes / (1024.0 * 1024.0), 3),
         manc_3d_acc_pct=round(cap.score_full["combined_lazer_acc"] * 100.0, 2),
         manc_3d_exact_pct=round(cap.score_full["exact_keys"] * 100.0, 2),
+        manc_3d_ln_cov_pct=round(float(cap.score_full.get("ln_hold_coverage") or 0.0) * 100.0, 2),
+        manc_3d_conc_ln_pct=round(float(cap.score_full.get("concurrent_ln_retention") or 0.0) * 100.0, 2),
+        manc_3d_ln_tail_ms=cap.score_full.get("ln_tail_median_ms"),
+        manc_3d_max_combo=int(cap.score_full.get("max_combo", 0)),
         manc_3d_misses=int(cap.score_full["misses"]),
         audio_source=str(resolved_audio) if resolved_audio is not None else "synthesized",
         wall_s=round(time.perf_counter() - t_wall0, 2),
@@ -1524,7 +1648,7 @@ def main(argv: list[str] | None = None) -> int:
         "--weights",
         type=Path,
         default=DEFAULT_WEIGHTS_NPZ,
-        help="Trained Level 5 v2 weights NPZ (default: results/osu-accuracy-limit-001/accuracy_limit_20_30_weights.npz).",
+        help="Trained Level 5 v2 weights NPZ (default: results/osu-5k-challenger-001/challenger_v7_20_30_weights.npz).",
     )
     parser.add_argument(
         "--audio",
@@ -1553,6 +1677,8 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"  {slug}: full acc={cap.score_full['combined_lazer_acc']*100:.2f}% "
                 f"exact={cap.score_full['exact_keys']*100:.2f}% "
+                f"ln_cov={float(cap.score_full.get('ln_hold_coverage') or 0.0)*100:.1f}% "
+                f"max_combo={cap.score_full.get('max_combo', 0)} "
                 f"misses={cap.score_full['misses']} ({cap.duration_ms/1000:.1f}s) -> rendering MP4...",
                 flush=True,
             )

@@ -94,6 +94,18 @@ from .osu_miss_reduction import (
     MISS_REDUCED_CFG,
     WEIGHTS_OUT_NPZ as MISS_REDUCED_WEIGHTS_NPZ,
 )
+from .osu_5k_challenger import (
+    CHALLENGER_V7_CFG,
+    WEIGHTS_OUT_NPZ as CHALLENGER_V7_WEIGHTS_NPZ,
+    extract_optic_v7_cfg,
+)
+from .osu_optic_lobe_v7 import (
+    OPTIC_V7_DIR,
+    compute_optic_v7_streams,
+    extract_multistrip_from_chart,
+    get_boxeye,
+    load_cached_optic_v7_stream,
+)
 from .osu_precision_push import (
     PREC_CFG_SPECS,
     WEIGHTS_OUT_NPZ as PRECISION_PUSH_WEIGHTS_NPZ,
@@ -171,6 +183,25 @@ def _rel_str(p: Path) -> str:
 # Weight Discovery, Brain Profile Resolution & Chart / Stream Resolution
 # ---------------------------------------------------------------------------
 
+def _transform_phase7_optic_v7(
+    dn4: np.ndarray,
+    tonic4: np.ndarray,
+    cfg: dict[str, Any],
+    *,
+    s_hit: np.ndarray | None = None,
+    s_pre: np.ndarray | None = None,
+    s_mid: np.ndarray | None = None,
+    s_hi: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Causal Phase 7 multi-strip Optic Lobe v7 transform (`VS` + `Mi1` + `LC10` + `L2 OFF`)."""
+    if s_hit is None or s_pre is None or s_mid is None or s_hi is None:
+        return _transform_phase6_asym(dn4, tonic4, cfg)
+    ov7 = compute_optic_v7_streams(
+        dn4, s_hit, s_pre, s_mid, s_hi, extract_optic_v7_cfg(cfg)
+    )
+    return ov7["dn4_eff"], ov7["tonic4_signed"]
+
+
 def _transform_phase6_asym(
     dn4: np.ndarray, tonic4: np.ndarray, cfg: dict[str, Any]
 ) -> tuple[np.ndarray, np.ndarray]:
@@ -233,6 +264,12 @@ def resolve_brain_profile(
 ) -> tuple[dict[str, Any], Callable[[np.ndarray, np.ndarray, dict[str, Any]], tuple[np.ndarray, np.ndarray]], str]:
     """Return `(cfg, transform_fn, label)` matching the biological phase of `weights_path`."""
     p_norm = Path(weights_path).as_posix().lower()
+    if "challenger_v7_20_30_weights" in p_norm or "osu-5k-challenger" in p_norm:
+        return (
+            CHALLENGER_V7_CFG,
+            _transform_phase7_optic_v7,
+            "Phase 7 5K-Challenger (Multi-Strip Optic v7 + L2-OFF Extensor + MANC 3D Hold)",
+        )
     if "accuracy_limit_20_30_weights" in p_norm or "osu-accuracy-limit" in p_norm:
         return ACCURACY_LIMIT_CFG, _transform_phase6_asym, "Phase 6B Limit (Mi1 + Asym L3 + 300+ Polish)"
     if "miss_limit_20_30_weights" in p_norm or "osu-miss-limit" in p_norm:
@@ -254,11 +291,12 @@ def resolve_brain_profile(
 
 
 def discover_weight_files() -> list[dict[str, Any]]:
-    """Discover trained `.npz` weight files, prioritizing Phase 6B Accuracy Limit down to Phase 1/2."""
+    """Discover trained `.npz` weight files, prioritizing Phase 7 5K-Challenger down to Phase 1/2."""
     candidates: list[Path] = []
     seen: set[Path] = set()
 
     priority = [
+        _repo_path(CHALLENGER_V7_WEIGHTS_NPZ),
         _repo_path(ACCURACY_LIMIT_WEIGHTS_NPZ),
         _repo_path(MISS_LIMIT_WEIGHTS_NPZ),
         _repo_path(SUB10_MISS_WEIGHTS_NPZ),
@@ -874,6 +912,17 @@ def _downsample_telemetry(
 # Backend State & Match Orchestration
 # ---------------------------------------------------------------------------
 
+def _align_strip_frames(arr: np.ndarray, target_frames: int) -> np.ndarray:
+    """Align `(T, 4)` multi-strip array to exact `target_frames` length."""
+    arr = np.ascontiguousarray(arr, dtype=np.float32)
+    if len(arr) == target_frames:
+        return arr
+    if len(arr) > target_frames:
+        return np.ascontiguousarray(arr[:target_frames], dtype=np.float32)
+    pad = np.zeros((target_frames - len(arr), arr.shape[1]), dtype=np.float32)
+    return np.ascontiguousarray(np.vstack([arr, pad]), dtype=np.float32)
+
+
 class MatchBackend:
     """Thread-safe CPU-first backend managing charts, engines, matches, and OD9 scoring."""
 
@@ -887,6 +936,7 @@ class MatchBackend:
         self._v2_fconn = None
         self._manc_conn = None
         self._manc_ro = None
+        self._cpu_boxeye = None
 
         self._matches: OrderedDict[str, dict[str, Any]] = OrderedDict()
 
@@ -918,6 +968,43 @@ class MatchBackend:
                 ro_sel, _ = compute_selective_ensemble_readout(self._manc_conn, MANC_VNC_PARAMS)
                 self._manc_ro = ro_sel
             return self._manc_conn, self._manc_ro
+
+    def _ensure_cpu_boxeye(self):
+        with self._lock:
+            if self._cpu_boxeye is None:
+                eye, _yx, _dev = get_boxeye(device="cpu")
+                self._cpu_boxeye = eye
+            return self._cpu_boxeye
+
+    def _load_or_extract_optic_v7(
+        self,
+        chart: OsuChart,
+        chart_eval: OsuChart,
+        slug: str,
+        scroll_speed: float,
+        target_frames: int,
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        try:
+            raw_v7 = load_cached_optic_v7_stream(
+                chart,
+                slug,
+                scroll_speed,
+                cache_dir=_repo_path(OPTIC_V7_DIR),
+                verify_sha=True,
+            )
+        except (FileNotFoundError, ValueError, OSError, KeyError):
+            eye = self._ensure_cpu_boxeye()
+            raw_v7 = extract_multistrip_from_chart(
+                chart_eval,
+                scroll_speed=float(scroll_speed),
+                boxeye=eye,
+            )
+        return (
+            _align_strip_frames(raw_v7["s_hit"], target_frames),
+            _align_strip_frames(raw_v7["s_pre"], target_frames),
+            _align_strip_frames(raw_v7["s_mid"], target_frames),
+            _align_strip_frames(raw_v7["s_hi"], target_frames),
+        )
 
     def _chart_summary(
         self,
@@ -1115,7 +1202,18 @@ class MatchBackend:
         w_seed = _pick_weight_seed(w_path, preferred=7201)
         state = load_trained_weights_npz(w_path, seed=w_seed)
         brain_cfg, transform_fn, brain_profile = resolve_brain_profile(w_path)
-        dn4_eff, tonic4_eff = transform_fn(dn4, tonic4, brain_cfg)
+        if transform_fn is _transform_phase7_optic_v7:
+            s_hit, s_pre, s_mid, s_hi = self._load_or_extract_optic_v7(
+                chart, chart_eval, slug, spd, len(dn4)
+            )
+            ov7 = compute_optic_v7_streams(
+                dn4, s_hit, s_pre, s_mid, s_hi, extract_optic_v7_cfg(brain_cfg)
+            )
+            dn4_eff = ov7["dn4_eff"]
+            tonic4_eff = ov7["tonic4_signed"]
+            _vs_trace = ov7["v_vs"]
+        else:
+            dn4_eff, tonic4_eff = transform_fn(dn4, tonic4, brain_cfg)
         r_seed = 8500 + (sum(ord(c) for c in slug) + int(round(spd))) % 100
 
         aud_band = synthesize_chart_audio_1ms(
@@ -1144,11 +1242,27 @@ class MatchBackend:
 
         if engine == "manc_3d":
             mconn, ro_sel = self._ensure_manc_cpu()
-            body = MancEmbodiedBody(conn=mconn, mode="tethered", readout_w=ro_sel)
+            g_manc_lc10_hold_ns = float(brain_cfg.get("g_manc_lc10_hold_ns", 0.0))
+            g_manc_l2_off_ext_ns = float(brain_cfg.get("g_manc_l2_off_ext_ns", 0.0))
+            tonic_hold_thresh = float(brain_cfg.get("tonic_hold_thresh", 0.18))
+            tonic_ref = float(brain_cfg.get("tonic_ref", 0.3538))
+            body = MancEmbodiedBody(
+                conn=mconn,
+                mode="tethered",
+                readout_w=ro_sel,
+                g_manc_lc10_hold_ns=g_manc_lc10_hold_ns,
+                g_manc_l2_off_ext_ns=g_manc_l2_off_ext_ns,
+                tonic_hold_thresh=tonic_hold_thresh,
+                tonic_ref=tonic_ref,
+            )
             n_manc_frames = len(dn_1ms) // 5
             contact_n_5ms = np.empty((n_manc_frames, 4), dtype=np.float32)
+            pass_tonic = (g_manc_lc10_hold_ns > 0.0) or (g_manc_l2_off_ext_ns > 0.0)
             for f in range(n_manc_frames):
-                r5 = body.step_5ms(dn_1ms[f * 5 : (f + 1) * 5])
+                if pass_tonic:
+                    r5 = body.step_5ms(dn_1ms[f * 5 : (f + 1) * 5], tonic4_row=tonic4_eff[f])
+                else:
+                    r5 = body.step_5ms(dn_1ms[f * 5 : (f + 1) * 5])
                 contact_n_5ms[f] = r5["contact_n_5x4"].max(axis=0)
             downs_per_key, ups_per_key = body.finalize_events()
             dn_rate_hz_5ms = _dn_ema_5ms_from_1ms(dn_1ms)

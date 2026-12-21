@@ -21,27 +21,44 @@ from synapses.manc_3d_replay_renderer import (
     VIDEO_W,
     apply_lamina_transforms,
     capture_manc_3d_replay,
+    is_optic_v7_cfg,
     prepare_synced_audio_wav,
     render_replay_video,
     resolve_brain_cfg,
     resolve_chart_audio_path,
+    resolve_map_and_stream,
+    resolve_optic_drives,
 )
-from synapses.osu_accuracy_limit import ACCURACY_LIMIT_CFG
+from synapses.osu_5k_challenger import CHALLENGER_V7_CFG
+from synapses.osu_accuracy_limit import (
+    ACCURACY_LIMIT_CFG,
+    WEIGHTS_OUT_NPZ as ACCURACY_LIMIT_WEIGHTS_NPZ,
+)
 from synapses.osu_lamina_miss_goal import LAMINA_GOAL_CFG
+from synapses.osu_mania_fly_arena import OsuChart, OsuNote, TimingPoint
 from synapses.osu_mi1_bandpass_goal import MI1_BANDPASS_GOAL_CFG
 from synapses.osu_miss_limit import MISS_LIMIT_CFG
 from synapses.osu_miss_reduction import MISS_REDUCED_CFG
 from synapses.osu_sub10_miss_goal import SUB10_MISS_GOAL_CFG
 
 
-def test_phase6b_default_weights_and_legacy_cfg_resolution():
-    """Verify Phase 6B default weights, legacy phase cfg resolution, and causal lamina transforms."""
-    assert DEFAULT_WEIGHTS_NPZ == Path("results/osu-accuracy-limit-001/accuracy_limit_20_30_weights.npz")
-    assert [m[0] for m in DEFAULT_SHOWCASE_MAPS] == ["05_fd_another"]
+def test_phase7_default_weights_and_legacy_cfg_resolution(tmp_path):
+    """Verify Phase 7 default weights, legacy Phase 6B/earlier cfg resolution, and Optic-v7/lamina drives."""
+    assert DEFAULT_WEIGHTS_NPZ == Path("results/osu-5k-challenger-001/challenger_v7_20_30_weights.npz")
+    assert DEFAULT_SHOWCASE_MAPS == (
+        ("05_fd_another", "fd_another_v7_manc3d_45s.mp4", "fd_another_v7_preview.png"),
+    )
 
-    cfg_6b, kind_6b, badge_6b = resolve_brain_cfg(DEFAULT_WEIGHTS_NPZ)
+    cfg_v7, kind_v7, badge_v7 = resolve_brain_cfg(DEFAULT_WEIGHTS_NPZ)
+    assert kind_v7 == "challenger_v7"
+    assert cfg_v7 is CHALLENGER_V7_CFG
+    assert is_optic_v7_cfg(cfg_v7)
+    assert "Optic v7" in badge_v7
+
+    cfg_6b, kind_6b, badge_6b = resolve_brain_cfg(ACCURACY_LIMIT_WEIGHTS_NPZ)
     assert kind_6b == "accuracy_limit"
     assert cfg_6b is ACCURACY_LIMIT_CFG
+    assert not is_optic_v7_cfg(cfg_6b)
     assert "L1/Mi1+L3" in badge_6b
 
     assert resolve_brain_cfg(Path("results/osu-miss-limit-001/miss_limit_20_30_weights.npz"))[0] is MISS_LIMIT_CFG
@@ -66,9 +83,62 @@ def test_phase6b_default_weights_and_legacy_cfg_resolution():
     assert np.allclose(dn4_mr, dn4)
     assert np.allclose(t4_mr, t4)
 
+    # Verify Optic-Lobe v7 cache lookup + BoxEye fallback path without CUDA init
+    slug, _stars, chart, enc = resolve_map_and_stream("05_fd_another")
+    n_f = 5600  # 28.0 s: spans lead-in, taps, and first FREEDOM DiVE LNs
+    dn4_slice = np.asarray(enc["dn4"][:n_f], dtype=np.float32)
+    t4_slice = np.asarray(enc["tonic4"][:n_f], dtype=np.float32)
+    dn4_v7_cached, t4_v7_cached = resolve_optic_drives(
+        chart, slug, 28.0, dn4_slice, t4_slice, CHALLENGER_V7_CFG, sim_frames=n_f
+    )
+    assert dn4_v7_cached.shape == (n_f, 4)
+    assert t4_v7_cached.shape == (n_f, 4)
+    assert np.any(dn4_v7_cached != 0.0)
+    assert np.any(t4_v7_cached > 0.0) and np.any(t4_v7_cached < 0.0)
+    dn4_6b_res, t4_6b_res = resolve_optic_drives(
+        chart, slug, 28.0, dn4_slice, t4_slice, ACCURACY_LIMIT_CFG, sim_frames=n_f
+    )
+    assert dn4_6b_res.shape == (n_f, 4)
+    assert not np.allclose(t4_v7_cached, t4_6b_res)
+
+    # Verify extract_multistrip_from_chart fallback on uncached synthetic chart
+    synth_chart = OsuChart(
+        title="Synth",
+        artist="Test",
+        creator="Test",
+        version="4K",
+        circle_size=4.0,
+        overall_difficulty=9.0,
+        timing_points=(TimingPoint(0.0, 500.0, 4, True),),
+        notes=(
+            OsuNote(lane=0, key=2, start_ms=600.0, end_ms=600.0, is_ln=False),
+            OsuNote(lane=1, key=0, start_ms=800.0, end_ms=1300.0, is_ln=True),
+        ),
+        duration_ms=1800,
+    )
+    _, _, _, synth_lead = synth_chart.aligned_targets_and_lns()
+    assert synth_lead >= 0
+    synth_frames = 500
+    synth_dn4 = np.zeros((synth_frames, 4), dtype=np.float32)
+    synth_t4 = np.zeros((synth_frames, 4), dtype=np.float32)
+    dn4_fb, t4_fb = resolve_optic_drives(
+        synth_chart,
+        "synth_uncached",
+        28.0,
+        synth_dn4,
+        synth_t4,
+        CHALLENGER_V7_CFG,
+        sim_frames=synth_frames,
+        optic_v7_dir=tmp_path / "missing_v7_cache",
+    )
+    assert dn4_fb.shape == (synth_frames, 4)
+    assert t4_fb.shape == (synth_frames, 4)
+    assert np.any(t4_fb > 0.0)
+    assert not torch.cuda.is_initialized(), "torch.cuda must remain uninitialized"
+
 
 def test_manc_3d_replay_renderer_smoke_cpu_only(tmp_path):
-    """Render a 2.0 s FREEDOM DiVE clip on CPU with Phase 6B weights + real MP3 audio and zero CUDA init."""
+    """Render a 2.0 s FREEDOM DiVE clip on CPU with Phase 7 Challenger weights + real MP3 audio and zero CUDA init."""
     assert not torch.cuda.is_initialized(), "torch.cuda must remain uninitialized before rendering"
 
     cap = capture_manc_3d_replay("05_fd_another", max_sim_ms=4500)
@@ -79,7 +149,8 @@ def test_manc_3d_replay_renderer_smoke_cpu_only(tmp_path):
     assert cap.dn_rate_hz_5ms.shape == (cap.n_frames, 4)
     assert cap.manc_in_spikes_5ms.shape == (cap.n_frames,)
     assert cap.manc_mn_spikes_5ms.shape == (cap.n_frames,)
-    assert "L1/Mi1+L3" in cap.brain_badge
+    assert "Optic v7" in cap.brain_badge
+    assert "max_combo" in cap.score_full
 
     resolved_mp3 = resolve_chart_audio_path(cap.slug, cap.chart)
     assert resolved_mp3 is not None and resolved_mp3.name == "05_fd_another.mp3"

@@ -134,6 +134,11 @@ def _manc_embodied_substep_1ms(
     sn_sub,
     mn_leg,
     mn_role,
+    mn_is_ti_flex,
+    mn_ti_flex_count,
+    lc10_hold_4,
+    l2_off_ext_4,
+    ext_snap_gain,
     ro_w,
     ro_gain,
     g_dn,
@@ -255,9 +260,22 @@ def _manc_embodied_substep_1ms(
             ref[i] -= 1.0
             continue
         ge_i = ge[i] + g_dn_in[i] + gt_ton
+        gi_i = gi[i] if gi[i] > 0.0 else 0.0
+        if i >= mn_start and i < an_start:
+            mi = i - mn_start
+            lg = mn_leg[mi]
+            if mn_is_ti_flex[mi] != 0:
+                if lc10_hold_4[lg] > 0.0:
+                    ge_i += lc10_hold_4[lg]
+                if l2_off_ext_4[lg] > 0.0:
+                    gi_i += 0.5 * l2_off_ext_4[lg]
+            elif mn_role[mi] == 2 and (not ablate_ext):
+                if lc10_hold_4[lg] > 0.0:
+                    gi_i += 0.5 * lc10_hold_4[lg]
+                if l2_off_ext_4[lg] > 0.0:
+                    ge_i += l2_off_ext_4[lg]
         if ge_i < 0.0:
             ge_i = 0.0
-        gi_i = gi[i] if gi[i] > 0.0 else 0.0
         gt = gl + ge_i + gi_i
         vinf = (gl * e_l + ge_i * e_exc + gi_i * e_inh) / gt
         vn = vinf + (v[i] - vinf) * math.exp(-inv_c[i] * gt)
@@ -297,6 +315,13 @@ def _manc_embodied_substep_1ms(
         for i in range(in_start, an_start):
             if fired[i] and ro_w[i, k] != 0.0:
                 drv += ro_w[i, k]
+        if lc10_hold_4[k] > 0.0:
+            tf_sp = 0.0
+            for mi in range(n_mn):
+                if mn_leg[mi] == k and mn_is_ti_flex[mi] != 0 and fired[mn_start + mi] and ro_w[mn_start + mi, k] == 0.0:
+                    tf_sp += 1.0
+            if tf_sp > 0.0:
+                drv += 0.4 * (tf_sp / mn_ti_flex_count[k])
         drv *= ro_gain[k]
         nmj_buf[k, bidx] = drv if drv > 0.0 else 0.0
 
@@ -305,6 +330,8 @@ def _manc_embodied_substep_1ms(
             for mi in range(n_mn):
                 if mn_leg[mi] == k and mn_role[mi] == 2 and fired[mn_start + mi]:
                     ext_sp += 1.0
+            if l2_off_ext_4[k] > 0.0 and ext_sp > 0.0:
+                ext_sp *= ext_snap_gain
         nmj_ext_buf[k, bidx] = ext_sp
 
         arr_f = nmj_buf[k, (gstep - nmj_delay) % nmj_len] if gstep >= nmj_delay else 0.0
@@ -394,6 +421,10 @@ class MancEmbodiedBody:
         ablate_commissural: bool = False,
         ablate_feco: bool = False,
         ablate_ext: bool = False,
+        g_manc_lc10_hold_ns: float = 0.0,
+        g_manc_l2_off_ext_ns: float = 0.0,
+        tonic_hold_thresh: float = 0.18,
+        tonic_ref: float = 0.3538,
     ):
         if mode not in ("tethered", "compliant"):
             raise ValueError(f"Unknown mode {mode!r}; expected 'tethered' or 'compliant'")
@@ -405,6 +436,10 @@ class MancEmbodiedBody:
         self.ablate_commissural = bool(ablate_commissural)
         self.ablate_feco = bool(ablate_feco)
         self.ablate_ext = bool(ablate_ext)
+        self.g_manc_lc10_hold_ns = float(g_manc_lc10_hold_ns)
+        self.g_manc_l2_off_ext_ns = float(g_manc_l2_off_ext_ns)
+        self.tonic_hold_thresh = float(tonic_hold_thresh)
+        self.tonic_ref = float(tonic_ref)
 
         self.conn = load_manc_v12_connectome(CONNECTOME_NPZ) if conn is None else conn
         self.p = dict(MANC_VNC_PARAMS)
@@ -529,6 +564,19 @@ class MancEmbodiedBody:
         self._an_fired_scratch = np.zeros(self.n_an, dtype=np.int8)
         self._sn_fired_scratch = np.zeros(self.n_sn, dtype=np.int8)
         self._zero_dn = np.zeros(4, dtype=np.int8)
+        mn_muscle = self.conn["mn_muscle"]
+        mn_leg = self.conn["mn_leg"]
+        self._mn_is_ti_flex = np.array(
+            [1 if str(m) in ("Ti_flex", "Ti_pt_dep") else 0 for m in mn_muscle],
+            dtype=np.int8,
+        )
+        self._mn_ti_flex_count = np.array(
+            [max(1.0, float(np.sum((mn_leg == k) & (self._mn_is_ti_flex == 1)))) for k in range(4)],
+            dtype=np.float64,
+        )
+        self._lc10_hold_4 = np.zeros(4, dtype=np.float64)
+        self._l2_off_ext_4 = np.zeros(4, dtype=np.float64)
+        self._ext_snap_gain = 6.0
 
         self.reset()
 
@@ -583,6 +631,8 @@ class MancEmbodiedBody:
         self._v_max_mv = float(self.p["e_l_mv"])
 
         self._gstep = 0
+        self._lc10_hold_4.fill(0.0)
+        self._l2_off_ext_4.fill(0.0)
         for _ in range(self._warmup_ms):
             self._advance_1ms_raw(self._zero_dn, record_stats=False)
         self._sens_pos_buf.fill(0.0)
@@ -667,6 +717,11 @@ class MancEmbodiedBody:
             self.conn["sn_sub"],
             self.conn["mn_leg"],
             self.conn["mn_role"],
+            self._mn_is_ti_flex,
+            self._mn_ti_flex_count,
+            self._lc10_hold_4,
+            self._l2_off_ext_4,
+            self._ext_snap_gain,
             self.ro_w,
             self.ro_gain,
             float(self.p["g_dn_per_syn_ns"]),
@@ -731,9 +786,36 @@ class MancEmbodiedBody:
         self._gstep += 1
         return vmin, vmax
 
-    def step_1ms(self, dn_spikes_1x4: np.ndarray) -> dict:
+    def step_1ms(self, dn_spikes_1x4: np.ndarray, tonic4_row: np.ndarray | None = None) -> dict:
         """Advance the closed-loop MANC v1.2.3 + 3D MuJoCo body by exactly 1 ms."""
         dn_row = np.ascontiguousarray(dn_spikes_1x4, dtype=np.int8).reshape(4)
+        if tonic4_row is not None and (self.g_manc_lc10_hold_ns > 0.0 or self.g_manc_l2_off_ext_ns > 0.0):
+            t4 = np.asarray(tonic4_row, dtype=np.float64).reshape(4)
+            tref = self.tonic_ref if self.tonic_ref > 1e-6 else 1e-6
+            inv_tref = 1.0 / tref
+            sdata_pre = self.mj_data.sensordata
+            for k in range(4):
+                tk = float(t4[k])
+                kn_cur = float(sdata_pre[self._key_adr[k]]) * self._inv_travel
+                is_holding = self._pressed_1ms[k] or (kn_cur >= 0.5 * self._key_off)
+                if self.g_manc_lc10_hold_ns > 0.0 and is_holding and tk > self.tonic_hold_thresh:
+                    ratio = tk * inv_tref
+                    if ratio > 1.25:
+                        ratio = 1.25
+                    self._lc10_hold_4[k] = self.g_manc_lc10_hold_ns * ratio
+                    self._l2_off_ext_4[k] = 0.0
+                elif self.g_manc_l2_off_ext_ns > 0.0 and self._pressed_1ms[k] and tk < 0.0:
+                    off_ratio = (-tk) * inv_tref
+                    if off_ratio > 1.5:
+                        off_ratio = 1.5
+                    self._lc10_hold_4[k] = 0.0
+                    self._l2_off_ext_4[k] = self.g_manc_l2_off_ext_ns * off_ratio
+                else:
+                    self._lc10_hold_4[k] = 0.0
+                    self._l2_off_ext_4[k] = 0.0
+        else:
+            self._lc10_hold_4.fill(0.0)
+            self._l2_off_ext_4.fill(0.0)
         vmin, vmax = self._advance_1ms_raw(dn_row, record_stats=True)
         if vmin < self._v_min_mv:
             self._v_min_mv = vmin
@@ -803,10 +885,11 @@ class MancEmbodiedBody:
             "thorax_tilt_deg": self._last_tilt_deg.copy(),
         }
 
-    def step_5ms(self, dn_spikes_5x4: np.ndarray) -> dict:
+    def step_5ms(self, dn_spikes_5x4: np.ndarray, tonic4_row: np.ndarray | None = None) -> dict:
         """Advance the closed-loop MANC v1.2.3 + 3D MuJoCo body by one 5 ms causal frame."""
         dn = np.ascontiguousarray(dn_spikes_5x4, dtype=np.int8)
         assert dn.shape == (5, 4), f"Expected dn_spikes_5x4 shape (5, 4), got {dn.shape}"
+        t4_arr = None if tonic4_row is None else np.asarray(tonic4_row, dtype=np.float64)
 
         key_down_5x4 = np.empty((5, 4), dtype=np.int8)
         key_norm_5x4 = np.empty((5, 4), dtype=np.float64)
@@ -815,7 +898,8 @@ class MancEmbodiedBody:
         feco_spikes_5x204 = np.empty((5, self.n_sn), dtype=np.int8)
 
         for s_i in range(5):
-            r1 = self.step_1ms(dn[s_i])
+            t4_i = None if t4_arr is None else (t4_arr if t4_arr.ndim == 1 else t4_arr[s_i])
+            r1 = self.step_1ms(dn[s_i], tonic4_row=t4_i)
             key_down_5x4[s_i] = r1["key_down_4"]
             key_norm_5x4[s_i] = r1["key_norm_4"]
             contact_n_5x4[s_i] = r1["contact_n_4"]
