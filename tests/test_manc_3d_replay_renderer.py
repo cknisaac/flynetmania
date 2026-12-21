@@ -22,6 +22,7 @@ from synapses.manc_3d_replay_renderer import (
     apply_lamina_transforms,
     capture_manc_3d_replay,
     is_optic_v7_cfg,
+    is_pinnacle_v8_cfg,
     prepare_synced_audio_wav,
     render_replay_video,
     resolve_brain_cfg,
@@ -29,7 +30,14 @@ from synapses.manc_3d_replay_renderer import (
     resolve_map_and_stream,
     resolve_optic_drives,
 )
-from synapses.osu_5k_challenger import CHALLENGER_V7_CFG
+from synapses.osu_5k_challenger import (
+    CHALLENGER_V7_CFG,
+    WEIGHTS_OUT_NPZ as CHALLENGER_V7_WEIGHTS_NPZ,
+)
+from synapses.osu_pinnacle import (
+    PINNACLE_V8_CFG,
+    WEIGHTS_OUT_NPZ as PINNACLE_V8_WEIGHTS_NPZ,
+)
 from synapses.osu_accuracy_limit import (
     ACCURACY_LIMIT_CFG,
     WEIGHTS_OUT_NPZ as ACCURACY_LIMIT_WEIGHTS_NPZ,
@@ -42,18 +50,27 @@ from synapses.osu_miss_reduction import MISS_REDUCED_CFG
 from synapses.osu_sub10_miss_goal import SUB10_MISS_GOAL_CFG
 
 
-def test_phase7_default_weights_and_legacy_cfg_resolution(tmp_path):
-    """Verify Phase 7 default weights, legacy Phase 6B/earlier cfg resolution, and Optic-v7/lamina drives."""
-    assert DEFAULT_WEIGHTS_NPZ == Path("results/osu-5k-challenger-001/challenger_v7_20_30_weights.npz")
+def test_phase8_default_weights_and_legacy_cfg_resolution(tmp_path):
+    """Verify Phase 8 Pinnacle default weights, legacy Phase 7/6B/earlier cfg resolution, and Optic-v8/v7/lamina drives."""
+    assert DEFAULT_WEIGHTS_NPZ == Path("results/osu-pinnacle-001/pinnacle_v8_20_30_weights.npz")
+    assert DEFAULT_WEIGHTS_NPZ == PINNACLE_V8_WEIGHTS_NPZ
     assert DEFAULT_SHOWCASE_MAPS == (
-        ("05_fd_another", "fd_another_v7_manc3d_45s.mp4", "fd_another_v7_preview.png"),
+        ("05_fd_another", "fd_another_v8_pinnacle_manc3d_45s.mp4", "fd_another_v8_pinnacle_preview.png"),
     )
 
-    cfg_v7, kind_v7, badge_v7 = resolve_brain_cfg(DEFAULT_WEIGHTS_NPZ)
+    cfg_v8, kind_v8, badge_v8 = resolve_brain_cfg(DEFAULT_WEIGHTS_NPZ)
+    assert kind_v8 == "pinnacle_v8"
+    assert cfg_v8 is PINNACLE_V8_CFG
+    assert is_optic_v7_cfg(cfg_v8)
+    assert is_pinnacle_v8_cfg(cfg_v8)
+    assert "Phase 8 Pinnacle" in badge_v8
+
+    cfg_v7, kind_v7, badge_v7 = resolve_brain_cfg(CHALLENGER_V7_WEIGHTS_NPZ)
     assert kind_v7 == "challenger_v7"
     assert cfg_v7 is CHALLENGER_V7_CFG
     assert is_optic_v7_cfg(cfg_v7)
-    assert "Optic v7" in badge_v7
+    assert not is_pinnacle_v8_cfg(cfg_v7)
+    assert "Phase 7" in badge_v7 and "Optic v7" in badge_v7
 
     cfg_6b, kind_6b, badge_6b = resolve_brain_cfg(ACCURACY_LIMIT_WEIGHTS_NPZ)
     assert kind_6b == "accuracy_limit"
@@ -88,13 +105,18 @@ def test_phase7_default_weights_and_legacy_cfg_resolution(tmp_path):
     n_f = 5600  # 28.0 s: spans lead-in, taps, and first FREEDOM DiVE LNs
     dn4_slice = np.asarray(enc["dn4"][:n_f], dtype=np.float32)
     t4_slice = np.asarray(enc["tonic4"][:n_f], dtype=np.float32)
+    dn4_v8_cached, t4_v8_cached = resolve_optic_drives(
+        chart, slug, 28.0, dn4_slice, t4_slice, PINNACLE_V8_CFG, sim_frames=n_f
+    )
+    assert dn4_v8_cached.shape == (n_f, 4)
+    assert t4_v8_cached.shape == (n_f, 4)
+    assert np.any(dn4_v8_cached != 0.0)
+    assert np.any(t4_v8_cached > 0.0) and np.any(t4_v8_cached < 0.0)
     dn4_v7_cached, t4_v7_cached = resolve_optic_drives(
         chart, slug, 28.0, dn4_slice, t4_slice, CHALLENGER_V7_CFG, sim_frames=n_f
     )
-    assert dn4_v7_cached.shape == (n_f, 4)
-    assert t4_v7_cached.shape == (n_f, 4)
-    assert np.any(dn4_v7_cached != 0.0)
-    assert np.any(t4_v7_cached > 0.0) and np.any(t4_v7_cached < 0.0)
+    assert np.allclose(dn4_v8_cached, dn4_v7_cached)
+    assert np.allclose(t4_v8_cached, t4_v7_cached)
     dn4_6b_res, t4_6b_res = resolve_optic_drives(
         chart, slug, 28.0, dn4_slice, t4_slice, ACCURACY_LIMIT_CFG, sim_frames=n_f
     )
@@ -138,7 +160,7 @@ def test_phase7_default_weights_and_legacy_cfg_resolution(tmp_path):
 
 
 def test_manc_3d_replay_renderer_smoke_cpu_only(tmp_path):
-    """Render a 2.0 s FREEDOM DiVE clip on CPU with Phase 7 Challenger weights + real MP3 audio and zero CUDA init."""
+    """Render a 2.0 s FREEDOM DiVE clip on CPU with Phase 8 Pinnacle weights + real MP3 audio and zero CUDA init."""
     assert not torch.cuda.is_initialized(), "torch.cuda must remain uninitialized before rendering"
 
     cap = capture_manc_3d_replay("05_fd_another", max_sim_ms=4500)
@@ -149,7 +171,7 @@ def test_manc_3d_replay_renderer_smoke_cpu_only(tmp_path):
     assert cap.dn_rate_hz_5ms.shape == (cap.n_frames, 4)
     assert cap.manc_in_spikes_5ms.shape == (cap.n_frames,)
     assert cap.manc_mn_spikes_5ms.shape == (cap.n_frames,)
-    assert "Optic v7" in cap.brain_badge
+    assert "Phase 8 Pinnacle" in cap.brain_badge
     assert "max_combo" in cap.score_full
 
     resolved_mp3 = resolve_chart_audio_path(cap.slug, cap.chart)

@@ -1,11 +1,11 @@
 """3D MuJoCo NeuroMechFly v2 + 4K osu!mania Falling-Notes Split-Screen Replay Renderer.
 
-Renders high-polish `1280x720` @ `60 fps` H.264/AAC MP4 showcase replays of our Phase 7
-Challenger (`FAFB v783` brain with pixels-only causal Optic Lobe v7: `T4/T5 -> VS` speed
-compensation + `L1/Mi1` ON + `LC10` LN hold + `L2 OFF` extensor-snap) — with full
-backwards compatibility for Phase 6B (`L1/Mi1+L3`) and earlier phases — coupled live to
-the literal `MANC v1.2.3` (`1,394`-neuron COBA VNC) + 3D MuJoCo NeuroMechFly v2
-biomechanical rig (`MancEmbodiedBody`), running **strictly on CPU**
+Renders high-polish `1280x720` @ `60 fps` H.264/AAC MP4 showcase replays of our Phase 8
+Connectome Pinnacle brain (`FAFB v783` 2 kHz convergent background + `slowpoke` BK AHP +
+Optic Lobe v7: `T4/T5 -> VS` speed compensation + `L1/Mi1` ON + `LC10` LN hold + `L2 OFF`
+extensor-snap) — with full backwards compatibility for Phase 7, Phase 6B (`L1/Mi1+L3`),
+and earlier phases — coupled live to the literal `MANC v1.2.3` (`1,394`-neuron COBA VNC)
++ 3D MuJoCo NeuroMechFly v2 biomechanical rig (`MancEmbodiedBody`), running **strictly on CPU**
 (never initializing `torch.cuda` so RTX 3080 GPU training can run concurrently in parallel).
 
 Layout (`1280 x 720` @ `60 fps`):
@@ -107,6 +107,11 @@ from .osu_optic_lobe_v7 import (
     extract_multistrip_from_chart,
     load_cached_optic_v7_stream,
 )
+from .osu_pinnacle import (
+    PINNACLE_V8_CFG,
+    WEIGHTS_OUT_NPZ as PINNACLE_V8_WEIGHTS_NPZ,
+    extract_optic_v8_cfg,
+)
 from .osu_sub10_miss_goal import SUB10_MISS_GOAL_CFG
 from .osu_user_pool_champion import load_cached_s28_stream
 from .osu_user_pool_multispeed import build_multispeed_cfg
@@ -196,12 +201,13 @@ J_COLORS = (
     (255, 76, 98),    # MISS (red)
 )
 
-DEFAULT_WEIGHTS_NPZ: Path = CHALLENGER_V7_WEIGHTS_NPZ
-DEFAULT_BRAIN_BADGE: str = "Phase 7 FAFB (Optic v7 + MB) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
+DEFAULT_WEIGHTS_NPZ: Path = PINNACLE_V8_WEIGHTS_NPZ
+DEFAULT_BRAIN_BADGE: str = "Phase 8 Pinnacle (FlyWire 2kHz + BK AHP) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
+LEGACY_V7_BRAIN_BADGE: str = "Phase 7 FAFB (Optic v7 + MB) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
 LEGACY_6B_BRAIN_BADGE: str = "Level 5 v2 FAFB (L1/Mi1+L3) + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
 
 DEFAULT_SHOWCASE_MAPS: tuple[tuple[str, str, str], ...] = (
-    ("05_fd_another", "fd_another_v7_manc3d_45s.mp4", "fd_another_v7_preview.png"),
+    ("05_fd_another", "fd_another_v8_pinnacle_manc3d_45s.mp4", "fd_another_v8_pinnacle_preview.png"),
 )
 
 
@@ -443,27 +449,45 @@ def _pick_weight_seed(weights_path: Path, preferred: int = 7201) -> int:
 
 
 def is_optic_v7_cfg(cfg: dict) -> bool:
-    """Return True when `cfg` specifies Phase 7 Optic-Lobe v7 parameters."""
+    """Return True when `cfg` specifies Phase 7/8 Optic-Lobe v7 parameters."""
     return "vs_comp_gain_px" in cfg or "tau_off_snap_ms" in cfg or "bar_thresh" in cfg
+
+
+def is_pinnacle_v8_cfg(cfg: dict) -> bool:
+    """Return True when `cfg` specifies Phase 8 Pinnacle (FlyWire 2kHz + BK AHP) parameters."""
+    return is_optic_v7_cfg(cfg) and (
+        cfg.get("tau_ahp_dn_ms") is not None or float(cfg.get("bg_inh_hz", 0.0)) >= 1000.0
+    )
+
+
+def _badge_for_cfg(cfg: dict) -> str:
+    """Return the HUD brain badge string corresponding to a biophysical config."""
+    if is_pinnacle_v8_cfg(cfg):
+        return DEFAULT_BRAIN_BADGE
+    if is_optic_v7_cfg(cfg):
+        return LEGACY_V7_BRAIN_BADGE
+    if "dn4_w" in cfg or "tau_rise_ms" in cfg:
+        return LEGACY_6B_BRAIN_BADGE
+    return "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
 
 
 def resolve_brain_cfg(weights_path: Path, cfg: dict | None = None) -> tuple[dict, str, str]:
     """Resolve the matching biophysical config and HUD badge for `weights_path`."""
     if cfg is not None:
-        if is_optic_v7_cfg(cfg):
-            badge = DEFAULT_BRAIN_BADGE
-        elif "dn4_w" in cfg or "tau_rise_ms" in cfg:
-            badge = LEGACY_6B_BRAIN_BADGE
-        else:
-            badge = "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
-        return cfg, "custom", badge
+        return cfg, "custom", _badge_for_cfg(cfg)
 
     p_norm = str(weights_path).replace("\\", "/").lower()
+    if "pinnacle_v8" in p_norm or "osu-pinnacle" in p_norm:
+        return (
+            PINNACLE_V8_CFG,
+            "pinnacle_v8",
+            DEFAULT_BRAIN_BADGE,
+        )
     if "challenger_v7" in p_norm or "osu-5k-challenger" in p_norm:
         return (
             CHALLENGER_V7_CFG,
             "challenger_v7",
-            DEFAULT_BRAIN_BADGE,
+            LEGACY_V7_BRAIN_BADGE,
         )
     if "accuracy_limit" in p_norm or "osu-accuracy-limit" in p_norm:
         return (
@@ -514,17 +538,11 @@ def resolve_brain_cfg(weights_path: Path, cfg: dict | None = None) -> tuple[dict
             summary_data = json.loads(summary_path.read_text(encoding="utf8"))
             wc = summary_data.get("winning_cfg")
             if isinstance(wc, dict) and wc:
-                if is_optic_v7_cfg(wc):
-                    badge = DEFAULT_BRAIN_BADGE
-                elif "dn4_w" in wc or "tau_rise_ms" in wc:
-                    badge = LEGACY_6B_BRAIN_BADGE
-                else:
-                    badge = "Level 5 v2 FAFB + MANC v1.2.3 [1,394 VNC] + 3D MuJoCo"
-                return wc, "summary", badge
+                return wc, "summary", _badge_for_cfg(wc)
         except (OSError, json.JSONDecodeError):
             pass
 
-    return CHALLENGER_V7_CFG, "challenger_v7", DEFAULT_BRAIN_BADGE
+    return PINNACLE_V8_CFG, "pinnacle_v8", DEFAULT_BRAIN_BADGE
 
 
 def apply_lamina_transforms(
@@ -596,13 +614,14 @@ def resolve_optic_drives(
         v7_enc = extract_multistrip_from_chart(chart, scroll_speed=float(scroll_speed))
 
     n_f = len(dn4_raw) if sim_frames is None else min(len(dn4_raw), int(sim_frames))
+    optic_cfg = extract_optic_v8_cfg(cfg) if is_pinnacle_v8_cfg(cfg) else extract_optic_v7_cfg(cfg)
     ov7 = compute_optic_v7_streams(
         np.ascontiguousarray(dn4_raw[:n_f], dtype=np.float32),
         np.ascontiguousarray(v7_enc["s_hit"][:n_f], dtype=np.float32),
         np.ascontiguousarray(v7_enc["s_pre"][:n_f], dtype=np.float32),
         np.ascontiguousarray(v7_enc["s_mid"][:n_f], dtype=np.float32),
         np.ascontiguousarray(v7_enc["s_hi"][:n_f], dtype=np.float32),
-        extract_optic_v7_cfg(cfg),
+        optic_cfg,
     )
     return ov7["dn4_eff"], ov7["tonic4_signed"]
 
@@ -1648,7 +1667,7 @@ def main(argv: list[str] | None = None) -> int:
         "--weights",
         type=Path,
         default=DEFAULT_WEIGHTS_NPZ,
-        help="Trained Level 5 v2 weights NPZ (default: results/osu-5k-challenger-001/challenger_v7_20_30_weights.npz).",
+        help="Trained Level 5 v2 weights NPZ (default: results/osu-pinnacle-001/pinnacle_v8_20_30_weights.npz).",
     )
     parser.add_argument(
         "--audio",

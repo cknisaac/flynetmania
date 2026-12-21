@@ -2069,7 +2069,8 @@ def run_v2_unified_episode(
     mbon_coba_coeffs = pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_mbon_ns"]), ref_steps=int(cfg["ref_steps"]))
     fbn_coba_coeffs = pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_mbon_ns"]), ref_steps=int(cfg["ref_steps"]))
     dan_coba_coeffs = pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_dan_ns"]), ref_steps=int(cfg["dan_ref_steps"]))
-    dn_coba_coeffs = pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_dn_ns"]), ref_steps=int(cfg["ref_steps"]))
+    dn_coba_params = dict(COBA_2C_PARAMS, tau_ahp_ms=float(cfg.get("tau_ahp_dn_ms", COBA_2C_PARAMS["tau_ahp_ms"])))
+    dn_coba_coeffs = pack_coba_2c_coeffs(dn_coba_params, dg_ahp_ns=float(cfg["dg_ahp_dn_ns"]), ref_steps=int(cfg["ref_steps"]))
     cx_coba_coeffs = pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_cx_ns"]), ref_steps=int(cfg["cx_ref_steps"]))
     lal_coeffs, in_coba_coeffs = pack_lal_premotor_coeffs(LAL_PREMOTOR_PARAMS)
     vnc_coeffs = pack_coba_vnc_coeffs(COBA_VNC_PARAMS, ablate_feco=ablate_feco)
@@ -2082,7 +2083,7 @@ def run_v2_unified_episode(
     e_l = float(mbon_coba_coeffs[CC_E_L])
     q_vad = math.exp(-dt / float(cfg["tau_vpn_ad_s"]))
     q_aad = math.exp(-0.001 / float(cfg["tau_aud_ad_s"]))
-    q_dn_ad = math.exp(-dt / 0.25)
+    q_dn_ad = math.exp(-dt / float(cfg.get("tau_dn_ad_s", 0.25)))
 
     sub_kc = int(cfg["kc_substeps_per_ms"])
     dt_kc = 1.0 / float(sub_kc)

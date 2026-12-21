@@ -99,6 +99,11 @@ from .osu_5k_challenger import (
     WEIGHTS_OUT_NPZ as CHALLENGER_V7_WEIGHTS_NPZ,
     extract_optic_v7_cfg,
 )
+from .osu_pinnacle import (
+    PINNACLE_V8_CFG,
+    WEIGHTS_OUT_NPZ as PINNACLE_V8_WEIGHTS_NPZ,
+    extract_optic_v8_cfg,
+)
 from .osu_optic_lobe_v7 import (
     OPTIC_V7_DIR,
     compute_optic_v7_streams,
@@ -183,6 +188,49 @@ def _rel_str(p: Path) -> str:
 # Weight Discovery, Brain Profile Resolution & Chart / Stream Resolution
 # ---------------------------------------------------------------------------
 
+def _transform_optic_v7_with(
+    dn4: np.ndarray,
+    tonic4: np.ndarray,
+    cfg: dict[str, Any],
+    extractor: Callable[[dict[str, Any]], dict[str, float]],
+    *,
+    s_hit: np.ndarray | None = None,
+    s_pre: np.ndarray | None = None,
+    s_mid: np.ndarray | None = None,
+    s_hi: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Causal multi-strip Optic Lobe v7 transform parameterized by `extractor`."""
+    if s_hit is None or s_pre is None or s_mid is None or s_hi is None:
+        return _transform_phase6_asym(dn4, tonic4, cfg)
+    ov7 = compute_optic_v7_streams(
+        dn4, s_hit, s_pre, s_mid, s_hi, extractor(cfg)
+    )
+    return ov7["dn4_eff"], ov7["tonic4_signed"]
+
+
+def _transform_phase8_pinnacle(
+    dn4: np.ndarray,
+    tonic4: np.ndarray,
+    cfg: dict[str, Any],
+    *,
+    s_hit: np.ndarray | None = None,
+    s_pre: np.ndarray | None = None,
+    s_mid: np.ndarray | None = None,
+    s_hi: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Causal Phase 8 Connectome Pinnacle Optic Lobe v7 transform (`extract_optic_v8_cfg`)."""
+    return _transform_optic_v7_with(
+        dn4,
+        tonic4,
+        cfg,
+        extract_optic_v8_cfg,
+        s_hit=s_hit,
+        s_pre=s_pre,
+        s_mid=s_mid,
+        s_hi=s_hi,
+    )
+
+
 def _transform_phase7_optic_v7(
     dn4: np.ndarray,
     tonic4: np.ndarray,
@@ -194,12 +242,16 @@ def _transform_phase7_optic_v7(
     s_hi: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Causal Phase 7 multi-strip Optic Lobe v7 transform (`VS` + `Mi1` + `LC10` + `L2 OFF`)."""
-    if s_hit is None or s_pre is None or s_mid is None or s_hi is None:
-        return _transform_phase6_asym(dn4, tonic4, cfg)
-    ov7 = compute_optic_v7_streams(
-        dn4, s_hit, s_pre, s_mid, s_hi, extract_optic_v7_cfg(cfg)
+    return _transform_optic_v7_with(
+        dn4,
+        tonic4,
+        cfg,
+        extract_optic_v7_cfg,
+        s_hit=s_hit,
+        s_pre=s_pre,
+        s_mid=s_mid,
+        s_hi=s_hi,
     )
-    return ov7["dn4_eff"], ov7["tonic4_signed"]
 
 
 def _transform_phase6_asym(
@@ -264,6 +316,12 @@ def resolve_brain_profile(
 ) -> tuple[dict[str, Any], Callable[[np.ndarray, np.ndarray, dict[str, Any]], tuple[np.ndarray, np.ndarray]], str]:
     """Return `(cfg, transform_fn, label)` matching the biological phase of `weights_path`."""
     p_norm = Path(weights_path).as_posix().lower()
+    if "pinnacle_v8_20_30_weights" in p_norm or "osu-pinnacle" in p_norm:
+        return (
+            PINNACLE_V8_CFG,
+            _transform_phase8_pinnacle,
+            "Phase 8 Connectome Pinnacle (FlyWire 2kHz + BK AHP + Optic v7 + MANC 3D Hold)",
+        )
     if "challenger_v7_20_30_weights" in p_norm or "osu-5k-challenger" in p_norm:
         return (
             CHALLENGER_V7_CFG,
@@ -291,11 +349,12 @@ def resolve_brain_profile(
 
 
 def discover_weight_files() -> list[dict[str, Any]]:
-    """Discover trained `.npz` weight files, prioritizing Phase 7 5K-Challenger down to Phase 1/2."""
+    """Discover trained `.npz` weight files, prioritizing Phase 8 Connectome Pinnacle down to Phase 1/2."""
     candidates: list[Path] = []
     seen: set[Path] = set()
 
     priority = [
+        _repo_path(PINNACLE_V8_WEIGHTS_NPZ),
         _repo_path(CHALLENGER_V7_WEIGHTS_NPZ),
         _repo_path(ACCURACY_LIMIT_WEIGHTS_NPZ),
         _repo_path(MISS_LIMIT_WEIGHTS_NPZ),
@@ -1202,12 +1261,17 @@ class MatchBackend:
         w_seed = _pick_weight_seed(w_path, preferred=7201)
         state = load_trained_weights_npz(w_path, seed=w_seed)
         brain_cfg, transform_fn, brain_profile = resolve_brain_profile(w_path)
-        if transform_fn is _transform_phase7_optic_v7:
+        if transform_fn in (_transform_phase8_pinnacle, _transform_phase7_optic_v7):
             s_hit, s_pre, s_mid, s_hi = self._load_or_extract_optic_v7(
                 chart, chart_eval, slug, spd, len(dn4)
             )
+            optic_extractor = (
+                extract_optic_v8_cfg
+                if transform_fn is _transform_phase8_pinnacle
+                else extract_optic_v7_cfg
+            )
             ov7 = compute_optic_v7_streams(
-                dn4, s_hit, s_pre, s_mid, s_hi, extract_optic_v7_cfg(brain_cfg)
+                dn4, s_hit, s_pre, s_mid, s_hi, optic_extractor(brain_cfg)
             )
             dn4_eff = ov7["dn4_eff"]
             tonic4_eff = ov7["tonic4_signed"]

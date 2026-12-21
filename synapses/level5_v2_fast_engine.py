@@ -3057,7 +3057,8 @@ def run_v2_fast_cpu(
     mbon_coba_coeffs = pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_mbon_ns"]), ref_steps=int(cfg["ref_steps"])).astype(np.float32)
     fbn_coba_coeffs = pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_mbon_ns"]), ref_steps=int(cfg["ref_steps"])).astype(np.float32)
     dan_coba_coeffs = pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_dan_ns"]), ref_steps=int(cfg["dan_ref_steps"])).astype(np.float32)
-    dn_coba_coeffs = pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_dn_ns"]), ref_steps=int(cfg["ref_steps"])).astype(np.float32)
+    dn_coba_params = dict(COBA_2C_PARAMS, tau_ahp_ms=float(cfg.get("tau_ahp_dn_ms", COBA_2C_PARAMS["tau_ahp_ms"])))
+    dn_coba_coeffs = pack_coba_2c_coeffs(dn_coba_params, dg_ahp_ns=float(cfg["dg_ahp_dn_ns"]), ref_steps=int(cfg["ref_steps"])).astype(np.float32)
     cx_coba_coeffs = pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_cx_ns"]), ref_steps=int(cfg["cx_ref_steps"])).astype(np.float32)
     lal_c_f64, in_c_f64 = pack_lal_premotor_coeffs(LAL_PREMOTOR_PARAMS)
     lal_coeffs = lal_c_f64.astype(np.float32)
@@ -3293,7 +3294,7 @@ def run_v2_fast_cpu(
         np.float32(cfg["g_aud_ad"]), np.float32(cfg["aud_syn_scale"]), np.float32(cfg["audio_scale"]),
         np.float32(cfg["g_aud_mbon_exc_ns"]), np.float32(cfg["g_aud_mbon_inh_ns"]),
         np.float32(cfg["dn4_own_mix"]), np.asarray(cfg["dn4_scales"], dtype=np.float32),
-        np.float32(math.exp(-dt / 0.25)), np.float32(cfg["g_vpn_dn_drive_ns"]), np.float32(cfg["g_vis_dn_ns"]),
+        np.float32(math.exp(-dt / float(cfg.get("tau_dn_ad_s", 0.25)))), np.float32(cfg["g_vpn_dn_drive_ns"]), np.float32(cfg["g_vis_dn_ns"]),
         np.float32(math.exp(-1.0 / 25.0)), np.float32(math.exp(-1.0 / 150.0)), np.float32(math.exp(-0.001 / 2.0)),
         np.float32(float(cfg["k_ca"]) ** 2), np.float32(math.exp(-5.0 / float(cfg["tau_cam_prime_ms"]))),
         np.float32(1.0 - math.exp(-5.0 / 10.0)), np.float32(math.exp(-5.0 / float(cfg["tau_tag_ms"]))),
@@ -6014,7 +6015,7 @@ def _pack_episode_fcfg_icfg(
         "g_aud_drive_ns": float(cfg["g_aud_drive_ns"]), "q_aad": math.exp(-0.001 / float(cfg["tau_aud_ad_s"])),
         "g_aud_ad": float(cfg["g_aud_ad"]), "aud_syn_scale": float(cfg["aud_syn_scale"]), "audio_scale": audio_scale,
         "g_aud_mbon_exc_ns": float(cfg["g_aud_mbon_exc_ns"]), "g_aud_mbon_inh_ns": float(cfg["g_aud_mbon_inh_ns"]),
-        "dn4_own_mix": float(cfg["dn4_own_mix"]), "q_dn_ad": math.exp(-dt / 0.25),
+        "dn4_own_mix": float(cfg["dn4_own_mix"]), "q_dn_ad": math.exp(-dt / float(cfg.get("tau_dn_ad_s", 0.25))),
         "g_vpn_dn_drive_ns": float(cfg["g_vpn_dn_drive_ns"]), "g_vis_dn_ns": float(cfg["g_vis_dn_ns"]),
         "q_dpm_m_1ms": math.exp(-1.0 / 25.0), "q_dpm_gaba_1ms": math.exp(-1.0 / 150.0), "q_dpm_5ht_1ms": math.exp(-0.001 / 2.0),
         "k_ca2": float(cfg["k_ca"]) ** 2, "q_cam": math.exp(-5.0 / float(cfg["tau_cam_prime_ms"])),
@@ -6098,7 +6099,7 @@ def _pack_episode_fcfg_icfg(
         "mbon_coba_coeffs": mbon_coba,
         "fbn_coba_coeffs": mbon_coba,
         "dan_coba_coeffs": pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_dan_ns"]), ref_steps=int(cfg["dan_ref_steps"])).astype(np.float32),
-        "dn_coba_coeffs": pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_dn_ns"]), ref_steps=int(cfg["ref_steps"])).astype(np.float32),
+        "dn_coba_coeffs": pack_coba_2c_coeffs(dict(COBA_2C_PARAMS, tau_ahp_ms=float(cfg.get("tau_ahp_dn_ms", COBA_2C_PARAMS["tau_ahp_ms"]))), dg_ahp_ns=float(cfg["dg_ahp_dn_ns"]), ref_steps=int(cfg["ref_steps"])).astype(np.float32),
         "lal_coeffs": lal_c.astype(np.float32),
         "in_coba_coeffs": in_c.astype(np.float32),
         "cx_coba_coeffs": pack_coba_2c_coeffs(COBA_2C_PARAMS, dg_ahp_ns=float(cfg["dg_ahp_cx_ns"]), ref_steps=int(cfg["cx_ref_steps"])).astype(np.float32),
