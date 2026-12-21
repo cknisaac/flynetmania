@@ -212,14 +212,34 @@ def build_multistrip_boxeye_projections(
     return projs  # type: ignore[return-value]
 
 
+class _DeviceAwareBoxEye(BoxEye):
+    """`BoxEye` subclass that scopes `torch.device` to `receptor_centers.device` on calls.
+
+    Importing `flyvis` on CUDA hosts sets PyTorch's global default device to `cuda:0`, which
+    otherwise causes `BoxEye.__call__` / `hex_render`'s bare `torch.tensor(...)` calls to land
+    on CUDA and crash when executing on `device="cpu"`.
+    """
+
+    def __call__(self, sequence: torch.Tensor, ftype: str = "mean", hex_sample: bool = True) -> torch.Tensor:
+        with torch.device(self.receptor_centers.device):
+            return super().__call__(sequence, ftype=ftype, hex_sample=hex_sample)
+
+    def hex_render(self, sequence: torch.Tensor) -> torch.Tensor:
+        with torch.device(self.receptor_centers.device):
+            return super().hex_render(sequence)
+
+
 def get_boxeye(device: str | torch.device | None = None) -> tuple[BoxEye, np.ndarray, torch.device]:
-    """Instantiate `BoxEye(extent=15, kernel_size=13)` on GPU (or CPU fallback)."""
-    eye = BoxEye(extent=BOXEYE_EXTENT, kernel_size=BOXEYE_KERNEL_SIZE)
-    dev = eye.receptor_centers.device if device is None else torch.device(device)
+    """Instantiate `BoxEye(extent=15, kernel_size=13)` cleanly on GPU or CPU (even on CUDA hosts)."""
+    dev = torch.device(device) if device is not None else torch.device(torch.get_default_device())
+    with torch.device(dev):
+        eye = _DeviceAwareBoxEye(extent=BOXEYE_EXTENT, kernel_size=BOXEYE_KERNEL_SIZE)
     if eye.receptor_centers.device != dev:
         eye.receptor_centers = eye.receptor_centers.to(dev)
-        if hasattr(eye, "filter") and isinstance(eye.filter, torch.Tensor):
-            eye.filter = eye.filter.to(dev)
+    if hasattr(eye, "min_frame_size") and isinstance(eye.min_frame_size, torch.Tensor):
+        eye.min_frame_size = eye.min_frame_size.to(dev)
+    if hasattr(eye, "conv"):
+        eye.conv = eye.conv.to(dev)
     yx = eye.receptor_centers.detach().cpu().numpy() + 0.5 * float(FRAME_SIZE)
     return eye, yx, dev
 
@@ -254,7 +274,7 @@ def verify_multistrip_zero_gates(
 
     report: dict[str, float | bool] = {}
     all_ok = True
-    with torch.no_grad():
+    with torch.no_grad(), torch.device(dev):
         for name, arr in screens.items():
             e = eye(torch.as_tensor(arr, dtype=torch.float32, device=dev)[None])[0, 0, 0]
             out = torch.einsum("r,rsk->sk", e, p_stack).cpu().numpy()
@@ -296,7 +316,7 @@ def extract_multistrip_from_chart(
     )
 
     strips = np.zeros((n_frames, 4, 4), dtype=np.float32)
-    with torch.no_grad():
+    with torch.no_grad(), torch.device(dev):
         for s0 in range(0, n_frames, BOXEYE_BATCH):
             s1 = min(n_frames, s0 + BOXEYE_BATCH)
             # Empty 64-frame batches (blank 0.5 + 0.15 hitline) cancel identically to 0.0.
@@ -366,7 +386,7 @@ def load_cached_optic_v7_stream(
         saved_spd = float(z["scroll_speed"].item())
         if verify_sha and saved_sha != expected_sha:
             raise ValueError(f"chart_sha mismatch for {npz_path}: {saved_sha} != {expected_sha}")
-        if abs(saved_spd - float(scroll_speed)) > 1e-6:
+        if abs(saved_spd - float(scroll_speed)) > 1e-4:
             raise ValueError(f"scroll_speed mismatch for {npz_path}: {saved_spd} != {scroll_speed}")
         s_hit = np.ascontiguousarray(z["s_hit"], dtype=np.float32)
         s_pre = np.ascontiguousarray(z["s_pre"], dtype=np.float32)
@@ -419,7 +439,7 @@ def extract_chart_multistrip_v7(
                     saved_spd = float(z["scroll_speed"].item())
                     if (
                         (not verify_sha or saved_sha == chart.digest())
-                        and abs(saved_spd - float(scroll_speed)) < 1e-6
+                        and abs(saved_spd - float(scroll_speed)) < 1e-4
                         and int(z["frames"].item()) == n_frames
                         and z["s_hit"].shape == (n_frames, 4)
                     ):
@@ -453,7 +473,7 @@ def extract_chart_multistrip_v7(
             s_mid=res["s_mid"],
             s_hi=res["s_hi"],
             chart_sha=np.asarray(res["chart_sha"]),
-            scroll_speed=np.float32(res["scroll_speed"]),
+            scroll_speed=np.float64(res["scroll_speed"]),
             frames=np.int64(res["frames"]),
             lead_in_ms=np.int64(res["lead_in_ms"]),
         )

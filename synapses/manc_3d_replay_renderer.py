@@ -29,16 +29,11 @@ CLI Usage:
 """
 from __future__ import annotations
 
-# CRITICAL PARALLEL-SAFETY GUARD: Prevent transitive flyvis/torch imports from creating
-# a CUDA context while another process uses the RTX 3080 GPU.
-import os
-
-os.environ.setdefault("CUDA_VISIBLE_DEVICES", "-1")
-
 import argparse
 from dataclasses import dataclass
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -762,19 +757,18 @@ def capture_manc_3d_replay(
     if max_sim_ms is not None:
         cutoff = float(duration_ms - lead_in_ms)
         clipped_notes = tuple(n for n in chart.notes if (n.start_ms + lead_in_ms) <= duration_ms)
-        if clipped_notes:
-            chart_eval = OsuChart(
-                title=chart.title,
-                artist=chart.artist,
-                creator=chart.creator,
-                version=chart.version,
-                circle_size=chart.circle_size,
-                overall_difficulty=chart.overall_difficulty,
-                timing_points=chart.timing_points,
-                notes=clipped_notes,
-                duration_ms=max(1, int(round(cutoff))),
-                source_path=chart.source_path,
-            )
+        chart_eval = OsuChart(
+            title=chart.title,
+            artist=chart.artist,
+            creator=chart.creator,
+            version=chart.version,
+            circle_size=chart.circle_size,
+            overall_difficulty=chart.overall_difficulty,
+            timing_points=chart.timing_points,
+            notes=clipped_notes,
+            duration_ms=max(1, int(round(cutoff))),
+            source_path=chart.source_path,
+        )
     score_full = score_osu_4k(chart_eval, downs, ups, lead_in_ms=lead_in_ms)
     combo_metrics = compute_combo_and_ln_metrics(
         chart_eval, downs, ups, lead_in_ms=lead_in_ms, rotate=False
@@ -853,8 +847,9 @@ def select_action_packed_window(
         if np.sum(np.abs(note_times[lo:hi] - note_times[i]) <= 5.0) >= 2:
             chord_bonus[i] = 1.0
 
-    min_start = max(0, int(note_times[0]) - 500) if len(note_times) else 0
-    max_start = max(min_start, cap.duration_ms - dur_ms - 500)
+    max_start_cap = max(0, cap.duration_ms - dur_ms)
+    min_start = min(max_start_cap, max(0, int(note_times[0]) - 500)) if len(note_times) else 0
+    max_start = max(min_start, min(max_start_cap, cap.duration_ms - dur_ms - 500))
     best_score = -1.0
     best_start = min_start
 
@@ -1217,6 +1212,7 @@ def _render_frame(
     key_norm_now: np.ndarray,
     contact_now: np.ndarray,
     osc_win_ms: int = 3000,
+    max_ln_dur_ms: float | None = None,
 ) -> Image.Image:
     im = base_canvas.copy()
     im.paste(Image.fromarray(rgb_3d), (LEFT_W, 0))
@@ -1249,7 +1245,8 @@ def _render_frame(
         lx += (bb[2] - bb[0]) + 22
 
     # ---- 2. Left Panel: 4K Falling-Note Highway ----
-    f_idx = min(cap.n_frames - 1, max(0, int(round(t_ms / 5.0))))
+    # Frame f records post-step state at t_ms = (f + 1) * 5 ms
+    f_idx = min(cap.n_frames - 1, max(0, int(round(t_ms / 5.0 - 1.0))))
 
     # Active lane receptor flash & upward glow column
     for ln in range(4):
@@ -1262,12 +1259,18 @@ def _render_frame(
             d.rectangle((lx0, HW_JUDGE_Y - 120, lx1, HW_JUDGE_Y - 3), fill=glow_c)
             d.rectangle((lx0, HW_JUDGE_Y - 4, lx1, HW_JUDGE_Y + 4), fill=LANE_COLORS_BRIGHT[ln])
 
-    # Visible falling notes (t_start in [t_ms - 180, t_ms + approach_ms + 30], or LN tail still visible)
+    # Visible falling notes (t_start in [t_ms - 180, t_ms + approach_ms + 35], or LN tail still visible)
     vis_hi = t_ms + cap.approach_ms + 35.0
     vis_lo = t_ms - 180.0
     i_hi = int(np.searchsorted(note_starts_ms, vis_hi, side="right"))
-    # Scan backwards from i_hi while note_ends_ms >= vis_lo (also check slightly earlier LNs)
-    i_lo = max(0, int(np.searchsorted(note_starts_ms, vis_lo - 2500.0, side="left")))
+    if max_ln_dur_ms is None:
+        max_ln_dur_ms = (
+            float(np.max(note_ends_ms - note_starts_ms))
+            if len(note_starts_ms) > 0
+            else 0.0
+        )
+    ln_lookback_ms = max(2500.0, float(max_ln_dur_ms) + 50.0)
+    i_lo = max(0, int(np.searchsorted(note_starts_ms, vis_lo - ln_lookback_ms, side="left")))
 
     for ni in range(i_lo, i_hi):
         ts = float(note_starts_ms[ni])
@@ -1507,6 +1510,11 @@ def render_replay_video(
     note_ends_ms = np.array([n.end_ms + cap.lead_in_ms for n in cap.chart.notes], dtype=np.float64)
     note_lanes = np.array([n.lane for n in cap.chart.notes], dtype=np.int8)
     note_is_ln = np.array([n.is_ln for n in cap.chart.notes], dtype=bool)
+    max_ln_dur_ms = (
+        float(np.max(note_ends_ms - note_starts_ms))
+        if len(note_starts_ms) > 0
+        else 0.0
+    )
     v_px_per_ms = HW_APPROACH_PX / max(cap.approach_ms, 1.0)
 
     # Dedicated MuJoCo model + offscreen 860x440 renderer
@@ -1526,8 +1534,8 @@ def render_replay_video(
     dt_video_ms = 1000.0 / float(fps)
 
     # Pick preview frame near peak simultaneous activity inside clip
-    clip_f0 = start_ms // 5
-    clip_f1 = min(cap.n_frames, max(clip_f0 + 1, end_ms // 5))
+    clip_f0 = max(0, min(cap.n_frames - 1, int(round(start_ms / 5.0 - 1.0))))
+    clip_f1 = min(cap.n_frames, max(clip_f0 + 1, int(round(end_ms / 5.0 - 1.0))))
     act_score = cap.pressed_5ms[clip_f0:clip_f1].sum(axis=1) * 4.0 + cap.contact_n_5ms[clip_f0:clip_f1].sum(axis=1) * 0.25
     best_rel_f = int(np.argmax(act_score)) if len(act_score) else 0
     preview_target_frame = max(0, min(n_video_frames - 1, int(round((best_rel_f * 5.0) / dt_video_ms))))
@@ -1568,10 +1576,11 @@ def render_replay_video(
         try:
             for vi in range(n_video_frames):
                 t_ms = start_ms + vi * dt_video_ms
-                pos_f = t_ms / 5.0
+                # Frame f records post-step state at t_ms = (f + 1) * 5 ms
+                pos_f = max(0.0, min(float(cap.n_frames - 1), t_ms / 5.0 - 1.0))
                 f0 = min(cap.n_frames - 1, max(0, int(math.floor(pos_f))))
                 f1 = min(cap.n_frames - 1, f0 + 1)
-                alpha = pos_f - f0
+                alpha = max(0.0, min(1.0, pos_f - f0))
 
                 # Smooth linear interpolation of hinge/slide MuJoCo qpos at 60 fps
                 rdata.qpos[:] = (1.0 - alpha) * cap.qpos_5ms[f0] + alpha * cap.qpos_5ms[f1]
@@ -1607,6 +1616,7 @@ def render_replay_video(
                     key_norm_now=key_norm_now,
                     contact_now=contact_now,
                     osc_win_ms=osc_win_ms,
+                    max_ln_dur_ms=max_ln_dur_ms,
                 )
                 if preview_png is not None and vi == preview_target_frame:
                     preview_png.parent.mkdir(parents=True, exist_ok=True)
@@ -1654,6 +1664,9 @@ def render_replay_video(
 # ---------------------------------------------------------------------------
 
 def main(argv: list[str] | None = None) -> int:
+    # Standalone CLI defaults to CPU-only so rendering never claims GPU VRAM
+    os.environ.setdefault("CUDA_VISIBLE_DEVICES", "-1")
+
     parser = argparse.ArgumentParser(
         description="3D MuJoCo NeuroMechFly v2 + 4K osu!mania Split-Screen Replay Renderer (CPU-only)"
     )

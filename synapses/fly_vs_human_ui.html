@@ -731,6 +731,8 @@
     lastRafPerfMs: 0,
     countdownLeftMs: 0,
     rafId: null,
+    maxLnDurMs: 0,
+    _resuming: false,
 
     // Human live tracking
     humanDownKeys: [false, false, false, false],
@@ -1080,7 +1082,7 @@
   $("btnOpenLobby").addEventListener("click", () => {
     if (state.phase === "playing" || state.phase === "countdown") pauseMatch();
     $("lobbyOverlay").classList.remove("hidden");
-    $("btnCloseLobby").classList.toggle("hidden", !state.match);
+    $("btnCloseLobby").classList.toggle("hidden", !state.match || state.phase === "idle" || state.phase === "finished");
   });
   $("btnCloseLobby").addEventListener("click", () => {
     $("lobbyOverlay").classList.add("hidden");
@@ -1233,7 +1235,15 @@
           sim.nextIdx[lane] = ptr + 1;
           recordHumanJudgment(sim, code, rawTMs, dtH);
           if (note.is_ln) {
-            sim.activeHoldNote[lane] = code < 5 ? note : null;
+            if (code < 5) {
+              sim.activeHoldNote[lane] = note;
+            } else {
+              sim.activeHoldNote[lane] = null;
+              if (!note.tailDone) {
+                note.tailDone = true;
+                recordHumanJudgment(sim, 5, rawTMs, null);
+              }
+            }
           }
         }
       }
@@ -1300,15 +1310,35 @@
 
   // Auto-Demo generator for Watch Only mode
   function buildAutoDemoSchedule(match) {
+    const byLane = [[], [], [], []];
+    for (const n of match.notes) {
+      byLane[n.lane].push(n);
+    }
+    const offset = state.audioOffsetMs || 0;
     const downs = [];
     const ups = [];
-    for (const n of match.notes) {
-      // Slight realistic human micro-jitter (~ +/- 6 ms)
-      const jit = ((n.id * 73) % 13) - 6;
-      const d = n.hit_ms + jit;
-      const u = n.is_ln ? (n.end_hit_ms + jit) : (d + 44);
-      downs.push({ lane: n.lane, t: d, done: false });
-      ups.push({ lane: n.lane, t: u, done: false });
+    for (let ln = 0; ln < 4; ln++) {
+      const laneNotes = byLane[ln];
+      laneNotes.sort((a, b) => a.hit_ms - b.hit_ms);
+      const laneDowns = laneNotes.map((n) => {
+        // Slight realistic human micro-jitter (~ +/- 6 ms), honoring audioOffsetMs
+        const jit = ((n.id * 73) % 13) - 6;
+        return n.hit_ms + jit + offset;
+      });
+      for (let i = 0; i < laneNotes.length; i++) {
+        const n = laneNotes[i];
+        const jit = ((n.id * 73) % 13) - 6;
+        const d = laneDowns[i];
+        let u = n.is_ln ? (n.end_hit_ms + jit + offset) : (d + 44);
+        if (i + 1 < laneNotes.length) {
+          const nextD = laneDowns[i + 1];
+          if (u >= nextD - 5) {
+            u = Math.max(d + 2, nextD - 5);
+          }
+        }
+        downs.push({ lane: ln, t: d, done: false });
+        ups.push({ lane: ln, t: u, done: false });
+      }
     }
     downs.sort((a, b) => a.t - b.t);
     ups.sort((a, b) => a.t - b.t);
@@ -1318,13 +1348,17 @@
   function stepAutoDemo(tMs) {
     const sch = state.demoSchedule;
     if (!sch) return;
-    while (sch.dPtr < sch.downs.length && sch.downs[sch.dPtr].t <= tMs) {
-      const ev = sch.downs[sch.dPtr++];
-      if (!state.humanDownKeys[ev.lane]) handleHumanPressDown(ev.lane, ev.t);
-    }
-    while (sch.uPtr < sch.ups.length && sch.ups[sch.uPtr].t <= tMs) {
-      const ev = sch.ups[sch.uPtr++];
-      if (state.humanDownKeys[ev.lane]) handleHumanReleaseUp(ev.lane, ev.t);
+    while (true) {
+      const hasD = sch.dPtr < sch.downs.length && sch.downs[sch.dPtr].t <= tMs;
+      const hasU = sch.uPtr < sch.ups.length && sch.ups[sch.uPtr].t <= tMs;
+      if (!hasD && !hasU) break;
+      if (hasU && (!hasD || sch.ups[sch.uPtr].t <= sch.downs[sch.dPtr].t)) {
+        const ev = sch.ups[sch.uPtr++];
+        if (state.humanDownKeys[ev.lane]) handleHumanReleaseUp(ev.lane, ev.t);
+      } else {
+        const ev = sch.downs[sch.dPtr++];
+        if (!state.humanDownKeys[ev.lane]) handleHumanPressDown(ev.lane, ev.t);
+      }
     }
   }
 
@@ -1339,12 +1373,30 @@
     }
   }
 
+  function cancelPendingRaf() {
+    if (state.rafId != null) {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = null;
+    }
+  }
+
   function beginMatchPlayback() {
-    if (state.rafId) cancelAnimationFrame(state.rafId);
+    cancelPendingRaf();
     stopAudioSource();
+    if (state.audioCtx && state.audioCtx.state === "suspended") {
+      state.audioCtx.resume().catch(() => {});
+    }
     resizeCanvases();
 
     const m = state.match;
+    let maxLnDurMs = 0;
+    for (const n of m.notes) {
+      if (n.is_ln) {
+        const dur = n.end_hit_ms - n.hit_ms;
+        if (dur > maxLnDurMs) maxLnDurMs = dur;
+      }
+    }
+    state.maxLnDurMs = maxLnDurMs;
     const starsStr = m.stars != null ? ` · ${m.stars.toFixed(2)}★` : "";
     const audioBadge = m.audio_source === "real_song" ? "Real Audio" : "Synth Audio";
     const opticLabel = m.optic_mode === "coba" ? "185-Cell COBA" : (m.optic_mode === "legacy" ? "Legacy Optic" : "Optic v7");
@@ -1388,6 +1440,9 @@
 
   function startAudioAtZero() {
     if (!state.audioCtx || !state.audioBuffer) return;
+    if (state.audioCtx.state === "suspended") {
+      state.audioCtx.resume().catch(() => {});
+    }
     stopAudioSource();
     const src = state.audioCtx.createBufferSource();
     src.buffer = state.audioBuffer;
@@ -1402,24 +1457,34 @@
     if (state.phase !== "playing" && state.phase !== "countdown") return;
     state._pausedFrom = state.phase;
     state.phase = "paused";
+    cancelPendingRaf();
     if (state.audioCtx && state.audioCtx.state === "running") {
       await state.audioCtx.suspend();
     }
+    if (state.phase !== "paused") return;
     $("countdownOverlay").classList.add("hidden");
     $("pauseOverlay").classList.remove("hidden");
   }
 
   async function resumeMatch() {
-    if (state.phase !== "paused") return;
-    $("pauseOverlay").classList.add("hidden");
-    state.phase = state._pausedFrom || "playing";
-    state.lastRafPerfMs = performance.now();
-    if (state.phase === "countdown") {
-      $("countdownOverlay").classList.remove("hidden");
-    } else if (state.audioCtx && state.audioCtx.state === "suspended") {
-      await state.audioCtx.resume();
+    if (state.phase !== "paused" || state._resuming) return;
+    state._resuming = true;
+    try {
+      $("pauseOverlay").classList.add("hidden");
+      const targetPhase = state._pausedFrom || "playing";
+      if (targetPhase === "countdown") {
+        $("countdownOverlay").classList.remove("hidden");
+      } else if (state.audioCtx && state.audioCtx.state === "suspended") {
+        await state.audioCtx.resume();
+      }
+      if (state.phase !== "paused") return;
+      state.phase = targetPhase;
+      state.lastRafPerfMs = performance.now();
+      cancelPendingRaf();
+      state.rafId = requestAnimationFrame(tickFrame);
+    } finally {
+      state._resuming = false;
     }
-    state.rafId = requestAnimationFrame(tickFrame);
   }
 
   $("btnPause").addEventListener("click", () => {
@@ -1429,11 +1494,12 @@
   $("btnResume").addEventListener("click", () => resumeMatch());
   $("btnRestart").addEventListener("click", () => beginMatchPlayback());
   $("btnQuitLobby").addEventListener("click", () => {
+    cancelPendingRaf();
     stopAudioSource();
     state.phase = "idle";
     $("pauseOverlay").classList.add("hidden");
     $("lobbyOverlay").classList.remove("hidden");
-    $("btnCloseLobby").classList.toggle("hidden", !state.match);
+    $("btnCloseLobby").classList.add("hidden");
   });
 
   // Keyboard handling
@@ -1480,6 +1546,15 @@
     const lane = state.keybinds.indexOf(e.code);
     if (lane !== -1 && state.humanDownKeys[lane]) {
       handleHumanReleaseUp(lane, state.tMs);
+    }
+  });
+
+  window.addEventListener("blur", () => {
+    if (state.autoDemo) return;
+    for (let ln = 0; ln < 4; ln++) {
+      if (state.humanDownKeys[ln]) {
+        handleHumanReleaseUp(ln, state.tMs);
+      }
     }
   });
 
@@ -1541,6 +1616,7 @@
   }
 
   async function finishMatch() {
+    cancelPendingRaf();
     state.phase = "finished";
     stopAudioSource();
     $("btnPause").disabled = true;
@@ -1589,6 +1665,7 @@
       tMs,
       notes: m.notes,
       approachMs: m.approach_ms,
+      maxLnDurMs: state.maxLnDurMs || 0,
       pressedLanes: state.humanDownKeys,
       sim: state.humanSim,
       keyLabels: state.keybinds.map(keyCodeLabel),
@@ -1599,6 +1676,7 @@
       tMs,
       notes: m.notes,
       approachMs: m.approach_ms,
+      maxLnDurMs: state.maxLnDurMs || 0,
       pressedLanes: flyPressed,
       sim: state.flyCursor,
       keyLabels: ["J", "D", "K", "F"],
@@ -1707,12 +1785,13 @@
     const notePad = Math.max(5, laneW * 0.1);
     const noteH = Math.max(14, Math.min(20, H * 0.028));
 
-    // Binary search first note near visHi and scan backwards (or simple lower bound)
+    // Binary search lower bound using chart's actual max LN duration so long LNs (> 5 s) never vanish
     const notes = opts.notes;
+    const lnLookback = Math.max(5000, (opts.maxLnDurMs || 0) + 50);
     let lo = 0, hi = notes.length;
     while (lo < hi) {
       const mid = (lo + hi) >> 1;
-      if (notes[mid].hit_ms < visLo - 5000) lo = mid + 1;
+      if (notes[mid].hit_ms < visLo - lnLookback) lo = mid + 1;
       else hi = mid;
     }
 
@@ -1930,7 +2009,7 @@
     const h = scored.human_score;
     const f = scored.fly_score;
     const m = state.match;
-    const opticTag = m.optic_mode === "coba" ? "185-Cell COBA" : "Optic v7";
+    const opticTag = m.optic_mode === "coba" ? "185-Cell COBA" : (m.optic_mode === "legacy" ? "Legacy Optic" : "Optic v7");
     const thoraxTag = m.engine === "manc_3d" ? ` · ${m.thorax_mode === "compliant" ? "Compliant 2-DoF" : "Tethered"}` : "";
     $("summaryMapMeta").textContent = `${m.title} [${m.version}] · S=${m.scroll_speed} · ${opticTag}${thoraxTag}`;
 
@@ -1982,7 +2061,7 @@
   $("btnSummaryLobby").addEventListener("click", () => {
     $("summaryOverlay").classList.add("hidden");
     $("lobbyOverlay").classList.remove("hidden");
-    $("btnCloseLobby").classList.toggle("hidden", !state.match);
+    $("btnCloseLobby").classList.add("hidden");
   });
   $("btnNextMap").addEventListener("click", () => {
     $("summaryOverlay").classList.add("hidden");

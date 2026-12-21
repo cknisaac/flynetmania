@@ -175,9 +175,21 @@ def load_boss_references() -> dict[str, Any]:
                 "n_targets": int(sum(jc)),
                 "max_combo": int(m["manc_3d_max_combo"]),
                 "judgment_counts": jc,
-                "ln_coverage_pct": round(float(m["manc_3d_ln_cov_pct"]), 2),
-                "concurrent_ln_pct": round(float(m["manc_3d_conc_ln_pct"]), 2),
-                "median_tail_err_ms": round(float(m["manc_3d_ln_tail_ms"]), 2),
+                "ln_coverage_pct": (
+                    round(float(m["manc_3d_ln_cov_pct"]), 2)
+                    if m.get("manc_3d_ln_cov_pct") is not None
+                    else None
+                ),
+                "concurrent_ln_pct": (
+                    round(float(m["manc_3d_conc_ln_pct"]), 2)
+                    if m.get("manc_3d_conc_ln_pct") is not None
+                    else None
+                ),
+                "median_tail_err_ms": (
+                    round(float(m["manc_3d_ln_tail_ms"]), 2)
+                    if m.get("manc_3d_ln_tail_ms") is not None
+                    else None
+                ),
             }
 
     return {"charts_meta": charts_meta, "level5_1d": l5_1d, "level4_manc_3d": l4_manc3d}
@@ -211,7 +223,18 @@ def prepare_boss_pinnacle_inputs(
 
     kl_raw = np.asarray(enc["kc_l"], dtype=np.float32)
     kr_raw = np.asarray(enc["kc_r"], dtype=np.float32)
-    n_frames = len(kl_raw) if max_frames is None else min(len(kl_raw), int(max_frames))
+    n_frames = len(kl_raw) if max_frames is None else max(0, min(len(kl_raw), int(max_frames)))
+    lead_in_ms = int(enc.get("lead_in_ms", 0))
+
+    if n_frames == 0:
+        return chart, {
+            "n_frames": 0,
+            "n_ms": 0,
+            "lead_in_ms": lead_in_ms,
+            "vis_gpu": torch.zeros((0, brain_obj.n_vis), dtype=torch.float32, device=brain_obj.device),
+            "tonic4_signed": np.zeros((0, 4), dtype=np.float32),
+            "a_sp": np.zeros((0, brain_obj.n_jo), dtype=bool) if include_audio else None,
+        }
 
     ov7 = compute_optic_v7_streams(
         enc["dn4"], v7["s_hit"], v7["s_pre"], v7["s_mid"], v7["s_hi"], OPTIC_V8_PINNACLE_CFG
@@ -408,9 +431,11 @@ def evaluate_boss_map_140k(
     br = m["brain_summary"]
     bd = m["body_metrics"]
 
-    sc = score_osu_4k(chart, bd["downs"], bd["ups"], lead_in_ms=lead_in_ms)
-    rot = score_osu_4k(chart, bd["downs"], bd["ups"], lead_in_ms=lead_in_ms, rotate=True)
-    combo_m = compute_combo_and_ln_metrics(chart, bd["downs"], bd["ups"], lead_in_ms=lead_in_ms)
+    from .complete_cns_pinnacle import clip_chart_to_ms
+    chart_eval = clip_chart_to_ms(chart, n_frames * 5.0, lead_in_ms=lead_in_ms) if max_frames is not None else chart
+    sc = score_osu_4k(chart_eval, bd["downs"], bd["ups"], lead_in_ms=lead_in_ms)
+    rot = score_osu_4k(chart_eval, bd["downs"], bd["ups"], lead_in_ms=lead_in_ms, rotate=True)
+    combo_m = compute_combo_and_ln_metrics(chart_eval, bd["downs"], bd["ups"], lead_in_ms=lead_in_ms)
 
     jc = [int(x) for x in sc["judgment_counts"]]
     n_targets = int(sum(jc))
@@ -461,6 +486,7 @@ def evaluate_boss_map_140k(
         "rng_seed": int(r_seed),
         "lead_in_ms": int(lead_in_ms),
         "frames": int(n_frames),
+        "max_frames": None if max_frames is None else int(max_frames),
         "notes": int(sc["notes"]),
         "taps": int(sc["taps"]),
         "lns": int(sc["lns"]),
@@ -669,8 +695,9 @@ def render_readme(summary: dict[str, Any]) -> str:
         )
 
     if agg:
+        n_agg_maps = int(agg.get("n_completed_maps", len(maps_dict)))
         lines.append(
-            f"| **7-Boss Mean / Pooled Total** | **`{agg['total_notes']:,}`** (`{agg['total_targets']:,}`) | "
+            f"| **{n_agg_maps}-Boss Mean / Pooled Total** | **`{agg['total_notes']:,}`** (`{agg['total_targets']:,}`) | "
             f"**{_fmt_opt(agg.get('mean_l5_1d_acc_pct'))}** | **{_fmt_opt(agg.get('mean_l4_manc3d_acc_pct'))}** | "
             f"**{_fmt_opt(agg.get('mean_l3_140k_acc_pct'))}** | "
             f"**`{_fmt_opt(agg.get('mean_delta_l3_vs_l4_pp'), ' pp', signed=True)}`** | "
@@ -751,13 +778,19 @@ def render_readme(summary: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _save_incremental(summary: dict[str, Any]) -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+def _save_incremental(
+    summary: dict[str, Any],
+    *,
+    summary_path: Path = SUMMARY_JSON,
+    readme_path: Path | None = README_MD,
+) -> None:
+    summary_path.parent.mkdir(parents=True, exist_ok=True)
     summary["aggregate"] = _compute_aggregates(summary.get("maps", {}))
-    tmp_json = SUMMARY_JSON.with_suffix(".json.tmp")
+    tmp_json = summary_path.with_suffix(".json.tmp")
     tmp_json.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    tmp_json.replace(SUMMARY_JSON)
-    README_MD.write_text(render_readme(summary), encoding="utf-8")
+    tmp_json.replace(summary_path)
+    if readme_path is not None:
+        readme_path.write_text(render_readme(summary), encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
@@ -770,9 +803,18 @@ def run_boss_gauntlet(
     resume: bool = True,
     blank_only: bool = False,
     max_frames: int | None = None,
+    allow_partial_save: bool = False,
 ) -> dict[str, Any]:
     """Run 5 s blank-screen gate + all 7 blind boss maps on the `140,642`-neuron Level 3 CNS."""
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    is_partial_smoke = max_frames is not None and not allow_partial_save
+    if is_partial_smoke:
+        target_summary_path = Path("runs/complete-cns-boss-gauntlet-001") / f"smoke_max_frames_{int(max_frames)}_summary.json"
+        target_readme_path: Path | None = None
+    else:
+        target_summary_path = SUMMARY_JSON
+        target_readme_path = README_MD
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+
     t_total = time.perf_counter()
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -783,9 +825,9 @@ def run_boss_gauntlet(
 
     refs = load_boss_references()
     summary: dict[str, Any] = {}
-    if resume and SUMMARY_JSON.exists():
+    if resume and (not is_partial_smoke) and target_summary_path.exists():
         try:
-            summary = json.loads(SUMMARY_JSON.read_text(encoding="utf-8"))
+            summary = json.loads(target_summary_path.read_text(encoding="utf-8"))
         except Exception:
             summary = {}
 
@@ -806,6 +848,7 @@ def run_boss_gauntlet(
             "zero_retraining": True,
             "zero_chart_peeking": True,
             "zero_lookahead": True,
+            "max_frames": None if max_frames is None else int(max_frames),
         }
     )
     summary.setdefault("maps", {})
@@ -835,7 +878,7 @@ def run_boss_gauntlet(
     print("[Sanity] Running 5 s blank-screen / 0-press check on loaded winning 140,642-neuron CNS...", flush=True)
     blank = run_blank_screen_sanity(cns, dur_s=5.0, rng_seed=9101)
     summary["blank_screen_5s"] = blank
-    _save_incremental(summary)
+    _save_incremental(summary, summary_path=target_summary_path, readme_path=target_readme_path)
     print(
         f"  [Blank 5s] passed={blank['passed']} downs={blank['total_downs']} ({blank['downs_per_key']}) "
         f"DN>50Hz={blank['n_dns_gt_50hz']}/1303 (mean={blank['dn_mean_hz']:.2f}, max={blank['dn_max_hz']:.2f} Hz) "
@@ -855,7 +898,12 @@ def run_boss_gauntlet(
     for idx, slug in enumerate(target_slugs, start=1):
         if slug not in EXECUTION_ORDER:
             raise ValueError(f"Unknown boss slug {slug!r}; valid: {EXECUTION_ORDER}")
-        if resume and slug in summary["maps"] and max_frames is None:
+        if (
+            resume
+            and slug in summary["maps"]
+            and max_frames is None
+            and summary["maps"][slug].get("max_frames") is None
+        ):
             print(f"[{idx}/{len(target_slugs)}] Skipping already-completed {slug} (use --no-resume to rerun).", flush=True)
             continue
         print(f"[{idx}/{len(target_slugs)}] Evaluating blind boss map: {slug}", flush=True)
@@ -868,17 +916,30 @@ def run_boss_gauntlet(
             max_frames=max_frames,
         )
         summary["maps"][slug] = rec
-        summary["total_wall_s"] = round(time.perf_counter() - t_total, 2)
-        _save_incremental(summary)
+        summary["total_wall_s"] = round(
+            max(time.perf_counter() - t_total, sum(float(r.get("wall_s", 0.0)) for r in summary["maps"].values())),
+            2,
+        )
+        _save_incremental(summary, summary_path=target_summary_path, readme_path=target_readme_path)
 
     del cns
     gc.collect()
     if dev.type == "cuda":
         torch.cuda.empty_cache()
 
-    summary["total_wall_s"] = round(time.perf_counter() - t_total, 2)
-    _save_incremental(summary)
-    print(f"[Done] Saved {SUMMARY_JSON} and {README_MD} (wall={summary['total_wall_s']:.1f}s).", flush=True)
+    summary["total_wall_s"] = round(
+        max(time.perf_counter() - t_total, sum(float(r.get("wall_s", 0.0)) for r in summary["maps"].values())),
+        2,
+    )
+    _save_incremental(summary, summary_path=target_summary_path, readme_path=target_readme_path)
+    if is_partial_smoke:
+        print(
+            f"[Done] Saved partial smoke summary to {target_summary_path} "
+            f"(production {SUMMARY_JSON} left untouched; wall={summary['total_wall_s']:.1f}s).",
+            flush=True,
+        )
+    else:
+        print(f"[Done] Saved {target_summary_path} and {target_readme_path} (wall={summary['total_wall_s']:.1f}s).", flush=True)
     return summary
 
 
@@ -912,7 +973,12 @@ def main(argv: list[str] | None = None) -> int:
         "--max-frames",
         type=int,
         default=None,
-        help="Optional frame cap for quick smoke testing (omit for full benchmark).",
+        help="Optional frame cap for quick smoke testing (writes to runs/ smoke file unless --allow-partial-save).",
+    )
+    parser.add_argument(
+        "--allow-partial-save",
+        action="store_true",
+        help="Explicitly allow --max-frames runs to write to production results/complete-cns-boss-gauntlet-001/summary.json.",
     )
     args = parser.parse_args(argv)
 
@@ -929,6 +995,7 @@ def main(argv: list[str] | None = None) -> int:
         resume=not args.no_resume,
         blank_only=args.blank_only,
         max_frames=args.max_frames,
+        allow_partial_save=args.allow_partial_save,
     )
     return 0
 

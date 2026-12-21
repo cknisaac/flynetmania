@@ -352,7 +352,7 @@ __global__ __launch_bounds__(512, 1) void v2_sram_chunk_kernel(
     __shared__ unsigned int s_spcnt[SPCNT_STRIDE];
     __shared__ float red0[512], red1[32];
     __shared__ float bg_exc_f[4], bg_inh_f[4], dan_bg_exc_f[64], dan_bg_inh_f[64];
-    __shared__ float g_lc10_dn[4], vnc_drive_5x4[20], switch_val[4], emitted_k[4];
+    __shared__ float g_lc10_dn[4], vnc_drive_5x4[20], vnc_ext_snap[4], switch_val[4], emitted_k[4];
     __shared__ int dn_fired_f[4], sp_pam_f[4], sp_ppl1_f[4], new_down_k[4], new_up_k[4];
     __shared__ float sh_kc_dan_ppl1, sh_kc_dan_pam, sh_s_m20, sh_s_lal, sh_kc_vis_act;
     __shared__ float sh_dpm_in0, sh_dpm_in1, sh_sa_sum;
@@ -786,18 +786,24 @@ __global__ __launch_bounds__(512, 1) void v2_sram_chunk_kernel(
             int k = tid - 416;
             bg_exc_f[k] = poisson_knuth(rng_seed, f_glob, k, s_fc[FC_bg_exc_lam]);
             bg_inh_f[k] = poisson_knuth(rng_seed, f_glob, 4 + k, s_fc[FC_bg_inh_lam]);
-            float sust = 0.0f, glc = 0.0f;
+            float sust = 0.0f, glc = 0.0f, esnap = 0.0f;
             if (has_tonic4) {
                 float tk = in_tonic4[in_idx * 4 + k];
+                float tref = s_fc[FC_tonic_ref] > 1e-6f ? s_fc[FC_tonic_ref] : 1e-6f;
+                float inv_tref = 1.0f / tref;
                 if (s_pressed[k] == 1 && tk > s_fc[FC_tonic_hold_thresh]) {
-                    float tref = s_fc[FC_tonic_ref] > 1e-6f ? s_fc[FC_tonic_ref] : 1e-6f;
-                    float ratio = tk / tref;
+                    float ratio = tk * inv_tref;
                     if (ratio > 1.25f) ratio = 1.25f;
                     glc = s_fc[FC_g_lc10_dn_ns] > 0.0f ? s_fc[FC_g_lc10_dn_ns] * ratio : 0.0f;
                     sust = s_fc[FC_g_lc10_vnc_sustain] > 0.0f ? s_fc[FC_g_lc10_vnc_sustain] * ratio : 0.0f;
+                } else if (s_pressed[k] == 1 && tk < 0.0f && s_fc[FC_g_l2_off_ext_ns] > 0.0f) {
+                    float off_ratio = (-tk) * inv_tref;
+                    if (off_ratio > 1.5f) off_ratio = 1.5f;
+                    esnap = s_fc[FC_g_l2_off_ext_ns] * off_ratio;
                 }
             }
             g_lc10_dn[k] = glc;
+            vnc_ext_snap[k] = esnap;
             for (int si = 0; si < 5; ++si) vnc_drive_5x4[si * 4 + k] = sust;
             dn_fired_f[k] = 0; sp_pam_f[k] = 0; sp_ppl1_f[k] = 0;
 
@@ -1826,16 +1832,20 @@ __global__ __launch_bounds__(512, 1) void v2_sram_chunk_kernel(
                 float fpos = feco_on ? vst[CV_FECO_POS] : 0.0f;
                 float fvel = feco_on ? vst[CV_FECO_VEL] : 0.0f;
 
+                float ext_snap_k = vnc_ext_snap[tid];
+                float gi_ie_snap = ext_snap_k > 0.0f ? 0.5f * ext_snap_k : 0.0f;
+                float gi_ii_snap = ext_snap_k > 0.0f ? ext_snap_k : 0.0f;
+
                 float s_ie = vc[VCF_Q_PE] * vst[CV_S_IE], v_ie; int r_ie, sp_ie;
                 coba_lif_dev(vst[CV_V_IE], (int)vst[CV_REF_IE], vc[VCF_INV_C_IN], vc[VCF_GL_IN],
-                             vc[VCF_G_DN_IE] * s_dn, 0.0f, ee, ei, el, vc[VCF_VTH_IE], vr, (int)vc[VCF_IN_REF],
+                             vc[VCF_G_DN_IE] * s_dn, gi_ie_snap, ee, ei, el, vc[VCF_VTH_IE], vr, (int)vc[VCF_IN_REF],
                              &v_ie, &r_ie, &sp_ie);
                 if (sp_ie) s_ie += 1.0f;
                 vst[CV_V_IE] = v_ie; vst[CV_REF_IE] = (float)r_ie; vst[CV_S_IE] = s_ie;
 
                 float s_ii = vc[VCF_Q_PI] * vst[CV_S_II], v_ii; int r_ii, sp_ii;
                 coba_lif_dev(vst[CV_V_II], (int)vst[CV_REF_II], vc[VCF_INV_C_IN], vc[VCF_GL_IN],
-                             vc[VCF_G_DN_II] * s_dn, vc[VCF_G_FP_II] * fpos, ee, ei, el, vc[VCF_VTH_II], vr, (int)vc[VCF_IN_REF],
+                             vc[VCF_G_DN_II] * s_dn, vc[VCF_G_FP_II] * fpos + gi_ii_snap, ee, ei, el, vc[VCF_VTH_II], vr, (int)vc[VCF_IN_REF],
                              &v_ii, &r_ii, &sp_ii);
                 if (sp_ii) s_ii += 1.0f;
                 vst[CV_V_II] = v_ii; vst[CV_REF_II] = (float)r_ii; vst[CV_S_II] = s_ii;
@@ -1855,7 +1865,7 @@ __global__ __launch_bounds__(512, 1) void v2_sram_chunk_kernel(
                 float v_me = vst[CV_V_ME]; int r_me, sp_me = 0;
                 if (ext_on) {
                     coba_lif_dev(v_me, (int)vst[CV_REF_ME], vc[VCF_INV_C_E], vc[VCF_GL_E],
-                                 vc[VCF_G_EXT_TONIC] + vc[VCF_G_FP_EXT] * fpos + vc[VCF_G_FV_EXT] * fvel,
+                                 vc[VCF_G_EXT_TONIC] + vc[VCF_G_FP_EXT] * fpos + vc[VCF_G_FV_EXT] * fvel + gi_ii_snap,
                                  vc[VCF_G_II_EXT] * s_ii, ee, ei, el, vc[VCF_VTH_E], vr, (int)vc[VCF_REF_E],
                                  &v_me, &r_me, &sp_me);
                     vst[CV_V_ME] = v_me; vst[CV_REF_ME] = (float)r_me;
@@ -1927,9 +1937,6 @@ __global__ __launch_bounds__(512, 1) void v2_sram_chunk_kernel(
                 } else if (pr == 1 && xj <= s_fc[FC_x_off]) {
                     pr = 0; lup = t_ms; nu = 1;
                 }
-                if (f_glob == n_frames_b - 1 && pr == 1) {
-                    pr = 0; lup = t_ms; nu = 1;
-                }
                 s_pressed[tid] = pr; s_last_up[tid] = lup;
                 new_down_k[tid] = nd; new_up_k[tid] = nu;
                 if (is_global) {
@@ -1943,7 +1950,7 @@ __global__ __launch_bounds__(512, 1) void v2_sram_chunk_kernel(
                 unsigned int mask = 0;
                 for (int k = 0; k < 4; ++k) {
                     if (new_down_k[k]) mask |= (1u << k);
-                    if (new_up_k[k]) mask |= (1u << (4 + k));
+                    if (new_up_k[k] || (f_glob == n_frames_b - 1 && s_pressed[k] == 1)) mask |= (1u << (4 + k));
                 }
                 out_ev[(size_t)b * out_stride + (size_t)(in_frame_base + cf)] = (unsigned char)mask;
             }
@@ -2729,7 +2736,11 @@ class Level5V2CudaSRAM:
             ton4 = ep.get("tonic4", None)
             has_ton4 = (
                 ton4 is not None and not visual_off
-                and (float(cfg.get("g_lc10_dn_ns", 0.0)) > 0.0 or float(cfg.get("g_lc10_vnc_sustain", 0.0)) > 0.0)
+                and (
+                    float(cfg.get("g_lc10_dn_ns", 0.0)) > 0.0
+                    or float(cfg.get("g_lc10_vnc_sustain", 0.0)) > 0.0
+                    or float(cfg.get("g_l2_off_ext_ns", 0.0)) > 0.0
+                )
             )
             ton4_list.append(np.asarray(ton4, dtype=np.float32) if has_ton4 else None)
 

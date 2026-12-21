@@ -8,7 +8,7 @@ import pytest
 import torch
 
 from synapses.level5_v2_cuda_sram import Level5V2CudaSRAM
-from synapses.level5_v2_fast_engine import prepare_fast_connectomes
+from synapses.level5_v2_fast_engine import prepare_fast_connectomes, run_v2_fast_cpu
 from synapses.level5_v2_fast_trainer import (
     Level5V2SharedStreamGPU,
     OsuGpuStreamBank,
@@ -138,6 +138,7 @@ def _assert_episode_parity(res_got: dict, res_ref: dict, chart, lead_ms: int, la
         assert max_diff < 1e-6, f"{label} state[{idx}] max_diff={max_diff}"
 
 
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
 def test_shared_stream_gpu_parity_vs_cuda_sram(v2_conns, omega_s28):
     conns, fconn = v2_conns
     ch, enc, aud, st_prior = omega_s28
@@ -207,6 +208,7 @@ def test_verify_all_v2_gates_fast_parity_and_fast_fail(v2_conns):
     broken_cfg = dict(SUB10_MISS_GOAL_CFG, g_dn0_base_ns=15.0, g_vis_dn_ns=15.0)
     rep_bad = verify_all_v2_gates_fast(broken_cfg, connectomes=conns, max_workers=6, fast_fail=True)
     assert rep_bad["all_gates_passed"] is False
+    assert rep_bad["all_19_gates_passed"] is False
     assert rep_bad["fast_failed"] is True
     assert "v2_coupled_zero_spontaneous" in rep_bad["failed_gates"]
     assert rep_bad["wall_s"] < 10.0
@@ -234,6 +236,7 @@ def test_verify_all_v2_gates_fast_parity_and_fast_fail(v2_conns):
     )
 
 
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
 def test_throughput_and_vram_benchmark_07_planet_shaper(v2_conns):
     conns, fconn = v2_conns
 
@@ -357,3 +360,124 @@ def test_throughput_and_vram_benchmark_07_planet_shaper(v2_conns):
             f"  [Shared   B={B}] wall={s_row['wall_s']:.3f}s | {s_row['x_rt']:.1f}x RT | "
             f"peak_vram={s_row['peak_mb']:.1f}MB | max_replay={s_row['max_replay']:.4f}s | speedup={spd_vs:.2f}x"
         )
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
+def test_fast_trainer_audit_regressions_gpu(v2_conns, omega_s28):
+    """Verify P0-1, P0-2, P0-3, P0-5, and P1-7/P1-8 fixes in Level5V2SharedStreamGPU & Level5V2CudaSRAM."""
+    conns, fconn = v2_conns
+    ch, enc, aud, st_prior = omega_s28
+    lead = int(enc["lead_in_ms"])
+
+    nf = 800
+    kl = enc["kc_l"][:nf]
+    kr = enc["kc_r"][:nf]
+    aud_sub = aud[: nf * 5]
+    dn4_a = fast_compute_dn4_eff(enc["dn4"][:nf], enc["tonic4"][:nf], 0.04, 0.104, tau_mi1_ms=16.0)
+    t4_a = fast_asym_l3_sustain(enc["tonic4"][:nf], tau_rise_ms=28.0, tau_fall_ms=6.5, off_gain=1.7, tau_off_ms=10.0)
+    t4_b = (-0.5 * np.abs(t4_a)).astype(np.float32)  # strong L2 OFF snap negative tonic4
+    cfg_ext = dict(SUB10_MISS_GOAL_CFG, g_l2_off_ext_ns=4.5)
+
+    t_sub = [t[t <= nf * 5] for t in enc["targets_per_key"]]
+    ln_sub = [iv[iv[:, 0] <= nf * 5] if len(iv) else iv for iv in enc["ln_intervals_per_key"]]
+
+    # 1. P0-5: Level5V2CudaSRAM matches Level5V2SharedStreamGPU and CPU when g_l2_off_ext_ns > 0
+    sram2 = Level5V2CudaSRAM(2, connectomes=conns, fast_conn=fconn, chunk_frames=500)
+    shr2 = Level5V2SharedStreamGPU(2, connectomes=conns, fast_conn=fconn, chunk_frames=500)
+    eps_p05 = [
+        dict(
+            kc_l=kl, kc_r=kr, dn4=dn4_a, tonic4=t4_a if b == 0 else t4_b,
+            targets_per_key=t_sub, ln_intervals_per_key=ln_sub,
+            aud_band=aud_sub, seed=8203, rng_seed=9400 + b,
+            training=False, init_state=st_prior, cfg=cfg_ext,
+        )
+        for b in range(2)
+    ]
+    r_sram = sram2.run_batch(eps_p05)
+    r_shr = shr2.run_batch(eps_p05)
+    for b in range(2):
+        for k in range(4):
+            assert np.array_equal(r_sram[b]["downs"][k], r_shr[b]["downs"][k])
+            assert np.array_equal(r_sram[b]["ups"][k], r_shr[b]["ups"][k])
+    r_cpu0 = run_v2_fast_cpu(
+        kl, kr, dn4_a, t_sub, seed=8203, rng_seed=9400, training=False,
+        init_state=st_prior, cfg=cfg_ext, connectomes=conns, fast_conn=fconn,
+        aud_band=aud_sub, tonic4=t4_a, ln_intervals_per_key=ln_sub,
+    )
+    assert r_sram[0]["vnc_spikes"] == r_shr[0]["vnc_spikes"]
+    assert abs(r_sram[0]["v_min_mv"] - r_cpu0["v_min_mv"]) < 0.5
+
+    # 2. P0-1: dn4_shared paired with tonic4_per_arm uploads tonic4_per_arm (no OOB, matches CudaSRAM)
+    d_kl = torch.from_numpy(np.ascontiguousarray(kl)).to("cuda")
+    d_kr = torch.from_numpy(np.ascontiguousarray(kr)).to("cuda")
+    d_aud = torch.from_numpy(np.ascontiguousarray(aud_sub)).to("cuda")
+    r_p01 = shr2.run_shared_gpu_tensors(
+        eps_p05,
+        d_kc_l=d_kl,
+        d_kc_r=d_kr,
+        d_aud=d_aud,
+        n_frames=nf,
+        dn4_shared=dn4_a,
+        tonic4_per_arm=[t4_a, t4_b],
+    )
+    assert shr2.last_mode == "shared_kc_aud_vram"
+    for b in range(2):
+        for k in range(4):
+            assert np.array_equal(r_p01[b]["downs"][k], r_sram[b]["downs"][k])
+            assert np.array_equal(r_p01[b]["ups"][k], r_sram[b]["ups"][k])
+
+    # 3. P0-2: Switching from shared_dn_tonic=True warmup to per-arm dn4 with tonic4_per_arm=None
+    shr_sw = Level5V2SharedStreamGPU(2, connectomes=conns, fast_conn=fconn, chunk_frames=500)
+    shr_sw.compile_and_warmup(max_frames=nf, max_targets=1024, shared_kc_aud=True, shared_dn_tonic=True)
+    r_sw = shr_sw.run_shared_gpu_tensors(
+        eps_p05,
+        d_kc_l=d_kl,
+        d_kc_r=d_kr,
+        d_aud=d_aud,
+        n_frames=nf,
+        dn4_per_arm=[dn4_a, dn4_a],
+        tonic4_per_arm=None,
+    )
+    assert len(r_sw) == 2
+
+    # 4. P0-3: auto_share must NOT collapse overlapping time-shifted slices of the same backing array
+    nf_s = 400
+    t_sub_s = [t[t <= nf_s * 5] for t in enc["targets_per_key"]]
+    eps_shift = [
+        dict(
+            kc_l=enc["kc_l"][0:nf_s], kc_r=enc["kc_r"][0:nf_s],
+            dn4=dn4_a[0:nf_s], tonic4=t4_a[0:nf_s],
+            targets_per_key=t_sub_s, ln_intervals_per_key=ln_sub,
+            aud_band=aud[0 : nf_s * 5], seed=8203, rng_seed=9500,
+            training=False, init_state=st_prior, cfg=SUB10_MISS_GOAL_CFG,
+        ),
+        dict(
+            kc_l=enc["kc_l"][50 : 50 + nf_s], kc_r=enc["kc_r"][50 : 50 + nf_s],
+            dn4=dn4_a[50 : 50 + nf_s], tonic4=t4_a[50 : 50 + nf_s],
+            targets_per_key=t_sub_s, ln_intervals_per_key=ln_sub,
+            aud_band=aud[250 : (50 + nf_s) * 5], seed=8203, rng_seed=9500,
+            training=False, init_state=st_prior, cfg=SUB10_MISS_GOAL_CFG,
+        ),
+    ]
+    r_shift_ref = sram2.run_batch(eps_shift)
+    r_shift_got = shr2.run_batch(eps_shift, auto_share=True)
+    for b in range(2):
+        for k in range(4):
+            assert np.array_equal(r_shift_got[b]["downs"][k], r_shift_ref[b]["downs"][k])
+            assert np.array_equal(r_shift_got[b]["ups"][k], r_shift_ref[b]["ups"][k])
+
+    # 5. P1-7 / P1-8: Non-contiguous GPU tensors match contiguous tensors cleanly
+    d_kl_nc = d_kl.transpose(0, 1).contiguous().transpose(0, 1)
+    assert not d_kl_nc.is_contiguous()
+    r_nc = shr2.run_shared_batch(
+        eps_p05,
+        kc_l=d_kl_nc,
+        kc_r=d_kr,
+        aud_band=d_aud,
+        dn4_shared=dn4_a,
+        tonic4_per_arm=[t4_a, t4_b],
+    )
+    for b in range(2):
+        for k in range(4):
+            assert np.array_equal(r_nc[b]["downs"][k], r_sram[b]["downs"][k])
+            assert np.array_equal(r_nc[b]["ups"][k], r_sram[b]["ups"][k])

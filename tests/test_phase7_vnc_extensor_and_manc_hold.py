@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+import torch
 
 from synapses.level5_v2_cuda_sram import Level5V2CudaSRAM
 from synapses.level5_v2_fast_engine import (
@@ -67,6 +68,7 @@ def _make_concurrent_ln_1d_inputs(n_frames: int = 200):
     return kc_l, kc_r, dn4, ton4, tpk, ln_iv
 
 
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required for Level5V2 GPU parity checks")
 def test_backwards_compatibility_phase6b_and_manc(v2_conns, manc_conn):
     """Verify g_l2_off_ext_ns=0.0 and MancEmbodiedBody tonic4_row=None match Phase 6B bit-for-bit."""
     conns, fconn = v2_conns
@@ -141,6 +143,7 @@ def test_backwards_compatibility_phase6b_and_manc(v2_conns, manc_conn):
         assert np.array_equal(o_ref["feco_spikes_5x204"], o_new["feco_spikes_5x204"])
 
 
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required for Level5V2 GPU parity checks")
 def test_1d_cpu_vs_gpu_parity_and_l2_off_release_lag(v2_conns):
     """Verify exact CPU vs GPU parity and that g_l2_off_ext_ns=3.0 cuts LN release lag from ~75 ms to <= 25 ms."""
     conns, fconn = v2_conns
@@ -223,6 +226,7 @@ def test_19_biophysical_gates_pass_with_l2_off_ext(v2_conns):
     assert rep["tonic_gate"]["passed"] is True
 
 
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required for Level5V2SharedStreamGPU")
 def test_concurrent_ln_stress_1d_and_manc_3d(v2_conns, manc_conn):
     """Verify unbroken 600 ms LN hold during concurrent 3-lane tapping and <=30 ms L2 OFF snap in BOTH 1D VNC and MANC 3D."""
     # 1. 1D VNC (CPU + SharedStreamGPU) with all 4 lanes active concurrently
@@ -316,3 +320,53 @@ def test_concurrent_ln_stress_1d_and_manc_3d(v2_conns, manc_conn):
         for f in range(100):
             r_pos = body_1ms.step_5ms(np.zeros((5, 4), dtype=np.int8), tonic4_row=np.full(4, 0.3538, dtype=np.float64))
             assert np.all(r_pos["key_down_5x4"] == 0)
+
+
+def test_manc_finalize_events_final_30ms_short_tap(manc_conn):
+    """Regression test for P0-8: short tap pressed AND released inside the final 30 ms must not crash."""
+    from synapses.manc_embodied_fly import strip_timing_fields
+
+    body = MancEmbodiedBody(conn=manc_conn, mode="tethered")
+    body._step_ms = 500
+    # Lane 0: normal tap + short tap pressed and released within final 20 ms (480 -> 495)
+    body._downs_5ms[0] = [100, 480]
+    body._ups_5ms[0] = [140, 495]
+    # Lane 1: two rapid short taps inside final 30 ms
+    body._downs_5ms[1] = [100, 475, 490]
+    body._ups_5ms[1] = [140, 480, 495]
+    # Lane 2: press inside final 30 ms still held at end (unpaired)
+    body._downs_5ms[2] = [100, 485]
+    body._ups_5ms[2] = [140]
+    # Lane 3: long hold started before final 30 ms and still held at end
+    body._downs_5ms[3] = [100, 400]
+    body._ups_5ms[3] = [140]
+
+    downs, ups = body.finalize_events()
+    for k in range(4):
+        assert len(downs[k]) == len(ups[k]), f"Lane {k} mismatched down/up counts"
+    assert downs[0].tolist() == [100] and ups[0].tolist() == [140]
+    assert downs[1].tolist() == [100] and ups[1].tolist() == [140]
+    assert downs[2].tolist() == [100] and ups[2].tolist() == [140]
+    assert downs[3].tolist() == [100, 400] and ups[3].tolist() == [140, 500]
+
+    # Regression test for P0-9: strip_timing_fields removes wall-clock keys recursively
+    a = {"acc": 0.99, "wall_s": 1.2, "nested": [{"ms_per_sim_s": 5.0, "speed_x_rt": 2.0, "x": 1}]}
+    b = {"acc": 0.99, "wall_s": 9.8, "nested": [{"ms_per_sim_s": 99.0, "elapsed_s": 3.0, "x": 1}]}
+    assert strip_timing_fields(a) == strip_timing_fields(b)
+
+    # Regression test for P1-15: step_5ms tilt trace matches 1ms bit-for-bit & tonic_delay_ms=5 works
+    from synapses.manc_embodied_fly import simulate_manc_embodied
+
+    dn = np.zeros((100, 4), dtype=np.int8)
+    dn[20:40:5, 0] = 1
+    r5 = simulate_manc_embodied(dn, conn=manc_conn, mode="compliant", step_mode="5ms", record_traces=True)
+    r1 = simulate_manc_embodied(dn, conn=manc_conn, mode="compliant", step_mode="1ms", record_traces=True)
+    assert np.array_equal(r5["tilt_1ms"], r1["tilt_1ms"])
+
+    b_del = MancEmbodiedBody(
+        conn=manc_conn, mode="tethered", g_manc_lc10_hold_ns=6.0, g_manc_l2_off_ext_ns=6.0, tonic_delay_ms=5
+    )
+    out5 = b_del.step_5ms(np.zeros((5, 4), dtype=np.int8), tonic4_row=np.full(4, 0.3538))
+    assert b_del.prev_thorax_tilt_deg.shape == (2,)
+    assert b_del.last_thorax_tilt_deg_5x2.shape == (5, 2)
+    assert out5["thorax_tilt_deg"].shape == (2,)

@@ -2,16 +2,18 @@
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 
 import numpy as np
-
-os.environ.setdefault("CUDA_VISIBLE_DEVICES", "-1")
+import torch
 
 from synapses.coba_optic_lobe import (
     COBA_OPTIC_DEFAULT_CFG,
+    E_L_MEDULLA_MV,
+    G_L_VS_NS,
+    N_COBA_OFF_SNAP_CELLS,
     N_COBA_OPTIC_CELLS,
+    N_COBA_OPTIC_TOTAL_COMPARTMENTS,
     V_MAX_PHYS_MV,
     V_MIN_PHYS_MV,
     build_coba_optic_cfg,
@@ -19,12 +21,13 @@ from synapses.coba_optic_lobe import (
     run_coba_optic_lobe_5ms,
     verify_coba_optic_lobe_gates,
 )
+from synapses.frontier3_embodied_hyperacuity import get_hyperacuity_boxeye
 from synapses.level5_v2_fast_engine import prepare_fast_connectomes, run_v2_fast_cpu
 from synapses.level5_v2_spaced_training import load_trained_weights_npz
 from synapses.level5_v2_unified import load_v2_connectomes
 from synapses.osu_5k_challenger import _score_episode_challenger
-from synapses.osu_mania_fly_arena import parse_osu_4k
-from synapses.osu_optic_lobe_v7 import load_cached_optic_v7_stream
+from synapses.osu_mania_fly_arena import FRAME_SIZE, parse_osu_4k
+from synapses.osu_optic_lobe_v7 import get_boxeye, load_cached_optic_v7_stream
 from synapses.osu_pinnacle import OUT_DIR as PINNACLE_OUT_DIR, WEIGHTS_OUT_NPZ
 from synapses.osu_user_pool_multispeed import load_cached_speed_stream
 from synapses.osu_user_pool_trainer import POOL_DIR, synthesize_chart_audio_1ms
@@ -182,3 +185,70 @@ def test_coba_drop_in_pinnacle_cpu_and_archived_summary():
         m3 = summary["manc_3d_coba"][key]["coba_3d"]
         assert m3["combined_lazer_acc"] >= 0.995
         assert m3["concurrent_ln_retention"] >= 0.99
+
+
+def test_coba_audit_fixes_buf_tm9_init_nan_gate_gl_vs_and_cpu_boxeye():
+    """Verify P0-4/P0-6/P1-1/P1-3/P1-4 fixes: buf_tm9_mid init, NaN rejection, div0 guard, gl_vs, CPU BoxEye."""
+    # 1. Exact cell accounting & G_L_VS_NS alignment (tau_VS = 1500 pF / 0.20 nS = 7.5 s)
+    assert N_COBA_OPTIC_CELLS == 185
+    assert N_COBA_OFF_SNAP_CELLS == 4
+    assert N_COBA_OPTIC_TOTAL_COMPARTMENTS == 189
+    assert G_L_VS_NS == 0.20
+    assert E_L_MEDULLA_MV == -60.0
+
+    # 2. P1-1: buf_tm9_mid initialized to E_L_MEDULLA_MV (-60 mV), NOT 0.0 mV (E_exc).
+    # Compare zero-lead-in active bar stream vs identical stream preceded by 40 blank frames (200 ms > 128 ms ring).
+    cfg_slow = build_coba_optic_cfg(vs_v_init_px_ms=0.35)
+    t_act = 30
+    lead_pad = 40
+    z_act = np.zeros((t_act, 4), dtype=np.float32)
+    s_bar = np.zeros((t_act, 4), dtype=np.float32)
+    s_bar[:15, 0] = 0.50
+    d_zero_lead, t_zero_lead, _ = run_coba_optic_lobe_5ms(z_act, s_bar, s_bar, s_bar, z_act, cfg_slow)
+
+    z_pad = np.zeros((lead_pad + t_act, 4), dtype=np.float32)
+    s_bar_pad = np.zeros((lead_pad + t_act, 4), dtype=np.float32)
+    s_bar_pad[lead_pad : lead_pad + 15, 0] = 0.50
+    d_padded, t_padded, _ = run_coba_optic_lobe_5ms(z_pad, s_bar_pad, s_bar_pad, s_bar_pad, z_pad, cfg_slow)
+    assert np.allclose(d_zero_lead, d_padded[lead_pad:], atol=1e-6)
+    assert np.allclose(t_zero_lead, t_padded[lead_pad:], atol=1e-6)
+
+    # 3. P1-3: bar_thresh >= 0.50 and mid_off_thresh >= 0.50 never divide by zero or flip sign
+    for th in (0.50, 0.65):
+        cfg_hi = build_coba_optic_cfg(bar_thresh=th, mid_off_thresh=th)
+        s_hi_bar = np.full((40, 4), 0.90, dtype=np.float32)
+        z_40 = np.zeros((40, 4), dtype=np.float32)
+        d_hi, t_hi, st_hi = run_coba_optic_lobe_5ms(z_40, s_hi_bar, s_hi_bar, s_hi_bar, z_40, cfg_hi)
+        assert np.isfinite(d_hi).all()
+        assert np.isfinite(t_hi).all()
+        assert np.isfinite(st_hi["v_min_mv"]) and np.isfinite(st_hi["v_max_mv"])
+        assert V_MIN_PHYS_MV <= st_hi["v_min_mv"] <= st_hi["v_max_mv"] <= V_MAX_PHYS_MV
+
+    # 4. P1-4: NaN cell voltage propagates non-finite bounds instead of silently passing [-80, +10] mV
+    z_10 = np.zeros((10, 4), dtype=np.float32)
+    s_nan = np.zeros((10, 4), dtype=np.float32)
+    s_nan[2, 1] = np.nan
+    _d_nan, _t_nan, st_nan = run_coba_optic_lobe_5ms(z_10, s_nan, z_10, z_10, z_10)
+    assert not np.isfinite(st_nan["v_min_mv"])
+    assert not np.isfinite(st_nan["v_max_mv"])
+
+    # 5. P0-6: CPU BoxEye & Hyperacuity BoxEye work cleanly even on CUDA-enabled hosts
+    eye_cpu, yx_cpu, dev_cpu = get_boxeye(device="cpu")
+    assert dev_cpu.type == "cpu"
+    assert eye_cpu.receptor_centers.device.type == "cpu"
+    assert eye_cpu.min_frame_size.device.type == "cpu"
+    assert eye_cpu.conv.weight.device.type == "cpu"
+    x_cpu = torch.full((1, 1, FRAME_SIZE, FRAME_SIZE), 0.5, dtype=torch.float32, device="cpu")
+    with torch.no_grad():
+        out_cpu = eye_cpu(x_cpu)
+    assert out_cpu.device.type == "cpu"
+    assert out_cpu.shape == (1, 1, 1, len(yx_cpu))
+
+    eye_h, _yx_h, dev_h = get_hyperacuity_boxeye(5, device="cpu")
+    assert dev_h.type == "cpu"
+    assert eye_h.min_frame_size.device.type == "cpu"
+    assert eye_h.conv.weight.device.type == "cpu"
+    with torch.no_grad():
+        out_h = eye_h(x_cpu)
+    assert out_h.device.type == "cpu"
+    assert out_h.shape == (1, 1, 1, len(yx_cpu))

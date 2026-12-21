@@ -5,8 +5,9 @@ plays 4K osu!mania head-to-head in real time against the biological Level 5 v2 /
 MANC v1.2.3 fly brain, graded with the exact same `score_osu_4k` OD9 scorer.
 
 Parallel-safety:
-  - Defaults `CUDA_VISIBLE_DEVICES=-1` so importing or serving cached maps and running
-    `pytest` NEVER initializes `torch.cuda` while GPU training is active.
+  - Sets `CUDA_VISIBLE_DEVICES=-1` in the standalone server CLI (`main()`) so serving
+    cached maps never initializes `torch.cuda` while GPU training is active, without
+    mutating process-global CUDA visibility on plain module import.
   - Lazy-imports `OsuUserPoolEncoder` ONLY when encoding an uncached unseen `.osu` map
     (via a short-lived isolated subprocess when `CUDA_VISIBLE_DEVICES=-1`).
 
@@ -14,12 +15,6 @@ CLI:
   .\\.venv\\Scripts\\python.exe -m synapses.fly_vs_human_match [--host 127.0.0.1] [--port 8765] [--no-browser]
 """
 from __future__ import annotations
-
-# CRITICAL PARALLEL-SAFETY GUARD: Prevent transitive imports from initializing CUDA
-# during startup, cached matches, or pytest.
-import os
-
-os.environ.setdefault("CUDA_VISIBLE_DEVICES", "-1")
 
 import argparse
 from collections import OrderedDict
@@ -29,7 +24,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
 import math
-from pathlib import Path
+import os
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import subprocess
 import sys
 import tempfile
@@ -161,6 +157,7 @@ KNOWN_SPEEDS: tuple[int, ...] = (20, 22, 25, 27, 28, 30)
 TELEMETRY_BIN_MS: int = 20  # 50 Hz downsampled 4-DN firing + contact force HUD
 MAX_CACHED_MATCHES: int = 12
 MAX_CACHED_AUDIO_PCM: int = 8
+MAX_UPLOADED_CHARTS: int = 32
 
 _AUDIO_PCM_CACHE: OrderedDict[str, np.ndarray] = OrderedDict()
 _AUDIO_PCM_LOCK = threading.Lock()
@@ -456,10 +453,16 @@ def _find_cached_stream_files(
 ) -> tuple[Path, str] | None:
     """Return `(stream_dir, tag)` if a valid cached stream with `tonic4` exists on disk."""
     digest = chart.digest()
-    tags_to_try = [_speed_tag(slug, scroll_speed), _speed_tag(f"custom_{digest[:12]}", scroll_speed)]
-    if abs(float(scroll_speed) - round(float(scroll_speed))) > 1e-4:
-        s10 = int(round(float(scroll_speed) * 10))
-        tags_to_try.append(f"custom_{digest[:12]}_s{s10}")
+    s10 = int(round(float(scroll_speed) * 10))
+    tags_to_try = list(
+        dict.fromkeys(
+            [
+                _speed_tag(slug, scroll_speed),
+                f"custom_{digest[:12]}_s{s10}",
+                _speed_tag(f"custom_{digest[:12]}", scroll_speed),
+            ]
+        )
+    )
 
     for cdir in _candidate_stream_dirs(scroll_speed):
         if not cdir.exists():
@@ -611,15 +614,29 @@ def _encode_uncached_chart_gpu(
 # Audio Resolution & 44.1 kHz Synced WAV Synthesis
 # ---------------------------------------------------------------------------
 
+def _is_safe_relative_audio_name(audio_name: str) -> bool:
+    """Reject absolute paths, drive prefixes, NUL bytes, or `..` traversal segments."""
+    if not audio_name or "\x00" in audio_name:
+        return False
+    p_win = PureWindowsPath(audio_name)
+    p_pos = PurePosixPath(audio_name)
+    if p_win.is_absolute() or p_pos.is_absolute() or p_win.drive or p_win.root or p_pos.root:
+        return False
+    if ".." in p_win.parts or ".." in p_pos.parts:
+        return False
+    return True
+
+
 def _find_extracted_chart_audio(chart: OsuChart, slug: str | None = None, osu_text: str | None = None) -> Path | None:
     """Locate real song audio in `runs/osu-user-maps/audio` or `runs/osu-boss-maps/audio` or chart headers."""
     valid_exts = (".mp3", ".ogg", ".wav", ".flac")
-    if slug:
+    if slug and _is_safe_relative_audio_name(slug) and Path(slug).name == slug:
         for audio_dir in (_repo_path(AUDIO_DIR), _repo_path(BOSS_AUDIO_DIR)):
             if audio_dir.exists():
+                audio_root = audio_dir.resolve()
                 for ext in valid_exts:
-                    cand = audio_dir / f"{slug}{ext}"
-                    if cand.exists():
+                    cand = (audio_root / f"{slug}{ext}").resolve()
+                    if cand.is_relative_to(audio_root) and cand.is_file():
                         return cand
 
     text = osu_text
@@ -637,28 +654,43 @@ def _find_extracted_chart_audio(chart: OsuChart, slug: str | None = None, osu_te
             break
     if not audio_name or audio_name.lower() == "virtual.wav":
         return None
+    if not _is_safe_relative_audio_name(audio_name):
+        return None
 
     if src is not None:
-        cand = src.parent / audio_name
-        if cand.exists() and cand.suffix.lower() in valid_exts:
+        src_dir = src.parent.resolve()
+        cand = (src_dir / audio_name).resolve()
+        if cand.is_relative_to(src_dir) and cand.is_file() and cand.suffix.lower() in valid_exts:
             return cand
 
-    maps_root = _repo_path(USER_MAPS_ROOT)
+    maps_root = _repo_path(USER_MAPS_ROOT).resolve()
     if not maps_root.exists():
         return None
 
     if slug and slug in POOL_AUDIO_SUBDIRS:
-        sub = maps_root / POOL_AUDIO_SUBDIRS[slug] / audio_name
-        if sub.exists() and sub.suffix.lower() in valid_exts:
+        sub_root = (maps_root / POOL_AUDIO_SUBDIRS[slug]).resolve()
+        sub = (sub_root / audio_name).resolve()
+        if sub.is_relative_to(sub_root) and sub.is_file() and sub.suffix.lower() in valid_exts:
             return sub
 
-    # Avoid matching generic `audio.mp3` to the wrong song folder
-    if audio_name.lower() != "audio.mp3" or (slug and slug in POOL_AUDIO_SUBDIRS):
-        search_root = (maps_root / POOL_AUDIO_SUBDIRS[slug]) if (slug and slug in POOL_AUDIO_SUBDIRS) else maps_root
+    # Avoid matching generic `audio.mp3` to the wrong song folder; only rglob plain filenames
+    base_name = Path(audio_name).name
+    has_glob = any(ch in base_name for ch in ("*", "?", "[", "]"))
+    if (
+        base_name == audio_name
+        and not has_glob
+        and (base_name.lower() != "audio.mp3" or (slug and slug in POOL_AUDIO_SUBDIRS))
+    ):
+        search_root = (
+            (maps_root / POOL_AUDIO_SUBDIRS[slug]).resolve()
+            if (slug and slug in POOL_AUDIO_SUBDIRS)
+            else maps_root
+        )
         if search_root.exists():
-            for match in search_root.rglob(audio_name):
-                if match.suffix.lower() in valid_exts:
-                    return match
+            for match in search_root.rglob(base_name):
+                rmatch = match.resolve()
+                if rmatch.is_relative_to(search_root) and rmatch.is_file() and rmatch.suffix.lower() in valid_exts:
+                    return rmatch
     return None
 
 
@@ -1010,7 +1042,7 @@ class MatchBackend:
         self._pool_charts: dict[str, tuple[OsuChart, float]] = {}
         self._boss_charts: dict[str, OsuChart] = {}
         self._unseen_chart: OsuChart | None = None
-        self._uploaded_charts: dict[str, dict[str, Any]] = {}
+        self._uploaded_charts: OrderedDict[str, dict[str, Any]] = OrderedDict()
 
         self._v2_conns = None
         self._v2_fconn = None
@@ -1021,26 +1053,27 @@ class MatchBackend:
         self._matches: OrderedDict[str, dict[str, Any]] = OrderedDict()
 
     def _ensure_pool_loaded(self) -> None:
-        if not self._pool_charts:
-            pool_dir = _repo_path(POOL_DIR)
-            for slug, fname, stars in USER_POOL_MAPS:
-                p = pool_dir / fname
-                if p.exists():
-                    self._pool_charts[slug] = (parse_osu_4k(p), float(stars))
-        if not self._boss_charts:
-            boss_charts_dir = _repo_path(BOSS_CHARTS_DIR)
-            if boss_charts_dir.exists():
-                for slug in BOSS_SLUGS:
-                    p = boss_charts_dir / f"{slug}.osu"
+        with self._lock:
+            if not self._pool_charts:
+                pool_dir = _repo_path(POOL_DIR)
+                for slug, fname, stars in USER_POOL_MAPS:
+                    p = pool_dir / fname
                     if p.exists():
-                        try:
-                            self._boss_charts[slug] = parse_osu_4k(p)
-                        except Exception:
-                            continue
-        if self._unseen_chart is None:
-            up = _repo_path(UNSEEN_MAP_PATH)
-            if up.exists():
-                self._unseen_chart = parse_osu_4k(up)
+                        self._pool_charts[slug] = (parse_osu_4k(p), float(stars))
+            if not self._boss_charts:
+                boss_charts_dir = _repo_path(BOSS_CHARTS_DIR)
+                if boss_charts_dir.exists():
+                    for slug in BOSS_SLUGS:
+                        p = boss_charts_dir / f"{slug}.osu"
+                        if p.exists():
+                            try:
+                                self._boss_charts[slug] = parse_osu_4k(p)
+                            except Exception:
+                                continue
+            if self._unseen_chart is None:
+                up = _repo_path(UNSEEN_MAP_PATH)
+                if up.exists():
+                    self._unseen_chart = parse_osu_4k(up)
 
     def _ensure_v2_cpu(self) -> tuple[Any, dict]:
         with self._lock:
@@ -1144,6 +1177,12 @@ class MatchBackend:
 
     def get_catalog(self) -> dict[str, Any]:
         self._ensure_pool_loaded()
+        with self._lock:
+            pool_snapshot = list(self._pool_charts.items())
+            boss_snapshot = list(self._boss_charts.items())
+            unseen_chart = self._unseen_chart
+            uploaded_snapshot = list(self._uploaded_charts.items())
+
         pool_items = [
             self._chart_summary(
                 slug,
@@ -1152,7 +1191,7 @@ class MatchBackend:
                 category="pool",
                 slug_for_streams=slug,
             )
-            for slug, (chart, stars) in self._pool_charts.items()
+            for slug, (chart, stars) in pool_snapshot
         ]
         boss_items = [
             self._chart_summary(
@@ -1162,20 +1201,20 @@ class MatchBackend:
                 category="boss",
                 slug_for_streams=slug,
             )
-            for slug, chart in self._boss_charts.items()
+            for slug, chart in boss_snapshot
         ]
         unseen_items: list[dict[str, Any]] = []
-        if self._unseen_chart is not None:
+        if unseen_chart is not None:
             unseen_items.append(
                 self._chart_summary(
                     "unseen_human_pick",
-                    self._unseen_chart,
+                    unseen_chart,
                     stars=None,
                     category="unseen",
                     slug_for_streams="unseen_human_pick",
                 )
             )
-        for uid, entry in self._uploaded_charts.items():
+        for uid, entry in uploaded_snapshot:
             unseen_items.append(
                 self._chart_summary(
                     uid,
@@ -1208,11 +1247,15 @@ class MatchBackend:
         chart = parse_osu_4k_text(osu_text, source_path=None)
         digest = chart.digest()
         map_id = f"custom_{digest[:12]}"
-        self._uploaded_charts[map_id] = {
-            "chart": chart,
-            "filename": Path(filename).name,
-            "osu_text": osu_text,
-        }
+        with self._lock:
+            self._uploaded_charts[map_id] = {
+                "chart": chart,
+                "filename": Path(filename).name,
+                "osu_text": osu_text,
+            }
+            self._uploaded_charts.move_to_end(map_id)
+            while len(self._uploaded_charts) > MAX_UPLOADED_CHARTS:
+                self._uploaded_charts.popitem(last=False)
         summary = self._chart_summary(
             map_id,
             chart,
@@ -1229,26 +1272,35 @@ class MatchBackend:
 
     def _resolve_chart_entry(self, map_id: str) -> tuple[str, OsuChart, float | None, str | None]:
         self._ensure_pool_loaded()
-        if map_id in self._pool_charts:
-            ch, st = self._pool_charts[map_id]
-            return map_id, ch, st, None
-        if map_id.startswith("boss:"):
-            bslug = map_id[len("boss:") :]
-            if bslug in self._boss_charts:
-                return bslug, self._boss_charts[bslug], None, None
-        if map_id in self._boss_charts:
-            return map_id, self._boss_charts[map_id], None, None
-        if map_id == "unseen_human_pick" and self._unseen_chart is not None:
-            return "unseen_human_pick", self._unseen_chart, None, None
-        if map_id in self._uploaded_charts:
-            ent = self._uploaded_charts[map_id]
-            return map_id, ent["chart"], None, ent["osu_text"]
+        with self._lock:
+            if map_id in self._pool_charts:
+                ch, st = self._pool_charts[map_id]
+                return map_id, ch, st, None
+            if map_id.startswith("boss:"):
+                bslug = map_id[len("boss:") :]
+                if bslug in self._boss_charts:
+                    return bslug, self._boss_charts[bslug], None, None
+            if map_id in self._boss_charts:
+                return map_id, self._boss_charts[map_id], None, None
+            if map_id == "unseen_human_pick" and self._unseen_chart is not None:
+                return "unseen_human_pick", self._unseen_chart, None, None
+            if map_id in self._uploaded_charts:
+                ent = self._uploaded_charts[map_id]
+                return map_id, ent["chart"], None, ent["osu_text"]
         raise KeyError(f"Unknown map_id: {map_id!r}")
 
     def _resolve_weights_path(self, weights_arg: str | None) -> Path:
         if weights_arg:
-            p = _repo_path(Path(weights_arg))
-            if not p.exists():
+            p = _repo_path(Path(weights_arg)).resolve()
+            allowed_roots = (
+                _repo_path(RESULTS_DIR).resolve(),
+                (REPO_ROOT / "runs").resolve(),
+            )
+            if not any(p.is_relative_to(root) for root in allowed_roots):
+                raise ValueError(f"weights_path must reside inside results/ or runs/: {weights_arg!r}")
+            if p.suffix.lower() != ".npz":
+                raise ValueError(f"weights_path must be a .npz file: {weights_arg!r}")
+            if not p.is_file():
                 raise FileNotFoundError(f"Weights file not found: {weights_arg}")
             return p
         weights = discover_weight_files()
@@ -1307,19 +1359,18 @@ class MatchBackend:
         if max_sim_ms is not None and int(max_sim_ms) > 0:
             cutoff = float(duration_ms - lead_in_ms)
             clipped_notes = tuple(n for n in chart.notes if (n.start_ms + lead_in_ms) <= duration_ms)
-            if clipped_notes:
-                chart_eval = OsuChart(
-                    title=chart.title,
-                    artist=chart.artist,
-                    creator=chart.creator,
-                    version=chart.version,
-                    circle_size=chart.circle_size,
-                    overall_difficulty=chart.overall_difficulty,
-                    timing_points=chart.timing_points,
-                    notes=clipped_notes,
-                    duration_ms=max(1, int(round(cutoff))),
-                    source_path=chart.source_path,
-                )
+            chart_eval = OsuChart(
+                title=chart.title,
+                artist=chart.artist,
+                creator=chart.creator,
+                version=chart.version,
+                circle_size=chart.circle_size,
+                overall_difficulty=chart.overall_difficulty,
+                timing_points=chart.timing_points,
+                notes=clipped_notes,
+                duration_ms=max(1, int(round(cutoff))),
+                source_path=chart.source_path,
+            )
 
         conns, fconn = self._ensure_v2_cpu()
         w_seed = _pick_weight_seed(w_path, preferred=7201)
@@ -1554,25 +1605,43 @@ class MatchBackend:
 
         lane_pairs: list[list[tuple[float, float]]] = [[] for _ in range(4)]
         if events is not None:
+            if not isinstance(events, list):
+                raise ValueError("events must be a list of objects")
             for ev in events:
-                ln = int(ev["lane"])
+                if not isinstance(ev, dict):
+                    raise ValueError("Each event must be a JSON object with 'lane' and 'down_ms'")
+                if "lane" not in ev or "down_ms" not in ev:
+                    raise ValueError("Each event must contain 'lane' and 'down_ms'")
+                try:
+                    ln = int(ev["lane"])
+                    d_ms = float(ev["down_ms"])
+                    u_raw = ev.get("up_ms")
+                    u_ms = float(u_raw) if u_raw is not None else min(float(duration_ms), d_ms + 40.0)
+                except (TypeError, ValueError) as exc:
+                    raise ValueError(f"Malformed event fields: {exc}") from exc
                 if not (0 <= ln < 4):
                     raise ValueError(f"Invalid screen lane {ln}; must be 0..3")
-                d_ms = float(ev["down_ms"])
-                u_raw = ev.get("up_ms")
-                u_ms = float(u_raw) if u_raw is not None else min(float(duration_ms), d_ms + 40.0)
+                if not (math.isfinite(d_ms) and math.isfinite(u_ms)):
+                    raise ValueError("Event timestamps must be finite numbers")
                 if u_ms <= d_ms:
                     u_ms = d_ms + 1.0
                 lane_pairs[ln].append((d_ms, u_ms))
         elif downs_by_lane is not None:
-            if len(downs_by_lane) != 4:
-                raise ValueError("downs_by_lane must have length 4")
+            if not isinstance(downs_by_lane, list) or len(downs_by_lane) != 4:
+                raise ValueError("downs_by_lane must be a list of length 4")
             for ln in range(4):
                 ds = downs_by_lane[ln]
-                us = ups_by_lane[ln] if (ups_by_lane is not None and ln < len(ups_by_lane)) else []
+                if not isinstance(ds, list):
+                    raise ValueError("downs_by_lane entries must be lists")
+                us = ups_by_lane[ln] if (isinstance(ups_by_lane, list) and ln < len(ups_by_lane)) else []
                 for idx, d_val in enumerate(ds):
-                    d_ms = float(d_val)
-                    u_ms = float(us[idx]) if idx < len(us) else min(float(duration_ms), d_ms + 40.0)
+                    try:
+                        d_ms = float(d_val)
+                        u_ms = float(us[idx]) if idx < len(us) else min(float(duration_ms), d_ms + 40.0)
+                    except (TypeError, ValueError) as exc:
+                        raise ValueError(f"Malformed lane timestamps: {exc}") from exc
+                    if not (math.isfinite(d_ms) and math.isfinite(u_ms)):
+                        raise ValueError("Event timestamps must be finite numbers")
                     if u_ms <= d_ms:
                         u_ms = d_ms + 1.0
                     lane_pairs[ln].append((d_ms, u_ms))
@@ -1652,7 +1721,10 @@ def make_handler_class(backend: MatchBackend) -> type[BaseHTTPRequestHandler]:
             if length <= 0:
                 return {}
             raw = self.rfile.read(length)
-            return json.loads(raw.decode("utf8"))
+            data = json.loads(raw.decode("utf8"))
+            if not isinstance(data, dict):
+                raise ValueError("JSON request body must be an object")
+            return data
 
         def do_GET(self) -> None:  # noqa: N802
             parsed = urlparse(self.path)
@@ -1799,6 +1871,9 @@ def main(argv: list[str] | None = None) -> None:
         cdir = Path(args.cache_dir) if args.cache_dir else _repo_path(STREAMS_CUSTOM_DIR)
         _run_encode_only(Path(args.encode_only), args.scroll_speed, cdir, args.tag or "custom")
         return
+
+    # Standalone server defaults to CPU-only so cached matches never claim GPU VRAM
+    os.environ.setdefault("CUDA_VISIBLE_DEVICES", "-1")
 
     server, _backend = create_server(host=args.host, port=args.port)
     actual_port = server.server_address[1]

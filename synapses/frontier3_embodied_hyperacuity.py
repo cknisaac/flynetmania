@@ -11,12 +11,14 @@ Two causal biophysical advances built cleanly on top of Phase 8 (`osu-pinnacle-0
      calibration (`g_manc_lc10_hold_ns = g_manc_l2_off_ext_ns in {5.0, 6.0, 7.5} nS`) and
      `0`-blank-press verification.
 
-  2. ***Drosophila* Microsaccadic Retinal Hyperacuity (Juusola et al. 2017, *eLife*; Kemppainen et al. 2022, *PNAS*)**:
+  2. ***Drosophila* Microsaccadic Retinal Hyperacuity Proxy (inspired by Juusola et al. 2017, *eLife*; Kemppainen et al. 2022, *PNAS*)**:
      Resolves the `S = 20` (`v = 0.396 px/ms`) optical Rayleigh diffraction bottleneck on
-     `07_planet_shaper` (`6.03*`) via light-adapted photomechanical rhabdomere contraction
-     (`BoxEye` acceptance `kernel_size` sweep `13 -> 9 -> 7 -> 5` + crisp `|y - HIT_Y| <= 5 px`
-     judgment-line receptor strip while preserving the exact `721` ommatidia coordinates and
-     `< 1e-6` blank/uniform/ramp zero-gates, ZERO brain retraining!).
+     `07_planet_shaper` (`6.03*`) via a static spatial acceptance narrowing proxy emulating
+     the effective spatial resolution gain of light-adapted photomechanical rhabdomere
+     contraction (`BoxEye` acceptance `kernel_size` sweep `13 -> 9 -> 7 -> 5` + crisp
+     `|y - HIT_Y| <= 5 px` judgment-line receptor strip while preserving exact `721`
+     ommatidia coordinates and `< 1e-6` blank/uniform/ramp zero-gates, ZERO brain retraining;
+     does not simulate active lateral photomechanical rhabdomere microsaccades).
 """
 from __future__ import annotations
 
@@ -61,6 +63,7 @@ from .osu_optic_lobe_v7 import (
     BOXEYE_KERNEL_SIZE,
     OPTIC_V7_DIR,
     STRIP_SPECS,
+    _DeviceAwareBoxEye,
     _build_single_strip_projection,
     compute_optic_v7_streams,
     get_boxeye,
@@ -430,9 +433,10 @@ def get_hyperacuity_boxeye(
     base_eye, yx, dev = get_boxeye(device=device)
     if ks == BOXEYE_KERNEL_SIZE:
         return base_eye, yx, dev
-    eye = BoxEye(extent=BOXEYE_EXTENT, kernel_size=ks)
+    with torch.device(dev):
+        eye = _DeviceAwareBoxEye(extent=BOXEYE_EXTENT, kernel_size=ks)
     eye.receptor_centers = base_eye.receptor_centers.clone().to(dev)
-    eye.min_frame_size = base_eye.min_frame_size.clone()
+    eye.min_frame_size = base_eye.min_frame_size.clone().to(dev)
     eye.hexals = base_eye.hexals
     if hasattr(eye, "conv"):
         eye.conv = eye.conv.to(dev)
@@ -485,7 +489,7 @@ def verify_hyperacuity_zero_gates(
         p_stack = torch.as_tensor(np.stack(projs, axis=1), dtype=torch.float32, device=dev)
         rep_k: dict[str, float | bool] = {}
         ok_k = True
-        with torch.no_grad():
+        with torch.no_grad(), torch.device(dev):
             for name, arr in screens.items():
                 e = eye(torch.as_tensor(arr, dtype=torch.float32, device=dev)[None])[0, 0, 0]
                 out = torch.einsum("r,rsk->sk", e, p_stack).cpu().numpy()
@@ -631,7 +635,7 @@ def extract_hyperacuity_multistrip(
                     with np.load(npz_path, allow_pickle=False) as z:
                         if (
                             (not verify_sha or str(z["chart_sha"].item()) == chart_sha)
-                            and abs(float(z["scroll_speed"].item()) - float(scroll_speed)) < 1e-6
+                            and abs(float(z["scroll_speed"].item()) - float(scroll_speed)) < 1e-4
                             and int(z["frames"].item()) == n_frames
                             and int(z["kernel_size"].item()) == k
                             and abs(float(z["hit_half_h"].item()) - float(hit_half_h)) < 1e-5
@@ -704,7 +708,8 @@ def extract_hyperacuity_multistrip(
                 fast_out = torch.einsum("tr,rsk->tsk", vals, p_act).clamp(min=0.0).cpu().numpy()
                 if not parity_verified:
                     eye_k, _, _ = get_hyperacuity_boxeye(k, device="cpu")
-                    ref_e = eye_k(torch.as_tensor(arr[:8], dtype=torch.float32, device=dev)[None])[0, :, 0]
+                    with torch.device(dev):
+                        ref_e = eye_k(torch.as_tensor(arr[:8], dtype=torch.float32, device=dev)[None])[0, :, 0]
                     ref_out = torch.einsum("tr,rsk->tsk", ref_e, p_full).clamp(min=0.0).cpu().numpy()
                     max_diff = float(np.max(np.abs(ref_out - fast_out[:8])))
                     if max_diff >= 1e-5:
@@ -741,7 +746,7 @@ def extract_hyperacuity_multistrip(
                 s_mid=rec["s_mid"],
                 s_hi=rec["s_hi"],
                 chart_sha=np.asarray(chart_sha),
-                scroll_speed=np.float32(scroll_speed),
+                scroll_speed=np.float64(scroll_speed),
                 frames=np.int64(n_frames),
                 lead_in_ms=np.int64(lead_in_ms),
                 kernel_size=np.int64(k),
@@ -1026,7 +1031,8 @@ def render_readme(summary: dict[str, Any]) -> str:
         "## 1. Tethered vs. Free-Standing `compliant` 2-DoF Thorax `MANC 3D` Pinnacle (`S = 28`)",
         "",
         f"- **Compliant Blank-Screen `0`-Press Gate (`g = 5.0, 6.0, 7.5 nS`)**: `passed={bg1['passed']}` (`0` presses across all gains, `V in {bg1['per_gain'][f'{opt_g:.1f}']['v_bounds_mv']} mV`).",
-        f"- **Optimal Compliant Gain**: `g_manc_lc10_hold_ns = g_manc_l2_off_ext_ns = {opt_g:.1f} nS` (matching Phase 8's `6.0 nS` calibration!).",
+        f"- **Optimal Compliant Gain**: `g_manc_lc10_hold_ns = g_manc_l2_off_ext_ns = {opt_g:.1f} nS`"
+        + (" (matching Phase 8's `6.0 nS` calibration!)." if abs(opt_g - 6.0) < 1e-6 else " (vs Phase 8's `6.0 nS` tethered calibration)."),
         "",
         "| Map (`Speed`) | Mode (`g`) | **MANC 3D Acc / Exact** | `Rotated` Acc | Misses | **Max Combo** | `[300+, 300, 200, 100, 50, Miss]` | `LN Cov` | `Conc LN` | `Tail Med` | `Thorax z` (real mm, `min..max / std`) | `Pitch` (`min..max / std °`) | Peak Force | `MANC V` (mV) |",
         "|---|---|---:|---:|---:|---:|---|---:|---:|---:|---|---|---:|---|",

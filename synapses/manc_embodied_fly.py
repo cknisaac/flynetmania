@@ -9,8 +9,10 @@ using uniform global conductance scaling (ZERO per-neuron weight hacks):
   2. Conductance-Based VNC (`1,394` neurons, 1 ms): `796` VNC INs (`11,681` L<->R
      commissural & `5,443` T1<->T2 inter-leg edges) -> `265` T1/T2 MNs (`Ti_ext`
      initialized in physiological half-cycle anti-phase to hold tarsi cleanly lifted
-     at rest) -> selective downstream `IN+MN` ensemble readout (with `literal_mn`
-     readout also exposed for open-loop honesty).
+     at rest) -> `selective_ensemble` premotor readout proxy (`246` VNC interneurons +
+     `11` motor neurons across the 4 playing DNs, since steering/grooming DNs drive
+     bilateral premotor pools; open-loop `literal_mn` MN-only readout is also exposed
+     for anatomical honesty).
   3. NMJ & 3D Body (`5 ms` leg-nerve/NMJ delay): Tsodyks-Markram presynaptic STP
      + 2nd-order sarcomere twitch drive `coxa_pitch` & `femur_tibia` actuators in
      MuJoCo (`embodied_fly_leg.py`), physically pressing 4 spring-damper keycaps.
@@ -18,7 +20,12 @@ using uniform global conductance scaling (ZERO per-neuron weight hacks):
      `jointpos`/`jointvel` and tarsus `<touch>` contact force sensors drive the real
      `204` MANC `FeCO_club/claw/hook` & `CS_trochanter` sensory neurons -> `796` VNC
      INs -> `121` Ascending Neurons (`ANs`).
-  5. Modular `MancEmbodiedBody` class with exact `5 ms` causal `step_5ms(dn_spikes_5x4)`
+  5. Optional Optic-to-VNC Hold/Snap Bridge (`g_manc_lc10_hold_ns`, `g_manc_l2_off_ext_ns`):
+     Modeling shortcut injecting `LC10` bar-hold / `L2 OFF` release conductances directly
+     onto `Ti_flex`/`Ti_ext` MNs (bypassing central-brain DNs); `tonic_delay_ms=0` keeps
+     strict backward parity with archived `results/*`, while `tonic_delay_ms >= 5` routes
+     those conductances through a causal cervical conduction ring buffer.
+  6. Modular `MancEmbodiedBody` class with exact `5 ms` causal `step_5ms(dn_spikes_5x4)`
      and `step_1ms(dn_spikes_1x4)` methods ready for plug-and-play `139k` GPU brain
      integration.
 """
@@ -405,6 +412,15 @@ class MancEmbodiedBody:
 
     Designed for plug-and-play `5 ms` block-synchronized closed-loop integration with the
     `139,248`-neuron GPU whole-brain engine (and `level5_unified_bio` / `level5_v2_unified`).
+
+    Modeling notes:
+      - `readout="selective_ensemble"` aggregates `246` VNC premotor interneurons + `11`
+        motor neurons across the 4 playing DNs (premotor readout proxy); `readout="literal_mn"`
+        restricts NMJ actuation strictly to T1/T2 motor neurons.
+      - When `g_manc_lc10_hold_ns > 0` or `g_manc_l2_off_ext_ns > 0`, optic-lobe `LC10` hold /
+        `L2 OFF` release signals are applied via a direct descending-bridge shortcut onto VNC
+        `Ti_flex`/`Ti_ext` MNs. Keep `tonic_delay_ms=0` (default) for strict parity with archived
+        benchmarks, or pass `tonic_delay_ms >= 5` to enforce causal cervical conduction delay.
     """
 
     def __init__(
@@ -425,11 +441,14 @@ class MancEmbodiedBody:
         g_manc_l2_off_ext_ns: float = 0.0,
         tonic_hold_thresh: float = 0.18,
         tonic_ref: float = 0.3538,
+        tonic_delay_ms: int = 0,
     ):
         if mode not in ("tethered", "compliant"):
             raise ValueError(f"Unknown mode {mode!r}; expected 'tethered' or 'compliant'")
         if readout not in ("selective_ensemble", "literal_mn"):
             raise ValueError(f"Unknown readout {readout!r}; expected 'selective_ensemble' or 'literal_mn'")
+        if int(tonic_delay_ms) < 0:
+            raise ValueError(f"tonic_delay_ms must be >= 0, got {tonic_delay_ms}")
 
         self.mode = mode
         self.readout_mode = readout
@@ -440,6 +459,7 @@ class MancEmbodiedBody:
         self.g_manc_l2_off_ext_ns = float(g_manc_l2_off_ext_ns)
         self.tonic_hold_thresh = float(tonic_hold_thresh)
         self.tonic_ref = float(tonic_ref)
+        self._tonic_delay_ms = int(tonic_delay_ms)
 
         self.conn = load_manc_v12_connectome(CONNECTOME_NPZ) if conn is None else conn
         self.p = dict(MANC_VNC_PARAMS)
@@ -576,6 +596,10 @@ class MancEmbodiedBody:
         )
         self._lc10_hold_4 = np.zeros(4, dtype=np.float64)
         self._l2_off_ext_4 = np.zeros(4, dtype=np.float64)
+        self._lc10_hold_raw_4 = np.zeros(4, dtype=np.float64)
+        self._l2_off_ext_raw_4 = np.zeros(4, dtype=np.float64)
+        self._lc10_hold_buf = np.zeros((self._tonic_delay_ms + 1, 4), dtype=np.float64)
+        self._l2_off_ext_buf = np.zeros((self._tonic_delay_ms + 1, 4), dtype=np.float64)
         self._ext_snap_gain = 6.0
 
         self.reset()
@@ -633,6 +657,10 @@ class MancEmbodiedBody:
         self._gstep = 0
         self._lc10_hold_4.fill(0.0)
         self._l2_off_ext_4.fill(0.0)
+        self._lc10_hold_raw_4.fill(0.0)
+        self._l2_off_ext_raw_4.fill(0.0)
+        self._lc10_hold_buf.fill(0.0)
+        self._l2_off_ext_buf.fill(0.0)
         for _ in range(self._warmup_ms):
             self._advance_1ms_raw(self._zero_dn, record_stats=False)
         self._sens_pos_buf.fill(0.0)
@@ -668,8 +696,20 @@ class MancEmbodiedBody:
         self._max_abs_pitch_deg = 0.0
         self._max_abs_roll_deg = 0.0
         self._last_tilt_deg = np.zeros(2, dtype=np.float64)
+        self._prev_thorax_tilt_deg = np.zeros(2, dtype=np.float64)
+        self._last_tilt_5x2 = np.zeros((5, 2), dtype=np.float64)
         self._v_min_mv = float(self.p["e_l_mv"])
         self._v_max_mv = float(self.p["e_l_mv"])
+
+    @property
+    def prev_thorax_tilt_deg(self) -> np.ndarray:
+        """Thorax `(pitch, roll)` degrees snapshotted strictly BEFORE the latest `step_5ms` call."""
+        return self._prev_thorax_tilt_deg.copy()
+
+    @property
+    def last_thorax_tilt_deg_5x2(self) -> np.ndarray:
+        """Exact 1 ms `(5, 2)` thorax `(pitch, roll)` degrees recorded during the latest `step_5ms` call."""
+        return self._last_tilt_5x2.copy()
 
     def _advance_1ms_raw(self, dn_row: np.ndarray, *, record_stats: bool) -> tuple[float, float]:
         vmin, vmax = _manc_embodied_substep_1ms(
@@ -802,20 +842,36 @@ class MancEmbodiedBody:
                     ratio = tk * inv_tref
                     if ratio > 1.25:
                         ratio = 1.25
-                    self._lc10_hold_4[k] = self.g_manc_lc10_hold_ns * ratio
-                    self._l2_off_ext_4[k] = 0.0
+                    self._lc10_hold_raw_4[k] = self.g_manc_lc10_hold_ns * ratio
+                    self._l2_off_ext_raw_4[k] = 0.0
                 elif self.g_manc_l2_off_ext_ns > 0.0 and self._pressed_1ms[k] and tk < 0.0:
                     off_ratio = (-tk) * inv_tref
                     if off_ratio > 1.5:
                         off_ratio = 1.5
-                    self._lc10_hold_4[k] = 0.0
-                    self._l2_off_ext_4[k] = self.g_manc_l2_off_ext_ns * off_ratio
+                    self._lc10_hold_raw_4[k] = 0.0
+                    self._l2_off_ext_raw_4[k] = self.g_manc_l2_off_ext_ns * off_ratio
                 else:
-                    self._lc10_hold_4[k] = 0.0
-                    self._l2_off_ext_4[k] = 0.0
+                    self._lc10_hold_raw_4[k] = 0.0
+                    self._l2_off_ext_raw_4[k] = 0.0
         else:
-            self._lc10_hold_4.fill(0.0)
-            self._l2_off_ext_4.fill(0.0)
+            self._lc10_hold_raw_4.fill(0.0)
+            self._l2_off_ext_raw_4.fill(0.0)
+
+        if self._tonic_delay_ms > 0:
+            t_len = self._tonic_delay_ms + 1
+            w_slot = self._step_ms % t_len
+            self._lc10_hold_buf[w_slot] = self._lc10_hold_raw_4
+            self._l2_off_ext_buf[w_slot] = self._l2_off_ext_raw_4
+            if self._step_ms >= self._tonic_delay_ms:
+                r_slot = (self._step_ms - self._tonic_delay_ms) % t_len
+                self._lc10_hold_4[:] = self._lc10_hold_buf[r_slot]
+                self._l2_off_ext_4[:] = self._l2_off_ext_buf[r_slot]
+            else:
+                self._lc10_hold_4.fill(0.0)
+                self._l2_off_ext_4.fill(0.0)
+        else:
+            self._lc10_hold_4[:] = self._lc10_hold_raw_4
+            self._l2_off_ext_4[:] = self._l2_off_ext_raw_4
         vmin, vmax = self._advance_1ms_raw(dn_row, record_stats=True)
         if vmin < self._v_min_mv:
             self._v_min_mv = vmin
@@ -891,11 +947,15 @@ class MancEmbodiedBody:
         assert dn.shape == (5, 4), f"Expected dn_spikes_5x4 shape (5, 4), got {dn.shape}"
         t4_arr = None if tonic4_row is None else np.asarray(tonic4_row, dtype=np.float64)
 
+        # Snapshot pre-step thorax tilt before the 5 ms MuJoCo step to prevent causal leakage
+        self._prev_thorax_tilt_deg = self._last_tilt_deg.copy()
+
         key_down_5x4 = np.empty((5, 4), dtype=np.int8)
         key_norm_5x4 = np.empty((5, 4), dtype=np.float64)
         contact_n_5x4 = np.empty((5, 4), dtype=np.float64)
         an_spikes_5x121 = np.empty((5, self.n_an), dtype=np.int8)
         feco_spikes_5x204 = np.empty((5, self.n_sn), dtype=np.int8)
+        thorax_tilt_deg_5x2 = np.empty((5, 2), dtype=np.float64)
 
         for s_i in range(5):
             t4_i = None if t4_arr is None else (t4_arr if t4_arr.ndim == 1 else t4_arr[s_i])
@@ -905,7 +965,9 @@ class MancEmbodiedBody:
             contact_n_5x4[s_i] = r1["contact_n_4"]
             an_spikes_5x121[s_i] = r1["an_spikes_121"]
             feco_spikes_5x204[s_i] = r1["feco_spikes_204"]
+            thorax_tilt_deg_5x2[s_i] = r1["thorax_tilt_deg"]
 
+        self._last_tilt_5x2 = thorax_tilt_deg_5x2
         an_counts_4 = an_spikes_5x121.sum(axis=0).astype(np.float64) @ self.an_leg_mask
         an_rate_hz_4legs = an_counts_4 / (0.005 * self.an_leg_counts)
         return {
@@ -926,8 +988,10 @@ class MancEmbodiedBody:
         for k in range(4):
             d_list = list(self._downs_5ms[k])
             u_list = list(self._ups_5ms[k])
-            if d_list and d_list[-1] + 30 > self._step_ms:
+            while d_list and d_list[-1] + 30 > self._step_ms:
                 d_list.pop()
+                if len(u_list) > len(d_list):
+                    u_list.pop()
             if len(u_list) < len(d_list):
                 u_list.append(end_5ms)
             d_arr = np.asarray(d_list, dtype=np.int64)
@@ -987,7 +1051,7 @@ class MancEmbodiedBody:
             in_spikes=int(self._sp_counts[self.in_start : self.mn_start].sum()),
             mn_spikes_by_leg=mn_sp_by_leg,
             mn_ext_spikes=mn_ext_spikes,
-            mn_ext_hz=float(mn_ext_spikes / (8.0 * dur_s)),
+            mn_ext_hz=float(mn_ext_spikes / (float(max(1, int(np.sum(mn_role == 2)))) * dur_s)),
             an_spikes=int(an_sp_vec.sum()),
             an_rate_hz_4legs=[float(x) for x in an_rate_hz_4legs],
             sp_counts=self._sp_counts.copy(),
@@ -1040,7 +1104,7 @@ def simulate_manc_embodied(
                 cf_1ms[s0 : s0 + 5] = res["contact_n_5x4"]
                 an_1ms[s0 : s0 + 5] = res["an_spikes_5x121"]
                 feco_1ms[s0 : s0 + 5] = res["feco_spikes_5x204"]
-                tilt_1ms[s0 : s0 + 5] = res["thorax_tilt_deg"]
+                tilt_1ms[s0 : s0 + 5] = body.last_thorax_tilt_deg_5x2
     else:
         for s in range(n_ms):
             res = body.step_1ms(dn[s])
@@ -1569,6 +1633,31 @@ def render_readme(summary: dict) -> str:
     return "\n".join(lines)
 
 
+_NON_DETERMINISTIC_TIMING_KEYS = frozenset({
+    "wall_s",
+    "wall_5ms_s",
+    "wall_1ms_s",
+    "ms_per_sim_s",
+    "throughput_ms_per_sim_s",
+    "step_5ms_throughput_ms_per_sim_s",
+    "speed_x_rt",
+    "elapsed_s",
+})
+
+
+def strip_timing_fields(obj):
+    """Recursively strip non-deterministic wall-clock/throughput keys for deterministic `--verify`."""
+    if isinstance(obj, dict):
+        return {
+            k: strip_timing_fields(v)
+            for k, v in obj.items()
+            if k not in _NON_DETERMINISTIC_TIMING_KEYS
+        }
+    if isinstance(obj, list):
+        return [strip_timing_fields(v) for v in obj]
+    return obj
+
+
 def run_study(out: Path = OUT, seeds=LANE_SEEDS, verify: bool = False) -> dict:
     t0 = time.perf_counter()
     conn = load_manc_v12_connectome(CONNECTOME_NPZ)
@@ -1602,7 +1691,7 @@ def run_study(out: Path = OUT, seeds=LANE_SEEDS, verify: bool = False) -> dict:
 
     if verify:
         archived = json.loads((out / "summary.json").read_text(encoding="utf8"))
-        assert archived == summary, "manc-embodied-001 summary mismatch!"
+        assert strip_timing_fields(archived) == strip_timing_fields(summary), "manc-embodied-001 summary mismatch!"
         assert summary["all_gates_passed"], f"Gates failed: {summary['gates']}"
         return summary
 

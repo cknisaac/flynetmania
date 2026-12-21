@@ -1,13 +1,12 @@
 """Tests for Live Playable Fly-vs-Human 4K osu!mania Match Web App (CPU-only)."""
 from __future__ import annotations
 
-import os
-
-os.environ.setdefault("CUDA_VISIBLE_DEVICES", "-1")
-
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import threading
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -50,9 +49,23 @@ def _http_post_json(url: str, payload: dict) -> tuple[int, dict]:
         return err.code, json.loads(err.read().decode("utf8"))
 
 
+def _http_post_raw(url: str, raw_body: bytes) -> tuple[int, dict]:
+    req = Request(
+        url,
+        data=raw_body,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=240) as resp:
+            return resp.status, json.loads(resp.read().decode("utf8"))
+    except HTTPError as err:
+        return err.code, json.loads(err.read().decode("utf8"))
+
+
 @pytest.fixture(scope="module")
 def match_server():
-    assert not torch.cuda.is_initialized(), "torch.cuda must remain uninitialized before server startup"
+    cuda_was_init = torch.cuda.is_initialized()
     server, backend = create_server(host="127.0.0.1", port=0)
     port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -63,12 +76,18 @@ def match_server():
         server.shutdown()
         server.server_close()
         thread.join(timeout=5)
-        assert not torch.cuda.is_initialized(), "torch.cuda must NEVER be initialized during CPU tests"
+        if not cuda_was_init:
+            assert not torch.cuda.is_initialized(), "torch.cuda must NEVER be initialized during CPU tests"
+
+
+def _assert_no_new_cuda(cuda_was_init: bool) -> None:
+    if not cuda_was_init:
+        assert not torch.cuda.is_initialized(), "torch.cuda must remain uninitialized during CPU tests"
 
 
 def test_ui_html_and_catalog(match_server):
     base_url, _ = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     # 1. GET /
     status, headers, body = _http_get(f"{base_url}/")
@@ -113,7 +132,7 @@ def test_ui_html_and_catalog(match_server):
     assert "unseen_human_pick" in unseen_ids
     assert len(cat["weights"]) >= 1
     assert cat["default_weights"] is not None
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
 
 def test_upload_osu_validation_and_registration(match_server):
@@ -167,7 +186,7 @@ def test_upload_osu_validation_and_registration(match_server):
 
 def test_prepare_match_audio_and_perfect_human_scoring(match_server):
     base_url, _ = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     # Run fast CPU match on cached unseen_human_pick @ S=28
     status, match = _http_post_json(
@@ -253,12 +272,12 @@ def test_prepare_match_audio_and_perfect_human_scoring(match_server):
     assert scored_bad["human_score"]["misses"] > 0
     assert scored_bad["human_score"]["combined_lazer_acc"] < 0.8
 
-    assert not torch.cuda.is_initialized(), "torch.cuda must remain uninitialized throughout all tests"
+    _assert_no_new_cuda(cuda_was_init)
 
 
 def test_prepare_match_manc_3d_cpu_only(match_server):
     base_url, _ = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     status, match = _http_post_json(
         f"{base_url}/api/prepare_match",
@@ -278,7 +297,7 @@ def test_prepare_match_manc_3d_cpu_only(match_server):
     assert match["telemetry"]["contact_force_mode"] == "mujoco_3d"
     assert len(match["fly_events_by_lane"]) == 4
     assert len(match["notes"]) > 0
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
 
 @pytest.mark.parametrize(
@@ -290,7 +309,7 @@ def test_prepare_match_manc_3d_cpu_only(match_server):
 )
 def test_prepare_match_manc_3d_phase8_full_maps(match_server, map_id, min_acc, min_ln_cov):
     base_url, _ = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     status, match = _http_post_json(
         f"{base_url}/api/prepare_match",
@@ -311,12 +330,12 @@ def test_prepare_match_manc_3d_phase8_full_maps(match_server, map_id, min_acc, m
     assert fs["combined_lazer_acc"] >= min_acc
     assert fs["ln_hold_coverage"] >= min_ln_cov
     assert fs["ln_tail_acc"] >= 0.85
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
 
 def test_default_weights_priority_and_brain_profiles(match_server):
     base_url, _ = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     status, _hdrs, c_body = _http_get(f"{base_url}/api/catalog")
     assert status == 200
@@ -354,12 +373,12 @@ def test_default_weights_priority_and_brain_profiles(match_server):
     assert resolve_brain_profile(expected_prefix[6])[0] is LAMINA_GOAL_CFG
     assert resolve_brain_profile(expected_prefix[7])[0] is MISS_REDUCED_CFG
     assert resolve_brain_profile(expected_prefix[8])[0] is MISS_REDUCED_CFG
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
 
 def test_prepare_match_unseen_phase8_high_accuracy(match_server):
     base_url, _ = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     status_s20, match_s20 = _http_post_json(
         f"{base_url}/api/prepare_match",
@@ -390,7 +409,7 @@ def test_prepare_match_unseen_phase8_high_accuracy(match_server):
     assert "Phase 8" in match["brain_profile"]
     assert match["audio_source"] == "synthesized"
     assert match["fly_score"]["combined_lazer_acc"] > 0.99
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
     # Backwards-compatibility check: Phase 7 and Phase 6B weights still run cleanly
     status_7, match_7 = _http_post_json(
@@ -418,12 +437,12 @@ def test_prepare_match_unseen_phase8_high_accuracy(match_server):
     assert status_6b == 200
     assert "Phase 6B" in match_6b["brain_profile"]
     assert match_6b["fly_score"]["combined_lazer_acc"] >= 0.80
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
 
 def test_optic_v7_live_cpu_extract_frame_alignment(match_server):
     _base_url, backend = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     synth_osu = "\n".join([
         "osu file format v14",
@@ -458,12 +477,12 @@ def test_optic_v7_live_cpu_extract_frame_alignment(match_server):
         assert arr.shape == (target_frames, 4)
         assert arr.dtype == np.float32
     assert float(np.max(s_hit)) > 0.0
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
 
 def test_prepare_match_pool_map_real_song_audio(match_server):
     base_url, _ = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     status, match = _http_post_json(
         f"{base_url}/api/prepare_match",
@@ -495,11 +514,11 @@ def test_prepare_match_pool_map_real_song_audio(match_server):
     lead_samples = int(round(match["lead_in_ms"] * 44.1))
     assert np.max(np.abs(pcm[:lead_samples])) == 0
     assert np.max(np.abs(pcm[lead_samples:])) > 5000
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
 
 def test_boss_gauntlet_absent_graceful(monkeypatch, tmp_path):
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
     monkeypatch.setattr(fvh_mod, "BOSS_CHARTS_DIR", tmp_path / "missing_charts")
     monkeypatch.setattr(fvh_mod, "BOSS_AUDIO_DIR", tmp_path / "missing_audio")
     monkeypatch.setattr(fvh_mod, "BOSS_STREAMS_S28_DIR", tmp_path / "missing_streams")
@@ -510,7 +529,7 @@ def test_boss_gauntlet_absent_graceful(monkeypatch, tmp_path):
     assert cat["ok"] is True
     assert cat["boss_maps"] == []
     assert len(cat["pool_maps"]) == 7
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
 
 def test_boss_gauntlet_discovery_and_galaxy_collapse(match_server):
@@ -519,7 +538,7 @@ def test_boss_gauntlet_discovery_and_galaxy_collapse(match_server):
         pytest.skip("runs/osu-boss-maps/charts/galaxy_collapse.osu not present")
 
     base_url, _ = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     status, _hdrs, c_body = _http_get(f"{base_url}/api/catalog")
     assert status == 200
@@ -547,12 +566,12 @@ def test_boss_gauntlet_discovery_and_galaxy_collapse(match_server):
     assert match["optic_mode"] == "v7"
     assert match["thorax_mode"] == "tethered"
     assert match["fly_score"]["combined_lazer_acc"] > 0.98
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
 
 def test_frontier3_coba_optic_mode_unseen(match_server):
     base_url, _ = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     status, match = _http_post_json(
         f"{base_url}/api/prepare_match",
@@ -569,12 +588,12 @@ def test_frontier3_coba_optic_mode_unseen(match_server):
     assert match["thorax_mode"] == "tethered"
     assert match["telemetry"]["optic_mode"] == "coba"
     assert match["fly_score"]["combined_lazer_acc"] > 0.99
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
 
 
 def test_frontier3_compliant_thorax_mode_cc_omega(match_server):
     base_url, _ = match_server
-    assert not torch.cuda.is_initialized()
+    cuda_was_init = torch.cuda.is_initialized()
 
     status, match = _http_post_json(
         f"{base_url}/api/prepare_match",
@@ -597,4 +616,268 @@ def test_frontier3_compliant_thorax_mode_cc_omega(match_server):
     fs = match["fly_score"]
     assert fs["combined_lazer_acc"] > 0.99
     assert fs["ln_hold_coverage"] >= 0.90
-    assert not torch.cuda.is_initialized()
+    _assert_no_new_cuda(cuda_was_init)
+
+
+def test_p0_7_cached_stream_naming_s280_and_s28(monkeypatch, tmp_path):
+    """P0-7 regression: `_find_cached_stream_files` resolves both `_s280` (s10) and `_s28` tags."""
+    osu_txt = "\n".join([
+        "osu file format v14",
+        "[General]",
+        "AudioFilename: virtual.wav",
+        "Mode: 3",
+        "[Metadata]",
+        "Title:Cache Tag Test",
+        "Artist:Pytest",
+        "Version:4K",
+        "[Difficulty]",
+        "CircleSize:4",
+        "OverallDifficulty:9",
+        "[TimingPoints]",
+        "1000,500,4,2,1,70,1,0",
+        "[HitObjects]",
+        "64,192,1000,1,0,0:0:0:0:",
+    ])
+    chart = parse_osu_4k_text(osu_txt, source_path=None)
+    digest = chart.digest()
+    slug = f"custom_{digest[:12]}"
+
+    def _write_dummy_stream(cdir: Path, tag: str, speed: float) -> None:
+        cdir.mkdir(parents=True, exist_ok=True)
+        meta = {
+            "chart_digest": digest,
+            "scroll_speed": float(speed),
+            "lead_in_ms": 0,
+            "frames": 10,
+        }
+        (cdir / f"{tag}.json").write_text(json.dumps(meta), encoding="utf8")
+        np.save(cdir / f"{tag}_kc_l.npy", np.zeros((10, 4), dtype=np.float32))
+        np.save(cdir / f"{tag}_kc_r.npy", np.zeros((10, 4), dtype=np.float32))
+        np.save(cdir / f"{tag}_dn4.npy", np.zeros((10, 4), dtype=np.float32))
+        np.save(cdir / f"{tag}_tonic4.npy", np.zeros((10, 4), dtype=np.float32))
+
+    # Case 1: `_encode_uncached_chart_gpu` writes `custom_<digest>_s280` for integer speed 28.0
+    dir_s280 = tmp_path / "custom_s280"
+    _write_dummy_stream(dir_s280, f"{slug}_s280", 28.0)
+    monkeypatch.setattr(fvh_mod, "STREAMS_CUSTOM_DIR", dir_s280)
+    monkeypatch.setattr(fvh_mod, "STREAMS_S28_DIR", tmp_path / "empty_s28")
+    monkeypatch.setattr(fvh_mod, "BOSS_STREAMS_S28_DIR", tmp_path / "empty_boss")
+    monkeypatch.setattr(fvh_mod, "STREAMS_INTERP_DIR", tmp_path / "empty_interp")
+
+    found_s280 = fvh_mod._find_cached_stream_files(chart, slug, 28.0)
+    assert found_s280 is not None
+    assert found_s280[0] == dir_s280
+    assert found_s280[1] == f"{slug}_s280"
+    loaded_s280 = fvh_mod._load_cached_stream(chart, slug, 28.0)
+    assert loaded_s280 is not None and loaded_s280["frames"] == 10
+
+    # Case 2: Legacy/pool naming `custom_<digest>_s28` also resolves cleanly
+    dir_s28 = tmp_path / "custom_s28"
+    _write_dummy_stream(dir_s28, f"{slug}_s28", 28.0)
+    monkeypatch.setattr(fvh_mod, "STREAMS_CUSTOM_DIR", dir_s28)
+    found_s28 = fvh_mod._find_cached_stream_files(chart, slug, 28.0)
+    assert found_s28 is not None
+    assert found_s28[0] == dir_s28
+    assert found_s28[1] == f"{slug}_s28"
+
+    # Case 3: Uncached integer speed 24.0 (`_s240`) also resolves cleanly
+    dir_s240 = tmp_path / "custom_s240"
+    _write_dummy_stream(dir_s240, f"{slug}_s240", 24.0)
+    monkeypatch.setattr(fvh_mod, "STREAMS_CUSTOM_DIR", dir_s240)
+    found_s240 = fvh_mod._find_cached_stream_files(chart, "unseen_human_pick", 24.0)
+    assert found_s240 is not None
+    assert found_s240[1] == f"{slug}_s240"
+
+
+def test_p0_11_import_does_not_poison_cuda_visible_devices():
+    """P0-11 regression: importing `fly_vs_human_match` must not set `CUDA_VISIBLE_DEVICES=-1`."""
+    env = dict(os.environ)
+    env.pop("CUDA_VISIBLE_DEVICES", None)
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import os, synapses.fly_vs_human_match; print(repr(os.environ.get('CUDA_VISIBLE_DEVICES')))",
+        ],
+        cwd=str(fvh_mod.REPO_ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert proc.stdout.strip() == "None"
+
+
+def test_p1_16_path_traversal_malformed_events_and_max_sim_ms(match_server, tmp_path):
+    """P1-16 regression: path traversal rejection, HTTP 400 on malformed events, empty max_sim_ms clip, thread safety."""
+    base_url, backend = match_server
+
+    # 1. Path traversal / non-.npz rejection on weights_path -> HTTP 400
+    for bad_w in (
+        "../../etc/passwd",
+        "../README.md",
+        "results/../../README.md",
+        "results/codebase-audit-001/README.md",
+        str((tmp_path / "outside.npz").resolve()),
+    ):
+        st, body = _http_post_json(
+            f"{base_url}/api/prepare_match",
+            {
+                "map_id": "unseen_human_pick",
+                "scroll_speed": 28,
+                "engine": "level5_v2_fast",
+                "weights_path": bad_w,
+            },
+        )
+        assert st == 400, f"Expected 400 for weights_path={bad_w!r}, got {st}: {body}"
+        assert body["ok"] is False
+
+    # 2. AudioFilename traversal rejection in `_find_extracted_chart_audio`
+    secret_wav = tmp_path / "secret.wav"
+    secret_wav.write_bytes(b"RIFF\x24\x00\x00\x00WAVEfmt ")
+    chart_dir = tmp_path / "nested" / "chart_dir"
+    chart_dir.mkdir(parents=True)
+    local_wav = chart_dir / "local.wav"
+    local_wav.write_bytes(b"RIFF\x24\x00\x00\x00WAVEfmt ")
+
+    for bad_audio in ("../../secret.wav", "..\\..\\secret.wav", str(secret_wav), "/etc/passwd.wav"):
+        osu_path = chart_dir / "chart.osu"
+        osu_text = "\n".join([
+            "osu file format v14",
+            "[General]",
+            f"AudioFilename: {bad_audio}",
+            "Mode: 3",
+            "[Metadata]",
+            "Title:Audio Escape Test",
+            "Artist:Pytest",
+            "Version:4K",
+            "[Difficulty]",
+            "CircleSize:4",
+            "OverallDifficulty:9",
+            "[TimingPoints]",
+            "1000,500,4,2,1,70,1,0",
+            "[HitObjects]",
+            "64,192,1000,1,0,0:0:0:0:",
+        ])
+        osu_path.write_text(osu_text, encoding="utf8")
+        ch = parse_osu_4k_text(osu_text, source_path=str(osu_path))
+        assert fvh_mod._find_extracted_chart_audio(ch, slug=None, osu_text=osu_text) is None
+
+    # Valid relative audio inside the chart directory still resolves
+    good_osu_path = chart_dir / "good.osu"
+    good_text = "\n".join([
+        "osu file format v14",
+        "[General]",
+        "AudioFilename: local.wav",
+        "Mode: 3",
+        "[Metadata]",
+        "Title:Audio Local Test",
+        "Artist:Pytest",
+        "Version:4K",
+        "[Difficulty]",
+        "CircleSize:4",
+        "OverallDifficulty:9",
+        "[TimingPoints]",
+        "1000,500,4,2,1,70,1,0",
+        "[HitObjects]",
+        "64,192,1000,1,0,0:0:0:0:",
+    ])
+    good_osu_path.write_text(good_text, encoding="utf8")
+    good_ch = parse_osu_4k_text(good_text, source_path=str(good_osu_path))
+    resolved_local = fvh_mod._find_extracted_chart_audio(good_ch, slug=None, osu_text=good_text)
+    assert resolved_local is not None and resolved_local.resolve() == local_wav.resolve()
+
+    # 3. Prepare a short match with max_sim_ms preceding the first note -> notes must be empty (clipped, not full chart!)
+    st_clip, match_clip = _http_post_json(
+        f"{base_url}/api/prepare_match",
+        {
+            "map_id": "04_cc_omega",
+            "scroll_speed": 28,
+            "engine": "level5_v2_fast",
+            "max_sim_ms": 100,
+        },
+    )
+    assert st_clip == 200
+    assert match_clip["notes"] == []
+    match_id = match_clip["match_id"]
+
+    # 4. Malformed `events` on `/api/score_human` -> HTTP 400 (NOT 404!)
+    for bad_events in (
+        [{"lane": 0}],               # missing down_ms
+        [{"down_ms": 100.0}],        # missing lane
+        ["not-a-dict"],              # non-dict entry
+        "not-a-list",                # non-list events
+    ):
+        st_bad, body_bad = _http_post_json(
+            f"{base_url}/api/score_human",
+            {"match_id": match_id, "events": bad_events},
+        )
+        assert st_bad == 400, f"Expected 400 for malformed events={bad_events!r}, got {st_bad}: {body_bad}"
+        assert body_bad["ok"] is False
+
+    # Unknown match_id still returns 404
+    st_404, _ = _http_post_json(
+        f"{base_url}/api/score_human",
+        {"match_id": "does_not_exist_123", "events": []},
+    )
+    assert st_404 == 404
+
+    # Non-dict JSON body returns 400 (not 500)
+    st_arr, body_arr = _http_post_raw(f"{base_url}/api/score_human", b"[1, 2, 3]")
+    assert st_arr == 400
+    assert body_arr["ok"] is False
+
+    # 5. Concurrent upload + catalog iteration must remain thread-safe under self._lock
+    errors: list[Exception] = []
+
+    def _worker_upload(idx: int) -> None:
+        try:
+            txt = "\n".join([
+                "osu file format v14",
+                "[General]",
+                "AudioFilename: virtual.wav",
+                "Mode: 3",
+                "[Metadata]",
+                f"Title:Concurrent {idx}",
+                "Artist:Pytest",
+                "Version:4K",
+                "[Difficulty]",
+                "CircleSize:4",
+                "OverallDifficulty:9",
+                "[TimingPoints]",
+                "1000,500,4,2,1,70,1,0",
+                "[HitObjects]",
+                f"64,192,{1000 + idx * 50},1,0,0:0:0:0:",
+            ])
+            backend.upload_osu(txt, filename=f"c_{idx}.osu", scroll_speed=28.0)
+        except Exception as exc:
+            errors.append(exc)
+
+    def _worker_catalog() -> None:
+        try:
+            for _ in range(5):
+                backend.get_catalog()
+        except Exception as exc:
+            errors.append(exc)
+
+    threads = [threading.Thread(target=_worker_upload, args=(i,)) for i in range(6)]
+    threads += [threading.Thread(target=_worker_catalog) for _ in range(3)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(timeout=30)
+    assert errors == []
+
+
+def test_p1_17_p1_18_ui_html_fixes_present(match_server):
+    """Verify UI HTML contains the P1-17 and P1-18 fixes (audio resume, RAF cancel, LN lookback, blur, legacy label)."""
+    base_url, _ = match_server
+    status, _hdrs, body = _http_get(f"{base_url}/")
+    assert status == 200
+    html = body.decode("utf8")
+    assert "cancelPendingRaf" in html
+    assert "state.maxLnDurMs" in html
+    assert "visLo - lnLookback" in html
+    assert 'window.addEventListener("blur"' in html
+    assert 'm.optic_mode === "legacy" ? "Legacy Optic"' in html
+    assert "state.audioOffsetMs || 0" in html

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 
+import numpy as np
 import pytest
 import torch
 
@@ -15,11 +16,15 @@ from synapses.complete_cns_pinnacle import (
     TRAIN_SLUGS,
     Pinnacle139kBrain,
     PinnacleCompleteFlyCNS,
+    _causal_onset_filter,
     build_pinnacle_shaping_schedule,
+    clip_chart_to_ms,
+    prepare_pinnacle_cns_inputs,
     run_pinnacle_139k_shaping_episode,
     run_pinnacle_complete_cns_episode,
     verify_pinnacle_cns_gates,
 )
+from synapses.complete_cns_osu_benchmark import load_osu_chart_and_cached_s28
 from synapses.complete_cns_shaping_training import load_shaping_assets
 from synapses.manc_v12_vnc import CONNECTOME_NPZ as MANC_CONNECTOME_NPZ, load_manc_v12_connectome
 
@@ -149,3 +154,47 @@ def test_archived_complete_cns_pinnacle_results():
         assert comp["lazer_acc"] - comp["rotated_acc"] >= 0.30
         assert comp["peak_contact_n"] > 5.0
         assert comp["max_abs_pitch_deg"] > 0.0
+
+
+def test_pinnacle139k_reset_membrane_false_an_aliasing_and_empty_inputs(pinnacle_cns_assets):
+    """Regression tests for P1-12, P1-10, and P1-19."""
+    an, w_sh, gk, mc = pinnacle_cns_assets
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    cns = PinnacleCompleteFlyCNS(
+        brain_anatomy=an,
+        manc_conn=mc,
+        ppl1_gk_ton=gk,
+        mujoco_mode="tethered",
+        bg_hz=PINNACLE_BG_HZ,
+        rng_seed=9405,
+        device=dev,
+    )
+    # 1. reset(reset_membrane=False) must NOT wipe s_mbon_slow (P1-12)
+    cns.brain.s_mbon_slow.fill_(0.42)
+    cns.brain.reset(rng_seed=9405, reset_weights=False, reset_membrane=False)
+    assert float(cns.brain.s_mbon_slow.mean().item()) == pytest.approx(0.42, rel=1e-5)
+    cns.brain.reset(rng_seed=9405, reset_weights=False, reset_membrane=True)
+    assert float(cns.brain.s_mbon_slow.abs().max().item()) == 0.0
+
+    # 2. step_5ms returned next_an_5x131 must not alias _prev_an_5x131 across reset() (P1-12)
+    out_step = cns.step_5ms(None, learn=False)
+    returned_an = out_step["next_an_5x131"]
+    returned_an[:] = True
+    cns.reset(rng_seed=9405, reset_weights=False, reset_membrane=True)
+    assert bool(returned_an.all()) is True
+    assert bool(cns._prev_an_5x131.any()) is False
+
+    # 3. Empty-stream guards (P1-19) & chart clipping (P1-10)
+    empty_out = _causal_onset_filter(np.zeros((0, 4), dtype=np.float32), 0.028, 0.90)
+    assert empty_out.shape == (0, 4)
+    _, chart, enc = load_osu_chart_and_cached_s28("04_cc_omega", verify_sha=False)
+    inp0 = prepare_pinnacle_cns_inputs(an, w_sh, cns.brain, "04_cc_omega", chart, enc, audio_seed=9405, max_frames=0)
+    assert inp0["n_frames"] == 0
+    assert inp0["vis_gpu"].shape == (0, cns.brain.n_vis)
+    clipped = clip_chart_to_ms(chart, 2000.0, lead_in_ms=int(enc.get("lead_in_ms", 0)))
+    assert len(clipped.notes) < len(chart.notes)
+
+    del cns
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()

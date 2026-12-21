@@ -10,7 +10,8 @@ with drop-in support for:
 
 Two engines:
   1. `run_v2_fast_cpu`: Single-fly `@njit(cache=True, fastmath=True)` CPU engine with
-     `0.1 mV` Shaker/Cacophony voltage LUT (`[-90, +25] mV`, 1,151 floats), flat sparse
+     `0.1 mV` somatic `Shal` (`Kv4`) `I_A` (config keys `shaker_*`) / `cacophony` (`Cav2`)
+     voltage LUT (`[-90, +25] mV`, 1,151 floats), flat sparse
      active-edge plasticity (`1,161` active KC->MBON contacts) with sub-threshold PKA
      branch skipping, pre-packed activity-sparse CSR connectomes, and `float32` inner state.
   2. `Level5V2BatchedGPU`: Batched PyTorch CUDA (`CUDAGraph`-captured) engine running
@@ -1674,6 +1675,10 @@ def _fast_substep_1ms(
         mb_inv_cd, mb_inv_cs, mb_gld, mb_gls, mb_gc, mb_e_exc, mb_e_inh, mb_e_l, mb_e_k, mb_v_th, mb_v_reset, mb_ref, mb_q_ahp, mb_dg_ahp,
     )
     if sp: s_m20_f32 += f1
+    if float(vd_m20) < v_min_all: v_min_all = float(vd_m20)
+    if float(vs_m20) < v_min_all: v_min_all = float(vs_m20)
+    if float(vd_m20) > v_max_all: v_max_all = float(vd_m20)
+    if float(vs_m20) > v_max_all: v_max_all = float(vs_m20)
     sf_arr[6] = float(vd_m20); sf_arr[7] = float(vs_m20); sf_arr[8] = float(ahp_m20); si_arr[3] = ref_m20; sf_arr[5] = float(s_m20_f32)
 
     s_lal_f32 = np.float32(sf_arr[9]) * q_syn
@@ -1683,6 +1688,10 @@ def _fast_substep_1ms(
         mb_inv_cd, mb_inv_cs, mb_gld, mb_gls, mb_gc, mb_e_exc, mb_e_inh, mb_e_l, mb_e_k, mb_v_th, mb_v_reset, mb_ref, mb_q_ahp, mb_dg_ahp,
     )
     if sp: s_lal_f32 += f1
+    if float(vd_lal) < v_min_all: v_min_all = float(vd_lal)
+    if float(vs_lal) < v_min_all: v_min_all = float(vs_lal)
+    if float(vd_lal) > v_max_all: v_max_all = float(vd_lal)
+    if float(vs_lal) > v_max_all: v_max_all = float(vs_lal)
     sf_arr[10] = float(vd_lal); sf_arr[11] = float(vs_lal); sf_arr[12] = float(ahp_lal); si_arr[4] = ref_lal; sf_arr[9] = float(s_lal_f32)
 
     # CX PFL3 (229 neurons, activity-sparse pre-oriented CSR!)
@@ -2153,13 +2162,18 @@ def _fast_plasticity_5ms(
     kc_vis_active = sf_arr[SF_KC_VIS_ACTIVE]
     any_dn_cd = si_arr[SI_ANY_DN_CD]
 
+    max_ev = downs.shape[1]
     for k in range(4):
         xj = switch_val[k]
         new_down_k[k] = 0; new_up_k[k] = 0
         if pressed[k] == 0 and xj >= x_on and (t - last_up[k] >= min_rel) and (t + 30 <= n_frames * 5):
-            pressed[k] = 1; downs[k, n_down[k]] = t; n_down[k] += 1; new_down_k[k] = 1
+            if n_down[k] < max_ev:
+                pressed[k] = 1; downs[k, n_down[k]] = t; n_down[k] += 1; new_down_k[k] = 1
         elif pressed[k] == 1 and xj <= x_off:
-            pressed[k] = 0; ups[k, n_up[k]] = t; n_up[k] += 1; last_up[k] = t; new_up_k[k] = 1
+            pressed[k] = 0
+            if n_up[k] < max_ev:
+                ups[k, n_up[k]] = t; n_up[k] += 1
+            last_up[k] = t; new_up_k[k] = 1
         if is_global_da:
             a_k = f1 if dn_fired_f[k] == 1 else f0
             if kc_vis_active > 0.0: p_dn[k] += alpha_p * (a_k - p_dn[k])
@@ -2926,10 +2940,13 @@ def _prepare_episode_common(
 
     audio_scale = float(cfg["audio_scale"])
     if visual_off or audio_off or audio_scale <= 0.0 or audio_mode in ("muted", "vision_only", "av_trained_muted"):
+        eff_audio_scale = 0.0
         aud_band_arr = np.zeros((dur_ms, 6), dtype=np.float32)
     elif aud_band is not None:
+        eff_audio_scale = audio_scale
         aud_band_arr = np.ascontiguousarray(aud_band, dtype=np.float32)
     else:
+        eff_audio_scale = audio_scale
         aud_band_arr = _get_aud_band_1ms(dur_ms, seed, audio_mode)
 
     t_arrays = [np.asarray(t, dtype=np.int64) for t in targets_per_key]
@@ -2962,7 +2979,7 @@ def _prepare_episode_common(
         n=n, dur_ms=dur_ms, w_max=w_max, n_aud=n_aud, n_dan_pool=n_dan_pool,
         is_global=(regime == "global_da"),
         win_arr=win_arr, util_arr=util_arr, ln_win_arr=ln_win_arr,
-        packed_w=packed_w, aud_band=aud_band_arr,
+        packed_w=packed_w, aud_band=aud_band_arr, eff_audio_scale=eff_audio_scale,
         t_flat=t_flat, starts=starts,
         ln_s_flat=ln_s_flat, ln_e_flat=ln_e_flat, ln_idx=ln_idx,
         sub_kc=sub_kc,
@@ -3205,7 +3222,8 @@ def run_v2_fast_cpu(
     g_dn_exc_dir = np.zeros(4, dtype=np.float32); g_dn_inh_lal = np.zeros(4, dtype=np.float32); in_sp_tot = np.zeros(n_in, dtype=np.int64)
 
     pressed = np.zeros(4, dtype=np.int8); last_up = np.full(4, -1000, dtype=np.int64)
-    max_ev = n // 4 + 32
+    # Capacity >= n // 2 + 64 guarantees no overflow even at min_release_ms=0..10 ms
+    max_ev = n // 2 + 64
     downs = np.empty((4, max_ev), dtype=np.int64); ups = np.empty((4, max_ev), dtype=np.int64)
     n_down = np.zeros(4, dtype=np.int64); n_up = np.zeros(4, dtype=np.int64)
     j_ptr = np.zeros(4, dtype=np.int64); ln_ptr = np.zeros(4, dtype=np.int64)
@@ -3291,7 +3309,7 @@ def run_v2_fast_cpu(
         sub_kc, np.float32(dt_kc),
         np.float32(math.pow(float(kc_coeffs[KC_Q_SFA]), dt_kc)), np.float32(math.exp(-dt_kc / float(cfg["tau_ca_ms"]))),
         np.float32(cfg["g_aud_drive_ns"]), np.float32(math.exp(-0.001 / float(cfg["tau_aud_ad_s"]))),
-        np.float32(cfg["g_aud_ad"]), np.float32(cfg["aud_syn_scale"]), np.float32(cfg["audio_scale"]),
+        np.float32(cfg["g_aud_ad"]), np.float32(cfg["aud_syn_scale"]), np.float32(prep["eff_audio_scale"]),
         np.float32(cfg["g_aud_mbon_exc_ns"]), np.float32(cfg["g_aud_mbon_inh_ns"]),
         np.float32(cfg["dn4_own_mix"]), np.asarray(cfg["dn4_scales"], dtype=np.float32),
         np.float32(math.exp(-dt / float(cfg.get("tau_dn_ad_s", 0.25)))), np.float32(cfg["g_vpn_dn_drive_ns"]), np.float32(cfg["g_vis_dn_ns"]),
@@ -3395,7 +3413,7 @@ def run_v2_fast_cpu(
     )
 
     for k in range(4):
-        if pressed[k] == 1:
+        if pressed[k] == 1 and n_up[k] < max_ev:
             ups[k, n_up[k]] = n * 5
             n_up[k] += 1
 
@@ -5025,6 +5043,8 @@ __global__ __launch_bounds__(256) void v2_gpu_chunk_kernel(
                 coba_2c_dev(fs[FS_relay_st + ro + 1], fs[FS_relay_st + ro + 2], fs[FS_relay_st + ro + 3], is[IS_relay_ref + tid], ge_r, gi_r,
                             mb_icd, mb_ics, mb_gld, mb_gls, mb_gc, mb_ee, mb_ei, mb_el, mb_ek, mb_vth, mb_vrst, mb_ref, mb_qahp, mb_dgahp,
                             &ovd, &ovs, &oahp, &orf, &osp);
+                if (ovd < v_min_th) v_min_th = ovd; if (ovs < v_min_th) v_min_th = ovs;
+                if (ovd > v_max_th) v_max_th = ovd; if (ovs > v_max_th) v_max_th = ovs;
                 float sr = fs[FS_relay_st + ro + 0] * f_q_syn + (osp ? 1.0f : 0.0f);
                 fs[FS_relay_st + ro + 0] = sr; fs[FS_relay_st + ro + 1] = ovd; fs[FS_relay_st + ro + 2] = ovs; fs[FS_relay_st + ro + 3] = oahp;
                 is[IS_relay_ref + tid] = orf;
@@ -5442,9 +5462,6 @@ __global__ __launch_bounds__(256) void v2_gpu_chunk_kernel(
             } else if (pr == 1 && xj <= fc[FC_x_off]) {
                 pr = 0; lup = t_ms; nu = 1;
             }
-            if (f_glob == n_frames_b - 1 && pr == 1) {
-                pr = 0; lup = t_ms; nu = 1;
-            }
             is[IS_pressed + tid] = pr; is[IS_last_up + tid] = lup;
             new_down_k[tid] = nd; new_up_k[tid] = nu;
             if (is_global) {
@@ -5458,7 +5475,7 @@ __global__ __launch_bounds__(256) void v2_gpu_chunk_kernel(
             unsigned int mask = 0;
             for (int k = 0; k < 4; ++k) {
                 if (new_down_k[k]) mask |= (1u << k);
-                if (new_up_k[k]) mask |= (1u << (4 + k));
+                if (new_up_k[k] || (f_glob == n_frames_b - 1 && is[IS_pressed + k] == 1)) mask |= (1u << (4 + k));
             }
             out_ev[(size_t)b * chunk_len + cf] = (unsigned char)mask;
         }

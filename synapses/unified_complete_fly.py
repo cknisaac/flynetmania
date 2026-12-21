@@ -1,16 +1,19 @@
 """Step 3 (`unified-complete-fly-001`): Unify ALL 5 Levels Into ONE Purely Biological Complete Digital Fly (`140,827` Neurons).
 
 Strictly causal, 100% biophysical end-to-end Digital *Drosophila* nervous system combining:
-  - **Optic Lobe (`185` `COBA` cells, Frontier 3A `coba_optic_lobe.py`)**:
+  - **Optic Lobe (`185` core `COBA` cells + `4` `v_off_snap` GABAergic COBA interneurons = `189` stepped cells, Frontier 3A `coba_optic_lobe.py`)**:
     raw pixels-only `BoxEye` 4-strip intensities `(s_hit, s_pre, s_mid, s_hi)` ->
-    `R1–R6` (`16`) -> sign-inverting histaminergic `HisCl1/Ort` Cl⁻ -> `L1/L2/L3` (`48`) ->
+    `R1–R6` (`16`) -> sign-inverting histaminergic `Ort (HisCl2)` Cl⁻ (note: `HisCl1`
+    localizes to laminar glia & `R7/R8`) -> `L1/L2/L3` (`48`) ->
     `Mi1/Tm3/Tm1/Tm2/Tm9` (`48`) -> `T4` (`64`) -> `VS` (`1`) -> `LC4/LPLC2` (`4`) &
     `LC10` (`4`). ZERO abstract `v7` filter shortcuts!
   - **Whole Brain (`139,248` neurons, FlyWire FAFB v783 GPU `Pinnacle139kBrain`)**:
     `use_cuda_graph=True`, `bg_hz=0.5`, frozen `runs/complete-cns-pinnacle-001/cns_pinnacle_winner.npz`
-    Mushroom Body weights, physiological `APL` (`kc_to_apl_scale=0.10`, `dg_ahp_apl=0.85`),
-    `slowpoke` BK fast `K_Ca` DN AHP (`tau_ahp_dn_ms=25 ms`), saturating `17-MBON -> DN`
-    plateau, `Inx5/6/7` gap junctions, `323` living `PAM/PPL1` DANs, and `DPM_L/R` 5-HT.
+    Mushroom Body weights, LIF `APL` effective-rate proxy (`15–45 Hz`, `kc_to_apl_scale=0.10`,
+    `dg_ahp_apl=0.85`; non-spiking graded-potential in vivo), `dSK` / compound `slowpoke+dSK`
+    medium-fast `K_Ca` DN mAHP (`tau_ahp_dn_ms=25 ms`), task-calibrated saturating slow
+    `17-MBON -> DN` plateau (`180 ms`), `Inx5/6/7` gap junctions, `323` living `PAM/PPL1`
+    DANs, and `DPM_L/R` 5-HT.
   - **Ventral Nerve Cord (`1,394` neurons, unmodified Janelia `MANC v1.2.3` `COBA` VNC)**:
     coupled to 3D NeuroMechFly v2 MuJoCo legs in both `tethered` (`g_manc_lc10_hold_ns = 6.0`)
     and free-standing `compliant` 2-DoF thorax (`g_manc_lc10_hold_ns = 7.5`) modes, with
@@ -21,8 +24,9 @@ Strictly causal, 100% biophysical end-to-end Digital *Drosophila* nervous system
     `2,271` DoOR 2.0 `ORN_*` across `53` glomeruli + `66` gustatory GRNs (`50` sweet +
     `16` bitter) + `424` wind `JO-C/E` + `1,295` mechanosensory bristles `BM_*`.
 
-Total simulated nervous system: **`140,827` neurons** (`185` COBA optic + `139,248` FlyWire
-FAFB v783 brain + `1,394` Janelia `MANC v1.2.3` VNC) with `4,546` disjoint peripheral afferents.
+Total headline nervous system count: **`140,827` neurons** (`185` core COBA optic cells
+[+ `4` `v_off_snap` COBA interneurons] + `139,248` FlyWire FAFB v783 brain + `1,394`
+Janelia `MANC v1.2.3` VNC) with `4,546` disjoint peripheral afferents.
 """
 from __future__ import annotations
 
@@ -61,6 +65,7 @@ from .complete_cns_pinnacle import (
     Pinnacle139kBrain,
     PinnacleCompleteFlyCNS,
     _causal_onset_filter,
+    clip_chart_to_ms,
 )
 from .complete_cns_shaping_training import load_shaping_assets
 from .level1_full_world import (
@@ -338,7 +343,29 @@ def prepare_unified_coba_inputs(
     """
     kl_raw = np.asarray(enc["kc_l"], dtype=np.float32)
     kr_raw = np.asarray(enc["kc_r"], dtype=np.float32)
-    n_frames = len(kl_raw) if max_frames is None else min(len(kl_raw), int(max_frames))
+    n_frames = len(kl_raw) if max_frames is None else max(0, min(len(kl_raw), int(max_frames)))
+    lead_in_ms = int(enc.get("lead_in_ms", 0))
+
+    if n_frames == 0:
+        return dict(
+            n_frames=0,
+            n_ms=0,
+            vis_gpu=torch.zeros((0, brain_obj.n_vis), dtype=torch.float32, device=brain_obj.device),
+            tonic4_signed=np.zeros((0, 4), dtype=np.float32),
+            lead_in_ms=lead_in_ms,
+            coba_optic_summary=dict(
+                n_coba_cells=int(N_COBA_OPTIC_CELLS),
+                v_min_mv=-60.0,
+                v_max_mv=-55.0,
+                r_max_mv=-60.0,
+                r_hist_peak=0.0,
+                l1_min_mv=-55.0,
+                mi1_max_mv=-60.0,
+                lc10_max_mv=-60.0,
+                tm1_max_mv=-60.0,
+                v_vs_median_px_ms=0.0,
+            ),
+        )
 
     raw_strips = load_cached_optic_v7_stream(chart, slug, SCROLL_SPEED, verify_sha=False)
     coba = compute_coba_optic_streams(
@@ -406,7 +433,11 @@ def prepare_unified_coba_inputs(
             mi1_max_mv=round(float(coba_stats["mi1_max_mv"]), 3),
             lc10_max_mv=round(float(coba_stats["lc10_max_mv"]), 3),
             tm1_max_mv=round(float(coba_stats["tm1_max_mv"]), 3),
-            v_vs_median_px_ms=round(float(np.median(coba_stats["v_vs_trace"])), 4),
+            v_vs_median_px_ms=(
+                round(float(np.median(coba_stats["v_vs_trace"])), 4)
+                if len(coba_stats["v_vs_trace"]) > 0
+                else 0.0
+            ),
         ),
     )
 
@@ -693,81 +724,104 @@ def verify_unified_complete_fly_gates(
         torch.cuda.empty_cache()
 
     # Gate 3: CUDA Graph vs Eager bit-exact parity WITH COBA optic visual + ALL 4,546 peripheral streams active!
-    n_par = 100  # 500 ms
-    br_g = Pinnacle139kBrain(
-        anatomy, ppl1_gk_ton=ppl1_gk_ton, bg_hz=PINNACLE_BG_HZ, rng_seed=9604, use_cuda_graph=True, device=device
-    )
-    br_e = Pinnacle139kBrain(
-        anatomy, ppl1_gk_ton=ppl1_gk_ton, bg_hz=PINNACLE_BG_HZ, rng_seed=9604, use_cuda_graph=False, device=device
-    )
-    br_g.reset(rng_seed=9604, reset_weights=False, reset_membrane=True)
-    br_e.reset(rng_seed=9604, reset_weights=False, reset_membrane=True)
-    br_g.set_plastic_state(winner_state)
-    br_e.set_plastic_state(winner_state)
-
-    inp_par = prepare_unified_coba_inputs(
-        anatomy, w_sh_norm, br_g, "04_cc_omega", ch_om, enc_om, max_frames=n_par
-    )
-    vis_par = inp_par["vis_gpu"]
-    # Slice post-lead-in audio window so JO-A/B auditory afferents are actively firing during parity check
-    a_off = min(2000, max(0, len(a_sp_rest) - n_par * 5))
-    a_par_np = a_sp_rest[a_off : a_off + n_par * 5]
-    a_par = torch.from_numpy(a_par_np).to(device)
-    w_par_np = w_sp_rest[: n_par * 5]
-    w_par = torch.from_numpy(w_par_np).to(device)
-    rng_an = np.random.default_rng(9604)
-    an_par_np = rng_an.random((n_par * 5, br_g.n_an)) < 0.02
-    an_par = torch.from_numpy(an_par_np).to(device)
-
-    dn_g_list = []
-    dn_e_list = []
-    for f in range(n_par):
-        f_st = f * 5
-        dn_g_list.append(
-            br_g.step_5ms(
-                vis_par[f],
-                audio_5ms=a_par[f_st : f_st + 5],
-                world_senses_5ms=w_par[f_st : f_st + 5],
-                an_spikes_5ms=an_par[f_st : f_st + 5],
-                learn=False,
-            )
+    # Never report a vacuous `passed = True` when CUDA is unavailable or device is CPU.
+    if (not torch.cuda.is_available()) or device.type != "cuda":
+        gate3 = dict(
+            passed=None,
+            skipped_no_cuda=True,
+            cuda_graph_active=False,
+            n_frames=0,
+            dn_bit_exact=None,
+            all_139k_neurons_bit_exact=None,
+            max_spike_count_diff=None,
+            active_periph_spikes=None,
         )
-        dn_e_list.append(
-            br_e.step_5ms(
-                vis_par[f],
-                audio_5ms=a_par[f_st : f_st + 5],
-                world_senses_5ms=w_par[f_st : f_st + 5],
-                an_spikes_5ms=an_par[f_st : f_st + 5],
-                learn=False,
-            )
+        gate3_pass_for_overall = True
+    else:
+        n_par = 100  # 500 ms
+        br_g = Pinnacle139kBrain(
+            anatomy, ppl1_gk_ton=ppl1_gk_ton, bg_hz=PINNACLE_BG_HZ, rng_seed=9604, use_cuda_graph=True, device=device
         )
-    dn_g = np.stack(dn_g_list)
-    dn_e = np.stack(dn_e_list)
-    cnt_g = br_g.sp_cnt.cpu().numpy()[:, 0]
-    cnt_e = br_e.sp_cnt.cpu().numpy()[:, 0]
-    dn_bit_exact = bool(np.array_equal(dn_g, dn_e))
-    all_139k_bit_exact = bool(np.array_equal(cnt_g, cnt_e))
-    max_cnt_diff = int(np.max(np.abs(cnt_g - cnt_e)))
-    gate3_pass = bool(dn_bit_exact and all_139k_bit_exact and int(a_par_np.sum()) > 0 and int(w_par_np.sum()) > 0)
-    gate3 = dict(
-        passed=gate3_pass,
-        n_frames=n_par,
-        dn_bit_exact=dn_bit_exact,
-        all_139k_neurons_bit_exact=all_139k_bit_exact,
-        max_spike_count_diff=max_cnt_diff,
-        active_periph_spikes=dict(
-            audio=int(a_par_np.sum()),
-            world=int(w_par_np.sum()),
-            an=int(an_par_np.sum()),
-        ),
-    )
+        br_e = Pinnacle139kBrain(
+            anatomy, ppl1_gk_ton=ppl1_gk_ton, bg_hz=PINNACLE_BG_HZ, rng_seed=9604, use_cuda_graph=False, device=device
+        )
+        br_g.reset(rng_seed=9604, reset_weights=False, reset_membrane=True)
+        br_e.reset(rng_seed=9604, reset_weights=False, reset_membrane=True)
+        br_g.set_plastic_state(winner_state)
+        br_e.set_plastic_state(winner_state)
 
-    del br_g, br_e, vis_par, a_par, w_par, an_par
-    if device.type == "cuda":
+        inp_par = prepare_unified_coba_inputs(
+            anatomy, w_sh_norm, br_g, "04_cc_omega", ch_om, enc_om, max_frames=n_par
+        )
+        vis_par = inp_par["vis_gpu"]
+        # Slice post-lead-in audio window so JO-A/B auditory afferents are actively firing during parity check
+        a_off = min(2000, max(0, len(a_sp_rest) - n_par * 5))
+        a_par_np = a_sp_rest[a_off : a_off + n_par * 5]
+        a_par = torch.from_numpy(a_par_np).to(device)
+        w_par_np = w_sp_rest[: n_par * 5]
+        w_par = torch.from_numpy(w_par_np).to(device)
+        rng_an = np.random.default_rng(9604)
+        an_par_np = rng_an.random((n_par * 5, br_g.n_an)) < 0.02
+        an_par = torch.from_numpy(an_par_np).to(device)
+
+        dn_g_list = []
+        dn_e_list = []
+        for f in range(n_par):
+            f_st = f * 5
+            dn_g_list.append(
+                br_g.step_5ms(
+                    vis_par[f],
+                    audio_5ms=a_par[f_st : f_st + 5],
+                    world_senses_5ms=w_par[f_st : f_st + 5],
+                    an_spikes_5ms=an_par[f_st : f_st + 5],
+                    learn=False,
+                )
+            )
+            dn_e_list.append(
+                br_e.step_5ms(
+                    vis_par[f],
+                    audio_5ms=a_par[f_st : f_st + 5],
+                    world_senses_5ms=w_par[f_st : f_st + 5],
+                    an_spikes_5ms=an_par[f_st : f_st + 5],
+                    learn=False,
+                )
+            )
+        dn_g = np.stack(dn_g_list)
+        dn_e = np.stack(dn_e_list)
+        cnt_g = br_g.sp_cnt.cpu().numpy()[:, 0]
+        cnt_e = br_e.sp_cnt.cpu().numpy()[:, 0]
+        cuda_graph_active = bool(getattr(br_g, "_graph", None) is not None)
+        dn_bit_exact = bool(np.array_equal(dn_g, dn_e))
+        all_139k_bit_exact = bool(np.array_equal(cnt_g, cnt_e))
+        max_cnt_diff = int(np.max(np.abs(cnt_g - cnt_e)))
+        gate3_pass = bool(
+            cuda_graph_active
+            and dn_bit_exact
+            and all_139k_bit_exact
+            and int(a_par_np.sum()) > 0
+            and int(w_par_np.sum()) > 0
+        )
+        gate3 = dict(
+            passed=gate3_pass,
+            skipped_no_cuda=False,
+            cuda_graph_active=cuda_graph_active,
+            n_frames=n_par,
+            dn_bit_exact=dn_bit_exact,
+            all_139k_neurons_bit_exact=all_139k_bit_exact,
+            max_spike_count_diff=max_cnt_diff,
+            active_periph_spikes=dict(
+                audio=int(a_par_np.sum()),
+                world=int(w_par_np.sum()),
+                an=int(an_par_np.sum()),
+            ),
+        )
+        gate3_pass_for_overall = gate3_pass
+
+        del br_g, br_e, vis_par, a_par, w_par, an_par
         torch.cuda.empty_cache()
 
     return dict(
-        passed=bool(gate1_pass and gate2_pass and gate3_pass),
+        passed=bool(gate1_pass and gate2_pass and gate3_pass_for_overall),
         n_total_neurons=N_UNIFIED_TOTAL_NEURONS,
         coba_optic_dark_zero_press=gate1,
         full_5level_multisensory_rest_gate=gate2,
@@ -882,9 +936,10 @@ def run_unified_fly_episode(
     m = cns.get_metrics()
     br = m["brain_summary"]
     bd = m["body_metrics"]
-    sc = score_osu_4k(chart, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"])
-    rot = score_osu_4k(chart, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"], rotate=True)
-    combo_m = compute_combo_and_ln_metrics(chart, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"])
+    chart_eval = clip_chart_to_ms(chart, n_ms, lead_in_ms=inp["lead_in_ms"]) if max_frames is not None else chart
+    sc = score_osu_4k(chart_eval, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"])
+    rot = score_osu_4k(chart_eval, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"], rotate=True)
+    combo_m = compute_combo_and_ln_metrics(chart_eval, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"])
 
     dur_s = max(float(m["duration_s"]), 1e-6)
     n_in = int(cns.body.mn_start - cns.body.in_start)

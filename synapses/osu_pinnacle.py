@@ -12,10 +12,11 @@ premotor-rebalanced VNC + `MANC v1.2.3` `1,394`-neuron 3D MuJoCo):
      EXC neurons (`~2,000 Hz x 0.0065 nS`), preserving the exact Phase 7 mean
      conductances (`1.16 nS` INH, `0.013 nS` EXC) while eliminating unbiological
      low-rate `CV = 50%` shot noise.
-  2. **Real *Drosophila* `slowpoke` BK Fast `K_Ca` AHP on DNs**:
-     `tau_ahp_dn_ms ~ 20-35 ms` paired with full physiological `dg_ahp_dn_ns`
-     (`0.25-0.45 nS`) and fast `tau_dn_ad_s` (`0.15-0.25 s`) for crisp post-spike
-     recovery without multi-hundred-ms refractory blackout.
+  2. **Real *Drosophila* `dSK` / Compound `slowpoke+dSK` Medium-Fast `K_Ca` mAHP on DNs**:
+     `tau_ahp_dn_ms ~ 20-35 ms` (`dSK` mAHP kinetics; vs `1-10 ms` pure `slowpoke` BK
+     fAHP) paired with full physiological `dg_ahp_dn_ns` (`0.25-0.45 nS`) and fast
+     `tau_dn_ad_s` (`0.15-0.25 s`) for crisp post-spike recovery without multi-hundred-ms
+     refractory blackout.
 
 Campaign stages:
   - **Stage A (`B = 32` GPU Sweep)**: 32 biological candidate configs across
@@ -144,9 +145,7 @@ from .osu_user_pool_trainer import (
 OUT_DIR = Path("results/osu-pinnacle-001")
 WEIGHTS_OUT_NPZ = OUT_DIR / "pinnacle_v8_20_30_weights.npz"
 PRIOR_V7_SUMMARY_JSON = PRIOR_V7_OUT_DIR / "summary.json"
-DEFAULT_SCRATCH_DIR = Path(
-    r"C:\Users\spaceseal\.gemini\antigravity\brain\8d26d75c-717f-4d36-be06-c01e875522fb\scratch"
-)
+DEFAULT_SCRATCH_DIR = Path(".cache/osu-pinnacle-scratch")
 
 PINNACLE_STAGE_A_SLUGS: tuple[str, ...] = (
     "04_cc_omega",
@@ -179,7 +178,7 @@ FLYWIRE_FAFB_V783_DN_SYNAPSES: dict[str, Any] = {
     "unitary_epsc_ns": 0.0065,
     "preserved_mean_inh_ns": 1.16,
     "preserved_mean_exc_ns": 0.013,
-    "references": ["FlyWire FAFB v783", "Gouwens & Wilson 2009", "Drosophila slowpoke BK K_Ca"],
+    "references": ["FlyWire FAFB v783", "Gouwens & Wilson 2009", "Drosophila dSK / slowpoke+dSK K_Ca mAHP"],
 }
 
 PINNACLE_V8_PATCH: dict[str, Any] = {
@@ -744,10 +743,15 @@ def _eval_mb_necessity_s28_fast(
     arm_specs: list[dict[str, Any]],
     bank: OsuGpuStreamBank,
     v7_cache: dict[tuple[str, float], dict[str, Any]],
+    arm_states: list[Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """Evaluate S=28 MB necessity (`Trained` vs `Naive` vs `MB-Ablated`) deduplicating by unique config name."""
-    # All cfg_overrides in Stage C only change learning-only params (homeo_rate, ltm_anchor_rate, cost),
-    # so Naive (w=None) & MB-Ablated (kc_syn_scale=0.0) inference depends solely on cfg_name.
+    """Evaluate S=28 MB necessity (`Trained` vs `Naive` vs `MB-Ablated`).
+
+    `Naive` (`init_state=None`) depends solely on `cfg_name` and is deduplicated across arms.
+    `MB-Ablated` (`kc_syn_scale=0.0`) runs with `init_state=None` when `arm_states is None`
+    (clean initialized state matching Naive) or per-arm `arm_states[b]` when provided so
+    trained non-KC weights (e.g. audio->MBON) match Stage A & Stage D.
+    """
     unique_names: list[str] = []
     rep_cfg_by_name: dict[str, dict] = {}
     for spec, cfg in zip(arm_specs, arm_cfgs):
@@ -756,7 +760,10 @@ def _eval_mb_necessity_s28_fast(
             unique_names.append(cn)
             rep_cfg_by_name[cn] = cfg
 
-    ctrl_evals: dict[str, dict[str, list[dict]]] = {cn: {"nv": [], "ab": []} for cn in unique_names}
+    n_arms = len(arm_specs)
+    nv_evals: dict[str, list[dict]] = {cn: [] for cn in unique_names}
+    ab_evals_by_arm: list[list[dict]] = [[] for _ in range(n_arms)]
+    ab_evals_by_name: dict[str, list[dict]] = {cn: [] for cn in unique_names}
     v7_eff_cache: dict[tuple, tuple[np.ndarray, np.ndarray]] = {}
 
     for mi, (slug, _star, chart) in enumerate(bank.pool_charts):
@@ -767,7 +774,19 @@ def _eval_mb_necessity_s28_fast(
         for cn in unique_names:
             c_base = rep_cfg_by_name[cn]
             dn4_eff, t4_eff = get_optic_v7_eff_fast(v7_eff_cache, slug, 28.0, enc28, v7_28, c_base)
-            for mode_k, ablate in (("nv", False), ("ab", True)):
+            dn4_list.append(dn4_eff)
+            t4_list.append(t4_eff)
+            eps.append(dict(
+                targets_per_key=enc28["targets_per_key"],
+                ln_intervals_per_key=enc28["ln_intervals_per_key"],
+                seed=8200 + mi,
+                rng_seed=8200 + mi,
+                training=False,
+                init_state=None,
+                cfg=c_base,
+            ))
+            meta_keys.append(("nv", cn))
+            if arm_states is None:
                 dn4_list.append(dn4_eff)
                 t4_list.append(t4_eff)
                 eps.append(dict(
@@ -777,30 +796,48 @@ def _eval_mb_necessity_s28_fast(
                     rng_seed=8200 + mi,
                     training=False,
                     init_state=None,
-                    cfg=dict(c_base, kc_syn_scale=0.0) if ablate else c_base,
+                    cfg=dict(c_base, kc_syn_scale=0.0),
                 ))
-                meta_keys.append((cn, mode_k))
+                meta_keys.append(("ab_name", cn))
+
+        if arm_states is not None:
+            for b in range(n_arms):
+                c_b = arm_cfgs[b]
+                dn4_eff, t4_eff = get_optic_v7_eff_fast(v7_eff_cache, slug, 28.0, enc28, v7_28, c_b)
+                dn4_list.append(dn4_eff)
+                t4_list.append(t4_eff)
+                eps.append(dict(
+                    targets_per_key=enc28["targets_per_key"],
+                    ln_intervals_per_key=enc28["ln_intervals_per_key"],
+                    seed=8200 + mi,
+                    rng_seed=8200 + mi,
+                    training=False,
+                    init_state=arm_states[b],
+                    cfg=dict(c_b, kc_syn_scale=0.0),
+                ))
+                meta_keys.append(("ab_arm", b))
 
         res_b = bank.run_shared_batch(
             (slug, 28.0), eps, dn4_per_arm=dn4_list, tonic4_per_arm=t4_list, aud_seed=8200 + mi, skip_scoring=False
         )
-        for (cn, mode_k), r_i in zip(meta_keys, res_b):
-            ctrl_evals[cn][mode_k].append(_score_episode_challenger(chart, r_i, lead, 28.0, include_rotated=True))
+        for (mode_k, key_id), r_i in zip(meta_keys, res_b):
+            scored = _score_episode_challenger(chart, r_i, lead, 28.0, include_rotated=True)
+            if mode_k == "nv":
+                nv_evals[key_id].append(scored)
+            elif mode_k == "ab_name":
+                ab_evals_by_name[key_id].append(scored)
+            else:
+                ab_evals_by_arm[key_id].append(scored)
 
-    ctrl_sm = {
-        cn: {
-            "nv": _summarize_pool_evals(ctrl_evals[cn]["nv"]),
-            "ab": _summarize_pool_evals(ctrl_evals[cn]["ab"]),
-        }
-        for cn in unique_names
-    }
+    nv_sm_map = {cn: _summarize_pool_evals(nv_evals[cn]) for cn in unique_names}
+    ab_sm_name_map = {cn: _summarize_pool_evals(ab_evals_by_name[cn]) for cn in unique_names} if arm_states is None else {}
 
     out = []
     for b, spec in enumerate(arm_specs):
         cn = spec["cfg_name"]
         tr_sm = _summarize_pool_evals(per_arm_s28_evals[b])
-        nv_sm = ctrl_sm[cn]["nv"]
-        ab_sm = ctrl_sm[cn]["ab"]
+        nv_sm = nv_sm_map[cn]
+        ab_sm = _summarize_pool_evals(ab_evals_by_arm[b]) if arm_states is not None else ab_sm_name_map[cn]
         d_nv_acc = float(tr_sm["combined_lazer_acc"] - nv_sm["combined_lazer_acc"])
         d_nv_miss = float(nv_sm["miss_rate"] - tr_sm["miss_rate"])
         d_ab_acc = float(tr_sm["combined_lazer_acc"] - ab_sm["combined_lazer_acc"])
@@ -992,7 +1029,12 @@ def run_stage_c(
 
     arm_summaries = [_summarize_multispeed_challenger(evs) for evs in per_arm_by_speed]
     mb_checks = _eval_mb_necessity_s28_fast(
-        [per_arm_by_speed[b][28.0] for b in range(n_arms)], arm_cfgs, arm_specs, bank, v7_cache
+        [per_arm_by_speed[b][28.0] for b in range(n_arms)],
+        arm_cfgs,
+        arm_specs,
+        bank,
+        v7_cache,
+        arm_states=arm_states,
     )
 
     eligible = [
@@ -1005,7 +1047,9 @@ def run_stage_c(
     ranked_eligible = sorted(eligible, key=lambda b: _composite_arm_score(arm_summaries[b]), reverse=True)
 
     # Verify 19/19 + Optic-v7 gates on winning candidate (and best from-scratch arm)
+    # Never silently fall back without surfacing `gates_passed = False`!
     win_idx = ranked_eligible[0]
+    winner_gates_passed = False
     for cand_b in ranked_eligible:
         g19 = verify_all_v2_gates_fast(
             arm_cfgs[cand_b], connectomes=conns, max_workers=6, fast_fail=True,
@@ -1017,6 +1061,7 @@ def run_stage_c(
         )
         if g19.get("all_19_gates_passed") and gv7.get("passed"):
             win_idx = cand_b
+            winner_gates_passed = True
             break
 
     scratch_ranked = [b for b in ranked_eligible if arm_specs[b]["init_weights"] == "naive"]
@@ -1027,9 +1072,11 @@ def run_stage_c(
             reverse=True,
         )
     best_scratch_idx = scratch_ranked[0]
+    scratch_gates_passed = False
     for cand_b in scratch_ranked:
-        if cand_b == win_idx:
+        if cand_b == win_idx and winner_gates_passed:
             best_scratch_idx = cand_b
+            scratch_gates_passed = True
             break
         g19 = verify_all_v2_gates_fast(
             arm_cfgs[cand_b], connectomes=conns, max_workers=6, fast_fail=True,
@@ -1041,7 +1088,9 @@ def run_stage_c(
         )
         if g19.get("all_19_gates_passed") and gv7.get("passed"):
             best_scratch_idx = cand_b
+            scratch_gates_passed = True
             break
+    gates_passed = bool(winner_gates_passed and scratch_gates_passed)
 
     win_spec = arm_specs[win_idx]
     win_state = arm_states[win_idx]
@@ -1097,6 +1146,9 @@ def run_stage_c(
         winning_mb_s28=mb_checks[win_idx],
         winning_multispeed=arm_summaries[win_idx],
         winning_logs=arm_logs[win_idx],
+        winner_gates_passed=winner_gates_passed,
+        scratch_gates_passed=scratch_gates_passed,
+        gates_passed=gates_passed,
         best_scratch_idx=best_scratch_idx,
         best_scratch_arm=arm_specs[best_scratch_idx]["name"],
         best_scratch_cfg=arm_cfgs[best_scratch_idx],
@@ -1107,6 +1159,11 @@ def run_stage_c(
         arm_specs=arm_specs,
     )
     write(scratch_dir / "stage_c.json", out)
+    if not winner_gates_passed:
+        raise RuntimeError(
+            "Stage C gate failure: no candidate arm passed 19/19 + Optic-v7 gates "
+            f"(gates_passed=False; saved diagnostics to {scratch_dir / 'stage_c.json'})."
+        )
     return out
 
 
@@ -1354,6 +1411,12 @@ def render_readme(summary: dict[str, Any]) -> str:
         "| Condition | Miss Rate (`Misses`) | **7-Map Acc** | Exact Keys | `dn/n` | `mean_dt` | Delta Acc vs Winner |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ])
+    def _fmt_signed_ms(v: float | None, decimals: int = 2) -> str:
+        return "—" if v is None else f"{float(v):+.{decimals}f} ms"
+
+    def _fmt_plain_ms(v: float | None, decimals: int = 1) -> str:
+        return "—" if v is None else f"{float(v):.{decimals}f} ms"
+
     tr28 = mb_ctrl["trained"]
     nv28 = mb_ctrl["naive"]
     ab28 = mb_ctrl["mb_ablated"]
@@ -1362,7 +1425,7 @@ def render_readme(summary: dict[str, Any]) -> str:
         lines.append(
             f"| {lbl} | {row['miss_rate']*100:.2f}% ({row['total_misses']:,}) | "
             f"**{row['combined_lazer_acc']*100:.2f}%** | {row['exact_keys']*100:.2f}% | "
-            f"{row['downs_per_note']:.2f} | {row['mean_dt_ms']:+.2f} ms | {d_acc:+.2f} pp |"
+            f"{row['downs_per_note']:.2f} | {_fmt_signed_ms(row.get('mean_dt_ms'), 2)} | {d_acc:+.2f} pp |"
         )
 
     lines.extend([
@@ -1371,8 +1434,8 @@ def render_readme(summary: dict[str, Any]) -> str:
         "",
         "| Speed / Study | Miss Rate (`Misses`) | **7-Map Acc** | Exact Keys | `300+/300` | LN Cov | `LN Tail Med` | `Conc LN` | `Tap Hold` | `Peak Combo` | `dn/n` | `mean_dt` | Rotated | `visual_off` |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-        f"| Phase 7 (`S=28`) | {prior_v7_s28['miss_rate']*100:.2f}% ({prior_v7_s28['total_misses']:,}) | {prior_v7_s28['combined_lazer_acc']*100:.2f}% | {prior_v7_s28['exact_keys']*100:.2f}% | {prior_v7_s28['share_300_plus']*100:.2f}% | {_fmt_pct(prior_v7_s28['ln_hold_coverage'])} | {prior_v7_s28['ln_tail_median_ms']:+.1f} ms | {_fmt_pct(prior_v7_s28['concurrent_ln_retention'])} | {prior_v7_s28['tap_median_hold_ms']:.1f} ms | {prior_v7_s28['max_combo_peak']:,} | {prior_v7_s28['downs_per_note']:.2f} | {prior_v7_s28['mean_dt_ms']:+.2f} ms | {prior_v7_s28['rotated_lazer_acc']*100:.2f}% | {prior_v7_s28['visual_off_lazer_acc']*100:.2f}% |",
-        f"| Phase 7 (4-Speed Mean) | {prior_v7['miss_rate']*100:.2f}% ({prior_v7['total_misses']:,}) | {prior_v7['combined_lazer_acc']*100:.2f}% | {prior_v7['exact_keys']*100:.2f}% | {prior_v7['share_300_plus']*100:.2f}% | {_fmt_pct(prior_v7['ln_hold_coverage'])} | {prior_v7['ln_tail_median_ms']:+.1f} ms | {_fmt_pct(prior_v7['concurrent_ln_retention'])} | {prior_v7['tap_median_hold_ms']:.1f} ms | {prior_v7['max_combo_peak']:,} | {prior_v7['downs_per_note']:.2f} | {prior_v7['mean_dt_ms']:+.2f} ms | {prior_v7['rotated_lazer_acc']*100:.2f}% | {prior_v7['visual_off_lazer_acc']*100:.2f}% |",
+        f"| Phase 7 (`S=28`) | {prior_v7_s28['miss_rate']*100:.2f}% ({prior_v7_s28['total_misses']:,}) | {prior_v7_s28['combined_lazer_acc']*100:.2f}% | {prior_v7_s28['exact_keys']*100:.2f}% | {prior_v7_s28['share_300_plus']*100:.2f}% | {_fmt_pct(prior_v7_s28.get('ln_hold_coverage'))} | {_fmt_signed_ms(prior_v7_s28.get('ln_tail_median_ms'), 1)} | {_fmt_pct(prior_v7_s28.get('concurrent_ln_retention'))} | {_fmt_plain_ms(prior_v7_s28.get('tap_median_hold_ms'), 1)} | {prior_v7_s28['max_combo_peak']:,} | {prior_v7_s28['downs_per_note']:.2f} | {_fmt_signed_ms(prior_v7_s28.get('mean_dt_ms'), 2)} | {prior_v7_s28['rotated_lazer_acc']*100:.2f}% | {prior_v7_s28['visual_off_lazer_acc']*100:.2f}% |",
+        f"| Phase 7 (4-Speed Mean) | {prior_v7['miss_rate']*100:.2f}% ({prior_v7['total_misses']:,}) | {prior_v7['combined_lazer_acc']*100:.2f}% | {prior_v7['exact_keys']*100:.2f}% | {prior_v7['share_300_plus']*100:.2f}% | {_fmt_pct(prior_v7.get('ln_hold_coverage'))} | {_fmt_signed_ms(prior_v7.get('ln_tail_median_ms'), 1)} | {_fmt_pct(prior_v7.get('concurrent_ln_retention'))} | {_fmt_plain_ms(prior_v7.get('tap_median_hold_ms'), 1)} | {prior_v7['max_combo_peak']:,} | {prior_v7['downs_per_note']:.2f} | {_fmt_signed_ms(prior_v7.get('mean_dt_ms'), 2)} | {prior_v7['rotated_lazer_acc']*100:.2f}% | {prior_v7['visual_off_lazer_acc']*100:.2f}% |",
     ])
     for spd in ANCHOR_SPEEDS:
         sk = f"{int(round(spd))}"
@@ -1380,19 +1443,19 @@ def render_readme(summary: dict[str, Any]) -> str:
         lines.append(
             f"| **Phase 8 (`S = {sk}`)** | **{pm['miss_rate']*100:.2f}% ({pm['total_misses']:,})** | "
             f"**{pm['combined_lazer_acc']*100:.2f}%** | **{pm['exact_keys']*100:.2f}%** | "
-            f"{pm['share_300_plus']*100:.2f}% | {_fmt_pct(pm['ln_hold_coverage'])} | "
-            f"{pm['ln_tail_median_ms']:+.1f} ms | {_fmt_pct(pm['concurrent_ln_retention'])} | "
-            f"{pm['tap_median_hold_ms']:.1f} ms | {pm['max_combo_peak']:,} | "
-            f"{pm['downs_per_note']:.2f} | {pm['mean_dt_ms']:+.2f} ms | "
+            f"{pm['share_300_plus']*100:.2f}% | {_fmt_pct(pm.get('ln_hold_coverage'))} | "
+            f"{_fmt_signed_ms(pm.get('ln_tail_median_ms'), 1)} | {_fmt_pct(pm.get('concurrent_ln_retention'))} | "
+            f"{_fmt_plain_ms(pm.get('tap_median_hold_ms'), 1)} | {pm['max_combo_peak']:,} | "
+            f"{pm['downs_per_note']:.2f} | {_fmt_signed_ms(pm.get('mean_dt_ms'), 2)} | "
             f"{pm['rotated_lazer_acc']*100:.2f}% | {pm['visual_off_lazer_acc']*100:.2f}% |"
         )
     lines.append(
         f"| **Phase 8 (4-Speed Mean)** | **{p_ov['miss_rate']*100:.2f}% ({p_ov['total_misses']:,})** | "
         f"**{p_ov['combined_lazer_acc']*100:.2f}%** | **{p_ov['exact_keys']*100:.2f}%** | "
-        f"**{p_ov['share_300_plus']*100:.2f}%** | **{_fmt_pct(p_ov['ln_hold_coverage'])}** | "
-        f"**{p_ov['ln_tail_median_ms']:+.1f} ms** | **{_fmt_pct(p_ov['concurrent_ln_retention'])}** | "
-        f"**{p_ov['tap_median_hold_ms']:.1f} ms** | **{p_ov['max_combo_peak']:,}** (mean {p_ov['max_combo_mean']:.0f}) | "
-        f"**{p_ov['downs_per_note']:.2f}** | **{p_ov['mean_dt_ms']:+.2f} ms** | "
+        f"**{p_ov['share_300_plus']*100:.2f}%** | **{_fmt_pct(p_ov.get('ln_hold_coverage'))}** | "
+        f"**{_fmt_signed_ms(p_ov.get('ln_tail_median_ms'), 1)}** | **{_fmt_pct(p_ov.get('concurrent_ln_retention'))}** | "
+        f"**{_fmt_plain_ms(p_ov.get('tap_median_hold_ms'), 1)}** | **{p_ov['max_combo_peak']:,}** (mean {p_ov['max_combo_mean']:.0f}) | "
+        f"**{p_ov['downs_per_note']:.2f}** | **{_fmt_signed_ms(p_ov.get('mean_dt_ms'), 2)}** | "
         f"{p_ov['rotated_lazer_acc']*100:.2f}% | {p_ov['visual_off_lazer_acc']*100:.2f}% |"
     )
 
@@ -1432,7 +1495,7 @@ def render_readme(summary: dict[str, Any]) -> str:
                 f"| `{slug}` | `S = {sk}` | **{tr['combined_lazer_acc']*100:.2f}% / {tr['exact_keys']*100:.2f}%** | "
                 f"{mr_i*100:.2f}% ({tr['misses']:,}) | {tr['max_combo']:,} | {_fmt_pct(tr['ln_hold_coverage'])} | "
                 f"{tmed} | {_fmt_pct(tr['concurrent_ln_retention'])} | {tr['downs_per_note']:.2f} | "
-                f"{tr['precision']['mean_dt_ms']:+.2f} ms | {p['rotated']['combined_lazer_acc']*100:.2f}% | {p['visual_off']['combined_lazer_acc']*100:.2f}% |"
+                f"{_fmt_signed_ms(tr['precision'].get('mean_dt_ms'), 2)} | {p['rotated']['combined_lazer_acc']*100:.2f}% | {p['visual_off']['combined_lazer_acc']*100:.2f}% |"
             )
     for spd in UNSEEN_SPEED_LADDER:
         sk = f"{int(round(spd))}"

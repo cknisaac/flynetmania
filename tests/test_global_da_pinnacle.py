@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 
 import numpy as np
 import pytest
+import torch
 
 from synapses.coba_optic_lobe import COBA_OPTIC_DEFAULT_CFG, run_coba_optic_lobe_5ms
 from synapses.complete_cns_pinnacle import TRAIN_SLUGS
@@ -15,6 +17,7 @@ from synapses.global_da_pinnacle import (
     SEED_MAIN,
     WEIGHTS_OUT_NPZ,
     compute_global_da_us_scalars,
+    render_readme,
     verify_global_da_invariance,
 )
 from synapses.level5_v2_fast_engine import prepare_fast_connectomes, run_v2_fast_cpu
@@ -64,13 +67,26 @@ def test_global_da_scalar_broadcast_invariance() -> None:
 
 
 def test_engine_global_da_single_pool_invariance() -> None:
-    """Verify Level 5 CPU/GPU engine runs strictly 1 global PAM/PPL1 pool with zero h17 bias."""
+    """Verify Level 5 CPU/GPU engine runs strictly 1 global PAM/PPL1 pool with non-vacuous stimulus & h17 control."""
     rep = verify_global_da_invariance()
     assert rep["passed"] is True
     assert rep["scalar_reward_broadcast_identical"] is True
     assert rep["scalar_punish_broadcast_identical"] is True
+    assert rep["cpu_active_stimulus_ok"] is True
+    assert rep["cpu_total_downs"] > 0
+    assert sum(rep["cpu_dn_hz"]) > 0.0
+    assert rep["cpu_single_pam_ppl1_pool_only"] is True
     assert rep["zero_hidden_h17_bias"] is True
-    assert rep["gpu_single_pam_ppl1_pool_only"] is True
+    assert rep["eta_h_positive_control_ok"] is True
+    assert rep["eta_h_positive_control_max_abs_h17"] > 0.0
+    if torch.cuda.is_available():
+        assert rep["gpu_checked"] is True
+        assert rep["skipped_no_cuda"] is False
+        assert rep["gpu_single_pam_ppl1_pool_only"] is True
+    else:
+        assert rep["gpu_checked"] is False
+        assert rep["skipped_no_cuda"] is True
+        assert rep["gpu_single_pam_ppl1_pool_only"] is None
 
 
 def test_weights_npz_integrity_and_blank_screen_zero_press_gate() -> None:
@@ -187,7 +203,15 @@ def test_saved_summary_json_and_readme_integrity() -> None:
     g2 = u140["gates_140k"]["full_5level_multisensory_rest_gate"]
     assert int(g2["n_dns_gt_50hz"]) == 0
     assert g2["all_modalities_active"] is True
+    vb = g2["v_bounds_mv"]
+    assert len(vb) == 2 and all(math.isfinite(float(x)) for x in vb)
+    assert -85.0 <= float(vb[0]) <= float(vb[1]) <= 10.0
+    # Archived summary had 1 stochastic rest press (g2["passed"] == False); render_readme must report honestly!
     assert int(g2["total_downs"]) <= 2
+    rendered_md = render_readme(s)
+    if not g2.get("passed"):
+        assert "100% PASS" not in rendered_md
+        assert "FAIL (stochastic rest press)" in rendered_md
     sm140 = u140["summary_4map"]
     assert int(sm140["max_runaway_dns_gt_50hz"]) == 0
     assert float(sm140["delta_vs_naive_pp"]) > 10.0

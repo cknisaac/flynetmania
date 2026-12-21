@@ -4,21 +4,32 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import subprocess
+import sys
 import wave
-
-os.environ.setdefault("CUDA_VISIBLE_DEVICES", "-1")
 
 import imageio_ffmpeg as ffmpeg_io
 import numpy as np
 from PIL import Image
 import torch
 
+import synapses.manc_3d_replay_renderer as renderer_mod
 from synapses.manc_3d_replay_renderer import (
     DEFAULT_SHOWCASE_MAPS,
     DEFAULT_WEIGHTS_NPZ,
+    HW_JUDGE_Y,
+    HW_TOP_Y,
+    HW_X0,
+    LANE_PX,
+    MJ_H,
+    RIGHT_W,
     VIDEO_FPS,
     VIDEO_H,
     VIDEO_W,
+    ReplayCapture,
+    _build_base_canvas,
+    _load_font,
+    _load_mono_font,
+    _render_frame,
     apply_lamina_transforms,
     capture_manc_3d_replay,
     is_optic_v7_cfg,
@@ -29,6 +40,7 @@ from synapses.manc_3d_replay_renderer import (
     resolve_chart_audio_path,
     resolve_map_and_stream,
     resolve_optic_drives,
+    select_action_packed_window,
 )
 from synapses.osu_5k_challenger import (
     CHALLENGER_V7_CFG,
@@ -52,6 +64,7 @@ from synapses.osu_sub10_miss_goal import SUB10_MISS_GOAL_CFG
 
 def test_phase8_default_weights_and_legacy_cfg_resolution(tmp_path):
     """Verify Phase 8 Pinnacle default weights, legacy Phase 7/6B/earlier cfg resolution, and Optic-v8/v7/lamina drives."""
+    cuda_was_init = torch.cuda.is_initialized()
     assert DEFAULT_WEIGHTS_NPZ == Path("results/osu-pinnacle-001/pinnacle_v8_20_30_weights.npz")
     assert DEFAULT_WEIGHTS_NPZ == PINNACLE_V8_WEIGHTS_NPZ
     assert DEFAULT_SHOWCASE_MAPS == (
@@ -156,12 +169,13 @@ def test_phase8_default_weights_and_legacy_cfg_resolution(tmp_path):
     assert dn4_fb.shape == (synth_frames, 4)
     assert t4_fb.shape == (synth_frames, 4)
     assert np.any(t4_fb > 0.0)
-    assert not torch.cuda.is_initialized(), "torch.cuda must remain uninitialized"
+    if not cuda_was_init:
+        assert not torch.cuda.is_initialized(), "torch.cuda must remain uninitialized"
 
 
 def test_manc_3d_replay_renderer_smoke_cpu_only(tmp_path):
     """Render a 2.0 s FREEDOM DiVE clip on CPU with Phase 8 Pinnacle weights + real MP3 audio and zero CUDA init."""
-    assert not torch.cuda.is_initialized(), "torch.cuda must remain uninitialized before rendering"
+    cuda_was_init = torch.cuda.is_initialized()
 
     cap = capture_manc_3d_replay("05_fd_another", max_sim_ms=4500)
     assert cap.n_frames > 0
@@ -203,7 +217,8 @@ def test_manc_3d_replay_renderer_smoke_cpu_only(tmp_path):
         fps=VIDEO_FPS,
     )
 
-    assert not torch.cuda.is_initialized(), "torch.cuda must NOT be initialized during rendering"
+    if not cuda_was_init:
+        assert not torch.cuda.is_initialized(), "torch.cuda must NOT be initialized during rendering"
     assert Path(info["audio_source"]).name == "05_fd_another.mp3"
     assert out_mp4.exists() and out_mp4.stat().st_size > 10_000
     assert out_png.exists() and out_png.stat().st_size > 10_000
@@ -243,3 +258,196 @@ def test_manc_3d_replay_renderer_smoke_cpu_only(tmp_path):
     with Image.open(out_png) as im:
         assert im.size == (VIDEO_W, VIDEO_H)
         assert im.mode == "RGB"
+
+
+def test_p0_11_import_renderer_does_not_poison_cuda_visible_devices():
+    """P0-11 regression: importing `manc_3d_replay_renderer` must not set `CUDA_VISIBLE_DEVICES=-1`."""
+    env = dict(os.environ)
+    env.pop("CUDA_VISIBLE_DEVICES", None)
+    repo_root = Path(__file__).resolve().parent.parent
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import os, synapses.manc_3d_replay_renderer; print(repr(os.environ.get('CUDA_VISIBLE_DEVICES')))",
+        ],
+        cwd=str(repo_root),
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert proc.stdout.strip() == "None"
+
+
+def test_p1_14_long_ln_over_5000ms_visible_and_window_clamped():
+    """P1-14 regression: LNs > 5,000 ms (e.g. 6,200 ms) remain visible near their tail and +5 ms sync/windowing work."""
+    ln_start = 1000.0
+    ln_end = 7200.0  # 6,200 ms LN (> 5,000 ms, exceeding the old 2,680 ms culling limit)
+    chart_with_ln = OsuChart(
+        title="Long LN Test",
+        artist="Pytest",
+        creator="Pytest",
+        version="4K",
+        circle_size=4.0,
+        overall_difficulty=9.0,
+        timing_points=(TimingPoint(0.0, 500.0, 4, True),),
+        notes=(OsuNote(lane=0, key=2, start_ms=ln_start, end_ms=ln_end, is_ln=True),),
+        duration_ms=9000,
+    )
+    chart_empty = OsuChart(
+        title="Long LN Test",
+        artist="Pytest",
+        creator="Pytest",
+        version="4K",
+        circle_size=4.0,
+        overall_difficulty=9.0,
+        timing_points=(TimingPoint(0.0, 500.0, 4, True),),
+        notes=(),
+        duration_ms=9000,
+    )
+    n_frames = 1800  # 9,000 ms
+    dn_rate = np.zeros((n_frames, 4), dtype=np.float32)
+    # Frame 0 -> t=5 ms (0 Hz), Frame 1 -> t=10 ms (200 Hz), Frame 2 -> t=15 ms (0 Hz)
+    dn_rate[1] = [200.0, 0.0, 0.0, 0.0]
+
+    def _make_cap(ch: OsuChart) -> ReplayCapture:
+        return ReplayCapture(
+            slug="long_ln_test",
+            stars=5.0,
+            chart=ch,
+            scroll_speed=28.0,
+            approach_ms=490.0,
+            lead_in_ms=0,
+            n_frames=n_frames,
+            duration_ms=n_frames * 5,
+            qpos_5ms=np.zeros((n_frames, 1), dtype=np.float32),
+            pressed_5ms=np.zeros((n_frames, 4), dtype=np.int8),
+            key_norm_5ms=np.zeros((n_frames, 4), dtype=np.float32),
+            contact_n_5ms=np.zeros((n_frames, 4), dtype=np.float32),
+            dn_rate_hz_5ms=dn_rate,
+            dn_raw_hz_5ms=dn_rate,
+            manc_in_spikes_5ms=np.zeros(n_frames, dtype=np.int32),
+            manc_mn_spikes_5ms=np.zeros(n_frames, dtype=np.int32),
+            downs_per_key=[np.empty(0, dtype=np.float64) for _ in range(4)],
+            ups_per_key=[np.empty(0, dtype=np.float64) for _ in range(4)],
+            score_full={"combined_lazer_acc": 1.0, "exact_keys": 1.0, "misses": 0},
+            j_times_ms=np.empty(0, dtype=np.float64),
+            j_lanes=np.empty(0, dtype=np.int8),
+            j_codes=np.empty(0, dtype=np.int8),
+            j_cum_counts=np.empty((0, 6), dtype=np.int32),
+            j_cum_combo=np.empty(0, dtype=np.int32),
+            j_cum_acc=np.empty(0, dtype=np.float32),
+        )
+
+    cap_ln = _make_cap(chart_with_ln)
+    cap_empty = _make_cap(chart_empty)
+
+    fonts = {
+        "title_sm": _load_font(17, bold=True),
+        "sm_b": _load_font(13, bold=True),
+        "xs": _load_font(12, bold=False),
+        "xs_b": _load_font(12, bold=True),
+        "xxs": _load_font(10, bold=False),
+        "xxs_b": _load_font(10, bold=True),
+        "mono_b": _load_mono_font(13, bold=True),
+        "key_lg": _load_font(22, bold=True),
+        "combo": _load_font(40, bold=True),
+        "judge": _load_font(24, bold=True),
+        "hud_lg": _load_mono_font(22, bold=True),
+        "hud_md": _load_mono_font(17, bold=True),
+    }
+    base_canvas = _build_base_canvas(cap_ln, fonts)
+    rgb_3d = np.zeros((MJ_H, RIGHT_W, 3), dtype=np.uint8)
+    zeros4 = np.zeros(4, dtype=np.float32)
+    zeros4_i8 = np.zeros(4, dtype=np.int8)
+
+    # Render at t_ms = 7,000 ms (6,000 ms after LN start, 200 ms before LN tail!)
+    t_check = 7000.0
+    im_ln = _render_frame(
+        base_canvas,
+        rgb_3d,
+        cap_ln,
+        fonts,
+        t_ms=t_check,
+        start_ms=0,
+        end_ms=9000,
+        note_starts_ms=np.array([ln_start], dtype=np.float64),
+        note_ends_ms=np.array([ln_end], dtype=np.float64),
+        note_lanes=np.array([0], dtype=np.int8),
+        note_is_ln=np.array([True], dtype=bool),
+        v_px_per_ms=1.0,
+        pressed_now=zeros4_i8,
+        key_norm_now=zeros4,
+        contact_now=zeros4,
+    )
+    im_empty = _render_frame(
+        base_canvas,
+        rgb_3d,
+        cap_empty,
+        fonts,
+        t_ms=t_check,
+        start_ms=0,
+        end_ms=9000,
+        note_starts_ms=np.empty(0, dtype=np.float64),
+        note_ends_ms=np.empty(0, dtype=np.float64),
+        note_lanes=np.empty(0, dtype=np.int8),
+        note_is_ln=np.empty(0, dtype=bool),
+        v_px_per_ms=1.0,
+        pressed_now=zeros4_i8,
+        key_norm_now=zeros4,
+        contact_now=zeros4,
+    )
+
+    arr_ln = np.asarray(im_ln)
+    arr_empty = np.asarray(im_empty)
+    # Lane 0 highway strip between HW_TOP_Y and HW_JUDGE_Y must visibly contain the LN body & tail
+    lane0_ln = arr_ln[HW_TOP_Y:HW_JUDGE_Y, HW_X0 : HW_X0 + LANE_PX]
+    lane0_empty = arr_empty[HW_TOP_Y:HW_JUDGE_Y, HW_X0 : HW_X0 + LANE_PX]
+    diff_pixels = int(np.sum(np.any(lane0_ln != lane0_empty, axis=-1)))
+    assert diff_pixels > 2000, f"Expected > 5,000 ms LN body/tail to be rendered, got {diff_pixels} diff pixels"
+
+    # Verify select_action_packed_window clamps start/end within [0, duration_ms] even on long intros
+    late_chart = OsuChart(
+        title="Late Intro",
+        artist="Pytest",
+        creator="Pytest",
+        version="4K",
+        circle_size=4.0,
+        overall_difficulty=9.0,
+        timing_points=(TimingPoint(0.0, 500.0, 4, True),),
+        notes=(OsuNote(lane=0, key=2, start_ms=8000.0, end_ms=8000.0, is_ln=False),),
+        duration_ms=9000,
+    )
+    cap_late = _make_cap(late_chart)
+    s_win, e_win = select_action_packed_window(cap_late, duration_s=5.0)
+    assert 0.0 <= s_win < e_win <= cap_late.duration_ms / 1000.0 + 1e-6
+    assert abs((e_win - s_win) - 5.0) < 1e-3
+
+    # Verify +5 ms sync alignment: frame 0 corresponds to t_ms=5 ms (0 Hz), frame 1 to t_ms=10 ms (200 Hz).
+    # Before the fix, t_ms=5.0 indexed f_idx=1 (200 Hz) and differed from t_ms=0.0 (f_idx=0, 0 Hz).
+    def _render_at(t_val: float) -> np.ndarray:
+        im_t = _render_frame(
+            base_canvas,
+            rgb_3d,
+            cap_empty,
+            fonts,
+            t_ms=t_val,
+            start_ms=0,
+            end_ms=9000,
+            note_starts_ms=np.empty(0, dtype=np.float64),
+            note_ends_ms=np.empty(0, dtype=np.float64),
+            note_lanes=np.empty(0, dtype=np.int8),
+            note_is_ln=np.empty(0, dtype=bool),
+            v_px_per_ms=1.0,
+            pressed_now=zeros4_i8,
+            key_norm_now=zeros4,
+            contact_now=zeros4,
+        )
+        return np.asarray(im_t)[MJ_H + 60 : MJ_H + 134, 420:]
+
+    dn_band_t0 = _render_at(0.0)
+    dn_band_t5 = _render_at(5.0)
+    dn_band_t10 = _render_at(10.0)
+    assert np.array_equal(dn_band_t0, dn_band_t5), "t=5 ms must map to frame 0 (post-step 5 ms), not frame 1"
+    assert np.any(dn_band_t5 != dn_band_t10), "t=10 ms must map to frame 1 (200 Hz spike)"

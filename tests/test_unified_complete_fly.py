@@ -54,10 +54,11 @@ def test_level1_world_spike_generator_shape_and_causality(unified_fly_assets):
     for mod in ("orn", "sweet", "bitter", "wind", "bristle"):
         assert w_long["input_spike_counts"][mod] > 0, f"Inactive Level 1 modality: {mod}"
 
-    # Verify strict causality of plume envelopes: extending duration cannot alter earlier envelopes
+    # Verify strict causality of plume envelopes & full Level 1 spikes: extending duration cannot alter prefix
     env_s = ucf._causal_plume_envelope(np.random.default_rng(1234), 1000, 1200.0, 40.0, 500.0)
     env_l = ucf._causal_plume_envelope(np.random.default_rng(1234), 2000, 1200.0, 40.0, 500.0)
     assert np.array_equal(env_s, env_l[:1000])
+    assert np.array_equal(sp_s, sp_l[:1000])
 
 
 def test_unified_140827_biophysical_gates(unified_fly_assets):
@@ -91,15 +92,42 @@ def test_unified_140827_biophysical_gates(unified_fly_assets):
     assert per["bristle_BM"]["n_neurons"] == 1295 and per["bristle_BM"]["total_spikes"] > 1000
     assert per["JO_AB"]["n_neurons"] == 359 and per["JO_AB"]["total_spikes"] > 1000
 
-    # Gate 3: Bit-exact CUDA Graph vs eager parity with ALL peripheral streams active
+    # Gate 3: Bit-exact CUDA Graph vs eager parity with ALL peripheral streams active (never vacuous on CPU)
     g3 = g["cuda_graph_parity"]
-    assert g3["passed"] is True
-    assert g3["dn_bit_exact"] is True
-    assert g3["all_139k_neurons_bit_exact"] is True
-    assert g3["max_spike_count_diff"] == 0
-    assert g3["active_periph_spikes"]["audio"] > 0
-    assert g3["active_periph_spikes"]["world"] > 0
-    assert g3["active_periph_spikes"]["an"] > 0
+    if dev.type == "cuda":
+        assert g3["passed"] is True
+        assert g3["skipped_no_cuda"] is False
+        assert g3["cuda_graph_active"] is True
+        assert g3["dn_bit_exact"] is True
+        assert g3["all_139k_neurons_bit_exact"] is True
+        assert g3["max_spike_count_diff"] == 0
+        assert g3["active_periph_spikes"]["audio"] > 0
+        assert g3["active_periph_spikes"]["world"] > 0
+        assert g3["active_periph_spikes"]["an"] > 0
+    else:
+        assert g3["skipped_no_cuda"] is True
+        assert g3["passed"] is None
+
+
+def test_empty_coba_inputs_and_non_vacuous_cpu_cuda_graph_gate(unified_fly_assets):
+    """Regression test for P0-11 (no vacuous CUDA Graph pass on CPU) and P1-19 (max_frames=0)."""
+    from synapses.complete_cns_osu_benchmark import load_osu_chart_and_cached_s28
+    from synapses.complete_cns_pinnacle import Pinnacle139kBrain
+
+    an, w_sh, gk, mc, ws = unified_fly_assets
+    br_cpu = Pinnacle139kBrain(an, ppl1_gk_ton=gk, bg_hz=PINNACLE_BG_HZ, rng_seed=9702, use_cuda_graph=False, device=torch.device("cpu"))
+    _, ch, enc = load_osu_chart_and_cached_s28("04_cc_omega", verify_sha=False)
+    inp0 = ucf.prepare_unified_coba_inputs(an, w_sh, br_cpu, "04_cc_omega", ch, enc, max_frames=0)
+    assert inp0["n_frames"] == 0
+    assert inp0["vis_gpu"].shape == (0, br_cpu.n_vis)
+    assert np.isfinite(inp0["coba_optic_summary"]["v_vs_median_px_ms"])
+    del br_cpu
+
+    # On explicit CPU device, Gate 3 MUST report skipped_no_cuda=True and passed=None (never True!)
+    g_cpu = ucf.verify_unified_complete_fly_gates(an, w_sh, mc, gk, ws, device=torch.device("cpu"), dur_s=0.1)
+    assert g_cpu["cuda_graph_parity"]["skipped_no_cuda"] is True
+    assert g_cpu["cuda_graph_parity"]["passed"] is None
+    assert g_cpu["cuda_graph_parity"]["cuda_graph_active"] is False
 
 
 def test_coba_optic_to_139k_5level_smoke(unified_fly_assets):

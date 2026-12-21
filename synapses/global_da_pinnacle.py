@@ -59,6 +59,7 @@ from behavior.screens import sha, write
 from .coba_optic_lobe import (
     COBA_OPTIC_DEFAULT_CFG,
     N_COBA_OPTIC_CELLS,
+    V_MAX_PHYS_MV as COBA_V_MAX_MV,
     compute_coba_optic_streams,
     verify_coba_optic_lobe_gates,
 )
@@ -280,13 +281,37 @@ def verify_global_da_invariance(
     if fast_conn is None:
         fast_conn = prepare_fast_connectomes(connectomes)
 
-    nf = 120
-    kl = rng.random((nf, 147), dtype=np.float32) * 0.15
-    kr = rng.random((nf, 148), dtype=np.float32) * 0.15
-    d4 = np.zeros((nf, 4), dtype=np.float32)
+    # Non-vacuous active visual stimulus: phasic dn4 onset drops + active KC drives triggering
+    # real DN spikes, real key presses, and BOTH PAM (hit) and PPL1 (miss/excess) US events!
+    nf = 200  # 1,000 ms
+    kl = np.zeros((nf, 147), dtype=np.float32)
+    kr = np.zeros((nf, 148), dtype=np.float32)
+    d4 = np.full((nf, 4), 0.25, dtype=np.float32)
     t4 = np.zeros((nf, 4), dtype=np.float32)
-    targets = [np.array([150, 350, 500], dtype=np.int64) for _ in range(4)]
-    cfg_g = dict(PINNACLE_V8_CFG, gda_damped_eta_h_syn=0.0, gda_rate=24.0)
+    burst_specs = (
+        (10, 0),   # t=50..90 ms -> matches target on lane 0 (hit -> PAM US)
+        (40, 1),   # t=200..240 ms -> matches target on lane 1 (hit -> PAM US)
+        (70, 2),   # t=350..390 ms -> no target on lane 2 (excess press -> PPL1 US)
+        (100, 3),  # t=500..540 ms -> matches target on lane 3 (hit -> PAM US)
+        (130, 0),  # t=650..690 ms -> no target on lane 0 (excess press -> PPL1 US)
+        (155, 2),  # t=775..815 ms -> matches target on lane 2 (hit -> PAM US)
+    )
+    for f0, lane_k in burst_specs:
+        d4[f0 : f0 + 8, lane_k] = 0.0
+        kl[f0 : f0 + 8] = rng.random((8, 147), dtype=np.float32) * 0.45
+        kr[f0 : f0 + 8] = rng.random((8, 148), dtype=np.float32) * 0.45
+    targets = [
+        np.array([90], dtype=np.int64),
+        np.array([240, 420], dtype=np.int64),  # 420 ms unpressed -> miss PPL1 US
+        np.array([815], dtype=np.int64),
+        np.array([540], dtype=np.int64),
+    ]
+    cfg_g = dict(
+        PINNACLE_V8_CFG,
+        g_vis_dn_ns=max(float(PINNACLE_V8_CFG.get("g_vis_dn_ns", 1.8)), 1.8),
+        gda_damped_eta_h_syn=0.0,
+        gda_rate=24.0,
+    )
 
     res_cpu = run_v2_fast_cpu(
         kl, kr, d4, targets,
@@ -294,6 +319,18 @@ def verify_global_da_invariance(
         init_state=None, cfg=cfg_g, connectomes=connectomes, fast_conn=fast_conn,
         audio_off=True, tonic4=t4, kc_substeps_per_ms=1,
     )
+    cpu_dn_hz = [float(x) for x in res_cpu["dn_hz"]]
+    cpu_total_downs = int(sum(len(d) for d in res_cpu["downs"]))
+    cpu_pam_hz = [float(x) for x in res_cpu["dan_pam_hz"]]
+    cpu_ppl1_hz = [float(x) for x in res_cpu["dan_ppl1_hz"]]
+    cpu_active_stimulus_ok = bool(sum(cpu_dn_hz) > 0.0 and cpu_total_downs > 0)
+    cpu_single_pool_ok = bool(
+        cpu_pam_hz[0] > 0.0
+        and cpu_ppl1_hz[0] > 0.0
+        and all(x == 0.0 for x in cpu_pam_hz[1:])
+        and all(x == 0.0 for x in cpu_ppl1_hz[1:])
+    )
+
     # Confirm h_l, h_r, h_ab remain identically 0.0 when gda_damped_eta_h_syn == 0.0
     st = res_cpu["state"]
     h_l, h_r, h_ab = st[24], st[25], st[26]
@@ -302,14 +339,35 @@ def verify_global_da_invariance(
         and float(np.max(np.abs(h_r))) == 0.0
         and float(np.max(np.abs(h_ab))) == 0.0
     )
+
+    # Positive control: with gda_damped_eta_h_syn > 0 on the SAME active stimulus, h17 MUST become non-zero
+    cfg_pos_ctrl = dict(cfg_g, gda_damped_eta_h_syn=1.0)
+    res_pos_ctrl = run_v2_fast_cpu(
+        kl, kr, d4, targets,
+        seed=7201, rng_seed=7201, regime="global_da", training=True,
+        init_state=None, cfg=cfg_pos_ctrl, connectomes=connectomes, fast_conn=fast_conn,
+        audio_off=True, tonic4=t4, kc_substeps_per_ms=1,
+    )
+    st_pc = res_pos_ctrl["state"]
+    pos_ctrl_max_h17 = float(
+        max(
+            float(np.max(np.abs(st_pc[24]))),
+            float(np.max(np.abs(st_pc[25]))),
+            float(np.max(np.abs(st_pc[26]))),
+        )
+    )
+    eta_h_positive_control_ok = bool(pos_ctrl_max_h17 > 0.0)
+
     # Check GPU engine `sp_pam[1..3] == 0` and `sp_ppl1[1..3] == 0` when `regime="global_da"`
-    gpu_single_pool_ok = True
+    # Never report a vacuous True when CUDA is unavailable!
+    gpu_single_pool_ok: bool | None = None
     gpu_checked = False
+    skipped_no_cuda = True
     if torch.cuda.is_available():
         from .level5_v2_fast_engine import _SPCNT_OFF
         from .level5_v2_fast_trainer import Level5V2SharedStreamGPU
 
-        eng = Level5V2SharedStreamGPU(1, connectomes=connectomes, fast_conn=fast_conn, chunk_frames=120)
+        eng = Level5V2SharedStreamGPU(1, connectomes=connectomes, fast_conn=fast_conn, chunk_frames=nf)
         d_kl = torch.from_numpy(kl).to("cuda")
         d_kr = torch.from_numpy(kr).to("cuda")
         d_d4 = torch.from_numpy(d4).to("cuda")
@@ -333,16 +391,32 @@ def verify_global_da_invariance(
             and int(ppl1_sp[1:].sum()) == 0
         )
         gpu_checked = True
+        skipped_no_cuda = False
         del eng, d_kl, d_kr, d_d4, d_t4
         torch.cuda.empty_cache()
 
-    passed = bool(scalar_r_ok and scalar_p_ok and zero_h17 and gpu_single_pool_ok)
+    passed = bool(
+        scalar_r_ok
+        and scalar_p_ok
+        and cpu_active_stimulus_ok
+        and cpu_single_pool_ok
+        and zero_h17
+        and eta_h_positive_control_ok
+        and (gpu_single_pool_ok is True if gpu_checked else True)
+    )
     return dict(
         passed=passed,
         scalar_reward_broadcast_identical=scalar_r_ok,
         scalar_punish_broadcast_identical=scalar_p_ok,
+        cpu_active_stimulus_ok=cpu_active_stimulus_ok,
+        cpu_dn_hz=[round(x, 2) for x in cpu_dn_hz],
+        cpu_total_downs=cpu_total_downs,
+        cpu_single_pam_ppl1_pool_only=cpu_single_pool_ok,
         zero_hidden_h17_bias=zero_h17,
+        eta_h_positive_control_ok=eta_h_positive_control_ok,
+        eta_h_positive_control_max_abs_h17=round(pos_ctrl_max_h17, 6),
         gpu_checked=gpu_checked,
+        skipped_no_cuda=skipped_no_cuda,
         gpu_single_pam_ppl1_pool_only=gpu_single_pool_ok,
     )
 
@@ -825,9 +899,10 @@ def _eval_unseen_once_level5(
         nf = int(enc["frames"])
         aud = synthesize_chart_audio_1ms(unseen_chart, nf * 5, lead_in_ms=lead, seed=9601).astype(np.float32)
 
-        d_kl = torch.from_numpy(np.ascontiguousarray(enc["kc_l"], dtype=np.float32)).to("cuda")
-        d_kr = torch.from_numpy(np.ascontiguousarray(enc["kc_r"], dtype=np.float32)).to("cuda")
-        d_aud = torch.from_numpy(np.ascontiguousarray(aud, dtype=np.float32)).to("cuda")
+        dev_t = getattr(gpu3, "device", torch.device("cuda" if torch.cuda.is_available() else "cpu"))
+        d_kl = torch.from_numpy(np.ascontiguousarray(enc["kc_l"], dtype=np.float32)).to(dev_t)
+        d_kr = torch.from_numpy(np.ascontiguousarray(enc["kc_r"], dtype=np.float32)).to(dev_t)
+        d_aud = torch.from_numpy(np.ascontiguousarray(aud, dtype=np.float32)).to(dev_t)
 
         ov7 = compute_optic_v7_streams(
             enc["dn4"], v7_enc["s_hit"], v7_enc["s_pre"], v7_enc["s_mid"], v7_enc["s_hi"], OPTIC_V8_PINNACLE_CFG
@@ -1161,23 +1236,35 @@ def run_stage_4_unified_140k(
         anatomy, w_sh_norm, manc_conn, ppl1_gk_ton, gda_139k_state, device=device, dur_s=5.0
     )
     g1_ok = bool(gates_140k["coba_optic_dark_zero_press"]["passed"])
-    g3_ok = bool(gates_140k["cuda_graph_parity"]["passed"])
+    g3_info = gates_140k["cuda_graph_parity"]
+    g3_ok = bool(g3_info["passed"]) if not g3_info.get("skipped_no_cuda") else True
     g2 = gates_140k["full_5level_multisensory_rest_gate"]
-    g2_phys_ok = bool(
-        int(g2["n_dns_gt_50hz"]) == 0
-        and bool(g2["all_modalities_active"])
-        and int(g2["total_downs"]) <= 2
-        and 10.0 <= float(g2["apl_hz"]) <= 50.0
+    vb = g2.get("v_bounds_mv", [math.nan, math.nan])
+    g2_v_ok = bool(
+        len(vb) == 2
+        and math.isfinite(float(vb[0]))
+        and math.isfinite(float(vb[1]))
+        and -85.0 <= float(vb[0]) <= float(vb[1]) <= float(COBA_V_MAX_MV)
     )
-    if not (g1_ok and g3_ok and g2_phys_ok):
-        raise RuntimeError(f"140,827-neuron unified gates failed: {gates_140k}")
+    g2_strict_ok = bool(
+        bool(g2.get("passed"))
+        and int(g2["n_dns_gt_50hz"]) == 0
+        and bool(g2["all_modalities_active"])
+        and int(g2["total_downs"]) == 0
+        and 10.0 <= float(g2["apl_hz"]) <= 50.0
+        and g2_v_ok
+    )
     print(
-        f"  [140k Gates] dark_teth={gates_140k['coba_optic_dark_zero_press']['tethered']['total_downs']}, "
+        f"  [140k Gates] passed={bool(g1_ok and g2_strict_ok and g3_ok)} | "
+        f"dark_teth={gates_140k['coba_optic_dark_zero_press']['tethered']['total_downs']}, "
         f"dark_comp={gates_140k['coba_optic_dark_zero_press']['compliant']['total_downs']}, "
-        f"5lvl_rest_downs={g2['downs']} (n_dns>50Hz={g2['n_dns_gt_50hz']}/1303, APL={g2['apl_hz']}Hz), "
-        f"cuda_graph_bit_exact={gates_140k['cuda_graph_parity']['all_139k_neurons_bit_exact']}",
+        f"5lvl_rest_downs={g2['downs']} (strict_pass={g2_strict_ok}, n_dns>50Hz={g2['n_dns_gt_50hz']}/1303, "
+        f"APL={g2['apl_hz']}Hz, V={vb}), "
+        f"cuda_graph_bit_exact={g3_info['all_139k_neurons_bit_exact']}",
         flush=True,
     )
+    if not (g1_ok and g2_strict_ok and g3_ok):
+        raise RuntimeError(f"140,827-neuron unified gates failed: {gates_140k}")
 
     print("[Stage 4 2/3] Caching live Level 2 JO-A/B & Level 1 4,056-afferent world streams...", flush=True)
     audio_cache: dict[str, np.ndarray] = {}
@@ -1530,8 +1617,12 @@ def _run_native_139k_global_da_episode(
     if max_frames is not None:
         targets = [t[t <= n_ms] for t in targets]
 
-    a_sp = transduce_chart_audio_to_jo_spikes(
-        chart, n_ms, inp["lead_in_ms"], brain_obj.n_jo, rng_seed
+    a_sp = (
+        transduce_chart_audio_to_jo_spikes(
+            chart, n_ms, inp["lead_in_ms"], brain_obj.n_jo, rng_seed
+        )
+        if n_frames > 0
+        else np.zeros((0, brain_obj.n_jo), dtype=bool)
     )
     a_gpu = torch.from_numpy(a_sp).to(brain_obj.device)
 
@@ -1588,21 +1679,25 @@ def _run_native_139k_global_da_episode(
                 last_up[k] = t_ms
 
             tk = targets[k]
-            if j_ptr[k] < len(tk):
+            expired_miss = False
+            while j_ptr[k] < len(tk) and (t_ms - int(tk[j_ptr[k]]) > miss_window_ms):
+                j_ptr[k] += 1
+                expired_miss = True
+            matched_press = False
+            if new_down and j_ptr[k] < len(tk):
                 target = int(tk[j_ptr[k]])
-                if t_ms - target > miss_window_ms:
-                    em_4[k] = -1.0
+                outc, em_val = compute_shaping_note_outcome(
+                    t_ms - target,
+                    hit_window_ms=hit_window_ms,
+                    miss_window_ms=miss_window_ms,
+                    binary_reward=binary_reward,
+                )
+                if outc >= 0:
+                    em_4[k] = float(em_val)
                     j_ptr[k] += 1
-                elif new_down:
-                    outc, em_val = compute_shaping_note_outcome(
-                        t_ms - target,
-                        hit_window_ms=hit_window_ms,
-                        miss_window_ms=miss_window_ms,
-                        binary_reward=binary_reward,
-                    )
-                    if outc >= 0:
-                        em_4[k] = float(em_val)
-                        j_ptr[k] += 1
+                    matched_press = True
+            if expired_miss and not matched_press:
+                em_4[k] = -1.0
 
         # Strictly 1-channel scalar broadcast (zero lane identity!)
         r_4, p_4 = compute_global_da_us_scalars(
@@ -1615,13 +1710,20 @@ def _run_native_139k_global_da_episode(
         if p_glob > 0.0:
             n_neg_events += 1
 
+    for k in range(4):
+        if pressed[k]:
+            ups[k].append(n_ms)
+            pressed[k] = False
+
     if brain_obj.device.type == "cuda":
         torch.cuda.synchronize()
     wall_s = time.perf_counter() - t0
     sim_s = n_frames * 0.005
 
-    sc = score_osu_4k(chart, downs, ups, lead_in_ms=inp["lead_in_ms"])
-    rot = score_osu_4k(chart, downs, ups, lead_in_ms=inp["lead_in_ms"], rotate=True)
+    from .complete_cns_pinnacle import clip_chart_to_ms
+    chart_eval = clip_chart_to_ms(chart, n_ms, lead_in_ms=inp["lead_in_ms"]) if max_frames is not None else chart
+    sc = score_osu_4k(chart_eval, downs, ups, lead_in_ms=inp["lead_in_ms"])
+    rot = score_osu_4k(chart_eval, downs, ups, lead_in_ms=inp["lead_in_ms"], rotate=True)
     sr = brain_obj.get_summary_rates()
     all_dn_rates = sr["rates_hz"][anatomy["cmap"]["all_dn_idxs"]]
 
@@ -1857,6 +1959,28 @@ def render_readme(summary: dict[str, Any]) -> str:
     gap_l5_28 = f"{(v7_28_acc - p_l5_28)*100:+.2f} pp" if p_l5_28 else "—"
     gap_u140 = f"{(u140_acc - p_u140_mean)*100:+.2f} pp" if p_u140_mean else "—"
 
+    def _fmt_ms(v: float | None) -> str:
+        return "—" if v is None else f"{float(v):.2f} ms"
+
+    g140 = u140["gates_140k"]
+    g140_rest = g140["full_5level_multisensory_rest_gate"]
+    all_gates_strict_pass = bool(
+        s1["global_da_invariance"].get("passed")
+        and summary["v7_biophysical_gates"].get("all_19_gates_passed")
+        and summary["coba_optic_gates"].get("passed")
+        and l4["manc_blank_gates"]["tethered"] == 0
+        and l4["manc_blank_gates"]["compliant"] == 0
+        and g140.get("passed")
+        and g140_rest.get("passed")
+    )
+    gate_hdr_status = "100% PASS" if all_gates_strict_pass else "PARTIAL — SEE REST GATE DETAILS"
+    rest_status_lbl = "PASS" if g140_rest.get("passed") else "FAIL (stochastic rest press)"
+    g3_status_lbl = (
+        "SKIPPED (CPU)"
+        if g140["cuda_graph_parity"].get("skipped_no_cuda")
+        else ("PASS" if g140["cuda_graph_parity"].get("passed") else "FAIL")
+    )
+
     lines = [
         "# Pure 1-Channel `global_da` Learning Pinnacle Study (`global-da-pinnacle-001`)",
         "",
@@ -1882,7 +2006,7 @@ def render_readme(summary: dict[str, Any]) -> str:
         f"| Level 4 · `185`-COBA `MANC 3D` `04_cc_omega` (`teth` / `comp`) | — | **`{l4['replays']['04_cc_omega_s28']['tethered']['trained']['combined_lazer_acc']*100:.2f}%` / `{l4['replays']['04_cc_omega_s28']['compliant']['trained']['combined_lazer_acc']*100:.2f}%`** | 99.93% / 99.83% | {(l4['replays']['04_cc_omega_s28']['tethered']['trained']['combined_lazer_acc'] - 0.9993)*100:+.2f} / {(l4['replays']['04_cc_omega_s28']['compliant']['trained']['combined_lazer_acc'] - 0.9983)*100:+.2f} pp |",
         f"| **Full Unified 5-Level `140,827`-Neuron Fly (`L1` 4-Map Mean)** | — | **`{u140_acc*100:.2f}%`** (`0/1,303` DNs `>50 Hz`) | {p_u140_str} | {gap_u140} |",
         "",
-        "## 2. Strict Biophysical & `global_da` Invariance Gates (100% PASS)",
+        f"## 2. Strict Biophysical & `global_da` Invariance Gates ({gate_hdr_status})",
         "",
         f"- **Winning Pure `global_da` Arm (`{s1['winning_arm']}`, 100% from scratch `w = None` on 3 `TRAIN_SLUGS` only):** "
         f"`gda_rate={s1['winning_spec']['gda_rate']}`, `gda_tau_cap_tap_ms={s1['winning_spec']['gda_tau_cap_tap_ms']} ms`, "
@@ -1901,10 +2025,10 @@ def render_readme(summary: dict[str, Any]) -> str:
         f"`V in [{summary['coba_optic_gates']['v_min_mv']}, {summary['coba_optic_gates']['v_max_mv']}] mV`.",
         f"- **Level 4 `MANC v1.2.3` 3D Blank Press Gates:** `tethered={l4['manc_blank_gates']['tethered']}`, `compliant={l4['manc_blank_gates']['compliant']}`.",
         f"- **Full Unified `140,827`-Neuron Gates (`verify_unified_complete_fly_gates`):** "
-        f"dark `tethered`=`{u140['gates_140k']['coba_optic_dark_zero_press']['tethered']['total_downs']}` presses (`PASS`), "
-        f"dark `compliant`=`{u140['gates_140k']['coba_optic_dark_zero_press']['compliant']['total_downs']}` presses (`PASS`), "
-        f"full 5-level `4,546`-afferent rest=`{u140['gates_140k']['full_5level_multisensory_rest_gate']['total_downs']}` presses (`{u140['gates_140k']['full_5level_multisensory_rest_gate']['downs']}`, `0/1,303` DNs `>50 Hz`, `APL={u140['gates_140k']['full_5level_multisensory_rest_gate']['apl_hz']} Hz`), "
-        f"CUDA Graph `139,248`-neuron bit-exact=`{u140['gates_140k']['cuda_graph_parity']['all_139k_neurons_bit_exact']}` (`PASS`).",
+        f"dark `tethered`=`{g140['coba_optic_dark_zero_press']['tethered']['total_downs']}` presses (`{'PASS' if g140['coba_optic_dark_zero_press']['tethered']['total_downs'] == 0 else 'FAIL'}`), "
+        f"dark `compliant`=`{g140['coba_optic_dark_zero_press']['compliant']['total_downs']}` presses (`{'PASS' if g140['coba_optic_dark_zero_press']['compliant']['total_downs'] == 0 else 'FAIL'}`), "
+        f"full 5-level `4,546`-afferent rest=`{g140_rest['total_downs']}` presses (`{g140_rest['downs']}`, `V={g140_rest.get('v_bounds_mv')}`, `{g140_rest['n_dns_gt_50hz']}/1,303` DNs `>50 Hz`, `APL={g140_rest['apl_hz']} Hz`, **{rest_status_lbl}**), "
+        f"CUDA Graph `139,248`-neuron bit-exact=`{g140['cuda_graph_parity']['all_139k_neurons_bit_exact']}` (`{g3_status_lbl}`).",
         f"- **Exported Weights:** `results/global-da-pinnacle-001/global_da_pinnacle_weights.npz` (`{s1['weights_bytes']:,}` bytes, SHA-256 `{s1['weights_sha256'][:16]}...`).",
         "",
         "## 3. Level 5 Scoreboard (`7` Maps × `4` Speeds `S = 20, 25, 28, 30`, `64,204` Judgments)",
@@ -1923,7 +2047,7 @@ def render_readme(summary: dict[str, Any]) -> str:
                 f"**{pm['combined_lazer_acc']*100:.2f}%** | {pm['exact_keys']*100:.2f}% | "
                 f"{pm['share_300_plus']*100:.2f}% | {pm['max_combo_peak']:,} | "
                 f"{_fmt_pct(pm['ln_hold_coverage'])} | {_fmt_pct(pm['concurrent_ln_retention'])} | "
-                f"{pm['median_abs_dt_ms']:.2f} ms | {pm['downs_per_note']:.2f} | "
+                f"{_fmt_ms(pm.get('median_abs_dt_ms'))} | {pm['downs_per_note']:.2f} | "
                 f"{pm['rotated_lazer_acc']*100:.2f}% | {pm['visual_off_lazer_acc']*100:.2f}% |"
             )
         ov = block["multispeed"]["overall"]
@@ -1932,7 +2056,7 @@ def render_readme(summary: dict[str, Any]) -> str:
             f"**{ov['combined_lazer_acc']*100:.2f}%** | **{ov['exact_keys']*100:.2f}%** | "
             f"**{ov['share_300_plus']*100:.2f}%** | **{ov['max_combo_peak']:,}** | "
             f"**{_fmt_pct(ov['ln_hold_coverage'])}** | **{_fmt_pct(ov['concurrent_ln_retention'])}** | "
-            f"**{ov['median_abs_dt_ms']:.2f} ms** | **{ov['downs_per_note']:.2f}** | "
+            f"**{_fmt_ms(ov.get('median_abs_dt_ms'))}** | **{ov['downs_per_note']:.2f}** | "
             f"{ov['rotated_lazer_acc']*100:.2f}% | {ov['visual_off_lazer_acc']*100:.2f}% |"
         )
 
@@ -1975,7 +2099,7 @@ def render_readme(summary: dict[str, Any]) -> str:
             f"{m28['combined_lazer_acc']*100:.2f}% / {m28['exact_keys']*100:.2f}% ({m28['misses']:,}) | {m28['max_combo']:,} | "
             f"**{m4['combined_lazer_acc']*100:.2f}% / {m4['exact_keys']*100:.2f}%** | "
             f"{m4['miss_rate']*100:.2f}% ({m4['total_misses']:,}) | {m4['share_300_plus']*100:.2f}% | "
-            f"{_fmt_pct(m4['concurrent_ln_retention'])} | {m4['median_abs_dt_ms']:.2f} ms | {m4['downs_per_note']:.2f} |"
+            f"{_fmt_pct(m4['concurrent_ln_retention'])} | {_fmt_ms(m4.get('median_abs_dt_ms'))} | {m4['downs_per_note']:.2f} |"
         )
 
     lines.extend([
@@ -1993,7 +2117,7 @@ def render_readme(summary: dict[str, Any]) -> str:
             lines.append(
                 f"| {opt_lbl} | `S = {sk}` | **{tr['combined_lazer_acc']*100:.2f}% / {tr['exact_keys']*100:.2f}%** | "
                 f"{tr['miss_rate']*100:.2f}% ({tr['misses']}) | {tr['share_300_plus']*100:.2f}% | "
-                f"{tr['max_combo']:,} | {_fmt_pct(tr['concurrent_ln_retention'])} | {tr['median_abs_dt_ms']:.2f} ms | "
+                f"{tr['max_combo']:,} | {_fmt_pct(tr['concurrent_ln_retention'])} | {_fmt_ms(tr.get('median_abs_dt_ms'))} | "
                 f"{nv['combined_lazer_acc']*100:.2f}% ({(tr['combined_lazer_acc']-nv['combined_lazer_acc'])*100:+.1f} pp) | "
                 f"{ro['combined_lazer_acc']*100:.2f}% | {vo['combined_lazer_acc']*100:.2f}% |"
             )
@@ -2015,7 +2139,7 @@ def render_readme(summary: dict[str, Any]) -> str:
                 f"| `{slug}` | `{mode}` | **{tr['combined_lazer_acc']*100:.2f}% / {tr['exact_keys']*100:.2f}%** | "
                 f"{tr['miss_rate']*100:.2f}% ({tr['misses']}) | {tr['share_300_plus']*100:.2f}% | "
                 f"**{tr['max_combo']:,}** | {_fmt_pct(tr['ln_hold_coverage'])} / {_fmt_pct(tr['concurrent_ln_retention'])} | "
-                f"{tr['median_abs_dt_ms']:.2f} ms | {ro['combined_lazer_acc']*100:.2f}% | "
+                f"{_fmt_ms(tr.get('median_abs_dt_ms'))} | {ro['combined_lazer_acc']*100:.2f}% | "
                 f"`{mt['peak_contact_n']:.2f} N` ({mt['max_abs_pitch_deg']:.2f}° / {mt['max_abs_roll_deg']:.2f}°) |"
             )
 

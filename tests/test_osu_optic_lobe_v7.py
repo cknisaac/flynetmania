@@ -21,6 +21,7 @@ from synapses.osu_optic_lobe_v7 import (
     build_multistrip_boxeye_projections,
     compute_optic_v7_streams,
     estimate_vs_speed_causal,
+    extract_chart_multistrip_v7,
     extract_multistrip_from_chart,
     get_boxeye,
     load_cached_optic_v7_stream,
@@ -31,6 +32,7 @@ from synapses.osu_user_pool_multispeed import (
     INTERP_SLUGS,
     INTERP_SPEEDS,
     UNSEEN_SPEED_LADDER,
+    speed_tag,
 )
 from synapses.osu_user_pool_trainer import POOL_DIR, UNSEEN_MAP_PATH, USER_POOL_MAPS
 
@@ -281,3 +283,42 @@ def test_all_38_optic_v7_caches_vs_speed_tap_ln_and_jacks():
             assert med_val < 0.05, f"07_planet_shaper S={spd}: jack valley median={med_val:.4f}"
         else:
             assert med_val < 0.28, f"07_planet_shaper S={spd}: jack valley median={med_val:.4f}"
+
+
+def test_boxeye_cpu_device_and_fractional_scroll_speed_cache(tmp_path):
+    """Verify P0-6 get_boxeye(device='cpu') on CUDA hosts & P1-5 fractional scroll_speed cache tolerance."""
+    eye_cpu, yx_cpu, dev_cpu = get_boxeye(device="cpu")
+    assert dev_cpu.type == "cpu"
+    assert eye_cpu.receptor_centers.device.type == "cpu"
+    assert eye_cpu.min_frame_size.device.type == "cpu"
+    assert eye_cpu.conv.weight.device.type == "cpu"
+    gate = verify_multistrip_zero_gates(boxeye=eye_cpu, tol=1e-6)
+    assert gate["passed"] is True
+
+    ch = make_synthetic_4k_chart(seed=99, mode="mixed", duration_s=3.0)
+    spd = 33.3
+    res1 = extract_chart_multistrip_v7(
+        ch, scroll_speed=spd, cache_dir=tmp_path, slug="frac_test", boxeye=eye_cpu
+    )
+    assert res1["cached"] is False
+    loaded = load_cached_optic_v7_stream(ch, "frac_test", spd, cache_dir=tmp_path, verify_sha=True)
+    assert loaded["cached"] is True
+    assert np.array_equal(loaded["s_hit"], res1["s_hit"])
+
+    # Also verify backward compatibility with legacy float32-saved scroll_speed=33.3 caches
+    npz_path = tmp_path / f"{speed_tag('frac_legacy', spd)}.npz"
+    np.savez_compressed(
+        npz_path,
+        s_hit=res1["s_hit"],
+        s_pre=res1["s_pre"],
+        s_mid=res1["s_mid"],
+        s_hi=res1["s_hi"],
+        chart_sha=np.asarray(res1["chart_sha"]),
+        scroll_speed=np.float32(spd),
+        frames=np.int64(res1["frames"]),
+        lead_in_ms=np.int64(res1["lead_in_ms"]),
+    )
+    loaded_legacy = load_cached_optic_v7_stream(
+        ch, "frac_legacy", spd, cache_dir=tmp_path, verify_sha=True
+    )
+    assert loaded_legacy["cached"] is True

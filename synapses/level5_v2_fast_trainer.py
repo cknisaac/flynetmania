@@ -510,77 +510,6 @@ def _build_shared_stream_cuda_body() -> str:
             "                    size_t aud_base = shared_kc_aud ? (size_t)ms_idx : ((size_t)b * in_stride * 5 + (size_t)ms_idx);\n"
             "                    float xa = in_aud[aud_base * 6 + (ua % 6)];",
         ),
-        (
-            "    __shared__ float g_lc10_dn[4], vnc_drive_5x4[20], switch_val[4], emitted_k[4];",
-            "    __shared__ float g_lc10_dn[4], vnc_drive_5x4[20], vnc_ext_snap[4], switch_val[4], emitted_k[4];",
-        ),
-        (
-            "            float sust = 0.0f, glc = 0.0f;\n"
-            "            if (has_tonic4) {\n"
-            "                float tk = in_tonic4[in_idx_dt * 4 + k];\n"
-            "                if (s_pressed[k] == 1 && tk > s_fc[FC_tonic_hold_thresh]) {\n"
-            "                    float tref = s_fc[FC_tonic_ref] > 1e-6f ? s_fc[FC_tonic_ref] : 1e-6f;\n"
-            "                    float ratio = tk / tref;\n"
-            "                    if (ratio > 1.25f) ratio = 1.25f;\n"
-            "                    glc = s_fc[FC_g_lc10_dn_ns] > 0.0f ? s_fc[FC_g_lc10_dn_ns] * ratio : 0.0f;\n"
-            "                    sust = s_fc[FC_g_lc10_vnc_sustain] > 0.0f ? s_fc[FC_g_lc10_vnc_sustain] * ratio : 0.0f;\n"
-            "                }\n"
-            "            }\n"
-            "            g_lc10_dn[k] = glc;\n"
-            "            for (int si = 0; si < 5; ++si) vnc_drive_5x4[si * 4 + k] = sust;",
-            "            float sust = 0.0f, glc = 0.0f, esnap = 0.0f;\n"
-            "            if (has_tonic4) {\n"
-            "                float tk = in_tonic4[in_idx_dt * 4 + k];\n"
-            "                float tref = s_fc[FC_tonic_ref] > 1e-6f ? s_fc[FC_tonic_ref] : 1e-6f;\n"
-            "                float inv_tref = 1.0f / tref;\n"
-            "                if (s_pressed[k] == 1 && tk > s_fc[FC_tonic_hold_thresh]) {\n"
-            "                    float ratio = tk * inv_tref;\n"
-            "                    if (ratio > 1.25f) ratio = 1.25f;\n"
-            "                    glc = s_fc[FC_g_lc10_dn_ns] > 0.0f ? s_fc[FC_g_lc10_dn_ns] * ratio : 0.0f;\n"
-            "                    sust = s_fc[FC_g_lc10_vnc_sustain] > 0.0f ? s_fc[FC_g_lc10_vnc_sustain] * ratio : 0.0f;\n"
-            "                } else if (s_pressed[k] == 1 && tk < 0.0f && s_fc[FC_g_l2_off_ext_ns] > 0.0f) {\n"
-            "                    float off_ratio = (-tk) * inv_tref;\n"
-            "                    if (off_ratio > 1.5f) off_ratio = 1.5f;\n"
-            "                    esnap = s_fc[FC_g_l2_off_ext_ns] * off_ratio;\n"
-            "                }\n"
-            "            }\n"
-            "            g_lc10_dn[k] = glc;\n"
-            "            vnc_ext_snap[k] = esnap;\n"
-            "            for (int si = 0; si < 5; ++si) vnc_drive_5x4[si * 4 + k] = sust;",
-        ),
-        (
-            "                float s_ie = vc[VCF_Q_PE] * vst[CV_S_IE], v_ie; int r_ie, sp_ie;\n"
-            "                coba_lif_dev(vst[CV_V_IE], (int)vst[CV_REF_IE], vc[VCF_INV_C_IN], vc[VCF_GL_IN],\n"
-            "                             vc[VCF_G_DN_IE] * s_dn, 0.0f, ee, ei, el, vc[VCF_VTH_IE], vr, (int)vc[VCF_IN_REF],\n"
-            "                             &v_ie, &r_ie, &sp_ie);\n"
-            "                if (sp_ie) s_ie += 1.0f;\n"
-            "                vst[CV_V_IE] = v_ie; vst[CV_REF_IE] = (float)r_ie; vst[CV_S_IE] = s_ie;\n\n"
-            "                float s_ii = vc[VCF_Q_PI] * vst[CV_S_II], v_ii; int r_ii, sp_ii;\n"
-            "                coba_lif_dev(vst[CV_V_II], (int)vst[CV_REF_II], vc[VCF_INV_C_IN], vc[VCF_GL_IN],\n"
-            "                             vc[VCF_G_DN_II] * s_dn, vc[VCF_G_FP_II] * fpos, ee, ei, el, vc[VCF_VTH_II], vr, (int)vc[VCF_IN_REF],\n"
-            "                             &v_ii, &r_ii, &sp_ii);",
-            "                float ext_snap_k = vnc_ext_snap[tid];\n"
-            "                float gi_ie_snap = ext_snap_k > 0.0f ? 0.5f * ext_snap_k : 0.0f;\n"
-            "                float gi_ii_snap = ext_snap_k > 0.0f ? ext_snap_k : 0.0f;\n\n"
-            "                float s_ie = vc[VCF_Q_PE] * vst[CV_S_IE], v_ie; int r_ie, sp_ie;\n"
-            "                coba_lif_dev(vst[CV_V_IE], (int)vst[CV_REF_IE], vc[VCF_INV_C_IN], vc[VCF_GL_IN],\n"
-            "                             vc[VCF_G_DN_IE] * s_dn, gi_ie_snap, ee, ei, el, vc[VCF_VTH_IE], vr, (int)vc[VCF_IN_REF],\n"
-            "                             &v_ie, &r_ie, &sp_ie);\n"
-            "                if (sp_ie) s_ie += 1.0f;\n"
-            "                vst[CV_V_IE] = v_ie; vst[CV_REF_IE] = (float)r_ie; vst[CV_S_IE] = s_ie;\n\n"
-            "                float s_ii = vc[VCF_Q_PI] * vst[CV_S_II], v_ii; int r_ii, sp_ii;\n"
-            "                coba_lif_dev(vst[CV_V_II], (int)vst[CV_REF_II], vc[VCF_INV_C_IN], vc[VCF_GL_IN],\n"
-            "                             vc[VCF_G_DN_II] * s_dn, vc[VCF_G_FP_II] * fpos + gi_ii_snap, ee, ei, el, vc[VCF_VTH_II], vr, (int)vc[VCF_IN_REF],\n"
-            "                             &v_ii, &r_ii, &sp_ii);",
-        ),
-        (
-            "                if (ext_on) {\n"
-            "                    coba_lif_dev(v_me, (int)vst[CV_REF_ME], vc[VCF_INV_C_E], vc[VCF_GL_E],\n"
-            "                                 vc[VCF_G_EXT_TONIC] + vc[VCF_G_FP_EXT] * fpos + vc[VCF_G_FV_EXT] * fvel,",
-            "                if (ext_on) {\n"
-            "                    coba_lif_dev(v_me, (int)vst[CV_REF_ME], vc[VCF_INV_C_E], vc[VCF_GL_E],\n"
-            "                                 vc[VCF_G_EXT_TONIC] + vc[VCF_G_FP_EXT] * fpos + vc[VCF_G_FV_EXT] * fvel + gi_ii_snap,",
-        ),
     ]
     for old, new in replacements:
         if old not in src:
@@ -729,6 +658,7 @@ class Level5V2SharedStreamGPU:
 
         # Per-arm dn4/tonic4/out_ev buffers (tiny: ~175 MB total at B=64, 82,847 frames)
         self._pa_cap_frames: int = 0
+        self._pa_has_dn4: bool = False
         self._pa_has_ton: bool = False
         self._pa_dn4: torch.Tensor | None = None
         self._pa_ton4: torch.Tensor | None = None
@@ -775,8 +705,9 @@ class Level5V2SharedStreamGPU:
         nf = max(int(max_frames), 1)
         if (
             self._pa_cap_frames < nf
+            or (need_dn4_per_arm and not self._pa_has_dn4)
             or (need_ton4_per_arm and not self._pa_has_ton)
-            or (need_dn4_per_arm and self._pa_dn4 is None)
+            or self._pa_out_ev is None
         ):
             self._pa_dn4 = self._pa_ton4 = self._pa_out_ev = None
             self._graphs.clear()
@@ -790,7 +721,8 @@ class Level5V2SharedStreamGPU:
                 self._pa_dn4 = torch.empty((self.B, 1, 4), dtype=torch.float32, device=self.device)
                 self._pa_ton4 = torch.empty((self.B, 1, 4), dtype=torch.float32, device=self.device)
             self._pa_cap_frames = nf
-            self._pa_has_ton = bool(need_ton4_per_arm)
+            self._pa_has_dn4 = bool(need_dn4_per_arm)
+            self._pa_has_ton = bool(need_dn4_per_arm and need_ton4_per_arm)
 
     def _ensure_shared_kc_aud_buffers(self, max_frames: int, *, need_aud: bool) -> None:
         nf = max(int(max_frames), 1)
@@ -1327,6 +1259,9 @@ class Level5V2SharedStreamGPU:
 
         nf = int(n_frames)
         n_frames_list = [nf] * self.B
+        # Shared DT mode requires shared dn4 AND no per-arm tonic4 (pairing dn4_shared with tonic4_per_arm
+        # uses the per-arm DT branch so tonic4_per_arm is properly uploaded rather than reading dummy VRAM).
+        use_shared_dt = (dn4_shared is not None) and (tonic4_per_arm is None)
 
         has_ton4_list: list[bool] = []
         aud_active_list: list[bool] = []
@@ -1340,9 +1275,13 @@ class Level5V2SharedStreamGPU:
                 not (visual_off or audio_off or audio_scale <= 0.0 or audio_mode in ("muted", "vision_only", "av_trained_muted"))
                 and d_aud is not None
             )
-            ton_available = (tonic4_shared is not None) or (
-                tonic4_per_arm is not None and (isinstance(tonic4_per_arm, (np.ndarray, torch.Tensor)) or tonic4_per_arm[b] is not None)
-            )
+            if use_shared_dt:
+                ton_available = tonic4_shared is not None
+            else:
+                ton_available = (
+                    tonic4_per_arm is not None
+                    and (isinstance(tonic4_per_arm, (np.ndarray, torch.Tensor)) or tonic4_per_arm[b] is not None)
+                ) or (tonic4_shared is not None)
             has_ton4_list.append(
                 bool(
                     ton_available
@@ -1359,7 +1298,6 @@ class Level5V2SharedStreamGPU:
             episodes, n_frames_list, has_ton4_list, aud_active_list
         )
         need_tonic4 = any(has_ton4_list)
-        d_aud_arg = d_aud if d_aud is not None else self._dummy_aud
 
         if nf <= 0:
             self.last_mode = "empty"
@@ -1368,11 +1306,35 @@ class Level5V2SharedStreamGPU:
                 episodes, n_frames_list, icfg_h, np.zeros((self.B, 0), dtype=np.uint8), [], t_wall0, skip_scoring=skip_scoring
             )
 
-        use_shared_dt = dn4_shared is not None
+        # Ensure external resident tensors are contiguous float32 on self.device with stable pointers
+        # (copy non-resident / wrong-dtype / non-contiguous inputs into persistent _sh_* scratch buffers).
+        def _is_resident_f32_contig(t: torch.Tensor) -> bool:
+            return t.device == self.device and t.dtype == torch.float32 and t.is_contiguous()
+
+        need_copy_kl = not _is_resident_f32_contig(d_kc_l)
+        need_copy_kr = not _is_resident_f32_contig(d_kc_r)
+        need_copy_aud = (d_aud is not None) and (not _is_resident_f32_contig(d_aud))
+        if need_copy_kl or need_copy_kr or need_copy_aud:
+            self._ensure_shared_kc_aud_buffers(nf, need_aud=need_copy_aud)
+            if need_copy_kl:
+                self._sh_kc_l[:nf].copy_(d_kc_l[:nf].to(self.device, dtype=torch.float32).contiguous(), non_blocking=True)
+                d_kc_l = self._sh_kc_l
+            if need_copy_kr:
+                self._sh_kc_r[:nf].copy_(d_kc_r[:nf].to(self.device, dtype=torch.float32).contiguous(), non_blocking=True)
+                d_kc_r = self._sh_kc_r
+            if need_copy_aud:
+                self._sh_aud[: nf * 5].copy_(d_aud[: nf * 5].to(self.device, dtype=torch.float32).contiguous(), non_blocking=True)
+                d_aud = self._sh_aud
+        d_aud_arg = d_aud if d_aud is not None else self._dummy_aud
+
         if use_shared_dt:
             self._ensure_per_arm_out_and_dt(nf, need_dn4_per_arm=False, need_ton4_per_arm=False)
-            if isinstance(dn4_shared, torch.Tensor):
-                d_dn4 = dn4_shared.to(self.device, dtype=torch.float32)
+            if isinstance(dn4_shared, torch.Tensor) and _is_resident_f32_contig(dn4_shared):
+                d_dn4 = dn4_shared
+            elif isinstance(dn4_shared, torch.Tensor):
+                self._ensure_shared_dn_ton_buffers(nf, need_ton4=need_tonic4)
+                self._sh_dn4[:nf].copy_(dn4_shared[:nf].to(self.device, dtype=torch.float32).contiguous(), non_blocking=True)
+                d_dn4 = self._sh_dn4
             else:
                 self._ensure_shared_dn_ton_buffers(nf, need_ton4=need_tonic4)
                 arr_d = np.ascontiguousarray(dn4_shared, dtype=np.float32)
@@ -1383,8 +1345,12 @@ class Level5V2SharedStreamGPU:
 
             if not need_tonic4 or tonic4_shared is None:
                 d_ton4 = self._dummy_ton4
+            elif isinstance(tonic4_shared, torch.Tensor) and _is_resident_f32_contig(tonic4_shared):
+                d_ton4 = tonic4_shared
             elif isinstance(tonic4_shared, torch.Tensor):
-                d_ton4 = tonic4_shared.to(self.device, dtype=torch.float32)
+                self._ensure_shared_dn_ton_buffers(nf, need_ton4=True)
+                self._sh_ton4[:nf].copy_(tonic4_shared[:nf].to(self.device, dtype=torch.float32).contiguous(), non_blocking=True)
+                d_ton4 = self._sh_ton4
             else:
                 self._ensure_shared_dn_ton_buffers(nf, need_ton4=True)
                 arr_t = np.ascontiguousarray(tonic4_shared, dtype=np.float32)
@@ -1395,11 +1361,21 @@ class Level5V2SharedStreamGPU:
             shared_dn_tonic = 1
             self.last_mode = "shared_all_vram"
         else:
-            if dn4_per_arm is None:
+            if dn4_per_arm is None and dn4_shared is None:
                 raise ValueError("Provide either dn4_shared or dn4_per_arm")
             self._ensure_per_arm_out_and_dt(nf, need_dn4_per_arm=True, need_ton4_per_arm=need_tonic4)
-            if isinstance(dn4_per_arm, torch.Tensor):
-                self._pa_dn4[:, :nf].copy_(dn4_per_arm.to(self.device, dtype=torch.float32), non_blocking=True)
+            if dn4_per_arm is None:
+                # dn4_shared paired with tonic4_per_arm: broadcast dn4_shared across arms
+                if isinstance(dn4_shared, torch.Tensor):
+                    td_s = dn4_shared[:nf].to(self.device, dtype=torch.float32).contiguous()
+                else:
+                    arr_d = np.ascontiguousarray(dn4_shared, dtype=np.float32)
+                    if not arr_d.flags.writeable:
+                        arr_d = arr_d.copy()
+                    td_s = torch.from_numpy(arr_d).to(self.device, non_blocking=True)
+                self._pa_dn4[:, :nf].copy_(td_s.unsqueeze(0).expand(self.B, nf, 4), non_blocking=True)
+            elif isinstance(dn4_per_arm, torch.Tensor):
+                self._pa_dn4[:, :nf].copy_(dn4_per_arm[:, :nf].to(self.device, dtype=torch.float32).contiguous(), non_blocking=True)
             elif isinstance(dn4_per_arm, np.ndarray) and dn4_per_arm.ndim == 3:
                 arr_d = np.ascontiguousarray(dn4_per_arm, dtype=np.float32)
                 if not arr_d.flags.writeable:
@@ -1412,36 +1388,52 @@ class Level5V2SharedStreamGPU:
                     key = id(arr)
                     td = t_cache.get(key)
                     if td is None:
-                        arr_c = np.ascontiguousarray(arr, dtype=np.float32)
-                        if not arr_c.flags.writeable:
-                            arr_c = arr_c.copy()
-                        td = torch.from_numpy(arr_c).to(self.device, non_blocking=True)
-                        t_cache[key] = td
-                    self._pa_dn4[b, :nf].copy_(td, non_blocking=True)
-
-            if need_tonic4 and tonic4_per_arm is not None:
-                if isinstance(tonic4_per_arm, torch.Tensor):
-                    self._pa_ton4[:, :nf].copy_(tonic4_per_arm.to(self.device, dtype=torch.float32), non_blocking=True)
-                elif isinstance(tonic4_per_arm, np.ndarray) and tonic4_per_arm.ndim == 3:
-                    arr_t = np.ascontiguousarray(tonic4_per_arm, dtype=np.float32)
-                    if not arr_t.flags.writeable:
-                        arr_t = arr_t.copy()
-                    self._pa_ton4[:, :nf].copy_(torch.from_numpy(arr_t), non_blocking=True)
-                else:
-                    t_cache_t: dict[int, torch.Tensor] = {}
-                    for b in range(self.B):
-                        arr = tonic4_per_arm[b]
-                        if arr is None:
-                            continue
-                        key = id(arr)
-                        td = t_cache_t.get(key)
-                        if td is None:
+                        if isinstance(arr, torch.Tensor):
+                            td = arr[:nf].to(self.device, dtype=torch.float32).contiguous()
+                        else:
                             arr_c = np.ascontiguousarray(arr, dtype=np.float32)
                             if not arr_c.flags.writeable:
                                 arr_c = arr_c.copy()
                             td = torch.from_numpy(arr_c).to(self.device, non_blocking=True)
-                            t_cache_t[key] = td
-                        self._pa_ton4[b, :nf].copy_(td, non_blocking=True)
+                        t_cache[key] = td
+                    self._pa_dn4[b, :nf].copy_(td, non_blocking=True)
+
+            if need_tonic4:
+                if tonic4_per_arm is not None:
+                    if isinstance(tonic4_per_arm, torch.Tensor):
+                        self._pa_ton4[:, :nf].copy_(tonic4_per_arm[:, :nf].to(self.device, dtype=torch.float32).contiguous(), non_blocking=True)
+                    elif isinstance(tonic4_per_arm, np.ndarray) and tonic4_per_arm.ndim == 3:
+                        arr_t = np.ascontiguousarray(tonic4_per_arm, dtype=np.float32)
+                        if not arr_t.flags.writeable:
+                            arr_t = arr_t.copy()
+                        self._pa_ton4[:, :nf].copy_(torch.from_numpy(arr_t), non_blocking=True)
+                    else:
+                        t_cache_t: dict[int, torch.Tensor] = {}
+                        for b in range(self.B):
+                            arr = tonic4_per_arm[b]
+                            if arr is None:
+                                continue
+                            key = id(arr)
+                            td = t_cache_t.get(key)
+                            if td is None:
+                                if isinstance(arr, torch.Tensor):
+                                    td = arr[:nf].to(self.device, dtype=torch.float32).contiguous()
+                                else:
+                                    arr_c = np.ascontiguousarray(arr, dtype=np.float32)
+                                    if not arr_c.flags.writeable:
+                                        arr_c = arr_c.copy()
+                                    td = torch.from_numpy(arr_c).to(self.device, non_blocking=True)
+                                t_cache_t[key] = td
+                            self._pa_ton4[b, :nf].copy_(td, non_blocking=True)
+                elif tonic4_shared is not None:
+                    if isinstance(tonic4_shared, torch.Tensor):
+                        tt_s = tonic4_shared[:nf].to(self.device, dtype=torch.float32).contiguous()
+                    else:
+                        arr_t = np.ascontiguousarray(tonic4_shared, dtype=np.float32)
+                        if not arr_t.flags.writeable:
+                            arr_t = arr_t.copy()
+                        tt_s = torch.from_numpy(arr_t).to(self.device, non_blocking=True)
+                    self._pa_ton4[:, :nf].copy_(tt_s.unsqueeze(0).expand(self.B, nf, 4), non_blocking=True)
 
             d_dn4 = self._pa_dn4
             d_ton4 = self._pa_ton4
@@ -1492,38 +1484,64 @@ class Level5V2SharedStreamGPU:
     ) -> list[dict[str, Any]]:
         """Run `B` episodes sharing `(kc_l, kc_r, aud_band)` (numpy or resident GPU tensors)."""
         nf = int(kc_l.shape[0])
-        if isinstance(kc_l, torch.Tensor) and isinstance(kc_r, torch.Tensor):
-            d_kl = kc_l.to(self.device, dtype=torch.float32)
-            d_kr = kc_r.to(self.device, dtype=torch.float32)
-            d_aud = aud_band.to(self.device, dtype=torch.float32) if isinstance(aud_band, torch.Tensor) else None
-            if aud_band is not None and d_aud is None:
-                self._ensure_shared_kc_aud_buffers(nf, need_aud=True)
-                arr_a = np.ascontiguousarray(aud_band, dtype=np.float32)
-                if not arr_a.flags.writeable:
-                    arr_a = arr_a.copy()
-                self._sh_aud[:nf * 5].copy_(torch.from_numpy(arr_a), non_blocking=True)
-                d_aud = self._sh_aud
+        need_aud = aud_band is not None
+        kl_res = (
+            isinstance(kc_l, torch.Tensor)
+            and kc_l.device == self.device
+            and kc_l.dtype == torch.float32
+            and kc_l.is_contiguous()
+        )
+        kr_res = (
+            isinstance(kc_r, torch.Tensor)
+            and kc_r.device == self.device
+            and kc_r.dtype == torch.float32
+            and kc_r.is_contiguous()
+        )
+        aud_res = (
+            isinstance(aud_band, torch.Tensor)
+            and aud_band.device == self.device
+            and aud_band.dtype == torch.float32
+            and aud_band.is_contiguous()
+        )
+        if not (kl_res and kr_res) or (need_aud and not aud_res):
+            self._ensure_shared_kc_aud_buffers(nf, need_aud=need_aud and not aud_res)
+        if kl_res:
+            d_kl = kc_l
+        elif isinstance(kc_l, torch.Tensor):
+            self._sh_kc_l[:nf].copy_(kc_l[:nf].to(self.device, dtype=torch.float32).contiguous(), non_blocking=True)
+            d_kl = self._sh_kc_l
         else:
-            need_aud = aud_band is not None
-            self._ensure_shared_kc_aud_buffers(nf, need_aud=need_aud)
             arr_l = np.ascontiguousarray(kc_l, dtype=np.float32)
-            arr_r = np.ascontiguousarray(kc_r, dtype=np.float32)
             if not arr_l.flags.writeable:
                 arr_l = arr_l.copy()
+            self._sh_kc_l[:nf].copy_(torch.from_numpy(arr_l), non_blocking=True)
+            d_kl = self._sh_kc_l
+
+        if kr_res:
+            d_kr = kc_r
+        elif isinstance(kc_r, torch.Tensor):
+            self._sh_kc_r[:nf].copy_(kc_r[:nf].to(self.device, dtype=torch.float32).contiguous(), non_blocking=True)
+            d_kr = self._sh_kc_r
+        else:
+            arr_r = np.ascontiguousarray(kc_r, dtype=np.float32)
             if not arr_r.flags.writeable:
                 arr_r = arr_r.copy()
-            self._sh_kc_l[:nf].copy_(torch.from_numpy(arr_l), non_blocking=True)
             self._sh_kc_r[:nf].copy_(torch.from_numpy(arr_r), non_blocking=True)
-            d_kl = self._sh_kc_l
             d_kr = self._sh_kc_r
-            if need_aud:
-                arr_a = np.ascontiguousarray(aud_band, dtype=np.float32)
-                if not arr_a.flags.writeable:
-                    arr_a = arr_a.copy()
-                self._sh_aud[:nf * 5].copy_(torch.from_numpy(arr_a), non_blocking=True)
-                d_aud = self._sh_aud
-            else:
-                d_aud = None
+
+        if not need_aud:
+            d_aud = None
+        elif aud_res:
+            d_aud = aud_band
+        elif isinstance(aud_band, torch.Tensor):
+            self._sh_aud[: nf * 5].copy_(aud_band[: nf * 5].to(self.device, dtype=torch.float32).contiguous(), non_blocking=True)
+            d_aud = self._sh_aud
+        else:
+            arr_a = np.ascontiguousarray(aud_band, dtype=np.float32)
+            if not arr_a.flags.writeable:
+                arr_a = arr_a.copy()
+            self._sh_aud[: nf * 5].copy_(torch.from_numpy(arr_a), non_blocking=True)
+            d_aud = self._sh_aud
 
         return self.run_shared_gpu_tensors(
             episodes,
@@ -1550,11 +1568,31 @@ class Level5V2SharedStreamGPU:
             raise ValueError(f"Expected {self.B} episodes, got {len(episodes)}")
 
         if auto_share and self.B >= 1:
+            def _same_exact_view(a: Any, b: Any) -> bool:
+                if a is b:
+                    return True
+                if isinstance(a, np.ndarray) and isinstance(b, np.ndarray):
+                    return (
+                        a.dtype == b.dtype
+                        and a.shape == b.shape
+                        and a.strides == b.strides
+                        and a.__array_interface__["data"][0] == b.__array_interface__["data"][0]
+                    )
+                if isinstance(a, torch.Tensor) and isinstance(b, torch.Tensor):
+                    return (
+                        a.device == b.device
+                        and a.dtype == b.dtype
+                        and a.shape == b.shape
+                        and a.stride() == b.stride()
+                        and a.data_ptr() == b.data_ptr()
+                    )
+                return False
+
             kl0 = episodes[0]["kc_l"]
             kr0 = episodes[0]["kc_r"]
             nf0 = int(kl0.shape[0])
             same_kc = all(
-                (ep["kc_l"] is kl0 and ep["kc_r"] is kr0) or (int(ep["kc_l"].shape[0]) == nf0 and np.shares_memory(ep["kc_l"], kl0) and np.shares_memory(ep["kc_r"], kr0))
+                _same_exact_view(ep["kc_l"], kl0) and _same_exact_view(ep["kc_r"], kr0)
                 for ep in episodes
             )
             aud0 = episodes[0].get("aud_band")
@@ -1578,13 +1616,13 @@ class Level5V2SharedStreamGPU:
                 if same_aud and not all_no_aud:
                     aud0 = _get_aud_band_1ms(nf0 * 5, int(episodes[0]["seed"]), str(episodes[0].get("audio_mode", "sync")))
             else:
-                same_aud = all(ep.get("aud_band") is aud0 for ep in episodes)
+                same_aud = all(_same_exact_view(ep.get("aud_band"), aud0) for ep in episodes)
 
             if same_kc and same_aud:
                 d4_0 = episodes[0]["dn4"]
                 t4_0 = episodes[0].get("tonic4")
-                same_d4 = all(ep["dn4"] is d4_0 for ep in episodes)
-                same_t4 = all(ep.get("tonic4") is t4_0 for ep in episodes)
+                same_d4 = all(_same_exact_view(ep["dn4"], d4_0) for ep in episodes)
+                same_t4 = all(_same_exact_view(ep.get("tonic4"), t4_0) for ep in episodes)
                 if same_d4 and same_t4:
                     return self.run_shared_batch(
                         episodes,
@@ -1949,8 +1987,7 @@ class OsuGpuStreamBank:
 
 _WORKER_CONNS = None
 _WORKER_FCONN = None
-_WORKER_OM_CH = None
-_WORKER_OM_ENC = None
+_WORKER_OM_CACHE: dict[tuple[str, str], tuple[Any, Any]] = {}
 
 
 def _get_worker_conns():
@@ -1962,13 +1999,16 @@ def _get_worker_conns():
 
 
 def _get_worker_omega(pool_dir: str, streams_dir: str):
-    global _WORKER_OM_CH, _WORKER_OM_ENC
-    if _WORKER_OM_CH is None:
-        _WORKER_OM_CH = parse_osu_4k(Path(pool_dir) / "04_cc_omega.osu")
-        _WORKER_OM_ENC = load_cached_speed_stream(
-            _WORKER_OM_CH, "04_cc_omega", 28.0, streams_dir=Path(streams_dir), verify_sha=False
+    key = (str(pool_dir), str(streams_dir))
+    cached = _WORKER_OM_CACHE.get(key)
+    if cached is None:
+        ch = parse_osu_4k(Path(pool_dir) / "04_cc_omega.osu")
+        enc = load_cached_speed_stream(
+            ch, "04_cc_omega", 28.0, streams_dir=Path(streams_dir), verify_sha=False
         )
-    return _WORKER_OM_CH, _WORKER_OM_ENC
+        cached = (ch, enc)
+        _WORKER_OM_CACHE[key] = cached
+    return cached
 
 
 def _run_gate_group_worker(args: tuple[str, dict]) -> dict[str, Any]:
@@ -2119,7 +2159,7 @@ def check_dn4_eff_blank_gate(
         kl_b, kr_b, dn4_eff_blank, t_empty,
         seed=9301, rng_seed=9301, training=False, init_state=init_state,
         cfg=cfg, connectomes=connectomes, fast_conn=fast_conn,
-        visual_off=False, audio_off=True, tonic4=t4_eff_blank, kc_substeps_per_ms=1,
+        visual_off=False, audio_off=True, tonic4=t4_eff_blank, kc_substeps_per_ms=None,
     )
     blank_presses = int(sum(len(x) for x in r_blank["downs"]))
 
@@ -2135,7 +2175,7 @@ def check_dn4_eff_blank_gate(
         kl_s, kr_s, dn4_eff_steady, t_empty,
         seed=9302, rng_seed=9302, training=False, init_state=init_state,
         cfg=cfg, connectomes=connectomes, fast_conn=fast_conn,
-        visual_off=False, audio_off=True, tonic4=t4_eff_steady, kc_substeps_per_ms=1,
+        visual_off=False, audio_off=True, tonic4=t4_eff_steady, kc_substeps_per_ms=None,
     )
     steady_ge05s_presses = int(sum(int(np.sum(x >= 500)) for x in r_steady["downs"]))
 
@@ -2149,7 +2189,7 @@ def check_dn4_eff_blank_gate(
         kl_s, kr_s, dn4_eff_ramp, t_empty,
         seed=9303, rng_seed=9303, training=False, init_state=init_state,
         cfg=cfg, connectomes=connectomes, fast_conn=fast_conn,
-        visual_off=False, audio_off=True, tonic4=t4_eff_ramp, kc_substeps_per_ms=1,
+        visual_off=False, audio_off=True, tonic4=t4_eff_ramp, kc_substeps_per_ms=None,
     )
     ramp_ge05s_presses = int(sum(int(np.sum(x >= 500)) for x in r_ramp["downs"]))
 
@@ -2274,6 +2314,7 @@ def verify_all_v2_gates_fast(
         if not gates["v2_coupled_zero_spontaneous"]:
             return dict(
                 all_gates_passed=False,
+                all_19_gates_passed=False,
                 fast_failed=True,
                 failed_gates=["v2_coupled_zero_spontaneous"],
                 wall_s=round(time.perf_counter() - t0, 3),

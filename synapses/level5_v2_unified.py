@@ -10,13 +10,21 @@ Merges ALL validated Level 5 biological upgrades simultaneously into ONE single
     18 `COBA-2C` `LAL/PS` premotor interneurons + `DNa03<->DNa02`, 24 causal `JO-A/B`
     auditory units, and 20-neuron 100% `COBA` VNC + Tsodyks-Markram NMJ STP + FeCO.
   - **Upgrade A (`level5_spiking_dan_no.py`):**
-    323-DAN FlyWire micro-connectome spiking `COBA-2C` `PPL1/PAM` DANs + Michaelis-Menten
-    `dDAT` clearance (`K_m=0.25 uM, V_max=0.19 uM/s`) + Aso et al. (2019)
-    `NOS -> NO -> sGC -> cGMP` co-transmission.
+    `323`-DAN FlyWire micro-connectome connectivity aggregated into `32` (`4/pool x 8`
+    pools in `compartment_da`, or `8` in `global_da`) pooled representative spiking
+    `COBA-2C` `PPL1/PAM` DANs (vs all `323` individual spiking DANs in the `139k` GPU
+    brain) + Michaelis-Menten `dDAT` clearance (`K_m=0.25 uM, V_max=0.19 uM/s`;
+    Shin, Copeland & Venton 2020, *Analytical Chemistry* 92:14398) + Aso et al. (2019,
+    *eLife*) `NOS -> NO -> sGC -> cGMP` co-transmission.
   - **Upgrade B (`level5_ion_gap_channels.py`):**
     `APL<->DPM` (`Inx6/7`) & `KC<->KC` (`Inx5/6`) electrical gap junctions + Rush-Larsen
-    `Shaker` (`I_A`) transient `K+` in KCs & DNs + voltage-gated `cacophony` (`Cav2`)
-    bouton `Ca2+` driving `Ca2+/CaM -> Rutabaga AC1 -> cAMP / dunce PDE -> PKA`.
+    somatic `Shal` (`Kv4`) `I_A` transient `K+` in KCs & DNs (`V_half_h=-65 mV, tau_h=20 ms`,
+    Gasque et al. 2005 *J Neurosci*; config keys `shaker_*` retained for checkpoint
+    compatibility; distinct from fast-inactivating axonal `Shaker` `Kv1`, `tau_h~2-6 ms`)
+    + voltage-gated `cacophony` (`Cav2`) bouton `Ca2+` driving
+    `Ca2+/CaM -> Rutabaga AC1 -> cAMP / dunce PDE -> PKA`. Note: DN `K_Ca` AHP
+    (`tau_ahp_dn_ms = 25 ms` when configured) matches medium `dSK` mAHP rather than fast
+    `1-10 ms` `slowpoke` BK fAHP.
   - **Upgrade C (`level5_cx_pfl3_steering.py`):**
     229-neuron FlyWire Central Complex (`49 FB` + `156 FC2/hDelta` + `24 PFL3_L/R`)
     steering loop projecting strictly to `DNa02/DNa03 + LAL_IN18`.
@@ -837,6 +845,10 @@ def _v2_brain_substep_1ms(
     )
     if sp:
         s_m20 += 1.0
+    if vd_m20 < v_min_all: v_min_all = vd_m20
+    if vs_m20 < v_min_all: v_min_all = vs_m20
+    if vd_m20 > v_max_all: v_max_all = vd_m20
+    if vs_m20 > v_max_all: v_max_all = vs_m20
     sf_arr[SF_VD_M20] = vd_m20; sf_arr[SF_VS_M20] = vs_m20; sf_arr[SF_AHP_M20] = ahp_m20
     si_arr[SI_REF_M20] = ref_m20; sf_arr[SF_S_M20] = s_m20
 
@@ -849,6 +861,10 @@ def _v2_brain_substep_1ms(
     )
     if sp:
         s_lal += 1.0
+    if vd_lal < v_min_all: v_min_all = vd_lal
+    if vs_lal < v_min_all: v_min_all = vs_lal
+    if vd_lal > v_max_all: v_max_all = vd_lal
+    if vs_lal > v_max_all: v_max_all = vs_lal
     sf_arr[SF_VD_LAL] = vd_lal; sf_arr[SF_VS_LAL] = vs_lal; sf_arr[SF_AHP_LAL] = ahp_lal
     si_arr[SI_REF_LAL] = ref_lal; sf_arr[SF_S_LAL] = s_lal
 
@@ -1212,19 +1228,22 @@ def _v2_brain_frame_plasticity_5ms(
     kc_vis_active = sf_arr[SF_KC_VIS_ACTIVE]
     any_dn_cd = si_arr[SI_ANY_DN_CD]
 
-    # 4) Physical micro-switch polling
+    # 4) Physical micro-switch polling (with explicit capacity bounds check)
+    max_ev = downs.shape[1]
     for k in range(4):
         xj = switch_val[k]
         new_down_k[k] = 0
         if pressed[k] == 0 and xj >= x_on and (t - last_up[k] >= min_rel) and (t + 30 <= n_frames * 5):
-            pressed[k] = 1
-            downs[k, n_down[k]] = t
-            n_down[k] += 1
-            new_down_k[k] = 1
+            if n_down[k] < max_ev:
+                pressed[k] = 1
+                downs[k, n_down[k]] = t
+                n_down[k] += 1
+                new_down_k[k] = 1
         elif pressed[k] == 1 and xj <= x_off:
             pressed[k] = 0
-            ups[k, n_up[k]] = t
-            n_up[k] += 1
+            if n_up[k] < max_ev:
+                ups[k, n_up[k]] = t
+                n_up[k] += 1
             last_up[k] = t
 
         if is_global_da:
@@ -2021,6 +2040,7 @@ def run_v2_unified_episode(
 
     audio_scale = float(cfg["audio_scale"])
     if visual_off or audio_scale <= 0.0 or audio_mode in ("muted", "vision_only", "av_trained_muted"):
+        audio_scale = 0.0
         aud_band = np.zeros((dur_ms, 6), dtype=np.float64)
     else:
         pcm = jon_audio.waveform(dur_ms, seed)
@@ -2319,7 +2339,8 @@ def run_v2_unified_episode(
 
     pressed = np.zeros(4, dtype=np.int8)
     last_up = np.full(4, -1000, dtype=np.int64)
-    max_ev = n // 4 + 32
+    # Capacity >= n // 2 + 64 guarantees no overflow even at min_release_ms=0..10 ms
+    max_ev = n // 2 + 64
     downs = np.empty((4, max_ev), dtype=np.int64)
     ups = np.empty((4, max_ev), dtype=np.int64)
     n_down = np.zeros(4, dtype=np.int64)
@@ -3019,7 +3040,7 @@ def run_v2_unified_episode(
             )
 
     for k in range(4):
-        if pressed[k] == 1:
+        if pressed[k] == 1 and n_up[k] < max_ev:
             ups[k, n_up[k]] = n * 5
             n_up[k] += 1
 

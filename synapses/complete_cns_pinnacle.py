@@ -1,36 +1,45 @@
 """Frontier 2 (`complete-cns-pinnacle-001`): Phase 8 Connectome Pinnacle in the Full 140,642-Neuron Digital Fly CNS.
 
 Ports the Phase 8 Connectome Pinnacle breakthroughs (`osu-pinnacle-001`) into the
-complete `140,642`-neuron Digital Fly CNS (`139,248` FlyWire FAFB v783 GPU brain +
-`1,394` Janelia `MANC v1.2.3` `COBA` VNC + 3D MuJoCo NeuroMechFly v2 legs in both
-`tethered` and `compliant` 2-DoF free-standing thorax modes + `121 -> 131` ascending
-neck feedback) and benchmarks it against `complete-cns-osu-001` (`24.46%–33.41%`) across:
+complete `140,642`-neuron Digital Fly CNS (`139,248` FlyWire FAFB v783 GPU brain
+from the Princeton Codex `neurons.tsv` export — `-7` unannotated/fragment roots vs the
+`139,255` headline count — + `1,394` Janelia `MANC v1.2.3` `COBA` VNC + 3D MuJoCo
+NeuroMechFly v2 legs in both `tethered` and `compliant` 2-DoF free-standing thorax
+modes + `121 -> 131` ascending neck feedback) and benchmarks it against
+`complete-cns-osu-001` (`24.46%–33.41%`) across:
 
   1. `05_fd_another` (`3.82★`, `S = 28`, `tethered` & `compliant`)
   2. `04_cc_omega` (`3.23★` LN, `S = 28`, `tethered` & `compliant`)
   3. `01_aiae_nm` (`1.76★`, `S = 28`, `tethered`)
   4. `unseen_human_pick.osu` (`S = 28`, 100% blind sight-read evaluated ONCE)
 
-Four biophysical fixes lift the full `140,642`-neuron CNS from `24–33%` to `91–96%+`:
+Four biophysical & engineering calibrations lift the full `140,642`-neuron CNS from `24–33%` to `91–96%+`:
   - **Optic Lobe v7 (`osu_optic_lobe_v7.py`, pixels-only, strictly causal):** replaces the
     raw `250 ms` smeared `dn4` with crisp predictive `on_d4` (`dn4_own_mix = 0.99`) and
     forwards signed `tonic4_signed` to `MancEmbodiedBody` (`g_manc_lc10_hold_ns = 6.0`
     tethered / `7.5` compliant, `g_manc_l2_off_ext_ns = 6.0`).
   - **KC Onset Adaptation Without Divisive Flattening:** uses Phase 8 adaptive onset
-    (`tau_vpn_ad_s = 0.028`, `g_vpn_ad = 0.90`) preserving `KCg-d / KCab-p` sparsity.
-  - ***Drosophila* `slowpoke` BK Fast `K_Ca` DN AHP + Refractory Shaping:** per-neuron
-    `tau_ahp_dn_ms = 25.0 ms` (`dg_ahp_dn = 0.80`) and `t_ref_dn_ms = 14.0 ms` prevent
-    long AHP blackouts and burst double-taps without affecting the rest of the brain.
-  - **Saturating Slow `17-MBON -> DN` Cholinergic Plateau + Bounded Plasticity:**
-    `180 ms` postsynaptic plateau integration with Michaelis-Menten receptor saturation
-    (`mbon_sat_k = 0.55`) and non-cancelling bounded exponential `KC -> MBON` expression
-    unlocks a strict contextual `AND`-gate inside `139,248` neurons (`+23–28 pp` over Naive,
-    `0` blank presses at `0 Hz` & `0.5 Hz`, `0 / 1,303` runaway DNs, `< 0.5%` `visual_off`).
+    (`tau_vpn_ad_s = 0.028`, `g_vpn_ad = 0.90`) preserving `KCg-d / KCab-p` sparsity
+    under LIF `APL` feedback (modeled here as an effective `15–45 Hz` spiking LIF proxy
+    for the non-spiking graded-potential `APL` interneuron in vivo; Papadopoulou et al.
+    2011; Lin et al. 2014).
+  - ***Drosophila* `dSK` / Compound `slowpoke+dSK` Medium-Fast `K_Ca` DN mAHP + Refractory
+    Calibration:** per-neuron `tau_ahp_dn_ms = 25.0 ms` (`dg_ahp_dn = 0.80`, matching `dSK`
+    mAHP kinetics rather than pure `1–10 ms` `slowpoke` BK fAHP) and task-calibrated
+    `t_ref_dn_ms = 14.0 ms` (vs `2–4 ms` physiological absolute refractory) prevent long
+    AHP blackouts and burst double-taps without affecting the rest of the brain.
+  - **Task-Calibrated Slow Saturating `17-MBON -> DN` Receptor Plateau + Bounded Plasticity:**
+    `180 ms` slow receptor integration with Michaelis-Menten saturation (`mbon_sat_k = 0.55`,
+    replacing native fast `5 ms` `17-MBON -> DN` edges alongside per-DN gain vectors
+    `PINNACLE_MB_EXC_SCALES`, `PINNACLE_G_DN_VEC`, and `gk_dn_posture`) and non-cancelling
+    bounded exponential `KC -> MBON` expression unlock a strict contextual `AND`-gate inside
+    `139,248` neurons (`+23–28 pp` over Naive, `0` blank presses at `0 Hz` & `0.5 Hz`,
+    `0 / 1,303` runaway DNs, `< 0.5%` `visual_off`).
 """
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 import math
 from pathlib import Path
@@ -210,7 +219,14 @@ def build_pinnacle_shaping_schedule() -> list[PinnacleShapingStage]:
 # ---------------------------------------------------------------------------
 
 class Pinnacle139kBrain(Calibrated139kBrain):
-    """FlyWire FAFB v783 `139,248`-neuron GPU brain with Phase 8 DN BK-AHP & slow MBON plateau."""
+    """FlyWire FAFB v783 `139,248`-neuron GPU brain with `dSK` DN mAHP & calibrated slow MBON plateau.
+
+    Note: `139,248` reflects the Princeton Codex `neurons.tsv` export (`-7` unannotated/fragment
+    roots vs headline `139,255`). `APL_L/R` runs as an effective spiking LIF proxy (`15–45 Hz`)
+    for non-spiking graded-potential `APL` in vivo. `tau_mbon_dn_ms = 180 ms` (`mbon_sat_k = 0.55`),
+    `t_ref_dn_ms = 14.0 ms`, and per-DN gain vectors (`mb_dn_exc_scales`, `gk_dn_posture`,
+    `PINNACLE_G_DN_VEC`) are explicit task calibrations on top of FlyWire connectivity.
+    """
 
     def __init__(
         self,
@@ -241,7 +257,7 @@ class Pinnacle139kBrain(Calibrated139kBrain):
         super()._init_plastic_edge_tensors()
         dt = float(self.params["dt_ms"])
 
-        # Per-neuron slowpoke BK AHP decay (25 ms on 4 playing DNs, 90 ms elsewhere)
+        # Per-neuron dSK / slowpoke+dSK medium-fast K_Ca mAHP decay (25 ms on 4 playing DNs, 90 ms elsewhere)
         q_brain = math.exp(-dt / float(self.params["tau_ahp_ms"]))
         q_dn = math.exp(-dt / self._tau_ahp_dn_ms)
         self.q_ahp = torch.full((self.n_neurons, 1), q_brain, dtype=torch.float32, device=self.device)
@@ -295,7 +311,8 @@ class Pinnacle139kBrain(Calibrated139kBrain):
 
     def reset(self, *args, **kwargs):
         out = super().reset(*args, **kwargs)
-        if hasattr(self, "s_mbon_slow"):
+        reset_membrane = kwargs.get("reset_membrane", True)
+        if reset_membrane and hasattr(self, "s_mbon_slow"):
             self.s_mbon_slow.zero_()
         return out
 
@@ -364,9 +381,8 @@ class Pinnacle139kBrain(Calibrated139kBrain):
             v_new = num / den
             self.v.copy_(torch.where(active, v_new, self.v))
 
-            if m == 0:
-                self.v_min_t.copy_(torch.minimum(self.v_min_t, self.v.min()))
-                self.v_max_t.copy_(torch.maximum(self.v_max_t, self.v.max()))
+            self.v_min_t.copy_(torch.minimum(self.v_min_t, self.v.min()))
+            self.v_max_t.copy_(torch.maximum(self.v_max_t, self.v.max()))
 
             noise = torch.rand((n, 1), generator=self.gen, device=self.device)
             sp = ((self.v >= self.v_th) | (noise < self.p_bg_mat)) & active
@@ -561,9 +577,9 @@ class PinnacleCompleteFlyCNS:
         manc_an_5x121 = body_out["an_spikes_5x121"].astype(bool)
         self.an_manc_emitted_total += int(manc_an_5x121.sum())
         next_an_5x131 = manc_an_5x121[:, self.neck_tract_map]
-        self._prev_an_5x131 = next_an_5x131
+        self._prev_an_5x131[:] = next_an_5x131
         self.frame_count += 1
-        return dict(dn_spikes_5x4=dn_5x4, next_an_5x131=next_an_5x131, **body_out)
+        return dict(dn_spikes_5x4=dn_5x4, next_an_5x131=next_an_5x131.copy(), **body_out)
 
     def get_metrics(self) -> dict[str, Any]:
         br_sr = self.brain.get_summary_rates()
@@ -597,7 +613,23 @@ class PinnacleCompleteFlyCNS:
 # 2. Causal Optic Lobe v7 + JO-A/B Input Preparation
 # ---------------------------------------------------------------------------
 
+def clip_chart_to_ms(chart: OsuChart, max_sim_ms: float, lead_in_ms: int = 0) -> OsuChart:
+    """Return a clipped copy of `chart` keeping only notes strictly within `[0, max_sim_ms]`."""
+    cutoff_chart_ms = float(max_sim_ms) - float(lead_in_ms)
+    clipped_notes = tuple(
+        n for n in chart.notes
+        if float(n.start_ms) <= cutoff_chart_ms and (not n.is_ln or float(n.end_ms) <= cutoff_chart_ms)
+    )
+    return replace(
+        chart,
+        notes=clipped_notes,
+        duration_ms=max(0, int(min(chart.duration_ms, math.ceil(max(0.0, cutoff_chart_ms))))),
+    )
+
+
 def _causal_onset_filter(x: np.ndarray, tau_ad_s: float, g_ad: float) -> np.ndarray:
+    if len(x) == 0:
+        return np.empty_like(x, dtype=np.float32)
     q = math.exp(-0.005 / float(tau_ad_s))
     ad = np.maximum(0.0, x[0]).copy()
     out = np.empty_like(x, dtype=np.float32)
@@ -623,7 +655,23 @@ def prepare_pinnacle_cns_inputs(
     """Build strictly causal Phase 8 Optic Lobe v7 GPU visual tensor, `tonic4_signed`, and `JO-A/B` spikes."""
     kl_raw = np.asarray(enc["kc_l"], dtype=np.float32)
     kr_raw = np.asarray(enc["kc_r"], dtype=np.float32)
-    n_frames = len(kl_raw) if max_frames is None else min(len(kl_raw), int(max_frames))
+    n_frames = len(kl_raw) if max_frames is None else max(0, min(len(kl_raw), int(max_frames)))
+    lead_in_ms = int(enc.get("lead_in_ms", 0))
+
+    if n_frames == 0:
+        vis_gpu = torch.zeros((0, brain_obj.n_vis), dtype=torch.float32, device=brain_obj.device)
+        t4_c = np.zeros((0, 4), dtype=np.float32)
+        targets = [np.empty(0, dtype=np.int64) for _ in range(4)]
+        a_sp = np.zeros((0, brain_obj.n_jo), dtype=bool) if include_audio else None
+        return dict(
+            n_frames=0,
+            n_ms=0,
+            vis_gpu=vis_gpu,
+            tonic4_signed=t4_c,
+            targets=targets,
+            a_sp=a_sp,
+            lead_in_ms=lead_in_ms,
+        )
 
     v7 = load_cached_optic_v7_stream(chart, slug, 28.0, verify_sha=False)
     ov7 = compute_optic_v7_streams(
@@ -890,29 +938,37 @@ def run_pinnacle_139k_shaping_episode(
 
             if learn:
                 emitted = 0.0
+                expired_miss = False
                 tk = targets[k]
-                if j_ptr[k] < len(tk):
+                while j_ptr[k] < len(tk) and (t_ms - int(tk[j_ptr[k]]) > miss_window_ms):
+                    j_ptr[k] += 1
+                    shaping_misses += 1
+                    expired_miss = True
+                if new_down and j_ptr[k] < len(tk):
                     target = int(tk[j_ptr[k]])
-                    if t_ms - target > miss_window_ms:
-                        emitted = -1.0
+                    outc, press_em = compute_shaping_note_outcome(
+                        t_ms - target,
+                        hit_window_ms=hit_window_ms,
+                        miss_window_ms=miss_window_ms,
+                        binary_reward=binary_reward,
+                    )
+                    if outc >= 0:
                         j_ptr[k] += 1
-                        shaping_misses += 1
-                    elif new_down:
-                        outc, emitted = compute_shaping_note_outcome(
-                            t_ms - target,
-                            hit_window_ms=hit_window_ms,
-                            miss_window_ms=miss_window_ms,
-                            binary_reward=binary_reward,
-                        )
-                        if outc >= 0:
-                            j_ptr[k] += 1
-                            if emitted > 0.0:
-                                shaping_hits += 1
-                            elif emitted < 0.0:
-                                shaping_misses += 1
+                        emitted = press_em
+                        if press_em > 0.0:
+                            shaping_hits += 1
+                        elif press_em < 0.0:
+                            shaping_misses += 1
                 if emitted != 0.0:
                     scp = emitted if emitted > 0.0 else emitted * miss_drive
                     reward_us[k] = scp - (cost if new_down else 0.0)
+                    if expired_miss and emitted > 0.0:
+                        reward_us[k] -= miss_drive
+                elif expired_miss:
+                    reward_us[k] = -miss_drive
+                    if new_down:
+                        reward_us[k] -= omission_drive
+                        shaping_excess += 1
                 elif new_down:
                     reward_us[k] = -omission_drive
                     shaping_excess += 1
@@ -925,13 +981,19 @@ def run_pinnacle_139k_shaping_episode(
                     neg_us += 1
                     neg_us_sum += -rv
 
+    for k in range(4):
+        if pressed[k]:
+            ups[k].append(n_ms)
+            pressed[k] = False
+
     if brain_obj.device.type == "cuda":
         torch.cuda.synchronize()
     wall_s = time.perf_counter() - t0
     sim_s = n_frames * 0.005
 
-    sc = score_osu_4k(chart, downs, ups, lead_in_ms=inp["lead_in_ms"])
-    rot = score_osu_4k(chart, downs, ups, lead_in_ms=inp["lead_in_ms"], rotate=True)
+    chart_eval = clip_chart_to_ms(chart, n_ms, lead_in_ms=inp["lead_in_ms"]) if max_frames is not None else chart
+    sc = score_osu_4k(chart_eval, downs, ups, lead_in_ms=inp["lead_in_ms"])
+    rot = score_osu_4k(chart_eval, downs, ups, lead_in_ms=inp["lead_in_ms"], rotate=True)
     sr = brain_obj.get_summary_rates()
     all_dn_rates = sr["rates_hz"][anatomy["cmap"]["all_dn_idxs"]]
 
@@ -1094,9 +1156,10 @@ def run_pinnacle_complete_cns_episode(
 
     m = cns.get_metrics()
     bd = m["body_metrics"]
-    sc = score_osu_4k(chart, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"])
-    rot = score_osu_4k(chart, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"], rotate=True)
-    combo_m = compute_combo_and_ln_metrics(chart, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"])
+    chart_eval = clip_chart_to_ms(chart, n_frames * 5.0, lead_in_ms=inp["lead_in_ms"]) if max_frames is not None else chart
+    sc = score_osu_4k(chart_eval, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"])
+    rot = score_osu_4k(chart_eval, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"], rotate=True)
+    combo_m = compute_combo_and_ln_metrics(chart_eval, bd["downs"], bd["ups"], lead_in_ms=inp["lead_in_ms"])
     rec = _format_cns_eval_record(
         sc, rot, combo_m, m, cns, wall_s, sim_s, rest_rates_hz=rest_rates_hz
     )
@@ -1320,8 +1383,12 @@ def render_readme(summary: dict[str, Any]) -> str:
             arms.append(("`compliant`", row["trained_compliant"]))
         for m_lbl, tr in arms:
             is_teth = m_lbl == "`tethered`"
-            nv_acc_s = _p(nv["lazer_acc"]) if is_teth else "—"
-            d_nv_s = f"**`{(tr['lazer_acc'] - nv['lazer_acc'])*100:+.2f} pp`**"
+            nv_acc_s = _p(nv["lazer_acc"]) if is_teth else "— (teth ref)"
+            d_nv_s = (
+                f"**`{(tr['lazer_acc'] - nv['lazer_acc'])*100:+.2f} pp`**"
+                if is_teth
+                else f"**`{(tr['lazer_acc'] - nv['lazer_acc'])*100:+.2f} pp`** (vs tethered Naive)"
+            )
             ln_c = _p(tr["ln_hold_coverage"]) if tr["ln_hold_coverage"] is not None else "—"
             conc_s = _p(tr["concurrent_ln_retention"]) if tr["concurrent_ln_retention"] is not None else "—"
             tail_s = f"{tr['ln_tail_median_ms']:+.1f} ms" if tr["ln_tail_median_ms"] is not None else "—"
@@ -1474,12 +1541,17 @@ def run_study() -> dict[str, Any]:
         mujoco_mode="compliant", bg_hz=PINNACLE_BG_HZ, rng_seed=8105, device=dev,
     )
 
+    eval_seeds = {
+        "05_fd_another": 8101,
+        "04_cc_omega": 8104,
+        "01_aiae_nm": 8103,
+        "unseen_human_pick": 8105,
+    }
     benchmarks: dict[str, dict[str, Any]] = {}
     for idx_m, slug in enumerate(BENCHMARK_SLUGS):
-        seed_eval = 8101 + idx_m
+        seed_eval = eval_seeds.get(slug, 8101 + idx_m)
         # Reuse 04_cc_omega Naive & Winner tethered runs already evaluated cleanly!
         if slug == "04_cc_omega":
-            seed_eval = 8104
             ev_naive = sel_naive
             cns_sel.set_plastic_state(win_state)
             ev_tr_teth = (
