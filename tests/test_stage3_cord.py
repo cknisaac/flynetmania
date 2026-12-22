@@ -112,3 +112,24 @@ def test_gpu_cpu_parity(cord):
         torch.testing.assert_close(cord.voltage, gpu.voltage.cpu(), atol=1e-4, rtol=1e-5)
         torch.testing.assert_close(cord.spikes, gpu.spikes.cpu(), atol=0, rtol=0)
         assert cord.ascending == gpu.ascending
+
+
+def test_shared_dna02_spike_is_merged_once(cord):
+    cord.feedback = False
+    assert cord.inputs[3] == cord.inputs[-1]
+    # Compare native conduction alone, excluding the modeled premotor branch.
+    pathway = cord.pathway
+    cord.pathway = torch.zeros_like(pathway)
+    try:
+        responses = []
+        for playing, odor in [(1, 0), (0, 1), (1, 1)]:
+            cord.reset()
+            cord.step([0, 0, 0, playing], world=[0, 0, 0, 0, 0, odor])
+            for _ in range(5):
+                cord.step(np.zeros(4))
+            responses.append(cord.ge.clone())
+        assert responses[0].max() > 0
+        for response in responses[1:]:
+            torch.testing.assert_close(response, responses[0])
+    finally:
+        cord.pathway = pathway

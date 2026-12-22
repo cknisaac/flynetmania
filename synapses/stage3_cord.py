@@ -135,7 +135,11 @@ class Cord:
         self.delay.append(drive)
         delayed = torch.as_tensor(self.delay.popleft(), device=self.device)
         source = self.spikes.clone()
-        source[self.inputs] = torch.maximum(source[self.inputs], torch.cat((delayed[:4], delayed[12:])))
+        # DNa02_R belongs to both sets. Merge in two unique-index passes
+        # so a quiet odor channel cannot erase a playing spike or vice versa.
+        play, world_idx = self.inputs[:4], self.inputs[4:]
+        source[play] = torch.maximum(source[play], delayed[:4])
+        source[world_idx] = torch.maximum(source[world_idx], delayed[12:])
         if self.feedback:
             # Rate code based only on the previous completed mechanical step.
             self.phase += .04 * self.legs.stretch[self.leg]
