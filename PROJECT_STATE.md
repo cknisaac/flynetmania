@@ -4,6 +4,8 @@
 
 ## Wave 2 native Level 1 · 2026-12-22 · main
 
+Walkthrough check · 2026-12-22 · `main` at `b1eac81`. Verified [Part 2, how Rhythm Swarm implements the fly](research/LEVEL1_COMPLETE_FLY_DETAILED.md#part-2-how-rhythm-swarm-level-1-does-it) and the [Wave 2 configuration](research/LEVEL1_COMPLETE_FLY_DETAILED.md#wave-2-results--2026-12-22). Documentation lookup only. No simulation changes or tests. The independent timing fixtures below remain the next experiment.
+
 **Completed and verified.** [Frozen 140,923-neuron results](results/wave2-native-003/README.md) at `8a8e3f7`, [model walkthrough](research/LEVEL1_COMPLETE_FLY_DETAILED.md) at `097ee38`. Easy Pool **97.23%** (held-out synthetic chart 96.87%), Boss Gauntlet **85.31%**. Only Easy reached 95%. On three matched maps, training improved 96.27% to 97.34% (54 fewer misses). The high calibrated baseline and slightly earlier successful heads limit claims about learned timing. Delaying the audio cost 0.40 pp in this configuration. No biological fidelity percentage was measured.
 
 All 23 scored final records passed replay and checkpoint checks. Zero of 1,303 DNs exceeded 50 Hz in any final run. Both five-second rest checks produced zero presses, and native holds released in 30/40/30/30 ms. The combined Wave 1/2 GPU-enabled suite plus OD9 and gameplay checks passed 70 tests (one PyTorch sparse CSR beta warning) after fixing a CPU tensor fixture. No GPU job remains active. Local records include `runs/wave2-native-001`, `002` and `003`. Only the trained NPZ remains local due to publication review. The pre-existing C# edit and both VISION_TO_MOTOR writeups remain untouched.
