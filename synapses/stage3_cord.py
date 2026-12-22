@@ -96,10 +96,16 @@ class Cord:
         src, dst, weight = edges.T
         # Only nonnegative conductances. Unknown outputs remain structurally
         # present, but silent. Inhibitory glutamate is a CNS approximation.
-        gain = np.where(signs < 0, .042, np.where(dn, .14, np.where(sensory, .008, .0014)))
+        gain = np.where(signs < 0, .042, np.where(dn, .010, np.where(sensory, .003, .0014)))
         gain[signs == 0] = 0
         self.silent_edges = int((signs[src] == 0).sum())
-        matrix = csr_matrix(((gain[src]*weight).astype(np.float32),
+        interneuron = np.array([x["label"].startswith("IN") for x in nodes])
+        motor = np.array([x["label"].startswith("MN") for x in nodes])
+        conductance = gain[src]
+        premotor = interneuron[src] & motor[dst]
+        conductance[premotor & (signs[src] > 0)] = .060
+        conductance[premotor & (signs[src] < 0)] = .030
+        matrix = csr_matrix(((conductance*weight).astype(np.float32),
                              (dst + n*(signs[src] < 0), src)), shape=(2*n, n))
         self.graph = torch.sparse_csr_tensor(tensor(matrix.indptr), tensor(matrix.indices),
                                              tensor(matrix.data), size=matrix.shape, device=device)
@@ -136,7 +142,7 @@ class Cord:
             self.phase %= 1.
             source[self.sn] = torch.maximum(source[self.sn], afferent)
         exc, inh = (self.graph @ source).chunk(2)
-        self.ge.mul_(.8668779).add_(exc).add_(delayed[:12] @ self.pathway)
+        self.ge.mul_(.67032005).add_(exc).add_(delayed[:12] @ self.pathway)
         self.gi.mul_(.8948393).add_(inh)
         g = 1 + self.ge + self.gi
         steady = (-55 - 70*self.gi) / g
