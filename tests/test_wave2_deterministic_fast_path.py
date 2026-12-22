@@ -6,6 +6,13 @@ from synapses.pure_bio_complete_fly import PureBio139kBrain
 from synapses.wave2_learning import dense_edge_matrix
 
 
+@pytest.fixture(autouse=True)
+def cpu_tensors():
+    # NumPy-backed tensors remain on CPU even when FlyVis defaults to CUDA.
+    with torch.device("cpu"):
+        yield
+
+
 def test_graded_partition_matches_scatter_on_cpu():
     dst = torch.tensor([0, 2, 1, 2])
     src = torch.tensor([0, 0, 1, 1])
