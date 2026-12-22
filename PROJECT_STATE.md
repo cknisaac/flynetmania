@@ -4,6 +4,8 @@
 
 ## Stage 3 opt-in qualification · 2026-12-22 · main
 
+Cross-level review · 2026-12-22 · main at `1c0937d`. Checked the [five-level definitions](README.md), [learning circuit](results/pure-bio-level5-001/README.md), [whole-fly limits](research/LEVEL1_COMPLETE_FLY_DETAILED.md#honest-biological-boundaries--current-status) and [Stage 3 qualification](research/STAGE3_QUALIFICATION.md). Levels expand model scope. No common biological fidelity scale was validated. Wave 2 retains the strongest integrated gameplay learning evidence, Stage 3 the broadest cord anatomy. No code or test changes. Preserve the freeze and next experiment below.
+
 Fidelity review · 2026-12-22 · main at `2a749a5`. Rechecked the [qualification evidence](research/STAGE3_QUALIFICATION.md). Census coverage is measurable. No validated overall realism percentage exists. The modeled premotor projection, cross-animal neck map, 86 actuating tibial MNs and separate sensory assays limit whole-animal claims. Review only, no simulation or test rerun. The frozen comparison and next training experiment below stand.
 
 Freeze the biological comparison configuration at `fc1715a`. The [qualification report](research/STAGE3_QUALIFICATION.md) at `97ccbde` includes the last diagnostic implementation `cc0accc`. The 23,665-cell VFB export matched 3,105,275 connections and 28,734,247 summed weight. Unknown transmitter signs silence 18,306 edges. The GPU cord drives six actuated MuJoCo legs with modeled slow and fast units. 47 tests passed including CPU/GPU parity. No training or active job remains. Wave 2 remains the default.
