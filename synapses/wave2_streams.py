@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 import torch
 
-from .arista_audition import SAMPLE_RATE, transduce_audio_arista
+from .arista_audition import SAMPLE_RATE, transduce_audio_arista, synthesize_chart_pcm
 from .coba_optic_v2 import compute_coba_optic_v2_streams, N_COBA_OPTIC_V2_CELLS as N_COBA_OPTIC_CELLS
 from .complete_cns_pinnacle import Pinnacle139kBrain, PINNACLE_G_DN_VEC, _causal_onset_filter
 from .osu_pinnacle import PINNACLE_V8_CFG
@@ -89,7 +89,13 @@ def prepare_wave2_inputs(cns, w_sh_norm, slug: str, seed: int, max_frames=None,
     visual = _prepare_visual(cns.brain_anatomy, w_sh_norm, cns.brain, slug, chart, enc,
                              max_frames=max_frames, strips=strips)
     n_ms = visual["n_frames"] * 5
-    pcm, source = load_wave2_song_pcm(chart, slug, n_ms, visual["lead_in_ms"])
+    if slug == "unseen_human_pick":
+        # The arena generator writes virtual.wav. Render the backing track on
+        # the game side. Only the resulting waveform enters the ear.
+        pcm = synthesize_chart_pcm(chart, n_ms, lead_in_ms=visual["lead_in_ms"], seed=seed)
+        source = "synthetic_percussion"
+    else:
+        pcm, source = load_wave2_song_pcm(chart, slug, n_ms, visual["lead_in_ms"])
     if audio_mode == "muted":
         spikes = np.zeros((n_ms, 359), dtype=bool)
         stats = {}

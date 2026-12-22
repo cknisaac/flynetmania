@@ -35,7 +35,17 @@ def audit(root):
             raise ValueError("Invalid raster")
         errors, tail_errors = [], []
         counts = [0]*6
+        last = [None]*4
+        bins = {k:{"heads":0, "misses":0} for k in ("first","lt75","75to100","100to150","ge150")}
         for row in timeline:
+            key = row["key"]
+            t = row["start_ms"]
+            gap = t-last[key] if last[key] is not None else None
+            bucket = ("first" if gap is None else "lt75" if gap < 75 else
+                      "75to100" if gap < 100 else "100to150" if gap < 150 else "ge150")
+            last[key] = t
+            bins[bucket]["heads"] += 1
+            bins[bucket]["misses"] += int(row["judgment"] == JUDGMENT_NAMES[5])
             counts[JUDGMENT_NAMES.index(row["judgment"])] += 1
             if row["offset_ms"] is not None and row["judgment"] != JUDGMENT_NAMES[5]:
                 errors.append(row["offset_ms"])
@@ -46,6 +56,7 @@ def audit(root):
         if counts != rec["judgments"] or counts[-1] != rec["misses"]:
             raise ValueError(f"Judgment mismatch in {folder}")
         rec["key_targets"] = [sum(r["key"] == k for r in timeline) for k in range(4)]
+        rec["by_same_key_head_gap_ms"] = bins
         rec["median_head_ms"] = float(np.median(errors)) if errors else None
         rec["median_tail_ms"] = float(np.median(tail_errors)) if tail_errors else None
         rec["feedback_ticks"] = len(json.loads((folder/"feedback.json").read_text()))

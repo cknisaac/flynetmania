@@ -31,7 +31,7 @@ def checkpoint(folder, brain, name):
     return {key: state[key] for key in ("kc_w", "aud_w")}
 
 
-def episode(cns, w, root, step, stage, slug, seed, weights=None):
+def episode(cns, w, root, step, stage, slug, seed, weights=None, *, blind_marker=MARKER):
     learn = stage == "train"
     if learn and slug not in TRAIN_SLUGS:
         raise ValueError("Training map outside the three-map pool")
@@ -51,7 +51,7 @@ def episode(cns, w, root, step, stage, slug, seed, weights=None):
     before = checkpoint(folder, brain, "initial")
     inp = prepare_wave2_inputs(cns, w, slug, seed,
         audio_mode="shifted187ms" if stage == "shifted" else "sync",
-        final_blind_marker=MARKER if slug == BLIND else None)
+        final_blind_marker=blind_marker if slug == BLIND else None)
     chart, lead, n = inp["chart"], inp["lead_in_ms"], inp["n_frames"]
     sounds = torch.from_numpy(inp["audio_spikes"]).cuda()
     senses = world(cns, n*5, seed+5000)
@@ -80,6 +80,7 @@ def episode(cns, w, root, step, stage, slug, seed, weights=None):
     downs, ups = cns.body.finalize_events()
     rec = dict(stage=stage, step=step, slug=slug, seed=seed, mode=brain.da_mode, config=cns.config,
                revision=subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),
+               audio="synthetic_percussion" if slug == BLIND else "song",
                checkpoint="checkpoint.npz", n_frames=n, neurons=cns.n_total_neurons,
                wall_s=time.perf_counter()-start, changed=delta, **metrics(cns))
     (folder/"feedback.json").write_text(json.dumps(pulses))
