@@ -1,0 +1,854 @@
+[
+  {
+    "stage": "naive",
+    "step": 0,
+    "slug": "04_cc_omega",
+    "seed": 8100,
+    "mode": "compartment_da",
+    "config": {
+      "gk": [
+        1.55,
+        3.85,
+        4.1,
+        3.35
+      ],
+      "plateau": 0.115,
+      "adaptation": 0.65,
+      "fast": true,
+      "visual_gain": [
+        0.2,
+        0.31,
+        0.37,
+        0.23
+      ],
+      "brain_type": "MotorEligibleBrain",
+      "mode": "compartment_da",
+      "body": "compliant",
+      "fast_off_decay": true
+    },
+    "revision": "fcd3a7fb0d5fa57f234f2e4de645e1680d51a525",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 73.1275354999816,
+    "changed": {
+      "kc_w": 0,
+      "aud_w": 0
+    },
+    "downs": [
+      205,
+      196,
+      178,
+      200
+    ],
+    "runaway": 0,
+    "hot": [],
+    "peak": 48.68887726030583,
+    "dn_hz": [
+      5.128205128205128,
+      5.023547880690738,
+      3.16297459154602,
+      3.349031920460492
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        3568,
+        4029,
+        3724,
+        4187
+      ],
+      "ext_total": [
+        1164,
+        1119,
+        981,
+        1145
+      ]
+    },
+    "acc": 0.9575202233517074,
+    "misses": 47,
+    "judgments": [
+      1038,
+      58,
+      2,
+      0,
+      0,
+      47
+    ],
+    "rotated": 0.2510988617653375,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": -3.0,
+    "median_tail_ms": 9.0,
+    "feedback_ticks": 0,
+    "weights": {
+      "kc_w": {
+        "min": 0.675000011920929,
+        "max": 0.675000011920929,
+        "mean": 0.6750001311302185,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      },
+      "aud_w": {
+        "min": 0.675000011920929,
+        "max": 0.675000011920929,
+        "mean": 0.6750000715255737,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      }
+    }
+  },
+  {
+    "stage": "train",
+    "step": 1,
+    "slug": "01_aiae_nm",
+    "seed": 8101,
+    "mode": "compartment_da",
+    "config": {
+      "gk": [
+        1.55,
+        3.85,
+        4.1,
+        3.35
+      ],
+      "plateau": 0.115,
+      "adaptation": 0.65,
+      "fast": true,
+      "visual_gain": [
+        0.2,
+        0.31,
+        0.37,
+        0.23
+      ],
+      "brain_type": "MotorEligibleBrain",
+      "mode": "compartment_da",
+      "body": "compliant",
+      "fast_off_decay": true
+    },
+    "revision": "fcd3a7fb0d5fa57f234f2e4de645e1680d51a525",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 47295,
+    "neurons": 140923,
+    "wall_s": 226.32750419998774,
+    "changed": {
+      "kc_w": 1083,
+      "aud_w": 10
+    },
+    "downs": [
+      213,
+      226,
+      195,
+      228
+    ],
+    "runaway": 0,
+    "hot": [],
+    "peak": 38.22814250977905,
+    "dn_hz": [
+      2.055185537583254,
+      2.0678718680621633,
+      1.1840575113648377,
+      1.3954963526799873
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        0,
+        163,
+        490,
+        0
+      ],
+      "ext_total": [
+        1168,
+        1255,
+        993,
+        1214
+      ]
+    },
+    "acc": 0.969255332974398,
+    "misses": 27,
+    "judgments": [
+      847,
+      9,
+      0,
+      0,
+      0,
+      27
+    ],
+    "rotated": 0.1664779161947905,
+    "key_targets": [
+      213,
+      226,
+      216,
+      225
+    ],
+    "median_head_ms": -3.0,
+    "median_tail_ms": 3.0,
+    "feedback_ticks": 776,
+    "weights": {
+      "kc_w": {
+        "min": 0.00016281458374578506,
+        "max": 1.441070795059204,
+        "mean": 0.6845692992210388,
+        "zero": 0,
+        "mean_abs_change": 0.1361410766839981
+      },
+      "aud_w": {
+        "min": 0.0017023099353536963,
+        "max": 0.9160189628601074,
+        "mean": 0.45815661549568176,
+        "zero": 0,
+        "mean_abs_change": 0.29609033465385437
+      }
+    }
+  },
+  {
+    "stage": "train",
+    "step": 2,
+    "slug": "04_cc_omega",
+    "seed": 8102,
+    "mode": "compartment_da",
+    "config": {
+      "gk": [
+        1.55,
+        3.85,
+        4.1,
+        3.35
+      ],
+      "plateau": 0.115,
+      "adaptation": 0.65,
+      "fast": true,
+      "visual_gain": [
+        0.2,
+        0.31,
+        0.37,
+        0.23
+      ],
+      "brain_type": "MotorEligibleBrain",
+      "mode": "compartment_da",
+      "body": "compliant",
+      "fast_off_decay": true
+    },
+    "revision": "fcd3a7fb0d5fa57f234f2e4de645e1680d51a525",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 87.40637000004062,
+    "changed": {
+      "kc_w": 1145,
+      "aud_w": 11
+    },
+    "downs": [
+      205,
+      196,
+      193,
+      205
+    ],
+    "runaway": 0,
+    "hot": [],
+    "peak": 49.6424210709925,
+    "dn_hz": [
+      5.197976626548055,
+      5.1863480434909,
+      3.8141752427466713,
+      3.9420896563753702
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        3568,
+        4029,
+        4263,
+        4269
+      ],
+      "ext_total": [
+        1184,
+        1118,
+        1048,
+        1184
+      ]
+    },
+    "acc": 0.9718949101582075,
+    "misses": 28,
+    "judgments": [
+      1052,
+      59,
+      3,
+      2,
+      1,
+      28
+    ],
+    "rotated": 0.25873004509986397,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": -4.0,
+    "median_tail_ms": 9.0,
+    "feedback_ticks": 1038,
+    "weights": {
+      "kc_w": {
+        "min": 1.3497039219600993e-07,
+        "max": 1.3688116073608398,
+        "mean": 0.6573915481567383,
+        "zero": 0,
+        "mean_abs_change": 0.10759200155735016
+      },
+      "aud_w": {
+        "min": 0.00047781612374819815,
+        "max": 1.0152801275253296,
+        "mean": 0.44258391857147217,
+        "zero": 0,
+        "mean_abs_change": 0.06113506853580475
+      }
+    }
+  },
+  {
+    "stage": "train",
+    "step": 3,
+    "slug": "05_fd_another",
+    "seed": 8103,
+    "mode": "compartment_da",
+    "config": {
+      "gk": [
+        1.55,
+        3.85,
+        4.1,
+        3.35
+      ],
+      "plateau": 0.115,
+      "adaptation": 0.65,
+      "fast": true,
+      "visual_gain": [
+        0.2,
+        0.31,
+        0.37,
+        0.23
+      ],
+      "brain_type": "MotorEligibleBrain",
+      "mode": "compartment_da",
+      "body": "compliant",
+      "fast_off_decay": true
+    },
+    "revision": "fcd3a7fb0d5fa57f234f2e4de645e1680d51a525",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 52427,
+    "neurons": 140923,
+    "wall_s": 254.20766710001044,
+    "changed": {
+      "kc_w": 1156,
+      "aud_w": 11
+    },
+    "downs": [
+      905,
+      599,
+      587,
+      893
+    ],
+    "runaway": 0,
+    "hot": [],
+    "peak": 38.80061800217445,
+    "dn_hz": [
+      7.026913613214565,
+      5.161462605146204,
+      3.894939630343144,
+      5.214870200469224
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        849,
+        3384,
+        2106,
+        586
+      ],
+      "ext_total": [
+        4958,
+        3305,
+        3043,
+        4926
+      ]
+    },
+    "acc": 0.9686927060438087,
+    "misses": 86,
+    "judgments": [
+      2928,
+      28,
+      8,
+      1,
+      7,
+      86
+    ],
+    "rotated": 0.27509676312601183,
+    "key_targets": [
+      905,
+      597,
+      618,
+      904
+    ],
+    "median_head_ms": -3.0,
+    "median_tail_ms": 8.0,
+    "feedback_ticks": 2876,
+    "weights": {
+      "kc_w": {
+        "min": 6.94555700388351e-14,
+        "max": 1.4651212692260742,
+        "mean": 0.7304144501686096,
+        "zero": 0,
+        "mean_abs_change": 0.12311650812625885
+      },
+      "aud_w": {
+        "min": 1.6211649835895514e-06,
+        "max": 1.315763235092163,
+        "mean": 0.46788647770881653,
+        "zero": 0,
+        "mean_abs_change": 0.09726852923631668
+      }
+    }
+  },
+  {
+    "stage": "trained",
+    "step": 4,
+    "slug": "04_cc_omega",
+    "seed": 8100,
+    "mode": "compartment_da",
+    "config": {
+      "gk": [
+        1.55,
+        3.85,
+        4.1,
+        3.35
+      ],
+      "plateau": 0.115,
+      "adaptation": 0.65,
+      "fast": true,
+      "visual_gain": [
+        0.2,
+        0.31,
+        0.37,
+        0.23
+      ],
+      "brain_type": "MotorEligibleBrain",
+      "mode": "compartment_da",
+      "body": "compliant",
+      "fast_off_decay": true
+    },
+    "revision": "fcd3a7fb0d5fa57f234f2e4de645e1680d51a525",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 76.39687370002503,
+    "changed": {
+      "kc_w": 0,
+      "aud_w": 0
+    },
+    "downs": [
+      205,
+      196,
+      191,
+      207
+    ],
+    "runaway": 1,
+    "hot": [
+      43387
+    ],
+    "peak": 50.40990755276469,
+    "dn_hz": [
+      5.151462294319437,
+      5.3840339554625265,
+      3.83743240886098,
+      4.104889819175534
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        3568,
+        4029,
+        4167,
+        4334
+      ],
+      "ext_total": [
+        1167,
+        1121,
+        1042,
+        1197
+      ]
+    },
+    "acc": 0.9732407473691747,
+    "misses": 26,
+    "judgments": [
+      1056,
+      57,
+      1,
+      5,
+      0,
+      26
+    ],
+    "rotated": 0.25954613787672703,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": -4.0,
+    "median_tail_ms": 9.0,
+    "feedback_ticks": 0,
+    "weights": {
+      "kc_w": {
+        "min": 6.94555700388351e-14,
+        "max": 1.4651212692260742,
+        "mean": 0.7304144501686096,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      },
+      "aud_w": {
+        "min": 1.6211649835895514e-06,
+        "max": 1.315763235092163,
+        "mean": 0.46788647770881653,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      }
+    }
+  },
+  {
+    "stage": "mb_ablated",
+    "step": 5,
+    "slug": "04_cc_omega",
+    "seed": 8100,
+    "mode": "compartment_da",
+    "config": {
+      "gk": [
+        1.55,
+        3.85,
+        4.1,
+        3.35
+      ],
+      "plateau": 0.115,
+      "adaptation": 0.65,
+      "fast": true,
+      "visual_gain": [
+        0.2,
+        0.31,
+        0.37,
+        0.23
+      ],
+      "brain_type": "MotorEligibleBrain",
+      "mode": "compartment_da",
+      "body": "compliant",
+      "fast_off_decay": true
+    },
+    "revision": "fcd3a7fb0d5fa57f234f2e4de645e1680d51a525",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 76.95618500001729,
+    "changed": {
+      "kc_w": 0,
+      "aud_w": 0
+    },
+    "downs": [
+      205,
+      194,
+      148,
+      198
+    ],
+    "runaway": 0,
+    "hot": [],
+    "peak": 48.84004884004884,
+    "dn_hz": [
+      5.046805046805047,
+      4.790976219547648,
+      1.8489447060875632,
+      3.023431594860166
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        3568,
+        4029,
+        2937,
+        4200
+      ],
+      "ext_total": [
+        1164,
+        1123,
+        812,
+        1134
+      ]
+    },
+    "acc": 0.9212971579926981,
+    "misses": 89,
+    "judgments": [
+      988,
+      68,
+      0,
+      0,
+      0,
+      89
+    ],
+    "rotated": 0.24167800128856753,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": -1.0,
+    "median_tail_ms": 9.0,
+    "feedback_ticks": 0,
+    "weights": {
+      "kc_w": {
+        "min": 6.94555700388351e-14,
+        "max": 1.4651212692260742,
+        "mean": 0.7304144501686096,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      },
+      "aud_w": {
+        "min": 1.6211649835895514e-06,
+        "max": 1.315763235092163,
+        "mean": 0.46788647770881653,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      }
+    }
+  },
+  {
+    "stage": "shifted",
+    "step": 6,
+    "slug": "04_cc_omega",
+    "seed": 8100,
+    "mode": "compartment_da",
+    "config": {
+      "gk": [
+        1.55,
+        3.85,
+        4.1,
+        3.35
+      ],
+      "plateau": 0.115,
+      "adaptation": 0.65,
+      "fast": true,
+      "visual_gain": [
+        0.2,
+        0.31,
+        0.37,
+        0.23
+      ],
+      "brain_type": "MotorEligibleBrain",
+      "mode": "compartment_da",
+      "body": "compliant",
+      "fast_off_decay": true
+    },
+    "revision": "cea5a39c2e9746ae4c43b7eaad0baba464e6ed94",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 80.95094080001581,
+    "changed": {
+      "kc_w": 0,
+      "aud_w": 0
+    },
+    "downs": [
+      205,
+      196,
+      193,
+      214
+    ],
+    "runaway": 1,
+    "hot": [
+      43387
+    ],
+    "peak": 50.21222164079307,
+    "dn_hz": [
+      5.116576545147973,
+      5.511948369091226,
+      3.83743240886098,
+      4.07000407000407
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        3568,
+        4029,
+        4185,
+        4315
+      ],
+      "ext_total": [
+        1172,
+        1122,
+        1067,
+        1186
+      ]
+    },
+    "acc": 0.9766339752308684,
+    "misses": 20,
+    "judgments": [
+      1053,
+      63,
+      1,
+      8,
+      0,
+      20
+    ],
+    "rotated": 0.25874436251700195,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": -4.0,
+    "median_tail_ms": 9.0,
+    "feedback_ticks": 0,
+    "weights": {
+      "kc_w": {
+        "min": 6.94555700388351e-14,
+        "max": 1.4651212692260742,
+        "mean": 0.7304144501686096,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      },
+      "aud_w": {
+        "min": 1.6211649835895514e-06,
+        "max": 1.315763235092163,
+        "mean": 0.46788647770881653,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      }
+    }
+  },
+  {
+    "stage": "visual_off",
+    "step": 7,
+    "slug": "04_cc_omega",
+    "seed": 8100,
+    "mode": "compartment_da",
+    "config": {
+      "gk": [
+        1.55,
+        3.85,
+        4.1,
+        3.35
+      ],
+      "plateau": 0.115,
+      "adaptation": 0.65,
+      "fast": true,
+      "visual_gain": [
+        0.2,
+        0.31,
+        0.37,
+        0.23
+      ],
+      "brain_type": "MotorEligibleBrain",
+      "mode": "compartment_da",
+      "body": "compliant",
+      "fast_off_decay": true
+    },
+    "revision": "cea5a39c2e9746ae4c43b7eaad0baba464e6ed94",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 72.29976319998968,
+    "changed": {
+      "kc_w": 0,
+      "aud_w": 0
+    },
+    "downs": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "runaway": 0,
+    "hot": [],
+    "peak": 42.246642246642246,
+    "dn_hz": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ext_total": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "acc": 0.0,
+    "misses": 1145,
+    "judgments": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1145
+    ],
+    "rotated": 0.0,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": null,
+    "median_tail_ms": null,
+    "feedback_ticks": 0,
+    "weights": {
+      "kc_w": {
+        "min": 6.94555700388351e-14,
+        "max": 1.4651212692260742,
+        "mean": 0.7304144501686096,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      },
+      "aud_w": {
+        "min": 1.6211649835895514e-06,
+        "max": 1.315763235092163,
+        "mean": 0.46788647770881653,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      }
+    }
+  }
+]

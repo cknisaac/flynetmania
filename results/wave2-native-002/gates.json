@@ -1,0 +1,223 @@
+{
+  "neurons": 140923,
+  "config": {
+    "gk": [
+      1.55,
+      3.85,
+      4.1,
+      3.35
+    ],
+    "plateau": 0.115,
+    "adaptation": 0.65,
+    "fast": true,
+    "visual_gain": [
+      0.2,
+      0.31,
+      0.37,
+      0.23
+    ],
+    "brain_type": "MotorEligibleBrain",
+    "mode": "compartment_da",
+    "body": "compliant",
+    "fast_off_decay": true
+  },
+  "direct_optic_to_vnc_bypass": false,
+  "dale": {
+    "dales_law_valid": true,
+    "n_kc_mbon_edges": 1399,
+    "all_in_excitatory_csr": true,
+    "min_kc_mbon_weight": 5.0,
+    "max_kc_mbon_weight": 54.0,
+    "gi_from_kc_max": 0.0
+  },
+  "fast": {
+    "native_fast_mbon_edges_intact": true,
+    "n_edges": 12,
+    "min_weight": 17.0,
+    "sum_weight": 1206.0
+  },
+  "audio_edges": 11,
+  "voltage_error_mv": 0.0,
+  "parity": {
+    "counts": true,
+    "voltage": true,
+    "motor": true
+  },
+  "dark": {
+    "downs": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "runaway": 0,
+    "hot": [],
+    "peak": 24.0,
+    "dn_hz": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ext_total": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "live": {
+    "downs": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "runaway": 0,
+    "hot": [],
+    "peak": 38.2,
+    "dn_hz": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ext_total": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "hold": [
+    {
+      "key": 0,
+      "downs": [
+        75
+      ],
+      "ups": [
+        485
+      ],
+      "post_hold": 0,
+      "cross": 0,
+      "release": 35,
+      "posture": {
+        "hold_total": [
+          94,
+          0,
+          0,
+          0
+        ],
+        "ext_total": [
+          6,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "key": 1,
+      "downs": [
+        75
+      ],
+      "ups": [
+        490
+      ],
+      "post_hold": 0,
+      "cross": 0,
+      "release": 40,
+      "posture": {
+        "hold_total": [
+          0,
+          94,
+          0,
+          0
+        ],
+        "ext_total": [
+          0,
+          6,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "key": 2,
+      "downs": [
+        75
+      ],
+      "ups": [
+        480
+      ],
+      "post_hold": 0,
+      "cross": 0,
+      "release": 30,
+      "posture": {
+        "hold_total": [
+          0,
+          0,
+          94,
+          0
+        ],
+        "ext_total": [
+          0,
+          0,
+          6,
+          0
+        ]
+      }
+    },
+    {
+      "key": 3,
+      "downs": [
+        75
+      ],
+      "ups": [
+        485
+      ],
+      "post_hold": 0,
+      "cross": 0,
+      "release": 35,
+      "posture": {
+        "hold_total": [
+          0,
+          0,
+          0,
+          94
+        ],
+        "ext_total": [
+          0,
+          0,
+          0,
+          6
+        ]
+      }
+    }
+  ],
+  "passed": true
+}
