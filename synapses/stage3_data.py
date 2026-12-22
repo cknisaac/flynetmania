@@ -38,8 +38,20 @@ def query(session, statement, **params):
             time.sleep(2 ** attempt)
 
 
+def verify_edges(edges):
+    """Canonical digest independent of Neo4j relationship iteration order."""
+    key = edges[:, 0]*23665 + edges[:, 1]
+    canonical = edges[np.argsort(key)].astype("<i8", copy=False)
+    if hashlib.sha256(canonical.tobytes()).hexdigest() != (
+            "2392e3bc5897778e7b48b7b99abc4538e61d61db1639bb418c6a06ca6cc058ab"):
+        raise ValueError("MANC edges differ from the audited v1.2.3 snapshot")
+
+
 def export():
     ROOT.mkdir(parents=True, exist_ok=True)
+    if not CENSUS.exists():
+        from .manc_v12_vnc import ensure_manc_v12_raw_cache
+        ensure_manc_v12_raw_cache(CENSUS.parent)
     ids = [n["sf"] for n in census()]
     index = {key: i for i, key in enumerate(ids)}
     digest = hashlib.sha256(json.dumps(ids).encode()).hexdigest()
@@ -72,8 +84,10 @@ def export():
         RETURN count(r), sum(toInteger(r.weight[0]))""")[0]
     if totals != [len(edges), int(edges[:, 2].sum())] or np.any(edges[:, 2] <= 0):
         raise ValueError((totals, len(edges), edges[:, 2].sum()))
-    print(totals, len(np.unique(edges[:, :2])), hashlib.sha256(edges.tobytes()).hexdigest())
-    np.savez(ROOT / "graph.npz", edges=edges, ids=ids, totals=totals)
+    verify_edges(edges)
+    print(totals, len(np.unique(edges[:, :2])))
+    np.savez(ROOT / "pending.npz", edges=edges, ids=ids, totals=totals)
+    (ROOT / "pending.npz").replace(ROOT / "graph.npz")
 
 
 if __name__ == "__main__":

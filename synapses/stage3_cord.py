@@ -8,7 +8,7 @@ from scipy.sparse import csr_matrix
 from .manc_v12_vnc import (MANC_DN_SPECS, PLAYING_DN_INDICES, _classify_mn,
                            _get_nt_info, _parse_manc_id, load_manc_v12_connectome)
 from .pure_bio_complete_fly import build_pure_bio_manc_premotor_and_mn_maps
-from .stage3_data import ROOT, census
+from .stage3_data import ROOT, census, verify_edges
 from .stage3_legs import SixLegs
 
 LEGS = ("T1_L", "T2_L", "T1_R", "T2_R", "T3_L", "T3_R")
@@ -25,6 +25,7 @@ def load_graph():
                 or edges.min() < 0 or edges[:, :2].max() >= len(nodes)
                 or edges[:, 2].min() == 0):
             raise ValueError("MANC export mismatch")
+    verify_edges(edges)
     return nodes, edges
 
 
