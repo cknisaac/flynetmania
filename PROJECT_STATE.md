@@ -4,6 +4,8 @@
 
 ## Stage 3 opt-in qualification · 2026-12-22 · main
 
+Runtime check · 2026-12-22 · main at `ca0d063`. The three training episodes in runs/wave2-native-002/scores.jsonl cover 584.605 simulated seconds. Stage 3 baseline 004 took about 20 seconds between checkpoint writes for 4.05 seconds including visual preparation, with learning off. A first pass estimate of 30–60 minutes is provisional. No training launched. Benchmark a recorded learning pilot before extrapolating to full runs.
+
 Cross-level review · 2026-12-22 · main at `1c0937d`. Checked the [five-level definitions](README.md), [learning circuit](results/pure-bio-level5-001/README.md), [whole-fly limits](research/LEVEL1_COMPLETE_FLY_DETAILED.md#honest-biological-boundaries--current-status) and [Stage 3 qualification](research/STAGE3_QUALIFICATION.md). Levels expand model scope. No common biological fidelity scale was validated. Wave 2 retains the strongest integrated gameplay learning evidence, Stage 3 the broadest cord anatomy. No code or test changes. Preserve the freeze and next experiment below.
 
 Fidelity review · 2026-12-22 · main at `2a749a5`. Rechecked the [qualification evidence](research/STAGE3_QUALIFICATION.md). Census coverage is measurable. No validated overall realism percentage exists. The modeled premotor projection, cross-animal neck map, 86 actuating tibial MNs and separate sensory assays limit whole-animal claims. Review only, no simulation or test rerun. The frozen comparison and next training experiment below stand.
