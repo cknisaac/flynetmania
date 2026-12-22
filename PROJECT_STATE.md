@@ -6,7 +6,9 @@
 
 Wave 1 and the native 140,923-neuron study are on main through `6308d7a`. [GPU qualification and failures](results/wave2-native-001/README.md) at `a7d1328` cover four probes. Probe 4 passed twice, with exact all-neuron counts and voltages, 0 dark/live downs, 0 runaway DNs at rest and 35/40/30/35 ms single-leg releases. The untrained compliant CC replay verified at 62.88%, 419 misses, 205/17/95/192 downs. DN index 5054 reached 54.39 Hz in gameplay despite passing rest. Wave 1 verification passed 26 tests. The subsequent CPU selection passed 61 with two whole-brain cases deselected.
 
-One serial compartment-DA study started in `runs/wave2-native-001` (see sibling `.log`, `scores.jsonl` and per-stage replay, timeline, feedback and checkpoint files). Check the live process before continuing. Do not launch another GPU job alongside it. Inspect the three training episodes and frozen controls for real weight changes and transfer before using the [one-shot blind marker](synapses/wave2_study.py). Do not tune on the blind or boss charts. Preserve the local C# edit and both VISION_TO_MOTOR writeups.
+[Trial 001](results/wave2-native-001/README.md) and [trial 002](results/wave2-native-002/README.md) finished. All 16 replay and checkpoint records reopened successfully. Trial 002 with motor eligibility (`ab1fc36`) moved CC from 95.75% naive to 97.32% frozen. A hold neuron reached 50.41 Hz. The local checkpoint is `results/wave2-native-002/trained.npz`, excluded from publication by automatic approval review. 67 CPU checks passed with two whole-brain cases deselected, then the dedicated GPU qualification and weight restoration test passed.
+
+Final study `runs/wave2-native-003` started with `--profile motor --fast --source runs/wave2-native-002 --hold-ref 4 --controls --final` at `cea5a39`. Check the process and sibling log before resuming. Avoid concurrent GPU work, retraining, tuning on bosses or repeating the blind evaluation. The one-shot marker is `runs/wave2-final-blind.started`. Next audit all scores and replays with `synapses.wave2_report`. Preserve local native/Program.cs and both VISION_TO_MOTOR writeups.
 
 ## Earlier Pure-Bio baseline
 
