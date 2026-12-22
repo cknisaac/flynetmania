@@ -2,6 +2,10 @@
 
 **Last handoff · 2026-12-22 · main**
 
+## Real-fly walkthrough review · 2026-12-22 · main
+
+Checked GitHub main at `852718d`. [How a real fly works](research/HOW_A_REAL_FLY_WORKS.md) was last changed at `5e6dc3e`. Its visual-to-motor outline remains useful. Next qualify [L5 inputs](https://www.nature.com/articles/s41467-023-43566-8), [localized APL inhibition](https://elifesciences.org/articles/56954) and [timing-dependent plasticity](https://pmc.ncbi.nlm.nih.gov/articles/PMC9012144/). Distinguish the two 5 ms model delays from biological measurements. README line 20 still describes fixed 120 BPM audio, unlike the [final evaluation](results/wave2-native-003/README.md). Review only, no model changes or tests. After Stage 3, freeze the biological architecture and focus on training.
+
 ## Wave 2 native Level 1 · 2026-12-22 · main
 
 Walkthrough check · 2026-12-22 · `main` at `b1eac81`. Verified [Part 2, how Rhythm Swarm implements the fly](research/LEVEL1_COMPLETE_FLY_DETAILED.md#part-2-how-rhythm-swarm-level-1-does-it) and the [Wave 2 configuration](research/LEVEL1_COMPLETE_FLY_DETAILED.md#wave-2-results--2026-12-22). Documentation lookup only. No simulation changes or tests. The independent timing fixtures below remain the next experiment.
