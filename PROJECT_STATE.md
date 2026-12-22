@@ -4,6 +4,8 @@
 
 ## Stage 3 opt-in qualification · 2026-12-22 · main
 
+Fidelity review · 2026-12-22 · main at `2a749a5`. Rechecked the [qualification evidence](research/STAGE3_QUALIFICATION.md). Census coverage is measurable. No validated overall realism percentage exists. The modeled premotor projection, cross-animal neck map, 86 actuating tibial MNs and separate sensory assays limit whole-animal claims. Review only, no simulation or test rerun. The frozen comparison and next training experiment below stand.
+
 Freeze the biological comparison configuration at `fc1715a`. The [qualification report](research/STAGE3_QUALIFICATION.md) at `97ccbde` includes the last diagnostic implementation `cc0accc`. The 23,665-cell VFB export matched 3,105,275 connections and 28,734,247 summed weight. Unknown transmitter signs silence 18,306 edges. The GPU cord drives six actuated MuJoCo legs with modeled slow and fast units. 47 tests passed including CPU/GPU parity. No training or active job remains. Wave 2 remains the default.
 
 Local runs stage3-probes-004 and stage3-treadmill-002 verified isolated switches, jump and grooming MN recruitment and conditional plume steering (0.406 mm mean crosswind error versus 2.000 silenced). Physical jumps and grooming sweeps remain unverified. The verified stage3-baseline-003/004 synthetic replays scored 71.43%, five MAX taps, missed hold head and tail, one extra switch-1 press, zero runaway DNs. Stage3-blank-003 had no presses. Exact fixed-input replay implicated extensor recruitment in the extra press with and without stretch feedback. No playing or posture spikes during the hold window.
