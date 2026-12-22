@@ -8,7 +8,9 @@ co-transmission grounded in FlyWire FAFB v783 and published *Drosophila* physiol
 
   1. **Exact FlyWire FAFB v783 DAN Micro-Connectome (`.cache/visual-002/`):**
      - All `323` FlyWire FAFB v783 MB DANs: `16` `PPL1` (`PPL101`–`PPL108` L/R) +
-       `307` `PAM` (`PAM01`–`PAM15` L/R) (Dorkenwald et al. 2024; Schlegel et al. 2024).
+       `307` `PAM` (`PAM01`–`PAM15` L/R) (Dorkenwald et al. 2024; Schlegel et al. 2024),
+       pooled in Level 5 into `32` representative spiking `COBA-2C` DANs (`4` cells per
+       `PAM`/`PPL1` pool × `4` compartments; `8` active DANs in `global_da`).
      - Exact `MBON17 -> DAN` (`MBON11_L -> PPL101 = 165` syn; Perisse et al. 2016),
        `FBN8 (MBON30/MBON06/SMP178/SMP116) -> DAN` (Eschbach et al. 2020),
        `KCg-d -> DAN` (`479` syn to `PPL103`, `68` to `PPL101`, `68` to `PAM08`;
@@ -28,10 +30,10 @@ co-transmission grounded in FlyWire FAFB v783 and published *Drosophila* physiol
 
   3. **Michaelis-Menten `dDAT` Reuptake + `fumin` Knockout:**
      - Saturable `dDAT` clearance `dC/dt = -V_max * C / (K_m + C) - k_diff * C`
-       with `K_m = 0.25 uM`, `V_max = 0.19 uM/s` (Shin et al. 2020, *eLife*, MB medial
-       tip; heel `K_m = 0.23 uM, V_max = 0.12 uM/s`; Vickrey et al. 2009/2013;
-       Makos et al. 2009) and passive diffusion `k_diff = 0.05 s^-1` remaining in
-       `fumin` (`dDAT` KO, `V_max = 0`).
+       with `K_m = 0.25 uM`, `V_max = 0.19 uM/s` (Shin, Copeland & Venton 2020,
+       *Analytical Chemistry* 92(21):14398–14405, MB medial tip; heel `K_m = 0.23 uM,
+       V_max = 0.12 uM/s`; Vickrey et al. 2009/2013; Makos et al. 2009) and passive
+       diffusion `k_diff = 0.05 s^-1` remaining in `fumin` (`dDAT` KO, `V_max = 0`).
 
   4. **Nitric Oxide (`NOS -> NO -> sGC -> cGMP`) Co-Transmission (Aso et al. 2019):**
      - `NOS` activated by DAN bursts drives slow postsynaptic `sGC -> cGMP`
@@ -120,7 +122,7 @@ from .vnc_motor import verify_switch_events
 
 OUT = Path("results/level5-spiking-dan-no-001")
 DAN_NPZ = OUT / "dan_micro_connectome.npz"
-N_DAN_PER_POOL = 4  # 4 COBA-2C cells per PAM/PPL1 pool (32 DANs across 4 compartments)
+N_DAN_PER_POOL = 4  # 323-DAN FlyWire micro-connectome pooled into 32 representative spiking COBA-2C DANs (4/pool x 2 valences x 4 compartments; 8 in global_da)
 
 # ---------------------------------------------------------------------------
 # Published Drosophila DAN + dDAT + NO Biophysical Parameters
@@ -149,9 +151,9 @@ DAN_NO_PARAMS = dict(
     tau_da_fac_ms=250.0,     # Ca2+-dependent facilitation during phasic DAN bursts
     tau_da_rec_ms=800.0,     # Vesicle pool recovery time constant
     gamma_da_max_uM=0.068,   # Max vesicular quanta per spike (facilitated burst ~0.3-0.5 uM)
-    # Michaelis-Menten dDAT clearance (Shin et al. 2020 eLife TIP/HEEL; Vickrey et al. 2009)
-    ddat_km_uM=0.25,         # Shin et al. (2020) MB medial tip Km = 0.25 uM (heel = 0.23 uM)
-    ddat_vmax_uM_s=0.19,     # Shin et al. (2020) MB medial tip Vmax = 0.19 uM/s (heel = 0.12)
+    # Michaelis-Menten dDAT clearance (Shin, Copeland & Venton 2020 Analytical Chemistry 92(21):14398-14405; Vickrey et al. 2009)
+    ddat_km_uM=0.25,         # Shin, Copeland & Venton (2020) MB medial tip Km = 0.25 uM (heel = 0.23 uM)
+    ddat_vmax_uM_s=0.19,     # Shin, Copeland & Venton (2020) MB medial tip Vmax = 0.19 uM/s (heel = 0.12)
     ddat_k_diff_s=0.05,      # Residual passive diffusion/clearance in fumin dDAT KO
     ddat_scale=1.0,          # 1.0 = WT dDAT; 0.0 = fumin dDAT KO
     # Nitric Oxide (NOS -> NO -> sGC -> cGMP) co-transmission (Aso et al. 2019 eLife)
@@ -2514,8 +2516,8 @@ def render_readme(summary: dict) -> str:
         "[Summary JSON](summary.json) · [Manifest](study.json) · [DAN Connectome NPZ](dan_micro_connectome.npz) · [Implementation](../../synapses/level5_spiking_dan_no.py) · [Tests](../../tests/test_level5_spiking_dan_no.py)",
         "",
         "Replaces the external rate/multiplier DAN approximation in `synapses/level5_unified_bio.py` with:",
-        "1. **Real 1 ms spiking `COBA-2C` `PPL1` & `PAM` DANs** (`~2 Hz` resting pacemaking + Tsodyks-Markram vesicular DA release + FlyWire `MBON17/FBN8/KC/DAN <-> DAN` conductances),",
-        "2. **Saturable Michaelis-Menten `dDAT` reuptake** (`K_m = 0.25 uM`, `V_max = 0.19 uM/s`; Shin et al. 2020 *eLife*; Vickrey et al. 2009; `fumin` KO), and",
+        "1. **Real 1 ms spiking `COBA-2C` `PPL1` & `PAM` DANs** (`323`-DAN FlyWire micro-connectome pooled into `32` representative spiking `COBA-2C` DANs [`8` in `global_da`]; `~2 Hz` resting pacemaking + Tsodyks-Markram vesicular DA release + FlyWire `MBON17/FBN8/KC/DAN <-> DAN` conductances),",
+        "2. **Saturable Michaelis-Menten `dDAT` reuptake** (`K_m = 0.25 uM`, `V_max = 0.19 uM/s`; Shin, Copeland & Venton 2020 *Analytical Chemistry* 92(21):14398–14405; Vickrey et al. 2009; `fumin` KO), and",
         "3. **Slow opponent Nitric Oxide (`NOS -> NO -> sGC -> cGMP`) co-transmission** (`tau_cgmp = 18.0 s`; Aso et al. 2019 *eLife*).",
         "",
         "## 1. FlyWire FAFB v783 DAN Micro-Connectome (`dan_micro_connectome.npz`)",

@@ -8,12 +8,17 @@ import numpy as np
 import torch
 
 from synapses.coba_optic_lobe import (
+    C_M_VS_PF,
     COBA_OPTIC_DEFAULT_CFG,
     E_L_MEDULLA_MV,
+    E_L_TM9_LEAK_MV,
+    E_L_VS_MV,
+    E_REST_TM9_MV,
     G_L_VS_NS,
     N_COBA_OFF_SNAP_CELLS,
     N_COBA_OPTIC_CELLS,
     N_COBA_OPTIC_TOTAL_COMPARTMENTS,
+    TAU_SPEED_ADAPT_MS,
     V_MAX_PHYS_MV,
     V_MIN_PHYS_MV,
     build_coba_optic_cfg,
@@ -30,14 +35,16 @@ from synapses.osu_mania_fly_arena import FRAME_SIZE, parse_osu_4k
 from synapses.osu_optic_lobe_v7 import get_boxeye, load_cached_optic_v7_stream
 from synapses.osu_pinnacle import OUT_DIR as PINNACLE_OUT_DIR, WEIGHTS_OUT_NPZ
 from synapses.osu_user_pool_multispeed import load_cached_speed_stream
-from synapses.osu_user_pool_trainer import POOL_DIR, synthesize_chart_audio_1ms
+from synapses.osu_user_pool_trainer import POOL_DIR, UNSEEN_MAP_PATH, synthesize_chart_audio_1ms
 
 FRONTIER3_OUT_DIR = Path("results/frontier3-coba-optic-001")
 
 
 def test_coba_biophysical_gates_causality_and_histamine_physics():
-    """Verify blank/uniform/ramp 0.0 gates, [-80, +10] mV bounds, histamine inversion, causality, and brain 0/0/0."""
-    assert N_COBA_OPTIC_CELLS == 185
+    """Verify blank/uniform/ramp 0.0 gates, [-80, +10] mV bounds, histamine inversion, Tm9 OFF / Mi4 ON, VS 20ms tau_m, causality, and brain 0/0/0."""
+    assert N_COBA_OPTIC_CELLS == 201
+    assert N_COBA_OFF_SNAP_CELLS == 4
+    assert N_COBA_OPTIC_TOTAL_COMPARTMENTS == 205
     cfg = build_coba_optic_cfg()
     assert cfg["dn4_w"] == COBA_OPTIC_DEFAULT_CFG["dn4_w"]
 
@@ -71,7 +78,31 @@ def test_coba_biophysical_gates_causality_and_histamine_physics():
     assert fl["r_max_mv"] > -40.0
     assert fl["l1_min_mv"] < -65.0
     assert fl["mi1_max_mv"] > -40.0
+    assert fl["mi4_max_mv"] > -35.0
+    assert fl["tm9_min_mv"] < E_REST_TM9_MV - 8.0
+    assert fl["tm9_max_mv"] > E_REST_TM9_MV + 5.0
     assert fl["r_hist_peak"] > 0.5
+
+    # P0-1: True Tm9 sustained OFF + True Mi4 sustained ON polarity gate
+    assert rep["tm9_off_mi4_on_polarity_passed"] is True
+    pol = rep["tm9_mi4_polarity"]
+    assert pol["tm9_dark_pre_mv"] == E_REST_TM9_MV
+    assert pol["tm9_bright_min_mv"] < E_REST_TM9_MV - 8.0
+    assert pol["tm9_bright_max_mv"] < E_REST_TM9_MV - 8.0
+    assert pol["tm9_off_rebound_max_mv"] > E_REST_TM9_MV + 5.0
+    assert pol["mi4_dark_pre_mv"] == E_L_MEDULLA_MV
+    assert pol["mi4_bright_max_mv"] > -35.0
+    assert abs(pol["mi4_dark_post_mv"] - E_L_MEDULLA_MV) < 1e-3
+
+    # P0-4: True physiological VS passive tau_m = 20.0 ms + slow 7.5 s central speed adaptation
+    assert rep["vs_fast_tau_passed"] is True
+    vs_step = rep["vs_step_response"]
+    assert vs_step["vs_passive_tau_ms"] == 20.0
+    assert 15.0 <= vs_step["vs_empirical_tau_ms"] <= 26.0
+    assert vs_step["vs_peak_dev_mv"] > 4.0
+    assert vs_step["vs_dev_at_100ms_mv"] < 0.02 * vs_step["vs_peak_dev_mv"]
+    assert vs_step["env_shift_100ms_px_ms"] > 0.90 * vs_step["env_shift_0_px_ms"]
+    assert vs_step["tau_speed_adapt_ms"] == TAU_SPEED_ADAPT_MS
 
     assert rep["steady_adaptation_passed"] is True
     assert rep["steady_tail_max_abs_dn4_eff"] == 0.0
@@ -101,6 +132,14 @@ def test_coba_t4_vs_speed_tracking_and_lc10_tap_rejection():
         )
         st = res["stats"]
         assert V_MIN_PHYS_MV <= st["v_min_mv"] <= st["v_max_mv"] <= V_MAX_PHYS_MV
+        assert "v_vs_trace" in res and "v_speed_env_trace" in res
+        assert np.array_equal(res["v_vs"], res["v_speed_env_trace"])
+        assert np.array_equal(res["v_vs_trace"], st["v_vs_trace"])
+        assert np.array_equal(res["v_speed_env_trace"], st["v_speed_env_trace"])
+        # Fast 20 ms VS membrane voltage fluctuates dynamically in mV around E_L_VS_MV (-50 mV)
+        assert float(np.min(res["v_vs_trace"])) >= V_MIN_PHYS_MV
+        assert float(np.max(res["v_vs_trace"])) <= V_MAX_PHYS_MV
+        assert float(np.std(res["v_vs_trace"][300:])) > 0.5
         vs_medians[spd] = float(np.median(res["v_vs"][300:]))
 
         if spd == 28.0:
@@ -168,6 +207,30 @@ def test_coba_drop_in_pinnacle_cpu_and_archived_summary():
     assert ev_tr["concurrent_ln_retention"] >= 0.99
     assert ev_tr["combined_lazer_acc"] - ev_nv["combined_lazer_acc"] >= 0.35
 
+    # Verify zero degradation on 05_fd_another and unseen_human_pick (S=28) CPU drop-in eval
+    for slug, map_path, rseed in (
+        ("05_fd_another", POOL_DIR / "05_fd_another.osu", 8204),
+        ("unseen_human_pick", UNSEEN_MAP_PATH, 8205),
+    ):
+        ch_m = parse_osu_4k(map_path)
+        enc_m = load_cached_speed_stream(ch_m, slug, 28.0, verify_sha=False)
+        v7_m = load_cached_optic_v7_stream(ch_m, slug, 28.0, verify_sha=False)
+        lead_m = int(enc_m["lead_in_ms"])
+        aud_m = synthesize_chart_audio_1ms(ch_m, int(enc_m["frames"]) * 5, lead_in_ms=lead_m, seed=rseed).astype(np.float32)
+        d_m, t_m, st_m = run_coba_optic_lobe_5ms(
+            enc_m["dn4"], v7_m["s_hit"], v7_m["s_pre"], v7_m["s_mid"], v7_m["s_hi"], win_cfg
+        )
+        assert V_MIN_PHYS_MV <= st_m["v_min_mv"] <= st_m["v_max_mv"] <= V_MAX_PHYS_MV
+        r_m = run_v2_fast_cpu(
+            enc_m["kc_l"], enc_m["kc_r"], d_m, enc_m["targets_per_key"],
+            seed=rseed, rng_seed=rseed, training=False, init_state=win_state, cfg=win_cfg,
+            connectomes=conns, fast_conn=fconn, aud_band=aud_m, tonic4=t_m,
+            ln_intervals_per_key=enc_m["ln_intervals_per_key"], kc_substeps_per_ms=1,
+        )
+        ev_m = _score_episode_challenger(ch_m, r_m, lead_m, 28.0, include_rotated=False)["trained"]
+        assert ev_m["combined_lazer_acc"] >= 0.995, f"{slug} S=28 acc={ev_m['combined_lazer_acc']:.4f}"
+        assert ev_m["concurrent_ln_retention"] >= 0.99, f"{slug} S=28 ln_ret={ev_m['concurrent_ln_retention']:.4f}"
+
     # Verify archived Frontier 3A summary & README
     assert (FRONTIER3_OUT_DIR / "README.md").is_file()
     summary = json.loads((FRONTIER3_OUT_DIR / "summary.json").read_text(encoding="utf8"))
@@ -187,16 +250,60 @@ def test_coba_drop_in_pinnacle_cpu_and_archived_summary():
         assert m3["concurrent_ln_retention"] >= 0.99
 
 
-def test_coba_audit_fixes_buf_tm9_init_nan_gate_gl_vs_and_cpu_boxeye():
-    """Verify P0-4/P0-6/P1-1/P1-3/P1-4 fixes: buf_tm9_mid init, NaN rejection, div0 guard, gl_vs, CPU BoxEye."""
-    # 1. Exact cell accounting & G_L_VS_NS alignment (tau_VS = 1500 pF / 0.20 nS = 7.5 s)
-    assert N_COBA_OPTIC_CELLS == 185
+def test_coba_audit_fixes_buf_mi4_init_nan_gate_vs_20ms_tm9_off_and_cpu_boxeye():
+    """Verify P0-1/P0-4/P0-6/P1-1/P1-3/P1-4 fixes: Tm9 OFF, Mi4 ON, VS tau_m=20 ms, buf_mi4_mid init, NaN gate, div0 guard, CPU BoxEye."""
+    # 1. Exact cell accounting & physiological VS membrane constants (tau_VS = 20.0 pF / 1.0 nS = 20.0 ms)
+    assert N_COBA_OPTIC_CELLS == 201
     assert N_COBA_OFF_SNAP_CELLS == 4
-    assert N_COBA_OPTIC_TOTAL_COMPARTMENTS == 189
-    assert G_L_VS_NS == 0.20
+    assert N_COBA_OPTIC_TOTAL_COMPARTMENTS == 205
+    assert C_M_VS_PF == 20.0
+    assert G_L_VS_NS == 1.0
+    assert C_M_VS_PF / G_L_VS_NS == 20.0
+    assert TAU_SPEED_ADAPT_MS == 7500.0
     assert E_L_MEDULLA_MV == -60.0
+    assert E_L_TM9_LEAK_MV == -65.0
+    assert E_REST_TM9_MV == -50.0
+    assert E_L_VS_MV == -50.0
 
-    # 2. P1-1: buf_tm9_mid initialized to E_L_MEDULLA_MV (-60 mV), NOT 0.0 mV (E_exc).
+    # 1b. Explicit direct check: Tm9 strictly sustained OFF & Mi4 strictly sustained ON
+    n_step = 80
+    z_step = np.zeros((n_step, 4), dtype=np.float32)
+    s_step = np.zeros((n_step, 4), dtype=np.float32)
+    s_step[10:40, :] = 0.60  # bright step t = 50..200 ms, then dark OFF t = 200..400 ms
+    res_step = compute_coba_optic_streams(z_step, s_step, s_step, s_step, s_step)
+    dp = res_step["stats"]["diag_peaks"]  # [r_max, l1_min, mi1_max, lc10_max, tm1_max, mi4_max, tm9_min, tm9_max]
+    # Dark pre-step: Mi4 at -60 mV, Tm9 at -50 mV
+    assert np.allclose(dp[:10, 5], E_L_MEDULLA_MV, atol=1e-6)
+    assert np.allclose(dp[:10, 6], E_REST_TM9_MV, atol=1e-6)
+    assert np.allclose(dp[:10, 7], E_REST_TM9_MV, atol=1e-6)
+    # Bright step: Mi4 depolarizes strongly (> -30 mV), Tm9 hyperpolarizes strictly below -50 mV (< -58 mV)
+    assert float(np.max(dp[12:40, 5])) > -30.0
+    assert float(np.max(dp[12:40, 7])) < E_REST_TM9_MV - 8.0
+    assert float(np.min(dp[12:40, 6])) < E_REST_TM9_MV - 8.0
+    # Dark OFF rebound: Tm9 rebounds/depolarizes strictly above -50 mV (> -45 mV) while Mi4 returns to -60 mV
+    assert float(np.max(dp[40:55, 7])) > E_REST_TM9_MV + 5.0
+    assert abs(float(dp[-1, 5]) - E_L_MEDULLA_MV) < 1e-4
+
+    # 1c. Explicit direct check: fast 20 ms VS relaxation (< 100 ms) vs smooth 7.5 s v_speed_env
+    n_mv = 100
+    z_mv = np.zeros((n_mv, 4), dtype=np.float32)
+    s_hi_mv = np.zeros((n_mv, 4), dtype=np.float32)
+    s_mid_mv = np.zeros((n_mv, 4), dtype=np.float32)
+    s_hi_mv[4:12, :] = 0.65
+    s_mid_mv[17:25, :] = 0.65  # 65 ms lag -> 0.40 px/ms
+    res_mv = compute_coba_optic_streams(z_mv, z_mv, z_mv, s_mid_mv, s_hi_mv)
+    v_vs_mv = res_mv["v_vs_trace"]
+    v_env = res_mv["v_speed_env_trace"]
+    peak_dev = float(np.max(np.abs(v_vs_mv[:35] - E_L_VS_MV)))
+    assert peak_dev > 4.0
+    # Relaxed by > 98% within 100 ms after motion stops (f=26 -> f=46)
+    assert float(abs(v_vs_mv[46] - E_L_VS_MV)) < 0.02 * peak_dev
+    # Slow speed envelope retains > 90% of its speed shift over the same 100 ms
+    env_0 = float(abs(v_env[26] - COBA_OPTIC_DEFAULT_CFG["vs_v_init_px_ms"]))
+    env_100 = float(abs(v_env[46] - COBA_OPTIC_DEFAULT_CFG["vs_v_init_px_ms"]))
+    assert env_0 > 1e-3 and env_100 > 0.90 * env_0
+
+    # 2. P1-1: buf_mi4_mid initialized to E_L_MEDULLA_MV (-60 mV), NOT 0.0 mV (E_exc).
     # Compare zero-lead-in active bar stream vs identical stream preceded by 40 blank frames (200 ms > 128 ms ring).
     cfg_slow = build_coba_optic_cfg(vs_v_init_px_ms=0.35)
     t_act = 30

@@ -5,8 +5,8 @@ frame-counter bar timers, binary hold latches, and timestamp FIFO queues) with a
 `1 ms` exponential-Euler **Conductance-Based (`COBA`)** *Drosophila* optic-lobe microcircuit
 driven exclusively by raw pixels-only `BoxEye` receptor intensities `(s_hit, s_pre, s_mid, s_hi)`.
 
-Simulated cell populations (`185` named core optic cells + `4` `v_off_snap` OFF-snap relay
-interneurons = `189` simulated `COBA` compartments across `4` lanes × `4` vertical strips):
+Simulated cell populations (`201` named core optic cells + `4` `v_off_snap` OFF-snap relay
+interneurons = `205` simulated `COBA` compartments across `4` lanes × `4` vertical strips):
   1. **Outer Photoreceptors `R1–R6` (`16` cells = `4 strips × 4 lanes`)**:
      `E_L = -60 mV`, `E_dep = 0 mV` (TRP/TRPL channels), `C_m = 4 pF`, `g_L = 1.0 nS`
      (`tau_m = 4 ms`). Depolarization drives graded histamine release `r_hist` (`0.0` exact
@@ -22,35 +22,43 @@ interneurons = `189` simulated `COBA` compartments across `4` lanes × `4` verti
      on blank/uniform/steady screens), `L1` hyperpolarizes crisply at ON edges, `L2`
      rebounds above `-55 mV` at OFF edges, and `L3` maintains sustained hyperpolarization
      (`-55 mV -> -72 mV`).
-  3. **Medulla Relay Neurons `Mi1/Tm3` (ON), `Tm1/Tm2` (OFF), and sustained-ON bar-body
-     relay proxy `Tm9` (`48` cells)**:
-     `E_L = -60 mV`, `E_exc = 0 mV`. `Mi1` receives sign-inverted ON drive from `L1`
-     (proxy for biological `L1` glutamatergic `GluClα` disinhibition), `Tm1/Tm2` receives
-     cholinergic excitation from `L2` OFF-rebound, and the sustained-ON bar-body pathway
-     (config/variable name `Tm9` retained for compatibility) acts as a **sustained-ON
-     medulla relay proxy** driven by sign-inverted `L3` hyperpolarization. Biological note:
-     in *Drosophila*, `L3 -> Tm9` is sign-preserving cholinergic **OFF** (depolarizes to
-     dark, hyperpolarizes to light; Silies et al. 2013; Fisher et al. 2015; Molina-Obando
-     et al. 2019), whereas sustained ON luminance flows via `L1 -> Mi1/Mi4`.
-  4. **Elementary Motion Detectors `T4` (`64` subunits = `4 lanes × 16 delays`) -> `VS` (`1` cell)
-     and `LC4/LPLC2` (`4` cells)**:
+  3. **Medulla Relay Neurons `Mi1/Tm3` (ON, `16` cells), `Tm1/Tm2` (OFF, `16` cells),
+     `Mi4` (Sustained ON, `16` cells), and `Tm9` (Sustained OFF, `16` cells) (`64` cells)**:
+     `Mi1/Tm3`, `Tm1/Tm2`, and `Mi4` sit at `E_L = -60 mV`, `E_exc = 0 mV`. `Mi1/Tm3`
+     receives sign-inverted transient ON drive from `L1` (proxy for biological `L1`
+     glutamatergic `GluClα` disinhibition), `Tm1/Tm2` receives cholinergic excitation from
+     `L2` OFF-rebound, and **`Mi4`** receives sign-inverting sustained ON disinhibition
+     (`L1`/`L3`-opponent tonic ON pathway), depolarizing smoothly on bright sustained light
+     to drive the `LC10` spatial bar-body coincidence circuit (`buf_mi4_mid` initialized to
+     `E_L_MEDULLA_MV = -60.0 mV`). **`Tm9`** is a true **sustained OFF medulla neuron**
+     (`E_L_TM9_LEAK = -65 mV`, `E_exc = 0 mV`, tonic dark baseline `E_REST_TM9 = -50.0 mV`):
+     it receives sign-preserving cholinergic excitation from `L3` (plus cholinergic OFF-edge
+     rebound from `L2`; Silies et al. 2013 *Neuron*; Fisher et al. 2015 *Neuron*;
+     Molina-Obando et al. 2019 *eLife*), so `V_Tm9` hyperpolarizes strictly below `-50 mV`
+     on bright light and rebounds/depolarizes above `-50 mV` on dark OFF.
+  4. **Elementary Motion Detectors `T4` (`64` subunits = `4 lanes × 16 delays`) -> `VS` (`1` cell,
+     `tau_m = 20 ms`) -> Central Speed-Adaptation Envelope (`tau_adapt = 7.5 s`) and
+     `LC4/LPLC2` (`4` cells)**:
      2-arm Hassenstein-Reichardt coincidence proxy (`Mi1_hi(t - d_m)` × `Mi1_mid(t)` with
      `Mi4/CT1` onset shunting; omits the `Mi9` 3rd-arm OFF disinhibition and `T5` OFF EMD)
-     drives push-pull excitatory/inhibitory conductances onto wide-field `VS`
-     (`C_m = 1500 pF`, `g_L = 0.20 nS`, `tau_VS = 7.5 s` slow adaptive speed-envelope
-     integrator — distinct from passive somatic *Drosophila* `VS` `tau_m ~ 10–30 ms` in
-     Joesch et al. 2008 / Schnell et al. 2010 — `E_L = -50 mV`, `E_exc = 0 mV`,
-     `E_inh = -75 mV`). `V_VS` modulates causal axonal/dendritic delays onto `LC4`
-     (task-adapted `Mi1_hit` speed-compensated ON proxy; biological `LC4` is a looming
-     `r/v` detector) and `LC10`/`Tm1_mid` LN tail release.
+     drives push-pull excitatory/inhibitory conductances onto wide-field **`VS`** with true
+     physiological passive membrane dynamics (`C_m = 20.0 pF`, `g_L = 1.0 nS`, exact
+     **`tau_VS = 20.0 ms`**, `E_L = -50 mV`, `E_exc = 0 mV`, `E_inh = -75 mV`; Joesch et al.
+     2008 *Curr Biol*; Schnell et al. 2010 *J Neurosci*), tracking instantaneous optic-flow
+     velocity on the real `~20 ms` timescale. A separate downstream central-brain slow
+     speed-adaptation state (`v_speed_env`, `tau_speed_adapt_ms = 7500.0 ms`, representing
+     slow neuromodulatory/metabotropic optic-flow gain adaptation in descending /
+     lobula-plate-target circuits) integrates `V_VS` motion bursts into the smooth scroll-speed
+     estimate modulating causal delays onto `LC4` (task-adapted `Mi1_hit` speed-compensated ON
+     proxy; biological `LC4` is a looming `r/v` detector) and `LC10`/`Tm1_mid` LN tail release.
   5. **Lobula Columnar `LC10` Spatial Bar-Length Coincidence Cells (`4` `COBA` cells) +
      `v_off_snap` OFF-Snap Relay Units (`4` `COBA` compartments)**:
      Task-adapted elongated-bar proxy (biological `LC10` tracks small moving objects):
-     dendritic `Tm9_hit × Tm9_pre × Tm9_mid` shunting coincidence + `NMDA` slow unblock
-     (`V_VS`-scaled charging rate) + `Tm9_mid/pre` sustained hold + reciprocal `GABA_A`
-     inhibition (`E_inh = -75 mV`) from `Tm1/Tm2` OFF cells. Remains at resting `-60 mV` on
-     compact `34 px` taps, depolarizes cleanly on true LN bodies, and gets quenched by
-     `Tm1/Tm2` OFF `~20-24 ms` before `t_end`, recruiting the `4` `v_off_snap` COBA
+     dendritic `Mi4_hit × Mi4_pre × Mi4_mid` sustained-ON shunting coincidence + `NMDA` slow
+     unblock (`v_speed_env`-scaled charging rate) + `Mi4_mid/pre` sustained hold + reciprocal
+     `GABA_A` inhibition (`E_inh = -75 mV`) from `Tm1/Tm2` OFF cells. Remains at resting
+     `-60 mV` on compact `34 px` taps, depolarizes cleanly on true LN bodies, and gets quenched
+     by `Tm1/Tm2` OFF `~20-24 ms` before `t_end`, recruiting the `4` `v_off_snap` COBA
      rebound interneurons.
 """
 from __future__ import annotations
@@ -87,26 +95,30 @@ C_M_LAMINA_PF: float = 3.0
 G_L_LAMINA_NS: float = 1.0
 
 E_L_MEDULLA_MV: float = -60.0
+E_L_TM9_LEAK_MV: float = -65.0
+E_REST_TM9_MV: float = -50.0  # exact dark steady state: (1.0 * -65.0 + 0.30 * 0.0) / 1.30 = -50.0 mV
 E_EXC_MV: float = 0.0
 E_INH_GABA_MV: float = -75.0
 C_M_MEDULLA_PF: float = 3.0
 G_L_MEDULLA_NS: float = 1.0
 
 E_L_VS_MV: float = -50.0
-# Slow adaptive speed-envelope integrator: tau_VS = 1500 pF / 0.20 nS = 7.5 s
-# (distinct from passive somatic Drosophila VS membrane tau_m ~ 10-30 ms; Joesch 2008 / Schnell 2010).
-C_M_VS_PF: float = 1500.0
-G_L_VS_NS: float = 0.20
+# True physiological Drosophila VS passive membrane: tau_VS = 20.0 pF / 1.0 nS = 20.0 ms
+# (Joesch et al. 2008 Curr Biol; Schnell et al. 2010 J Neurosci: tau_m = 10-30 ms).
+C_M_VS_PF: float = 20.0
+G_L_VS_NS: float = 1.0
+# Separate downstream central-brain slow neuromodulatory/metabotropic optic-flow speed adaptation:
+TAU_SPEED_ADAPT_MS: float = 7500.0
 
 V_MIN_PHYS_MV: float = -80.0
 V_MAX_PHYS_MV: float = 10.0
 
 N_T4_DELAYS: int = 16
 T4_DELAYS_MS: tuple[int, ...] = (93, 81, 72, 65, 59, 54, 50, 46, 43, 40, 38, 36, 34, 32, 31, 29)
-# 185 named core optic cells + 4 v_off_snap OFF-snap COBA relay units = 189 total COBA compartments
-N_COBA_OPTIC_CELLS: int = 16 + 48 + 48 + 64 + 1 + 4 + 4  # 185 named core optic cells
+# 16 R1-R6 + 48 L1/L2/L3 + 16 Mi1/Tm3 + 16 Tm1/Tm2 + 16 Mi4 + 16 Tm9 + 64 T4 + 1 VS + 4 LC4 + 4 LC10 = 201 core cells
+N_COBA_OPTIC_CELLS: int = 16 + 48 + 16 + 16 + 16 + 16 + 64 + 1 + 4 + 4  # 201 named core optic cells
 N_COBA_OFF_SNAP_CELLS: int = 4  # 4 v_off_snap COBA relay units
-N_COBA_OPTIC_TOTAL_COMPARTMENTS: int = N_COBA_OPTIC_CELLS + N_COBA_OFF_SNAP_CELLS  # 189 total
+N_COBA_OPTIC_TOTAL_COMPARTMENTS: int = N_COBA_OPTIC_CELLS + N_COBA_OFF_SNAP_CELLS  # 205 total
 
 COBA_OPTIC_DEFAULT_CFG: dict[str, float] = {
     # Output coupling (compatible with Phase 8 PINNACLE_V8_CFG / OPTIC_V8_PINNACLE_CFG)
@@ -123,15 +135,18 @@ COBA_OPTIC_DEFAULT_CFG: dict[str, float] = {
     "tau_l1_ad_ms": 13.0,
     "tau_l2_ad_ms": 22.0,
     "tau_l2_tap_ad_ms": 12.0,
-    # Medulla Mi1/Tm3, Tm1/Tm2, Tm9 (48 cells)
+    # Medulla Mi1/Tm3 (16), Tm1/Tm2 (16), Mi4 sustained ON (16), Tm9 sustained OFF (16) = 64 cells
     "k_mi1_ns_mv": 0.18,
     "k_tm1_ns_mv": 0.20,
-    "k_tm9_ns_mv": 0.16,
+    "k_mi4_ns_mv": 0.16,
+    "k_tm9_ns_mv": 0.16,        # retained for backward-compatible cfg callers
+    "g_l3_to_tm9_ns": 0.30,     # sign-preserving cholinergic L3 -> Tm9 tonic dark excitation (V_rest = -50.0 mV)
+    "k_l2_to_tm9_ns_mv": 0.08,  # cholinergic L2 -> Tm9 OFF-rebound excitation on dark OFF edges
     "v_th_mi1_mv": -58.5,
     "mi1_out_scale": 195.0,  # maps V_Mi1 peak (~ -20 mV) to ~0.20 matching v7
     "v_th_tm1_mv": -55.0,
     "tm1_out_scale": 42.0,
-    # T4 (64 subunits) -> VS (1 cell)
+    # T4 (64 subunits) -> physiological fast VS (1 cell, tau_m = 20 ms) -> central speed-adaptation envelope (7.5 s)
     "vs_dy_px": 26.0,
     "vs_v_init_px_ms": 0.58,
     "vs_v_ref_px_ms": 0.5948,
@@ -141,7 +156,9 @@ COBA_OPTIC_DEFAULT_CFG: dict[str, float] = {
     "v_th_t4_mi1_mv": -45.0,
     "g_t4_max_ns": 12.0,
     "v_th_t4_out_mv": -42.0,
-    "g_t4_to_vs_ns": 20.0,
+    "g_t4_to_vs_ns": 80.0,       # strong wide-field T4 push-pull drive onto 20 pF / 1.0 nS VS
+    "tau_speed_adapt_ms": TAU_SPEED_ADAPT_MS,  # 7500 ms central-brain slow optic-flow speed adaptation
+    "c_speed_adapt_pf": 6000.0,  # motion-gated central-brain integration capacitance (4x g_t4_to_vs_ns -> identical speed dynamics)
     # LC4/LPLC2 speed-compensated ON projection (4 cells)
     "vs_comp_gain_px": 16.0,
     "g_lc4_max_ns": 4.5,
@@ -212,7 +229,9 @@ def _run_coba_optic_lobe_njit(
     tau_l2_tap_ad_ms: float,
     k_mi1_ns_mv: float,
     k_tm1_ns_mv: float,
-    k_tm9_ns_mv: float,
+    k_mi4_ns_mv: float,
+    g_l3_to_tm9_ns: float,
+    k_l2_to_tm9_ns_mv: float,
     v_th_mi1_mv: float,
     mi1_out_scale: float,
     v_th_tm1_mv: float,
@@ -227,6 +246,8 @@ def _run_coba_optic_lobe_njit(
     g_t4_max_ns: float,
     v_th_t4_out_mv: float,
     g_t4_to_vs_ns: float,
+    tau_speed_adapt_ms: float,
+    c_speed_adapt_pf: float,
     vs_comp_gain_px: float,
     g_lc4_max_ns: float,
     v_th_lc4_mv: float,
@@ -251,30 +272,42 @@ def _run_coba_optic_lobe_njit(
 ) -> tuple[
     np.ndarray,  # dn4_eff (T, 4)
     np.ndarray,  # tonic4_signed (T, 4)
-    np.ndarray,  # v_vs_trace (T,)
-    np.ndarray,  # v_r_trace (T, 4, 4) -> peak stats
-    np.ndarray,  # scalar_stats (8,)
+    np.ndarray,  # v_vs_trace (T,) fast 20 ms VS membrane voltage (mV)
+    np.ndarray,  # v_speed_env_trace (T,) slow 7.5 s central speed-adaptation estimate (px/ms)
+    np.ndarray,  # diag_peaks (T, 8)
+    np.ndarray,  # scalar_stats (13,)
 ]:
     """Strictly causal 1 ms sub-stepped COBA Drosophila optic-lobe microcircuit."""
     n_frames = s_hit.shape[0]
     dn4_eff = np.zeros((n_frames, 4), dtype=np.float32)
     tonic4_signed = np.zeros((n_frames, 4), dtype=np.float32)
     v_vs_trace = np.empty(n_frames, dtype=np.float32)
-    # 8 scalar summary stats: [v_min_mv, v_max_mv, r_hist_peak, l1_min_mv, mi1_max_mv, lc10_max_mv, tm1_max_mv, r_max_mv]
-    scalar_stats = np.empty(8, dtype=np.float64)
-    # Per-frame diagnostic peaks for R, L1, Mi1, LC10, Tm1 (4 strips/lanes summary)
-    diag_peaks = np.zeros((n_frames, 5), dtype=np.float32)
+    v_speed_env_trace = np.empty(n_frames, dtype=np.float32)
+    # 13 scalar summary stats:
+    # [0:v_min_mv, 1:v_max_mv, 2:r_hist_peak, 3:l1_min_mv, 4:mi1_max_mv, 5:lc10_max_mv,
+    #  6:tm1_max_mv, 7:r_max_mv, 8:mi4_max_mv, 9:tm9_min_mv, 10:tm9_max_mv, 11:vs_min_mv, 12:vs_max_mv]
+    scalar_stats = np.empty(13, dtype=np.float64)
+    # Per-frame diagnostic peaks: [r_max, l1_min, mi1_max, lc10_max, tm1_max, mi4_max, tm9_min, tm9_max]
+    diag_peaks = np.zeros((n_frames, 8), dtype=np.float32)
 
+    v_tm9_rest_init = (G_L_MEDULLA_NS * E_L_TM9_LEAK_MV + g_l3_to_tm9_ns * E_EXC_MV) / (
+        G_L_MEDULLA_NS + g_l3_to_tm9_ns
+    )
     if n_frames == 0:
         scalar_stats[0] = E_L_PHOTORECEPTOR_MV
-        scalar_stats[1] = E_L_LAMINA_MV
+        scalar_stats[1] = v_tm9_rest_init if v_tm9_rest_init > E_L_VS_MV else E_L_VS_MV
         scalar_stats[2] = 0.0
         scalar_stats[3] = E_L_LAMINA_MV
         scalar_stats[4] = E_L_MEDULLA_MV
         scalar_stats[5] = E_L_MEDULLA_MV
         scalar_stats[6] = E_L_MEDULLA_MV
         scalar_stats[7] = E_L_PHOTORECEPTOR_MV
-        return dn4_eff, tonic4_signed, v_vs_trace, diag_peaks, scalar_stats
+        scalar_stats[8] = E_L_MEDULLA_MV
+        scalar_stats[9] = v_tm9_rest_init
+        scalar_stats[10] = v_tm9_rest_init
+        scalar_stats[11] = E_L_VS_MV
+        scalar_stats[12] = E_L_VS_MV
+        return dn4_eff, tonic4_signed, v_vs_trace, v_speed_env_trace, diag_peaks, scalar_stats
 
     n_sub = int(round(frame_dt_ms))
     if n_sub < 1:
@@ -296,10 +329,14 @@ def _run_coba_optic_lobe_njit(
     g_reb_max_ns = g_his_max_ns * (e_ll - e_cl) / (e_h - e_ll)
 
     e_lm = E_L_MEDULLA_MV
+    e_l_tm9 = E_L_TM9_LEAK_MV
+    v_tm9_rest = v_tm9_rest_init
+    inv_l3_span = 1.0 / (e_ll - e_cl)
     e_exc = E_EXC_MV
     e_inh = E_INH_GABA_MV
     cm_m = C_M_MEDULLA_PF
     gl_m = G_L_MEDULLA_NS
+    cm_mi4 = 2.0
     cm_tm9 = 2.0
     cm_lc4 = 1.5
     cm_lc10 = 5.0
@@ -308,6 +345,8 @@ def _run_coba_optic_lobe_njit(
     e_lvs = E_L_VS_MV
     cm_vs = C_M_VS_PF
     gl_vs = G_L_VS_NS
+    r_env_leak = 1.0 / tau_speed_adapt_ms
+    inv_c_speed_adapt = 1.0 / c_speed_adapt_pf
 
     # Histamine sigmoid rest baseline so r_hist == 0.0 exact at V_R == e_lr
     sig_rest = 1.0 / (1.0 + math.exp(-(e_lr - v_half_hist_mv) / k_hist_mv))
@@ -321,33 +360,33 @@ def _run_coba_optic_lobe_njit(
     q_l2_tap = math.exp(-dt / tau_l2_tap_ad_ms)
     one_m_ql2_tap = 1.0 - q_l2_tap
 
-    # Reference Tm9 depolarization corresponding to bar_thresh / mid_off_thresh / hit_off_thresh
-    # Compute exact steady-state V_Tm9(s) for calibration consistency
+    # Reference Mi4 sustained-ON depolarization corresponding to bar_thresh / mid_off_thresh / hit_off_thresh
+    # Compute exact steady-state V_Mi4(s) for calibration consistency
     def_g_r_bar = g_photo_max_ns * bar_thresh
     def_vr_bar = (gl_r * e_lr + def_g_r_bar * e_dep) / (gl_r + def_g_r_bar)
     sig_bar = 1.0 / (1.0 + math.exp(-(def_vr_bar - v_half_hist_mv) / k_hist_mv))
     rh_bar = (sig_bar - sig_rest) * inv_one_m_sig_rest
     def_vl3_bar = (gl_l * e_ll + g_his_l3_max_ns * rh_bar * e_cl) / (gl_l + g_his_l3_max_ns * rh_bar)
-    def_gtm9_bar = k_tm9_ns_mv * (e_ll - def_vl3_bar)
-    v_tm9_bar_th = (gl_m * e_lm + def_gtm9_bar * e_exc) / (gl_m + def_gtm9_bar)
+    def_gmi4_bar = k_mi4_ns_mv * (e_ll - def_vl3_bar)
+    v_mi4_bar_th = (gl_m * e_lm + def_gmi4_bar * e_exc) / (gl_m + def_gmi4_bar)
 
     def_g_r_mid = g_photo_max_ns * mid_off_thresh
     def_vr_mid = (gl_r * e_lr + def_g_r_mid * e_dep) / (gl_r + def_g_r_mid)
     sig_mid = 1.0 / (1.0 + math.exp(-(def_vr_mid - v_half_hist_mv) / k_hist_mv))
     rh_mid = (sig_mid - sig_rest) * inv_one_m_sig_rest
     def_vl3_mid = (gl_l * e_ll + g_his_l3_max_ns * rh_mid * e_cl) / (gl_l + g_his_l3_max_ns * rh_mid)
-    def_gtm9_mid = k_tm9_ns_mv * (e_ll - def_vl3_mid)
-    v_tm9_mid_th = (gl_m * e_lm + def_gtm9_mid * e_exc) / (gl_m + def_gtm9_mid)
+    def_gmi4_mid = k_mi4_ns_mv * (e_ll - def_vl3_mid)
+    v_mi4_mid_th = (gl_m * e_lm + def_gmi4_mid * e_exc) / (gl_m + def_gmi4_mid)
 
     def_g_r_hit = g_photo_max_ns * hit_off_thresh
     def_vr_hit = (gl_r * e_lr + def_g_r_hit * e_dep) / (gl_r + def_g_r_hit)
     sig_hit = 1.0 / (1.0 + math.exp(-(def_vr_hit - v_half_hist_mv) / k_hist_mv))
     rh_hit = (sig_hit - sig_rest) * inv_one_m_sig_rest
     def_vl3_hit = (gl_l * e_ll + g_his_l3_max_ns * rh_hit * e_cl) / (gl_l + g_his_l3_max_ns * rh_hit)
-    def_gtm9_hit = k_tm9_ns_mv * (e_ll - def_vl3_hit)
-    v_tm9_hit_th = (gl_m * e_lm + def_gtm9_hit * e_exc) / (gl_m + def_gtm9_hit)
+    def_gmi4_hit = k_mi4_ns_mv * (e_ll - def_vl3_hit)
+    v_mi4_hit_th = (gl_m * e_lm + def_gmi4_hit * e_exc) / (gl_m + def_gmi4_hit)
 
-    # Full bright Tm9 reference (~s=0.50, or raised above bar/mid thresholds to prevent div-by-zero / sign flip)
+    # Full bright Mi4 reference (~s=0.50, or raised above bar/mid thresholds to prevent div-by-zero / sign flip)
     s_bar_gap = 0.50 - bar_thresh
     if s_bar_gap < 1e-4:
         s_bar_gap = 1e-4
@@ -364,12 +403,12 @@ def _run_coba_optic_lobe_njit(
     sig_full = 1.0 / (1.0 + math.exp(-(def_vr_full - v_half_hist_mv) / k_hist_mv))
     rh_full = (sig_full - sig_rest) * inv_one_m_sig_rest
     def_vl3_full = (gl_l * e_ll + g_his_l3_max_ns * rh_full * e_cl) / (gl_l + g_his_l3_max_ns * rh_full)
-    def_gtm9_full = k_tm9_ns_mv * (e_ll - def_vl3_full)
-    v_tm9_full = (gl_m * e_lm + def_gtm9_full * e_exc) / (gl_m + def_gtm9_full)
-    denom_bar_mv = v_tm9_full - v_tm9_bar_th
+    def_gmi4_full = k_mi4_ns_mv * (e_ll - def_vl3_full)
+    v_mi4_full = (gl_m * e_lm + def_gmi4_full * e_exc) / (gl_m + def_gmi4_full)
+    denom_bar_mv = v_mi4_full - v_mi4_bar_th
     if denom_bar_mv < 1e-4:
         denom_bar_mv = 1e-4
-    denom_mid_mv = v_tm9_full - v_tm9_mid_th
+    denom_mid_mv = v_mi4_full - v_mi4_mid_th
     if denom_mid_mv < 1e-4:
         denom_mid_mv = 1e-4
 
@@ -383,7 +422,8 @@ def _run_coba_optic_lobe_njit(
 
     v_mi1 = np.full((4, 4), e_lm, dtype=np.float64)
     v_tm1 = np.full((4, 4), e_lm, dtype=np.float64)
-    v_tm9 = np.full((4, 4), e_lm, dtype=np.float64)
+    v_mi4 = np.full((4, 4), e_lm, dtype=np.float64)
+    v_tm9 = np.full((4, 4), v_tm9_rest, dtype=np.float64)
 
     # T4 delay subunits: 4 lanes x 16 delays spaced uniformly in velocity (0.28..0.88 px/ms)
     # Scaled by vs_dy_px / 26.0 and 1 / dt (exact match to T4_DELAYS_MS at vs_dy_px=26.0, dt=1.0 ms).
@@ -424,6 +464,7 @@ def _run_coba_optic_lobe_njit(
         t4_alpha[m] = (v_eq_m - e_inh) * inv_span_ei
 
     v_vs = e_lvs
+    v_vs_env_mv = e_lvs
 
     # LC4 & LC10 & Dendritic NMDA / OFF-snap COBA states (4 lanes)
     v_lc4 = np.full(4, e_lm, dtype=np.float64)
@@ -434,20 +475,20 @@ def _run_coba_optic_lobe_njit(
     v_off_snap = np.full(4, e_lm, dtype=np.float64)
 
     # 1 ms causal axonal delay ring buffers (length 128 >= max delay 93 ms & max LC4/OFF delay 60 ms)
-    # Initialize buf_tm9_mid to resting medulla potential E_L_MEDULLA_MV (-60.0 mV), NOT 0.0 mV (E_exc)!
+    # Initialize buf_mi4_mid to resting medulla potential E_L_MEDULLA_MV (-60.0 mV), NOT 0.0 mV (E_exc)!
     buf_len = 128
     buf_mi1_hi = np.zeros((buf_len, 4), dtype=np.float64)
     buf_mi1_hit = np.zeros((buf_len, 4), dtype=np.float64)
-    buf_tm9_mid = np.full((buf_len, 4), e_lm, dtype=np.float64)
+    buf_mi4_mid = np.full((buf_len, 4), e_lm, dtype=np.float64)
     buf_tm1_mid = np.zeros((buf_len, 4), dtype=np.float64)
     ring_idx = 0
 
     inv_v_ref = 1.0 / vs_v_ref_px_ms
     max_comp_delay_ms = 60.0
 
-    # Global physiological voltage tracker across ALL 189 COBA compartments (185 named + 4 v_off_snap)
+    # Global physiological voltage tracker across ALL 205 COBA compartments (201 named + 4 v_off_snap)
     g_vmin = e_lr
-    g_vmax = e_lvs
+    g_vmax = v_tm9_rest if v_tm9_rest > e_lvs else e_lvs
     has_nonfinite = False
     r_hist_peak = 0.0
     l1_min_mv = e_ll
@@ -455,6 +496,11 @@ def _run_coba_optic_lobe_njit(
     lc10_max_mv = e_lm
     tm1_max_mv = e_lm
     r_max_mv = e_lr
+    mi4_max_mv = e_lm
+    tm9_min_mv = v_tm9_rest
+    tm9_max_mv = v_tm9_rest
+    vs_min_mv = e_lvs
+    vs_max_mv = e_lvs
 
     s_cur = np.empty((4, 4), dtype=np.float64)
     r_hist = np.empty((4, 4), dtype=np.float64)
@@ -480,10 +526,13 @@ def _run_coba_optic_lobe_njit(
         f_mi1_max = e_lm
         f_lc10_max = e_lm
         f_tm1_max = e_lm
+        f_mi4_max = e_lm
+        f_tm9_min = 1e9
+        f_tm9_max = -1e9
 
         for _sub in range(n_sub):
             # ------------------------------------------------------------------
-            # 1. R1-R6 Photoreceptors -> 2. L1/L2/L3 Lamina -> 3. Mi1/Tm1/Tm9 Medulla
+            # 1. R1-R6 Photoreceptors -> 2. L1/L2/L3 Lamina -> 3. Mi1/Tm1/Mi4/Tm9 Medulla
             # ------------------------------------------------------------------
             for b in range(4):
                 for k in range(4):
@@ -648,19 +697,51 @@ def _run_coba_optic_lobe_njit(
                     if vtm1_new > f_tm1_max:
                         f_tm1_max = vtm1_new
 
-                    # Sustained-ON medulla relay proxy (named Tm9 for config compatibility;
-                    # biological L3->Tm9 is sign-preserving cholinergic OFF per Fisher et al. 2015)
+                    # True Mi4 (Sustained ON, 16 cells): sign-inverting sustained ON disinhibition
+                    # (L1/L3-opponent tonic ON pathway -> depolarizes smoothly on bright light -> LC10)
                     d_l3 = e_ll - vl3_new
-                    if d_l3 <= 0.0 and v_tm9[b, k] == e_lm:
-                        vtm9_new = e_lm
+                    if d_l3 <= 0.0 and v_mi4[b, k] == e_lm:
+                        vmi4_new = e_lm
                     else:
-                        g_tm9 = k_tm9_ns_mv * d_l3 if d_l3 > 0.0 else 0.0
-                        vtm9_new = _exp_euler_coba(
-                            v_tm9[b, k], cm_tm9, gl_m, e_lm,
-                            gl_m + g_tm9, gl_m * e_lm + g_tm9 * e_exc, dt,
+                        g_mi4 = k_mi4_ns_mv * d_l3 if d_l3 > 0.0 else 0.0
+                        vmi4_new = _exp_euler_coba(
+                            v_mi4[b, k], cm_mi4, gl_m, e_lm,
+                            gl_m + g_mi4, gl_m * e_lm + g_mi4 * e_exc, dt,
                         )
-                        if abs(vtm9_new - e_lm) < 1e-12 and g_tm9 == 0.0:
-                            vtm9_new = e_lm
+                        if abs(vmi4_new - e_lm) < 1e-12 and g_mi4 == 0.0:
+                            vmi4_new = e_lm
+                    v_mi4[b, k] = vmi4_new
+                    if not math.isfinite(vmi4_new):
+                        has_nonfinite = True
+                    elif vmi4_new < g_vmin:
+                        g_vmin = vmi4_new
+                    if vmi4_new > g_vmax:
+                        g_vmax = vmi4_new
+                    if vmi4_new > mi4_max_mv:
+                        mi4_max_mv = vmi4_new
+                    if vmi4_new > f_mi4_max:
+                        f_mi4_max = vmi4_new
+
+                    # True Tm9 (Sustained OFF, 16 cells): sign-preserving cholinergic L3 -> Tm9
+                    # + cholinergic L2 OFF-rebound (Silies 2013; Fisher 2015; Molina-Obando 2019).
+                    # Tonic dark baseline v_tm9_rest = -50.0 mV; hyperpolarizes on bright light,
+                    # rebounds/depolarizes above -50.0 mV on dark OFF.
+                    if vl3_new == e_ll and d_l2 <= 0.0 and v_tm9[b, k] == v_tm9_rest:
+                        vtm9_new = v_tm9_rest
+                    else:
+                        r_ach_l3 = (vl3_new - e_cl) * inv_l3_span
+                        if r_ach_l3 < 0.0:
+                            r_ach_l3 = 0.0
+                        elif r_ach_l3 > 1.0:
+                            r_ach_l3 = 1.0
+                        g_l2_tm9 = k_l2_to_tm9_ns_mv * d_l2 if d_l2 > 0.0 else 0.0
+                        g_tm9_ach = g_l3_to_tm9_ns * r_ach_l3 + g_l2_tm9
+                        vtm9_new = _exp_euler_coba(
+                            v_tm9[b, k], cm_tm9, gl_m, e_l_tm9,
+                            gl_m + g_tm9_ach, gl_m * e_l_tm9 + g_tm9_ach * e_exc, dt,
+                        )
+                        if abs(vtm9_new - v_tm9_rest) < 1e-12 and vl3_new == e_ll and g_l2_tm9 == 0.0:
+                            vtm9_new = v_tm9_rest
                     v_tm9[b, k] = vtm9_new
                     if not math.isfinite(vtm9_new):
                         has_nonfinite = True
@@ -668,6 +749,14 @@ def _run_coba_optic_lobe_njit(
                         g_vmin = vtm9_new
                     if vtm9_new > g_vmax:
                         g_vmax = vtm9_new
+                    if vtm9_new < tm9_min_mv:
+                        tm9_min_mv = vtm9_new
+                    if vtm9_new > tm9_max_mv:
+                        tm9_max_mv = vtm9_new
+                    if vtm9_new < f_tm9_min:
+                        f_tm9_min = vtm9_new
+                    if vtm9_new > f_tm9_max:
+                        f_tm9_max = vtm9_new
 
             # Write causal 1 ms axonal buffers at ring_idx
             for k in range(4):
@@ -685,7 +774,7 @@ def _run_coba_optic_lobe_njit(
 
                 buf_mi1_hi[ring_idx, k] = a_hi_t4
                 buf_mi1_hit[ring_idx, k] = mi1_raw_act[0, k]
-                buf_tm9_mid[ring_idx, k] = v_tm9[2, k]
+                buf_mi4_mid[ring_idx, k] = v_mi4[2, k]
                 buf_tm1_mid[ring_idx, k] = tm1_raw_act[2, k]
 
             # ------------------------------------------------------------------
@@ -734,16 +823,17 @@ def _run_coba_optic_lobe_njit(
                         g_vs_exc += al_m * g_m
                         g_vs_inh += (1.0 - al_m) * g_m
 
-            if g_vs_exc > 0.0 or g_vs_inh > 0.0 or v_vs != e_lvs:
-                # Slow adaptive speed-envelope integrator: C_m_VS = 1500 pF, g_L_VS = 0.20 nS -> tau_VS = 7.5 s
-                # (distinct from passive somatic Drosophila VS tau_m ~ 10-30 ms; Joesch 2008 / Schnell 2010).
+            g_vs_syn = g_vs_exc + g_vs_inh
+            if g_vs_syn > 0.0 or v_vs != e_lvs:
+                # Stage 1: Physiological Drosophila VS membrane (C_m = 20.0 pF, g_L = 1.0 nS -> tau_VS = 20.0 ms;
+                # Joesch et al. 2008 Curr Biol; Schnell et al. 2010 J Neurosci).
                 v_vs = _exp_euler_coba(
                     v_vs, cm_vs, gl_vs, e_lvs,
-                    gl_vs + g_vs_exc + g_vs_inh,
+                    gl_vs + g_vs_syn,
                     gl_vs * e_lvs + g_vs_exc * e_exc + g_vs_inh * e_inh,
                     dt,
                 )
-                if abs(v_vs - e_lvs) < 1e-12 and g_vs_exc == 0.0 and g_vs_inh == 0.0:
+                if abs(v_vs - e_lvs) < 1e-12 and g_vs_syn == 0.0:
                     v_vs = e_lvs
             if not math.isfinite(v_vs):
                 has_nonfinite = True
@@ -751,15 +841,29 @@ def _run_coba_optic_lobe_njit(
                 g_vmin = v_vs
             if v_vs > g_vmax:
                 g_vmax = v_vs
+            if v_vs < vs_min_mv:
+                vs_min_mv = v_vs
+            if v_vs > vs_max_mv:
+                vs_max_mv = v_vs
 
-            # Decode current causal scroll speed from V_VS membrane potential
-            v_speed = vs_v_init_px_ms + (v_vs - e_lvs) / vs_v_gain_mv
+            # Stage 2: Separate central-brain slow speed-adaptation envelope (tau_speed_adapt_ms = 7500.0 ms)
+            # representing slow neuromodulatory/metabotropic optic-flow gain adaptation integrating fast V_VS bursts
+            if g_vs_syn > 0.0 or v_vs_env_mv != e_lvs:
+                r_env_drive = g_vs_syn * inv_c_speed_adapt
+                r_env_tot = r_env_leak + r_env_drive
+                v_env_inf = (r_env_leak * e_lvs + r_env_drive * v_vs) / r_env_tot
+                v_vs_env_mv = v_env_inf + (v_vs_env_mv - v_env_inf) * math.exp(-dt * r_env_tot)
+                if abs(v_vs_env_mv - e_lvs) < 1e-12 and g_vs_syn == 0.0:
+                    v_vs_env_mv = e_lvs
+
+            # Decode current causal scroll speed from central speed-adaptation envelope
+            v_speed = vs_v_init_px_ms + (v_vs_env_mv - e_lvs) / vs_v_gain_mv
             if v_speed < vs_v_min_px_ms:
                 v_speed = vs_v_min_px_ms
             elif v_speed > vs_v_max_px_ms:
                 v_speed = vs_v_max_px_ms
 
-            # V_VS-modulated causal axonal delays (1-substep resolution with linear interp)
+            # Central speed-adaptation-modulated causal axonal delays (1-substep resolution with linear interp)
             inv_v_diff = (1.0 / v_speed) - inv_v_ref
             if inv_v_diff < 0.0:
                 inv_v_diff = 0.0
@@ -812,20 +916,20 @@ def _run_coba_optic_lobe_njit(
                 if vlc4_new > g_vmax:
                     g_vmax = vlc4_new
 
-                # LC10: Dendritic coincidence of Tm9_hit, Tm9_pre, Tm9_mid + NMDA unblock + Tm1 OFF GABA
+                # LC10: Dendritic coincidence of sustained-ON Mi4_hit, Mi4_pre, Mi4_mid + NMDA unblock + Tm1 OFF GABA
                 idx_o0 = (ring_idx - d_off_0) & 127
                 idx_o1 = (ring_idx - d_off_1) & 127
-                v_tm9_mid_del = (1.0 - f_off) * buf_tm9_mid[idx_o0, k] + f_off * buf_tm9_mid[idx_o1, k]
+                v_mi4_mid_del = (1.0 - f_off) * buf_mi4_mid[idx_o0, k] + f_off * buf_mi4_mid[idx_o1, k]
                 tm1_mid_del = (1.0 - f_off) * buf_tm1_mid[idx_o0, k] + f_off * buf_tm1_mid[idx_o1, k]
 
-                v_tm9_hit_k = v_tm9[0, k]
-                v_tm9_pre_k = v_tm9[1, k]
-                v_tm9_mid_k = v_tm9[2, k]
+                v_mi4_hit_k = v_mi4[0, k]
+                v_mi4_pre_k = v_mi4[1, k]
+                v_mi4_mid_k = v_mi4[2, k]
 
-                # Normalized bar coincidence from Tm9 membranes (0.0 below bar_thresh)
-                c0 = (v_tm9_hit_k - v_tm9_bar_th) / denom_bar_mv if v_tm9_hit_k > v_tm9_bar_th else 0.0
-                c1 = (v_tm9_pre_k - v_tm9_bar_th) / denom_bar_mv if v_tm9_pre_k > v_tm9_bar_th else 0.0
-                c2 = (v_tm9_mid_k - v_tm9_bar_th) / denom_bar_mv if v_tm9_mid_k > v_tm9_bar_th else 0.0
+                # Normalized bar coincidence from Mi4 sustained-ON membranes (0.0 below bar_thresh)
+                c0 = (v_mi4_hit_k - v_mi4_bar_th) / denom_bar_mv if v_mi4_hit_k > v_mi4_bar_th else 0.0
+                c1 = (v_mi4_pre_k - v_mi4_bar_th) / denom_bar_mv if v_mi4_pre_k > v_mi4_bar_th else 0.0
+                c2 = (v_mi4_mid_k - v_mi4_bar_th) / denom_bar_mv if v_mi4_mid_k > v_mi4_bar_th else 0.0
                 c_min = c0
                 if c1 < c_min:
                     c_min = c1
@@ -834,7 +938,7 @@ def _run_coba_optic_lobe_njit(
 
                 # NMDA dendritic priming state (COBA Ca2+/NMDA integration, tau_rise ~ 0.90 * confirm_req_ms)
                 sn_old = s_nmda[k]
-                if c_min > 0.0 and v_tm9_hit_k > v_tm9_bar_th and v_tm9_mid_k > v_tm9_mid_th:
+                if c_min > 0.0 and v_mi4_hit_k > v_mi4_bar_th and v_mi4_mid_k > v_mi4_mid_th:
                     tau_nmda_rise = confirm_req_ms if confirm_req_ms > 8.0 else 8.0
                     q_nr = math.exp(-dt / tau_nmda_rise)
                     sn_new = q_nr * sn_old + (1.0 - q_nr) * 1.0
@@ -848,21 +952,21 @@ def _run_coba_optic_lobe_njit(
                         sn_new = 0.0
                 s_nmda[k] = sn_new
 
-                # Sustained Tm9 hold once NMDA-gated LC10 is active; quenched by Tm1 OFF when mid or hit drops
+                # Sustained Mi4 hold once NMDA-gated LC10 is active; quenched by Tm1 OFF when mid or hit drops
                 hold_active_prev = v_lc10[k] > v_th_lc10_nmda_mv
-                mid_lost = (v_tm9_mid_del <= v_tm9_mid_th) or (v_tm9_hit_k <= v_tm9_hit_th)
+                mid_lost = (v_mi4_mid_del <= v_mi4_mid_th) or (v_mi4_hit_k <= v_mi4_hit_th)
 
                 g_lc10_e = 0.0
                 g_lc10_i = 0.0
                 if hold_active_prev and not mid_lost:
-                    # Sustained excitatory drive from Tm9_mid_del + recurrent NMDA self-excitation
-                    s_mid_norm = (v_tm9_mid_del - v_tm9_mid_th) / denom_mid_mv
+                    # Sustained excitatory drive from Mi4_mid_del + recurrent NMDA self-excitation
+                    s_mid_norm = (v_mi4_mid_del - v_mi4_mid_th) / denom_mid_mv
                     if s_mid_norm < 0.0:
                         s_mid_norm = 0.0
                     elif s_mid_norm > 1.2:
                         s_mid_norm = 1.2
                     g_lc10_e = g_lc10_nmda_rec_ns + g_lc10_sustain_ns * s_mid_norm
-                elif (not hold_active_prev) and sn_new > 0.68 and v_tm9_hit_k > v_tm9_bar_th and v_tm9_mid_k > v_tm9_mid_th:
+                elif (not hold_active_prev) and sn_new > 0.68 and v_mi4_hit_k > v_mi4_bar_th and v_mi4_mid_k > v_mi4_mid_th:
                     # Coincidence crosses NMDA unblock threshold -> crisp depolarization
                     g_lc10_e = g_lc10_coinc_ns * sn_new + g_lc10_nmda_rec_ns
                 elif hold_active_prev and mid_lost:
@@ -921,12 +1025,16 @@ def _run_coba_optic_lobe_njit(
             ring_idx = (ring_idx + 1) & 127
 
         # Frame-end readout at 5 ms boundary from COBA membrane potentials
-        v_vs_trace[f] = np.float32(v_speed)
+        v_vs_trace[f] = np.float32(v_vs)
+        v_speed_env_trace[f] = np.float32(v_speed)
         diag_peaks[f, 0] = np.float32(f_r_max)
         diag_peaks[f, 1] = np.float32(f_l1_min)
         diag_peaks[f, 2] = np.float32(f_mi1_max)
         diag_peaks[f, 3] = np.float32(f_lc10_max)
         diag_peaks[f, 4] = np.float32(f_tm1_max)
+        diag_peaks[f, 5] = np.float32(f_mi4_max)
+        diag_peaks[f, 6] = np.float32(f_tm9_min)
+        diag_peaks[f, 7] = np.float32(f_tm9_max)
 
         for k in range(4):
             vlc4_k = v_lc4[k]
@@ -958,7 +1066,12 @@ def _run_coba_optic_lobe_njit(
     scalar_stats[5] = lc10_max_mv
     scalar_stats[6] = tm1_max_mv
     scalar_stats[7] = r_max_mv
-    return dn4_eff, tonic4_signed, v_vs_trace, diag_peaks, scalar_stats
+    scalar_stats[8] = mi4_max_mv
+    scalar_stats[9] = tm9_min_mv
+    scalar_stats[10] = tm9_max_mv
+    scalar_stats[11] = vs_min_mv
+    scalar_stats[12] = vs_max_mv
+    return dn4_eff, tonic4_signed, v_vs_trace, v_speed_env_trace, diag_peaks, scalar_stats
 
 
 # ---------------------------------------------------------------------------
@@ -993,7 +1106,7 @@ def run_coba_optic_lobe_5ms(
         if arr.shape != d4.shape:
             raise ValueError(f"Shape mismatch for {name}: {arr.shape} vs {d4.shape}")
 
-    dn4_eff, tonic4_signed, v_vs_trace, diag_peaks, scalar_stats = _run_coba_optic_lobe_njit(
+    dn4_eff, tonic4_signed, v_vs_trace, v_speed_env_trace, diag_peaks, scalar_stats = _run_coba_optic_lobe_njit(
         d4,
         sh,
         sp,
@@ -1012,7 +1125,9 @@ def run_coba_optic_lobe_5ms(
         c["tau_l2_tap_ad_ms"],
         c["k_mi1_ns_mv"],
         c["k_tm1_ns_mv"],
-        c["k_tm9_ns_mv"],
+        c["k_mi4_ns_mv"],
+        c["g_l3_to_tm9_ns"],
+        c["k_l2_to_tm9_ns_mv"],
         c["v_th_mi1_mv"],
         c["mi1_out_scale"],
         c["v_th_tm1_mv"],
@@ -1027,6 +1142,8 @@ def run_coba_optic_lobe_5ms(
         c["g_t4_max_ns"],
         c["v_th_t4_out_mv"],
         c["g_t4_to_vs_ns"],
+        c["tau_speed_adapt_ms"],
+        c["c_speed_adapt_pf"],
         c["vs_comp_gain_px"],
         c["g_lc4_max_ns"],
         c["v_th_lc4_mv"],
@@ -1052,15 +1169,22 @@ def run_coba_optic_lobe_5ms(
 
     stats: dict[str, Any] = {
         "n_coba_cells": N_COBA_OPTIC_CELLS,
+        "n_coba_total_compartments": N_COBA_OPTIC_TOTAL_COMPARTMENTS,
         "v_min_mv": float(scalar_stats[0]),
         "v_max_mv": float(scalar_stats[1]),
         "v_vs_trace": v_vs_trace,
+        "v_speed_env_trace": v_speed_env_trace,
         "r_hist_peak": float(scalar_stats[2]),
         "l1_min_mv": float(scalar_stats[3]),
         "mi1_max_mv": float(scalar_stats[4]),
         "lc10_max_mv": float(scalar_stats[5]),
         "tm1_max_mv": float(scalar_stats[6]),
         "r_max_mv": float(scalar_stats[7]),
+        "mi4_max_mv": float(scalar_stats[8]),
+        "tm9_min_mv": float(scalar_stats[9]),
+        "tm9_max_mv": float(scalar_stats[10]),
+        "vs_min_mv": float(scalar_stats[11]),
+        "vs_max_mv": float(scalar_stats[12]),
         "diag_peaks": diag_peaks,
     }
     return dn4_eff, tonic4_signed, stats
@@ -1083,7 +1207,9 @@ def compute_coba_optic_streams(
     return {
         "dn4_eff": dn4_eff,
         "tonic4_signed": tonic4_signed,
-        "v_vs": stats["v_vs_trace"],
+        "v_vs": stats["v_speed_env_trace"],
+        "v_vs_trace": stats["v_vs_trace"],
+        "v_speed_env_trace": stats["v_speed_env_trace"],
         "stats": stats,
     }
 
@@ -1104,12 +1230,18 @@ def verify_coba_optic_lobe_gates(
 ) -> dict[str, Any]:
     """Verify all COBA optic-lobe biophysical gates:
       1. BoxEye blank (0.5+0.15 hitline), uniform (0.0..1.0), and ramp-steady (0.2->0.9):
-         exact 0.0 output (`max |dn4_eff| == 0.0`, `max |tonic4_signed| == 0.0`), cells at E_L.
-      2. Strict physiological voltage bounds across all 185 COBA cells: -80.0 <= V <= +10.0 mV.
-      3. Sign-inverting histamine physics: bright flash depolarizes R1-R6 (`V_R > -40 mV`),
-         hyperpolarizes L1/L2/L3 (`V_L1 < -65 mV`), and depolarizes Mi1/Tm3 (`V_Mi1 > -40 mV`).
-      4. Strict causality: perturbing frame `t+1` changes zero outputs at `<= t`.
-      5. Optional full brain (run_v2_fast_cpu) 0/0/0 blank/steady/ramp & 04_cc_omega tonic gate.
+         exact 0.0 output (`max |dn4_eff| == 0.0`, `max |tonic4_signed| == 0.0`), cells at rest.
+      2. Strict physiological voltage bounds across all 205 COBA compartments: -80.0 <= V <= +10.0 mV.
+      3. Sign-inverting histamine physics & Tm9 OFF / Mi4 ON polarity:
+         bright flash depolarizes R1-R6 (`V_R > -40 mV`), hyperpolarizes L1/L2/L3 (`V_L1 < -65 mV`),
+         depolarizes Mi1/Tm3 (`V_Mi1 > -40 mV`) & Mi4 sustained ON (`V_Mi4 > -35 mV`), while
+         sign-preserving cholinergic L3->Tm9 **hyperpolarizes** Tm9 (`V_Tm9 < V_Tm9_rest = -50 mV`)
+         on bright light and rebounds/depolarizes Tm9 (`V_Tm9 > -45 mV`) on dark OFF.
+      4. Fast physiological VS membrane (`tau_m = C_M_VS_PF / G_L_VS_NS = 20.0 ms`):
+         rapid relaxation (`< 100 ms`) after motion stops, while central `v_speed_env` (`tau = 7.5 s`)
+         holds the adapted scroll-speed estimate smoothly.
+      5. Strict causality: perturbing frame `t+1` changes zero outputs at `<= t`.
+      6. Optional full brain (run_v2_fast_cpu) 0/0/0 blank/steady/ramp & 04_cc_omega tonic gate.
     """
     c = build_coba_optic_cfg(cfg)
 
@@ -1174,8 +1306,13 @@ def verify_coba_optic_lobe_gates(
             abs(st["r_max_mv"] - E_L_PHOTORECEPTOR_MV) < 1e-6
             and abs(st["l1_min_mv"] - E_L_LAMINA_MV) < 1e-6
             and abs(st["mi1_max_mv"] - E_L_MEDULLA_MV) < 1e-6
+            and abs(st["mi4_max_mv"] - E_L_MEDULLA_MV) < 1e-6
+            and abs(st["tm9_min_mv"] - E_REST_TM9_MV) < 1e-6
+            and abs(st["tm9_max_mv"] - E_REST_TM9_MV) < 1e-6
             and abs(st["lc10_max_mv"] - E_L_MEDULLA_MV) < 1e-6
             and abs(st["tm1_max_mv"] - E_L_MEDULLA_MV) < 1e-6
+            and abs(st["vs_min_mv"] - E_L_VS_MV) < 1e-6
+            and abs(st["vs_max_mv"] - E_L_VS_MV) < 1e-6
         )
         ok_i = (max_d == 0.0) and (max_t == 0.0) and at_rest
         if not ok_i:
@@ -1206,6 +1343,68 @@ def verify_coba_optic_lobe_gates(
         and st_fl["tm1_max_mv"] > -40.0
     )
 
+    # 2b. P0-1 polarity gate: Tm9 is strictly sustained OFF (hyperpolarizes on bright light,
+    # rebounds/depolarizes on dark OFF), while Mi4 is strictly sustained ON (depolarizes on bright light).
+    # Use a full-field bright step across all 4 strips so all 16 Tm9 & 16 Mi4 cells are directly probed.
+    _d_pol, _t_pol, st_pol = run_coba_optic_lobe_5ms(z_fl, sh_fl, sh_fl, sh_fl, sh_fl, c)
+    g_vmin = _nan_min(g_vmin, st_pol["v_min_mv"])
+    g_vmax = _nan_max(g_vmax, st_pol["v_max_mv"])
+    dp_pol = st_pol["diag_peaks"]  # [r_max, l1_min, mi1_max, lc10_max, tm1_max, mi4_max, tm9_min, tm9_max]
+    tm9_dark_pre_mv = float(dp_pol[5, 6])
+    tm9_bright_min_mv = float(np.min(dp_pol[12:30, 6]))
+    tm9_bright_max_mv = float(np.max(dp_pol[12:30, 7]))
+    tm9_off_rebound_max_mv = float(np.max(dp_pol[30:45, 7]))
+    mi4_dark_pre_mv = float(dp_pol[5, 5])
+    mi4_bright_max_mv = float(np.max(dp_pol[12:30, 5]))
+    mi4_dark_post_mv = float(dp_pol[-1, 5])
+    tm9_mi4_polarity_ok = bool(
+        abs(tm9_dark_pre_mv - E_REST_TM9_MV) < 1e-5
+        and tm9_bright_min_mv < E_REST_TM9_MV - 8.0
+        and tm9_bright_max_mv < E_REST_TM9_MV - 8.0
+        and tm9_off_rebound_max_mv > E_REST_TM9_MV + 5.0
+        and abs(mi4_dark_pre_mv - E_L_MEDULLA_MV) < 1e-5
+        and mi4_bright_max_mv > -35.0
+        and abs(mi4_dark_post_mv - E_L_MEDULLA_MV) < 1e-3
+    )
+
+    # 2c. P0-4 fast physiological VS membrane step response (tau_VS = C_M_VS_PF / G_L_VS_NS = 20.0 ms)
+    # Present a downward moving edge across s_hi -> s_mid with 65 ms lag (v = 26/65 = 0.40 px/ms < v_init),
+    # then silence; verify VS relaxes exponentially back to E_L_VS_MV within < 100 ms while v_speed_env holds.
+    n_vs_step = 100  # 500 ms total
+    z_vs = np.zeros((n_vs_step, 4), dtype=np.float32)
+    s_hi_mv = np.zeros((n_vs_step, 4), dtype=np.float32)
+    s_mid_mv = np.zeros((n_vs_step, 4), dtype=np.float32)
+    s_hi_mv[4:12, :] = 0.65      # t = 20..60 ms
+    s_mid_mv[17:25, :] = 0.65    # t = 85..125 ms (65 ms lag -> 0.40 px/ms)
+    _d_vs, _t_vs, st_vs = run_coba_optic_lobe_5ms(z_vs, z_vs, z_vs, s_mid_mv, s_hi_mv, c)
+    g_vmin = _nan_min(g_vmin, st_vs["v_min_mv"])
+    g_vmax = _nan_max(g_vmax, st_vs["v_max_mv"])
+    v_vs_step = st_vs["v_vs_trace"]
+    v_env_step = st_vs["v_speed_env_trace"]
+    vs_dev = np.abs(v_vs_step - E_L_VS_MV)
+    f_peak_vs = int(np.argmax(vs_dev[:35]))
+    vs_peak_dev_mv = float(vs_dev[f_peak_vs])
+    # Passive exponential decay after T4 motion ends (measure from f_rel0 = 26 [t=130 ms] to f_rel1 = 30 [t=150 ms], delta=20 ms)
+    f_rel0 = 26
+    f_rel1 = 30  # +20 ms after f_rel0
+    f_rel_100 = f_rel0 + 20  # +100 ms after f_rel0
+    dev0 = float(abs(v_vs_step[f_rel0] - E_L_VS_MV))
+    dev20 = float(abs(v_vs_step[f_rel1] - E_L_VS_MV))
+    dev100 = float(abs(v_vs_step[f_rel_100] - E_L_VS_MV))
+    vs_emp_tau_ms = float(-20.0 / math.log(dev20 / dev0)) if (dev0 > 1e-4 and dev20 > 1e-9 and dev20 < dev0) else math.nan
+    vs_passive_tau_ms = float(C_M_VS_PF / G_L_VS_NS)
+    env_shift_0 = float(abs(v_env_step[f_rel0] - c["vs_v_init_px_ms"]))
+    env_shift_100 = float(abs(v_env_step[f_rel_100] - c["vs_v_init_px_ms"]))
+    vs_fast_tau_ok = bool(
+        abs(vs_passive_tau_ms - 20.0) < 1e-9
+        and vs_peak_dev_mv > 4.0
+        and np.isfinite(vs_emp_tau_ms)
+        and (15.0 <= vs_emp_tau_ms <= 26.0)
+        and (dev100 < 0.02 * vs_peak_dev_mv)
+        and (env_shift_0 > 1e-3)
+        and (env_shift_100 > 0.90 * env_shift_0)
+    )
+
     # 3. Direct steady strip adaptation gate (L1/L2 adapt back to exact 0 tonic Mi1/Tm1 output)
     n_adap = 200
     s_const = np.full((n_adap, 4), 0.50, dtype=np.float32)
@@ -1233,6 +1432,7 @@ def verify_coba_optic_lobe_gates(
         np.array_equal(d_full[:40], d_half)
         and np.array_equal(t_full[:40], t_half)
         and np.array_equal(st_full["v_vs_trace"][:40], st_half["v_vs_trace"])
+        and np.array_equal(st_full["v_speed_env_trace"][:40], st_half["v_speed_env_trace"])
     )
     g_vmin = _nan_min(g_vmin, st_full["v_min_mv"])
     g_vmax = _nan_max(g_vmax, st_full["v_max_mv"])
@@ -1350,6 +1550,8 @@ def verify_coba_optic_lobe_gates(
         zero_screens_passed
         and bounds_ok
         and histamine_ok
+        and tm9_mi4_polarity_ok
+        and vs_fast_tau_ok
         and steady_adapt_ok
         and causality_ok
         and brain_gates_ok
@@ -1358,18 +1560,44 @@ def verify_coba_optic_lobe_gates(
     return {
         "passed": all_passed,
         "n_coba_cells": N_COBA_OPTIC_CELLS,
+        "n_coba_total_compartments": N_COBA_OPTIC_TOTAL_COMPARTMENTS,
         "zero_screens_passed": zero_screens_passed,
         "zero_screens": zero_screen_report,
         "voltage_bounds_passed": bounds_ok,
         "v_min_mv": round(g_vmin, 3) if np.isfinite(g_vmin) else float(g_vmin),
         "v_max_mv": round(g_vmax, 3) if np.isfinite(g_vmax) else float(g_vmax),
         "histamine_sign_inversion_passed": histamine_ok,
+        "tm9_off_mi4_on_polarity_passed": tm9_mi4_polarity_ok,
+        "tm9_mi4_polarity": {
+            "tm9_rest_mv": round(E_REST_TM9_MV, 3),
+            "tm9_dark_pre_mv": round(tm9_dark_pre_mv, 3),
+            "tm9_bright_min_mv": round(tm9_bright_min_mv, 3),
+            "tm9_bright_max_mv": round(tm9_bright_max_mv, 3),
+            "tm9_off_rebound_max_mv": round(tm9_off_rebound_max_mv, 3),
+            "mi4_rest_mv": round(E_L_MEDULLA_MV, 3),
+            "mi4_dark_pre_mv": round(mi4_dark_pre_mv, 3),
+            "mi4_bright_max_mv": round(mi4_bright_max_mv, 3),
+            "mi4_dark_post_mv": round(mi4_dark_post_mv, 3),
+        },
+        "vs_fast_tau_passed": vs_fast_tau_ok,
+        "vs_step_response": {
+            "vs_passive_tau_ms": round(vs_passive_tau_ms, 3),
+            "vs_empirical_tau_ms": round(vs_emp_tau_ms, 3) if np.isfinite(vs_emp_tau_ms) else float(vs_emp_tau_ms),
+            "vs_peak_dev_mv": round(vs_peak_dev_mv, 3),
+            "vs_dev_at_100ms_mv": round(dev100, 4),
+            "env_shift_0_px_ms": round(env_shift_0, 5),
+            "env_shift_100ms_px_ms": round(env_shift_100, 5),
+            "tau_speed_adapt_ms": float(c["tau_speed_adapt_ms"]),
+        },
         "flash_physics": {
             "r_max_mv": round(st_fl["r_max_mv"], 3),
             "r_hist_peak": round(st_fl["r_hist_peak"], 4),
             "l1_min_mv": round(st_fl["l1_min_mv"], 3),
             "mi1_max_mv": round(st_fl["mi1_max_mv"], 3),
+            "mi4_max_mv": round(st_fl["mi4_max_mv"], 3),
             "tm1_max_mv": round(st_fl["tm1_max_mv"], 3),
+            "tm9_min_mv": round(st_fl["tm9_min_mv"], 3),
+            "tm9_max_mv": round(st_fl["tm9_max_mv"], 3),
         },
         "steady_adaptation_passed": steady_adapt_ok,
         "steady_tail_max_abs_dn4_eff": steady_tail_mi1_max,
@@ -1379,14 +1607,19 @@ def verify_coba_optic_lobe_gates(
 
 
 __all__ = [
+    "C_M_VS_PF",
     "COBA_OPTIC_DEFAULT_CFG",
     "E_L_MEDULLA_MV",
+    "E_L_TM9_LEAK_MV",
+    "E_L_VS_MV",
+    "E_REST_TM9_MV",
     "G_L_VS_NS",
     "N_COBA_OFF_SNAP_CELLS",
     "N_COBA_OPTIC_CELLS",
     "N_COBA_OPTIC_TOTAL_COMPARTMENTS",
     "N_T4_DELAYS",
     "T4_DELAYS_MS",
+    "TAU_SPEED_ADAPT_MS",
     "V_MAX_PHYS_MV",
     "V_MIN_PHYS_MV",
     "build_coba_optic_cfg",

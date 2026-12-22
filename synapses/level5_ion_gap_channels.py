@@ -1,28 +1,33 @@
-"""Level 5 Upgrade B: Electrical Gap Junctions (Innexin) + Active Ion Channels (Shaker I_A & Cacophony Cav2).
+"""Level 5 Upgrade B: Electrical Gap Junctions (Innexin) + Active Ion Channels (Somatic Shal/Kv4 I_A & Cacophony Cav2).
 
 Extends the Unified Level 5 Biological Brain (`synapses/level5_unified_bio.py`, kept strictly read-only)
-with three biophysically grounded *Drosophila melanogaster* mechanisms:
+with biophysically grounded *Drosophila melanogaster* mechanisms:
 
-1. **Electrical Gap Junctions (`Innexin`: `APL<->DPM` `Inx6/Inx7` & `KC<->KC` `Inx5/Inx6`):**
+1. **Electrical Gap Junctions (`Innexin`: `APL<->DPM` `Inx6/Inx7` & `KC<->KC` `Inx5/Inx6`) + Inhibitory `mAChR-B` Chemical `KC<->KC`:**
    - `APL<->DPM` heterotypic `Inx6/Inx7` gap junctions (Wu et al., 2011, *Current Biology* 21:848-854;
      `Inx7` in APL, `Inx6` in DPM) modeled via true ohmic coupling `I_gap = g_gap * (V_j - V_i)` between
      ipsilateral COBA membrane compartments `APL_L/R` (`C=20 pF, g_L=1.0 nS`) and `DPM_L/R` (`C=25 pF, g_L=1.0 nS`),
      with `g_gap_apl_dpm = 0.035 nS` yielding `~3.4%` bidirectional electrical coupling (`1-5%` range).
-   - `KC<->KC` `Inx5/Inx6` axo-axonic gap junctions (Liu et al., 2016, *eLife* 5:e13238; small physiological
-     coupling coefficient `~1-5%`).
+   - `KC<->KC` `Inx5/Inx6` axo-axonic electrical gap junctions (Liu et al., 2016, *eLife* 5:e13238; small
+     physiological coupling coefficient `~1-5%`) carry fast depolarizing lateral synchronization, while
+     chemical axo-axonic `KC<->KC` ACh acts via slow inhibitory `mAChR-B` (`G_i/o`, `tau = 150 ms`, `E_K = -80 mV`,
+     plus lateral axonal `Ca2+` suppression; Manoim et al., 2022, *Curr. Biol.* 32:4438-4450).
    - **Anatomical proxy note:** Electron microscopy (FlyWire FAFB v783) cannot resolve gap junctions directly;
      we explicitly use symmetrized FlyWire `KCg-d<->KCg-d` (`737` undirected pairs from `6,039` syn) and
      `KCab-p<->KCab-p` (`1,652` undirected pairs from `15,949` syn) contact adjacency from
      `results/level5-unified-bio-001/unified_level5_connectome.npz` as the anatomical apposition proxy,
      with `g_gap_kcgd = 0.025 nS` and `g_gap_kcabp = 0.015 nS` (`CC ~ 1.3-2.4%`, zero runaway).
 
-2. **`Shaker` (`I_A`) Transient Voltage-Gated K+ Channel:**
-   - Grounded in *Drosophila* Shaker/Shal electrophysiology (Solc & Aldrich, 1988, *J. Neurosci.* 8:2556-2570;
-     Baker & Salkoff, 1990, *Neuron* 4:129-140; Gasque et al., 2005, *J. Neurosci.* 25:2348-2358;
-     Gu & O'Dowd, 2006, *J. Neurosci.* 26:265-272; Turner et al., 2008, *J. Neurophysiol.* 99:734-746).
+2. **Somatic `Shal` (`Kv4`) `I_A` Transient Voltage-Gated K+ Channel** (exported parameter keys retain
+   `shaker_*` prefix for backward compatibility):
+   - Grounded in *Drosophila* somatic `Shal` (`Kv4`) electrophysiology (Gasque et al., 2005, *J. Neurosci.*
+     25:2348-2358; Solc & Aldrich, 1988, *J. Neurosci.* 8:2556-2570; Baker & Salkoff, 1990, *Neuron* 4:129-140;
+     Gu & O'Dowd, 2006, *J. Neurosci.* 26:265-272; Turner et al., 2008, *J. Neurophysiol.* 99:734-746):
+     somatic `Shal` (`Kv4`) dominates the somatodendritic `I_A` current with hyperpolarized inactivation
+     `V_half_h = -65.0 mV`, `tau_h = 20.0 ms` (whereas `Shaker`/`Kv1` is primarily axonal).
    - Hodgkin-Huxley gating `I_A = g_bar_A * m_A^3 * h_A * (V - E_K)` with `E_K = -80.0 mV`,
      `V_half_m = -40.0 mV`, `k_m = 8.0 mV` (so macroscopic `m_inf^3` half-activation is `-29.2 mV ~ -30 mV`),
-     `tau_m = 1.5 ms`, `V_half_h = -65.0 mV`, `k_h = 6.0 mV`, `tau_h = 20.0 ms`, `g_bar_A = 10.0 nS` in KCs
+     `tau_m = 1.5 ms`, `V_half_h = -65.0 mV`, `k_h = 6.0 mV`, `tau_h = 20.0 ms`, `g_bar_A = 7.0 nS` in KCs
      (and `6.0 nS` in DNs), integrated stably via exponential Rush-Larsen + exact exponential-Euler at
      `dt = 0.50 ms` (verified convergent across `dt = 0.25, 0.50, 1.00 ms`).
 
@@ -151,16 +156,20 @@ ION_GAP_PARAMS = dict(
     g_l_dpm_ns=1.0,
     g_kc_to_dpm_coba_ns=0.40, # KC->DPM ACh conductance gain onto DPM COBA compartment
     g_apl_to_dpm_chem_ns=0.0, # Purely electrical APL->DPM depolarization + chemical KC->DPM
-    # 2. Shaker (I_A) Transient K+ Channel (Solc & Aldrich 1988; Baker & Salkoff 1990; Gu & O'Dowd 2006)
+    # 1b. Inhibitory mAChR-B chemical KC<->KC (Manoim et al. 2022 Curr Biol 32:4438-4450)
+    tau_machrb_ms=150.0,      # Slow mAChR-B G_i/o K+ conductance time constant (ms)
+    k_machrb_ca=0.80,         # Lateral axonal Ca2+ suppression gain via G_i/o Cav2 inhibition
+    # 2. Somatic Shal (Kv4) I_A Transient K+ Channel (Gasque et al. 2005 J Neurosci 25:2348;
+    #    Solc & Aldrich 1988; Gu & O'Dowd 2006). Parameter keys retain `shaker_*` for backward compatibility.
     shaker_scale=1.0,
-    g_bar_a_kc_ns=7.0,        # KC I_A maximal conductance (nS; ~100-500 pA peak at +40 mV)
-    g_bar_a_dn_ns=6.0,        # DN I_A maximal conductance (nS)
+    g_bar_a_kc_ns=7.0,        # KC somatic Shal (Kv4) I_A maximal conductance (nS; ~100-500 pA peak at +40 mV)
+    g_bar_a_dn_ns=6.0,        # DN somatic Shal (Kv4) I_A maximal conductance (nS)
     shaker_v_half_m_mv=-40.0, # Single-gate V_1/2 -> macroscopic m^3 V_1/2 = -29.2 mV (~ -30 mV)
     shaker_k_m_mv=8.0,
     shaker_tau_m_ms=1.5,      # Activation tau_m in [1, 2] ms
-    shaker_v_half_h_mv=-65.0, # Inactivation V_1/2 = -65 mV
+    shaker_v_half_h_mv=-65.0, # Somatic Shal (Kv4) inactivation V_1/2 = -65 mV (Gasque et al. 2005)
     shaker_k_h_mv=6.0,
-    shaker_tau_h_ms=20.0,     # Inactivation tau_h in [15, 30] ms
+    shaker_tau_h_ms=20.0,     # Somatic Shal (Kv4) inactivation tau_h in [15, 30] ms (Gasque et al. 2005)
     kc_substeps_per_ms=1,     # dt_kc = 1.00 ms (Rush-Larsen; verified convergent with 0.25 & 0.50 ms)
     # 3. Cacophony (Dmca1A, Cav2) Bouton Ca2+ Channel (Kawasaki et al. 2002; Ryglewski et al. 2012)
     cac_scale=1.0,
@@ -227,7 +236,7 @@ def prepare_ion_gap_connectome(uconn: dict) -> dict:
 
 @njit(cache=True)
 def shaker_rush_larsen_step(v_mv, m_a, h_a, v_half_m, k_m, q_m, v_half_h, k_h, q_h, g_bar_a):
-    """Advance Shaker I_A gating `(m_A, h_A)` via exponential Rush-Larsen and return `(m_new, h_new, g_A)`."""
+    """Advance somatic Shal (Kv4) I_A gating `(m_A, h_A)` via Rush-Larsen (symbol preserved for compatibility)."""
     m_inf = 1.0 / (1.0 + math.exp(-(v_mv - v_half_m) / k_m))
     h_inf = 1.0 / (1.0 + math.exp((v_mv - v_half_h) / k_h))
     m_n = m_inf + (m_a - m_inf) * q_m
@@ -285,7 +294,7 @@ def coba_2c_shaker_step_1ms(
     g_d_exc, g_d_inh, g_s_exc, g_s_inh,
     coeffs, v_half_m, k_m, q_m, v_half_h, k_h, q_h, g_bar_a,
 ):
-    """Advance COBA-2C neuron (e.g. DN) by 1 ms with somatic Shaker I_A via Rush-Larsen + M-matrix."""
+    """Advance COBA-2C neuron (e.g. DN) by 1 ms with somatic Shal (Kv4) I_A via Rush-Larsen + M-matrix."""
     ge_d = g_d_exc if g_d_exc > 0.0 else 0.0
     gi_d = g_d_inh if g_d_inh > 0.0 else 0.0
     ge_s = g_s_exc if g_s_exc > 0.0 else 0.0
@@ -387,34 +396,39 @@ def unified_423kc_ion_gap_step_1ms(
     g_apl_max = kc_coeffs[KC_G_APL_MAX]
     k2_apl = kc_coeffs[KC_K2_APL]
 
-    # 1) Chemical recurrent axo-axonic KC<->KC conductance (1 ms decay)
+    # 1) Slow inhibitory chemical mAChR-B KC<->KC conductance (Manoim et al. 2022: G_i/o, tau = 150 ms, E_K = -80 mV)
+    q_machrb = math.exp(-1.0 / 150.0)
+    a_machrb = 1.0 - q_machrb
     for u in range(295):
         s_g[u] *= q_syn
-        buf_rec_g[u] = 0.0
+        buf_rec_g[u] = (buf_rec_g[u] * q_machrb) if g_kc_kc_ns > 0.0 else 0.0
     if g_kc_kc_ns > 0.0:
         for pre in range(295):
             sp = s_g[pre]
             if sp > 1e-6:
+                sc = a_machrb * g_kc_kc_ns * sp
                 st = kcgd_indptr[pre]
                 en = kcgd_indptr[pre + 1]
                 for e in range(st, en):
-                    buf_rec_g[kcgd_indices[e]] += g_kc_kc_ns * kcgd_w[e] * sp
+                    buf_rec_g[kcgd_indices[e]] += sc * kcgd_w[e]
 
     for u in range(128):
         if kcabp_scale > 0.0:
             s_a[u] *= q_syn
+            buf_rec_a[u] = (buf_rec_a[u] * q_machrb) if g_kcabp_rec_ns > 0.0 else 0.0
         else:
             s_a[u] = 0.0
             ca_a[u] = 0.0
-        buf_rec_a[u] = 0.0
+            buf_rec_a[u] = 0.0
     if kcabp_scale > 0.0 and g_kcabp_rec_ns > 0.0:
         for pre in range(128):
             sp = s_a[pre]
             if sp > 1e-6:
+                sc = a_machrb * g_kcabp_rec_ns * sp
                 st = kcabp_indptr[pre]
                 en = kcabp_indptr[pre + 1]
                 for e in range(st, en):
-                    buf_rec_a[kcabp_indices[e]] += g_kcabp_rec_ns * kcabp_w[e] * sp
+                    buf_rec_a[kcabp_indices[e]] += sc * kcabp_w[e]
 
     # 2) Hill-saturated bilateral APL GABA conductance (driven by COBA V_apl + DPM)
     dv_apl_0 = v_apl_mv[0] - e_l
@@ -471,13 +485,14 @@ def unified_423kc_ion_gap_step_1ms(
                     ref_g[u] = 0.0
                 v_g[u] = v_reset
             else:
-                ge = g_exc_vpn_g[u] + buf_rec_g[u]
+                ge = g_exc_vpn_g[u]
                 if ge < 0.0:
                     ge = 0.0
                 g_inh = (g_apl_l if u < 147 else g_apl_r) + g_dpm_to_kc_ns * (
                     dpm_to_kcgd_w[0, u] * s_dpm_gaba[0] + dpm_to_kcgd_w[1, u] * s_dpm_gaba[1]
                 )
-                gs = g_sfa_g[u] + ga
+                # Slow inhibitory mAChR-B G_i/o K+ conductance acts at E_K = -80 mV
+                gs = g_sfa_g[u] + ga + buf_rec_g[u]
                 ggap_sum = 0.0
                 igap_sum = 0.0
                 if g_gap_g_ns > 0.0:
@@ -505,10 +520,12 @@ def unified_423kc_ion_gap_step_1ms(
                     v_bouton = vn
 
             if cac_scale > 0.0:
+                # Lateral mAChR-B G_i/o inhibition of presynaptic Cav2 (cacophony) Ca2+ influx
+                cac_eff = cac_scale / (1.0 + 0.80 * buf_rec_g[u])
                 m_cag[u], ca_g[u] = _fast_cacophony_step(
                     v_bouton, m_cag[u], ca_g[u], e_l, v_reset, v_ap_peak,
                     m0_ca_el, m0_ca_rst, m0_ca_ap,
-                    v_half_ca, k_ca_v, qm_ca, e_ca, q_ca_kc, cac_ca_dt_scale, cac_scale,
+                    v_half_ca, k_ca_v, qm_ca, e_ca, q_ca_kc, cac_ca_dt_scale, cac_eff,
                 )
             else:
                 ca_g[u] = 0.0
@@ -540,12 +557,13 @@ def unified_423kc_ion_gap_step_1ms(
                     v_a[u] = v_reset
                 else:
                     gd = g_drv_a[u]
-                    ge = (gd if gd > 0.0 else 0.0) + buf_rec_a[u]
+                    ge = gd if gd > 0.0 else 0.0
                     gi_drv = (-gd) if gd < 0.0 else 0.0
                     g_inh = (g_apl_l if u < 67 else g_apl_r) + gi_drv + g_dpm_to_kcabp_ns * (
                         dpm_to_kcabp_w[0, u] * s_dpm_gaba[0] + dpm_to_kcabp_w[1, u] * s_dpm_gaba[1]
                     )
-                    gs = g_sfa_a[u] + ga
+                    # Slow inhibitory mAChR-B G_i/o K+ conductance acts at E_K = -80 mV
+                    gs = g_sfa_a[u] + ga + buf_rec_a[u]
                     ggap_sum = 0.0
                     igap_sum = 0.0
                     if g_gap_a_ns > 0.0:
@@ -573,10 +591,11 @@ def unified_423kc_ion_gap_step_1ms(
                         v_bouton = vn
 
                 if cac_scale > 0.0:
+                    cac_eff = cac_scale / (1.0 + 0.80 * buf_rec_a[u])
                     m_caa[u], ca_a[u] = _fast_cacophony_step(
                         v_bouton, m_caa[u], ca_a[u], e_l, v_reset, v_ap_peak,
                         m0_ca_el, m0_ca_rst, m0_ca_ap,
-                        v_half_ca, k_ca_v, qm_ca, e_ca, q_ca_kc, cac_ca_dt_scale, cac_scale,
+                        v_half_ca, k_ca_v, qm_ca, e_ca, q_ca_kc, cac_ca_dt_scale, cac_eff,
                     )
                 else:
                     ca_a[u] = 0.0

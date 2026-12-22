@@ -7,7 +7,7 @@ motor pool / tonic antagonist extensor circuit (`synapses/vnc_premotor_circuit.p
 and evaluated apples-to-apples on the exact trained `COBA-2C + Spiking VPN` DN spike
 trains from `synapses/bio_fly_6seed_coba.py` (zero retraining!).
 
-Anatomical proportions (Lobato-Rios et al. 2022 *Nature Methods* / NeuroMechFly v2):
+Anatomical proportions (NeuroMechFly v1: Lobato-Rios et al. 2022, *Nature Methods* 19:620; NeuroMechFly v2: Wang-Chen et al. 2024, *Nature Methods* 21:2353–2362):
   - Coxa:              0.35 mm  -> 0.035 m (100x geometric length scaling)
   - Trochanter-Femur:  0.70 mm  -> 0.070 m
   - Tibia:             0.65 mm  -> 0.065 m
@@ -88,7 +88,7 @@ from .vnc_premotor_circuit import (
 OUT = Path("results/embodied-leg-001")
 
 # ---------------------------------------------------------------------------
-# Anatomical & Biomechanical Parameters (NeuroMechFly v2 / Lobato-Rios 2022)
+# Anatomical & Biomechanical Parameters (NeuroMechFly v1: Lobato-Rios et al. 2022 Nature Methods 19:620; NeuroMechFly v2: Wang-Chen et al. 2024 Nature Methods 21:2353-2362)
 # ---------------------------------------------------------------------------
 
 SCALE_LENGTH = 100.0  # 100x geometric length scaling (1 mm -> 0.10 m); time is 1x
@@ -104,7 +104,7 @@ KEY_ACTUATION_NORM = 0.45  # Physical keycap actuation threshold (45% travel)
 KEY_RELEASE_NORM = 0.25    # Physical keycap release hysteresis threshold (25% travel)
 
 FLY_ANATOMY = dict(
-    source="Lobato-Rios et al. 2022 (Nature Methods) / NeuroMechFly v2",
+    source="Lobato-Rios et al. 2022 (Nature Methods 19:620, NeuroMechFly v1) & Wang-Chen et al. 2024 (Nature Methods 21:2353-2362, NeuroMechFly v2)",
     length_scale=SCALE_LENGTH,
     time_scale=1.0,
     cuticle_density_kg_m3=1000.0,
@@ -226,7 +226,7 @@ def build_fly_mjcf_xml(mode: str = "tethered", cfg: dict | None = None) -> str:
     actuators_xml: list[str] = []
     sensors_xml: list[str] = []
 
-    # 4 Articulated playing legs (NeuroMechFly v2 proportions: 0.35, 0.70, 0.65, 0.55 mm @ 100x)
+    # 4 Articulated playing legs (NeuroMechFly v1/v2 proportions: Lobato-Rios et al. 2022 / Wang-Chen et al. 2024; 0.35, 0.70, 0.65, 0.55 mm @ 100x)
     #   Coxa:   (0.022, 0, -0.027) -> L = 0.0348 m
     #   Femur:  (0.060, 0, +0.036) -> L = 0.0700 m
     #   Tibia:  (0.034, 0, -0.055) -> L = 0.0647 m
@@ -1916,7 +1916,7 @@ def render_readme(summary: dict) -> str:
         "",
         "## Anatomical Model & Transparent Dimensional Scaling",
         "",
-        "- **Segment Proportions (Lobato-Rios et al. 2022 *Nature Methods* / NeuroMechFly v2):**",
+        "- **Segment Proportions (NeuroMechFly v1: Lobato-Rios et al. 2022, *Nature Methods* 19:620; NeuroMechFly v2: Wang-Chen et al. 2024, *Nature Methods* 21:2353–2362):**",
         "  - Coxa `0.35 mm` (`0.035 m`), Trochanter-Femur `0.70 mm` (`0.070 m`), Tibia `0.65 mm` (`0.065 m`), Tarsus `0.55 mm` (`0.055 m`).",
         "  - **Geometric length scaling (`100×`):** `1 mm` real *Drosophila* = `0.10 m` in MuJoCo with physiological cuticle density (`1000 kg/m³`) so segment masses (`~10–40 g`) and inertias sit squarely in MuJoCo's well-conditioned solver regime with zero micro-mass jitter.",
         "  - **Unscaled biological time (`1×`):** `dt = 1 ms` matches real cervical conduction (`5 ms`), NMJ (`5 ms`), muscle twitch (`tau_f = 20 ms`), and OD9 polling (`5 ms` / `200 Hz`) so all actuation latencies, natural hold durations, angular velocities, and tempo limits are **100% scale-invariant in real biological time**. Force equivalence to real *Drosophila* fast tibial flexion (~`350 µN`, Azevedo et al. 2020) is reported alongside raw model Newtons (`1.0 model N ≈ 25.0 µN`).",

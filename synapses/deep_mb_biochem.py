@@ -7,8 +7,9 @@ and molecular Mushroom Body realism grounded in published *Drosophila* physiolog
   1. Exact FlyWire FAFB v783 Deep-MB Micro-Connectome (`.cache/visual-002/`):
      - Aligned to the exact 295 bilateral visual KCg-d neurons (147 L + 148 R from
        `results/bilateral-vision-001/weights_bilateral.npz`) and 11 bilateral γ1–γ5 MBONs.
-     - 295x295 bilateral KCg-d <-> KCg-d axo-axonic cholinergic recurrent matrix
-       (Eichler et al. 2017; Manoim et al. 2022).
+     - 295x295 bilateral KCg-d <-> KCg-d axo-axonic cholinergic inhibitory mAChR-B
+       recurrent matrix (G_i/o, tau = 150 ms, E_K = -80 mV + lateral axonal Ca2+
+       suppression; Eichler et al. 2017; Manoim et al. 2022 *Curr Biol* 32:4438-4450).
      - Bilateral DPM_L (720575940620975696) & DPM_R (720575940625934094) <-> 295 KCg-d,
        reciprocal DPM <-> APL_L/APL_R (3,170 / 2,993 syn; Wu et al. 2011; Haynes et al. 2015),
        and DPM -> MBON11_L (81 syn).
@@ -182,7 +183,9 @@ MOLECULAR_PARAMS = dict(
     tau_stm_decay_s=12.0,   # Unconsolidated STM/MTM decay in open-loop 30 s retention assay
     tau_ltm_cons_s=4.5,     # DPM 5-HT-gated MTM -> LTM transfer timescale in open-loop assay
     # Deep-MB recurrent microcircuit physiological couplings
-    g_kc_kc_ns=0.08,        # KCg-d <-> KCg-d axo-axonic ACh conductance (sub-runaway!)
+    g_kc_kc_ns=0.08,        # KCg-d <-> KCg-d axo-axonic inhibitory mAChR-B conductance (Manoim et al. 2022)
+    tau_machrb_ms=150.0,    # Slow mAChR-B G_i/o K+ conductance time constant (150 ms; Manoim et al. 2022)
+    k_machrb_ca=0.80,       # Lateral mAChR-B G_i/o axonal Ca2+ suppression gain (Manoim et al. 2022)
     g_dpm_to_kc_ns=0.14,    # DPM slow GABA conductance onto KCs (nS)
     g_dpm_to_apl=0.08,      # DPM <-> APL reciprocal coupling strength
     g_dpm_to_mbon11_ns=0.22,# Real 81-syn DPM -> MBON11_L slow GABA conductance (nS)
@@ -832,17 +835,24 @@ def bilateral_deep_kc_dpm_step_1ms(
     g_apl_max = kc_coeffs[KC_G_APL_MAX]
     k2_apl = kc_coeffs[KC_K2_APL]
 
-    # 1) Sparse outgoing FlyWire 295x295 KC <-> KC axo-axonic excitation
-    for u in range(n_kc):
-        g_kc_rec_buf[u] = 0.0
+    # 1) Sparse outgoing FlyWire 295x295 KC <-> KC axo-axonic inhibitory mAChR-B
+    #    (Manoim et al. 2022 Curr Biol 32:4438-4450: slow G_i/o K+ conductance, tau = 150 ms, E_K = -80 mV)
+    q_machrb = math.exp(-1.0 / 150.0)
+    a_machrb = 1.0 - q_machrb
     if g_kc_kc_ns > 0.0:
+        for u in range(n_kc):
+            g_kc_rec_buf[u] *= q_machrb
         for pre in range(n_kc):
             sp = s_kc[pre]
             if sp > 1e-6:
+                sc = a_machrb * g_kc_kc_ns * sp
                 st = kc_kc_indptr[pre]
                 en = kc_kc_indptr[pre + 1]
                 for e in range(st, en):
-                    g_kc_rec_buf[kc_kc_indices[e]] += g_kc_kc_ns * kc_kc_w[e] * sp
+                    g_kc_rec_buf[kc_kc_indices[e]] += sc * kc_kc_w[e]
+    else:
+        for u in range(n_kc):
+            g_kc_rec_buf[u] = 0.0
 
     # 2) Hill-saturated bilateral APL GABA + reciprocal DPM <-> APL loop
     s0 = s_apl[0] + g_dpm_to_apl * s_dpm_gaba[0]
@@ -865,13 +875,14 @@ def bilateral_deep_kc_dpm_step_1ms(
             ref_kc[u] -= 1
             v_kc[u] = v_reset
         else:
-            ge = g_exc_vpn[u] + g_kc_rec_buf[u]
+            ge = g_exc_vpn[u]
             if ge < 0.0:
                 ge = 0.0
             g_inh = (g_apl_l if u < 147 else g_apl_r) + g_dpm_to_kc_ns * (
                 dpm_to_kc_w[0, u] * s_dpm_gaba[0] + dpm_to_kc_w[1, u] * s_dpm_gaba[1]
             )
-            gs = g_sfa_kc[u]
+            # Slow inhibitory mAChR-B G_i/o K+ outward conductance at E_K = -80 mV
+            gs = g_sfa_kc[u] + g_kc_rec_buf[u]
             gtot = gl + ge + g_inh + gs
             vinf = (gl * e_l + ge * e_exc + g_inh * e_inh + gs * e_k) / gtot
             v_new = vinf + (v_kc[u] - vinf) * math.exp(-inv_c * gtot)
@@ -879,7 +890,8 @@ def bilateral_deep_kc_dpm_step_1ms(
                 v_kc[u] = v_reset
                 ref_kc[u] = ref_steps
                 s_kc[u] += 1.0
-                ca_kc[u] += 1.0
+                # Lateral mAChR-B G_i/o suppression of axonal presynaptic Ca2+ influx
+                ca_kc[u] += 1.0 / (1.0 + 0.80 * g_kc_rec_buf[u])
                 g_sfa_kc[u] += dg_sfa
                 if u < 147:
                     sp_l += 1
