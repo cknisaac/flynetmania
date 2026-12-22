@@ -44,13 +44,16 @@ def run(folder, blank=False):
     strips = extract_multistrip_from_chart(chart, 28.)
     visual = _prepare_visual(cns.brain_anatomy, w, b, "stage3", chart, enc, strips=strips)
     trace = []
+    descending = []
     for f in range(visual["n_frames"]):
         out = bridge.step_5ms(None if blank else visual["vis_gpu"][f],
                               optic_tonic4=None if blank else visual["tonic4_signed"][f])
+        descending.append(np.column_stack((out["dn_spikes_5x4"], out["posture_spikes_5x8"])))
         trace.append(np.r_[out["dn_spikes_5x4"].sum(0), out["posture_spikes_5x8"].sum(0),
                            out["next_an_5x131"].sum(), bridge.motor.legs.travel,
                            bridge.motor.legs.stretch])
     np.save(folder/"motion.npy", trace)
+    np.save(folder/"descending.npy", np.concatenate(descending))
     checkpoint(folder, b, "checkpoint")
     with np.load(folder/"initial.npz") as a, np.load(folder/"checkpoint.npz") as z:
         if any(not np.array_equal(a[k], z[k]) for k in a.files):
