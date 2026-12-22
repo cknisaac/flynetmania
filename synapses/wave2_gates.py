@@ -13,7 +13,7 @@ from .wave2_streams import prepare_wave2_inputs
 
 def build(mode="compartment_da", gk=(1.55, 4.1, 4.4, 3.35), plateau=0.115,
           *, adaptation=0.45, fast=False, brain_type=Wave2Brain,
-          visual_gain=pb.PINNACLE_G_DN_VEC):
+          visual_gain=pb.PINNACLE_G_DN_VEC, fast_off_decay=False):
     import os
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     torch.use_deterministic_algorithms(not fast)
@@ -22,7 +22,7 @@ def build(mode="compartment_da", gk=(1.55, 4.1, 4.4, 3.35), plateau=0.115,
     cns = pb.PureBioCompleteFlyCNS(
         brain_anatomy=anatomy, manc_conn=conn, ppl1_gk_ton=ton,
         brain_class=partial(brain_type, da_mode=mode, mbon_plateau_gain=plateau,
-                            deterministic_fast_path=fast),
+                            deterministic_fast_path=fast, fast_off_decay=fast_off_decay),
         brain_params=dict(pb.PURE_BIO_139K_PARAMS, gk_dn_posture=gk),
         native_posture=True, device=torch.device("cuda"))
     # Apply the same modest increase in adaptation to every background DN.
@@ -31,7 +31,8 @@ def build(mode="compartment_da", gk=(1.55, 4.1, 4.4, 3.35), plateau=0.115,
     cns.brain.dg_ahp_vec[other, 0] = adaptation
     cns.brain.visual_gain = visual_gain
     cns.config = dict(gk=gk, plateau=plateau, adaptation=adaptation, fast=fast, visual_gain=visual_gain,
-                      brain_type=brain_type.__name__, mode=mode, body=cns.mujoco_mode)
+                      brain_type=brain_type.__name__, mode=mode, body=cns.mujoco_mode,
+                      fast_off_decay=fast_off_decay)
     return cns, w
 
 

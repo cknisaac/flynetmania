@@ -103,7 +103,7 @@ def create_fly(mode, profile, fast):
     if profile == "motor":
         from .wave2_motor_learning import MotorEligibleBrain
         return build(mode, gk=(1.55, 3.85, 4.10, 3.35), adaptation=0.65,
-                     visual_gain=(0.20, 0.31, 0.37, 0.23),
+                     visual_gain=(0.20, 0.31, 0.37, 0.23), fast_off_decay=True,
                      brain_type=MotorEligibleBrain, fast=fast)
     raise ValueError(profile)
 

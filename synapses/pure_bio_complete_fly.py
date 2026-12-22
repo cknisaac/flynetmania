@@ -390,9 +390,11 @@ class PureBio139kBrain(Pinnacle139kBrain):
         params: dict = PURE_BIO_139K_PARAMS,
         native_posture_idxs: np.ndarray | None = None,
         deterministic_fast_path: bool = False,
+        fast_off_decay: bool = False,
         **kwargs,
     ):
         self.deterministic_fast_path = bool(deterministic_fast_path)
+        self.fast_off_decay = bool(fast_off_decay)
         # Fixed global FlyWire indices in hold[L1,L2,R1,R2], ext[L1,L2,R1,R2] order.
         self._native_posture_idxs = None
         if native_posture_idxs is not None:
@@ -710,6 +712,12 @@ class PureBio139kBrain(Pinnacle139kBrain):
                 tonic = self.buf_posture_tonic
                 cp = CERVICAL_DN_PARAMS
                 self.posture_eligibility.mul_(math.exp(-1.0 / float(cp["tau_eff_hold_ms"])))
+                if self.fast_off_decay:
+                    # OFF switches the efference copy to the shorter release
+                    # time constant. A continuing bar can still sustain grip.
+                    extra = 1.0 / cp["tau_rel_arm_ms"] - 1.0 / cp["tau_eff_hold_ms"]
+                    self.posture_eligibility.mul_(torch.where(
+                        tonic < -cp["tm1_off_thresh"], math.exp(-extra), 1.0))
                 self.posture_eligibility.copy_(torch.maximum(self.posture_eligibility, self.sp1[self.dn_i, 0]))
                 armed = self.posture_eligibility >= float(cp["eff_hold_thresh"])
                 hold = (tonic.clamp(min=0.0) / float(cp["tonic_ref"])).clamp(max=1.25)
