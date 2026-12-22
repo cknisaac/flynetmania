@@ -14,7 +14,13 @@ def test_native_motor_gates_and_weight_restore():
     previous = torch.are_deterministic_algorithms_enabled()
     try:
         cns, w = create_fly("compartment_da", "motor", True)
-        assert gates(cns, w)["passed"]
+        report = gates(cns, w)
+        assert report["passed"]
+        assert report["learn_graph_parity"]["passed"]
+        assert report["learn_graph_parity"]["n_buffers_checked"] >= 28
+        assert report["learn_graph_parity"]["all_buffers_max_abs_diff"] <= 1e-5
+        assert report["learn_graph_parity"]["kc_w_max_diff"] <= 1e-5
+        assert report["learn_graph_parity"]["aud_w_max_diff"] <= 1e-5
         b = cns.brain
         cns.reset(rng_seed=131)
         baseline = b.get_plastic_state()
@@ -22,6 +28,8 @@ def test_native_motor_gates_and_weight_restore():
         # Isolated molecular fixture, independent of charts and behavior.
         b.ca_kc.fill_(2)
         b.buf_aud_sp_5ms.fill_(1)
+        if hasattr(b, "_aud_active_gpu"):
+            b._aud_active_gpu.fill_(1.0)
         b.buf_dn_out.zero_()
         b.c_da[:4].zero_()
         b.c_da[4:].fill_(0.5)

@@ -1,7 +1,9 @@
+import math
+import mujoco
 import numpy as np
 import pytest
 
-from synapses.stage3_legs import SixLegs
+from synapses.stage3_legs import KEY_NAMES, LEG_NAMES, SixLegs
 
 
 def advance(body, spikes, ms):
@@ -100,3 +102,77 @@ def test_leg_hinge_units_and_normalized_rear_feedback():
         body.data.qpos[body._knee[k]] = body._upper[k] - body._span[k]/2
     body._sense()
     np.testing.assert_allclose(body.stretch[[0, 4]], .5)
+
+
+def test_thorax_degree_limits_and_no_under_keycap_trapping():
+    body = SixLegs()
+    # Compliant thorax pitch & roll must have real degree limits (~10 deg), not 0.35 deg
+    for jname in ("thorax_pitch", "thorax_roll"):
+        jid = body.model.joint(jname).id
+        rng_deg = np.degrees(body.model.jnt_range[jid])
+        np.testing.assert_allclose(rng_deg, [-10.0, 10.0], atol=1e-3)
+
+    # Asymmetric stress: strong flexor on L1+L2 + extreme extensor->flexor reversal on R2
+    tids = [mujoco.mj_name2id(body.model, mujoco.mjtObj.mjOBJ_GEOM, f"tarsus_tip_{l}") for l in LEG_NAMES[:4]]
+    kids = [mujoco.mj_name2id(body.model, mujoco.mjtObj.mjOBJ_GEOM, f"keycap_geom_{k}") for k in KEY_NAMES]
+    spikes = np.zeros((6, 2, 2))
+    for t in range(400):
+        spikes.fill(0)
+        if t < 150:
+            spikes[0, 0, :] = 4
+            spikes[1, 0, :] = 4
+            spikes[3, 1, :] = 6  # extreme extensor burst on R2
+        elif t < 300:
+            spikes[0, 0, :] = 4
+            spikes[1, 0, :] = 4
+            spikes[3, 0, :] = 6  # sudden flexor slam on R2
+        body.step(spikes)
+        for tid, kid in zip(tids, kids):
+            assert body.data.geom_xpos[tid][2] >= body.data.geom_xpos[kid][2]
+    # R2 must still cleanly actuate its keycap after stress
+    spikes.fill(0)
+    advance(body, spikes, 100)
+    spikes[3, 0, :] = 4
+    advance(body, spikes, 50)
+    assert body.keys[3]
+
+
+def test_single_stray_spike_does_not_actuate_key():
+    body = SixLegs()
+    zeros = np.zeros((6, 2, 2))
+    advance(body, zeros, 50)
+    stray = np.zeros((6, 2, 2))
+    stray[0, 0, 1] = 1
+    body.step(stray)
+    peak_travel = 0.0
+    for _ in range(80):
+        keys = body.step(zeros)
+        assert not keys.any()
+        peak_travel = max(peak_travel, float(body.travel[0]))
+    assert peak_travel < 0.25
+
+
+def test_flexion_coded_feco_and_cs_zero_at_rest():
+    body = SixLegs()
+    zeros = np.zeros((6, 2, 2))
+    assert np.all(body.feco_claw == 0.0)
+    assert np.all(body.feco_hook == 0.0)
+    assert np.all(body.feco_club == 0.0)
+    assert np.all(body.cs_load == 0.0)
+    advance(body, zeros, 100)
+    assert np.all(body.feco_claw == 0.0)
+    assert np.all(body.cs_load == 0.0)
+    # Flexing leg 0 raises claw, hook, club, and CS contact load
+    spikes = np.zeros((6, 2, 2))
+    spikes[0, 0, :] = 4
+    peak_claw = peak_hook = peak_club = peak_cs = 0.0
+    for _ in range(40):
+        body.step(spikes)
+        peak_claw = max(peak_claw, float(body.feco_claw[0]))
+        peak_hook = max(peak_hook, float(body.feco_hook[0]))
+        peak_club = max(peak_club, float(body.feco_club[0]))
+        peak_cs = max(peak_cs, float(body.cs_load[0]))
+    assert peak_claw > 0.05
+    assert peak_hook > 1.0
+    assert peak_club > 0.2
+    assert peak_cs > 1.0

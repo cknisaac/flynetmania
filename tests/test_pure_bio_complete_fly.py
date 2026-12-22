@@ -226,3 +226,86 @@ def test_ln_hold_and_release_gate(pure_bio_assets):
         assert m["max_release_latency_ms"] <= 40
         assert m["total_cross_leg_false_presses"] == 0
         assert m["total_post_off_hold_dn_spikes"] == 0
+
+
+def test_localized_apl_compartment_dissociation(pure_bio_assets):
+    """M2 (Amin et al. 2020): Olfactory stimulation depolarizes V_APL_olf strongly more than V_APL_vis with 0 APL spikes."""
+    an, _, gk, _, _ = pure_bio_assets
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    br = pbf.PureBio139kBrain(an, ppl1_gk_ton=gk, bg_hz=2.0, rng_seed=8100, use_cuda_graph=False, device=dev)
+    br.reset(rng_seed=8100)
+    assert br.n_apl_graded_edges == 5574
+    n_world = br.n_world
+    n_orn = len(an["pops"]["groups"]["orn"])
+    rng = np.random.default_rng(42)
+    for _ in range(40):  # 200 ms strong olfactory stimulation, vision off
+        ws = np.zeros((5, n_world), dtype=bool)
+        ws[:, :n_orn] = rng.random((5, n_orn)) < 0.08
+        br.step_5ms(None, world_senses_5ms=ws, learn=False)
+    sr = br.get_summary_rates()
+    assert sr["apl_spikes"] == 0
+    for side in (0, 1):
+        assert sr["apl_v_olf_mean_mv"][side] > sr["apl_v_vis_mean_mv"][side] + 8.0
+        assert sr["apl_v_olf_max_mv"][side] > sr["apl_v_vis_max_mv"][side] + 15.0
+        # Electrotonic axial coupling still modestly depolarizes visual APL above V_rest (-52 mV)
+        assert sr["apl_v_vis_max_mv"][side] > br.v_rest + 1.0
+
+
+def test_native_posture_dns_physiological_rate_and_zero_masking(pure_bio_assets):
+    """C7: Native posture DNs use t_ref=3 ms, real tau_m=20 ms, fire <45 Hz, ZERO post-spike masking, and 30-40 ms LN release."""
+    an, _, gk, mc, _ = pure_bio_assets
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    cns = pbf.PureBioCompleteFlyCNS(
+        brain_anatomy=an, manc_conn=mc, ppl1_gk_ton=gk,
+        native_posture=True, use_cuda_graph=False, device=dev,
+    )
+    b = cns.brain
+    assert torch.allclose(b.t_ref_vec[b.native_posture_i, 0], torch.full((8,), 3.0, device=dev))
+    # Verify no post-spike `& armed` masking exists in source
+    src = inspect.getsource(pbf.PureBio139kBrain._one_frame_5ms_gpu_ops)
+    assert "& armed" not in src
+
+    for k in range(4):
+        cns.reset(rng_seed=8100)
+        pulse = np.zeros((5, b.n_vis), dtype=np.float32)
+        pulse[0, b.vis_idx_to_pos[int(an["cmap"]["dn_idxs"][k])]] = 40.0
+        post_hold = 0
+        for t in range(0, 700, 5):
+            tonic = np.zeros(4, dtype=np.float32)
+            if 75 <= t < 450:
+                tonic[k] = 0.46
+            elif 450 <= t < 510:
+                tonic[k] = -0.45 * np.exp(-(t - 450) / 22.0)
+            out = cns.step_5ms(pulse if t == 50 else None, optic_tonic4=tonic)
+            if t >= 450:
+                post_hold += int(out["dn_hold_5x4"][:, k].sum())
+        d, u = cns.body.finalize_events()
+        cnt = b.sp_cnt.cpu().numpy()[:, 0]
+        # Exact zero post-spike masking: emitted spikes == true FlyWire neuron spike counts
+        assert int(cns._native_hold_total[k]) == int(cnt[b._native_posture_idxs[k]])
+        assert int(cns._native_ext_total[k]) == int(cnt[b._native_posture_idxs[4 + k]])
+        assert post_hold == 0
+        assert sum(len(v) for i, v in enumerate(d) if i != k) == 0
+        assert len(d[k]) == 1 and d[k][0] < 100
+        rel = int(u[k][0]) - 450
+        assert 30 <= rel <= 40, f"Key {k} release latency {rel} ms outside [30, 40]"
+
+    # Sustained 500 ms continuous hold and continuous OFF must stay strictly < 45 Hz
+    cns.reset(rng_seed=8100)
+    pulse = np.zeros((5, b.n_vis), dtype=np.float32)
+    for k in range(4):
+        pulse[0, b.vis_idx_to_pos[int(an["cmap"]["dn_idxs"][k])]] = 40.0
+    cns.step_5ms(pulse, optic_tonic4=np.zeros(4, dtype=np.float32))
+    h_500 = np.zeros(4, dtype=np.int64)
+    for _ in range(100):
+        out = cns.step_5ms(None, optic_tonic4=np.full(4, 0.46, dtype=np.float32))
+        h_500 += out["dn_hold_5x4"].sum(axis=0)
+    assert np.all(h_500 / 0.5 < 45.0) and np.all(h_500 / 0.5 >= 20.0)
+
+    cns.reset(rng_seed=8100)
+    e_500 = np.zeros(4, dtype=np.int64)
+    for _ in range(100):
+        b.posture_rel_arm.fill_(1.0)
+        out = cns.step_5ms(None, optic_tonic4=np.full(4, -0.45, dtype=np.float32))
+        e_500 += out["dn_ext_5x4"].sum(axis=0)
+    assert np.all(e_500 / 0.5 < 45.0) and np.all(e_500 / 0.5 >= 20.0)

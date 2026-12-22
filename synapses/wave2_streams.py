@@ -5,8 +5,12 @@ uses zero padding so that the shifted control never wraps future sound.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 import math
 from pathlib import Path
+import re
+import shutil
+import subprocess
 from typing import Any
 import numpy as np
 import torch
@@ -32,25 +36,143 @@ def delay_audio(pcm: np.ndarray, delay_ms: int = 187, sample_rate: int = SAMPLE_
     return y
 
 
-def load_wave2_song_pcm(chart, slug: str, n_ms: int, lead_in_ms: int):
-    """Decode the actual song. Missing audio raises instead of silently synthesizing."""
-    import subprocess
+@lru_cache(maxsize=64)
+def _probe_audio_start_time_s_cached(path_str: str, ffmpeg_exe: str) -> float:
+    """Probe container `start_time` in seconds via ffprobe or ffmpeg, returning 0.0 on failure."""
+    ffprobe_exe = shutil.which("ffprobe")
+    if ffprobe_exe is None and ffmpeg_exe:
+        cand = Path(ffmpeg_exe).with_name("ffprobe" + Path(ffmpeg_exe).suffix)
+        if cand.is_file():
+            ffprobe_exe = str(cand)
+
+    if ffprobe_exe is not None:
+        try:
+            proc = subprocess.run(
+                [
+                    ffprobe_exe,
+                    "-v",
+                    "error",
+                    "-show_entries",
+                    "format=start_time",
+                    "-of",
+                    "default=noprint_wrappers=1:nokey=1",
+                    path_str,
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=False,
+            )
+            if proc.returncode == 0:
+                val = float(proc.stdout.strip())
+                if math.isfinite(val) and val > 0.0:
+                    return val
+        except (OSError, ValueError):
+            pass
+
+    if ffmpeg_exe:
+        try:
+            proc = subprocess.run(
+                [ffmpeg_exe, "-i", path_str],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=False,
+            )
+            m = re.search(r"start:\s*([0-9.+-]+)", proc.stderr or "")
+            if m:
+                val = float(m.group(1))
+                if math.isfinite(val) and val > 0.0:
+                    return val
+        except (OSError, ValueError):
+            pass
+
+    return 0.0
+
+
+def probe_audio_start_time_s(path: str | Path, *, ffmpeg_exe: str | None = None) -> float:
+    """Return container `start_time` (seconds, >= 0.0) for priming-lag compensation."""
+    if ffmpeg_exe is None:
+        try:
+            import imageio_ffmpeg
+
+            ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            ffmpeg_exe = ""
+    return _probe_audio_start_time_s_cached(str(Path(path)), str(ffmpeg_exe or ""))
+
+
+def parse_osu_audio_lead_in_ms(chart: Any) -> int:
+    """Parse `[General] AudioLeadIn` (ms) from `chart` or its `.osu` source file."""
+    direct = getattr(chart, "audio_lead_in_ms", None)
+    if direct is not None:
+        try:
+            return max(0, int(round(float(direct))))
+        except (TypeError, ValueError):
+            return 0
+    src = getattr(chart, "source_path", None)
+    if not src:
+        return 0
+    src_path = Path(src)
+    if not src_path.is_file():
+        return 0
+    section = ""
+    for raw_line in src_path.read_text(encoding="utf8", errors="ignore").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("//"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1].strip()
+            continue
+        if section == "General" and line.lower().startswith("audioleadin:"):
+            try:
+                return max(0, int(round(float(line.split(":", 1)[1].strip()))))
+            except ValueError:
+                return 0
+    return 0
+
+
+def load_wave2_song_pcm(chart, slug: str, n_ms: int, lead_in_ms: int, *, return_meta: bool = False):
+    """Decode the actual song and strip MP3 container priming offset so sample 0 aligns to chart t=0.
+
+    Missing audio raises instead of silently synthesizing.
+    """
     import imageio_ffmpeg
     from .fly_vs_human_match import _find_extracted_chart_audio
 
     path = _find_extracted_chart_audio(chart, slug=slug)
     if path is None:
         raise FileNotFoundError(f"No extracted song audio for {slug}")
+
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    start_time_s = probe_audio_start_time_s(path, ffmpeg_exe=ffmpeg_exe)
+    audio_lead_in_ms = parse_osu_audio_lead_in_ms(chart)
+    trim_samples = max(0, int(round(start_time_s * SAMPLE_RATE)))
+
     proc = subprocess.run(
-        [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", str(path),
+        [ffmpeg_exe, "-v", "error", "-i", str(path),
          "-f", "f32le", "-acodec", "pcm_f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "-"],
         check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
     )
     raw = np.frombuffer(proc.stdout, dtype="<f4")
-    out = np.zeros(n_ms * (SAMPLE_RATE // 1000), dtype=np.float32)
-    offset = max(0, lead_in_ms) * (SAMPLE_RATE // 1000)
+    if trim_samples > 0:
+        raw = raw[trim_samples:]
+
+    out = np.zeros(max(0, int(n_ms)) * (SAMPLE_RATE // 1000), dtype=np.float32)
+    # In osu! charts, AudioLeadIn precedes chart t=0 while HitObjects/TimingPoints
+    # remain anchored to audio t=0; visual lead_in_ms already shifts chart t=0 to t_sim=lead_in_ms.
+    offset = max(0, int(lead_in_ms)) * (SAMPLE_RATE // 1000)
     count = min(len(raw), max(0, len(out) - offset))
-    out[offset:offset + count] = raw[:count]
+    if count > 0:
+        out[offset:offset + count] = raw[:count]
+
+    if return_meta:
+        meta = {
+            "start_time_ms": round(start_time_s * 1000.0, 3),
+            "priming_trimmed_samples": int(trim_samples),
+            "audio_lead_in_ms": int(audio_lead_in_ms),
+        }
+        return out, str(path), meta
     return out, str(path)
 
 
@@ -89,13 +211,32 @@ def prepare_wave2_inputs(cns, w_sh_norm, slug: str, seed: int, max_frames=None,
     visual = _prepare_visual(cns.brain_anatomy, w_sh_norm, cns.brain, slug, chart, enc,
                              max_frames=max_frames, strips=strips)
     n_ms = visual["n_frames"] * 5
+    # Visual frame f renders at t_f = 5*(f+1) ms; advance audio by 5 ms so audio_spikes[5*f:5*f+5]
+    # aligns to visual frame-end t_f = 5*(f+1) instead of [5*f, 5*f+5).
+    frame_skew_shift_ms = 5
+    if n_ms == 0:
+        source = "synthetic_percussion" if slug == "unseen_human_pick" else "empty"
+        spikes = np.zeros((0, 359), dtype=bool)
+        stats: dict[str, Any] = {}
+        return dict(visual, chart=chart, audio_spikes=spikes, audio_stats=stats, audio_source=source)
+
+    n_ms_raw = n_ms + frame_skew_shift_ms
+    audio_meta: dict[str, Any] = {
+        "start_time_ms": 0.0,
+        "priming_trimmed_samples": 0,
+        "audio_lead_in_ms": parse_osu_audio_lead_in_ms(chart),
+        "frame_skew_shift_ms": frame_skew_shift_ms,
+    }
     if slug == "unseen_human_pick":
         # The arena generator writes virtual.wav. Render the backing track on
         # the game side. Only the resulting waveform enters the ear.
-        pcm = synthesize_chart_pcm(chart, n_ms, lead_in_ms=visual["lead_in_ms"], seed=seed)
+        pcm = synthesize_chart_pcm(chart, n_ms_raw, lead_in_ms=visual["lead_in_ms"], seed=seed)
         source = "synthetic_percussion"
     else:
-        pcm, source = load_wave2_song_pcm(chart, slug, n_ms, visual["lead_in_ms"])
+        pcm, source, song_meta = load_wave2_song_pcm(
+            chart, slug, n_ms_raw, visual["lead_in_ms"], return_meta=True
+        )
+        audio_meta.update(song_meta)
     if audio_mode == "muted":
         spikes = np.zeros((n_ms, 359), dtype=bool)
         stats = {}
@@ -105,7 +246,10 @@ def prepare_wave2_inputs(cns, w_sh_norm, slug: str, seed: int, max_frames=None,
         elif audio_mode != "sync":
             raise ValueError("Unknown audio mode")
         jo = transduce_audio_arista(pcm, seed=seed)
-        spikes, stats = jo["spikes"], jo["telemetry"]
+        spikes = jo["spikes"][frame_skew_shift_ms : frame_skew_shift_ms + n_ms]
+        stats = dict(jo["telemetry"])
+        stats["n_ms"] = int(n_ms)
+        stats.update(audio_meta)
     return dict(visual, chart=chart, audio_spikes=spikes, audio_stats=stats, audio_source=source)
 
 
@@ -150,6 +294,7 @@ def _prepare_visual(
                 lc10_max_mv=-60.0,
                 tm1_max_mv=-60.0,
                 v_vs_median_px_ms=0.0,
+                v_vs_median_mv=0.0,
             ),
         )
 
@@ -222,6 +367,11 @@ def _prepare_visual(
             lc10_max_mv=round(float(coba_stats["lc10_max_mv"]), 3),
             tm1_max_mv=round(float(coba_stats["tm1_max_mv"]), 3),
             v_vs_median_px_ms=(
+                round(float(np.median(coba_stats["v_speed_env_trace"])), 4)
+                if len(coba_stats["v_speed_env_trace"]) > 0
+                else 0.0
+            ),
+            v_vs_median_mv=(
                 round(float(np.median(coba_stats["v_vs_trace"])), 4)
                 if len(coba_stats["v_vs_trace"]) > 0
                 else 0.0

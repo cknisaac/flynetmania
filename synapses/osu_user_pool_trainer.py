@@ -20,6 +20,7 @@ Extends `osu-arena-001` (`synapses/osu_mania_fly_arena.py`) without modifying an
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 import json
 import math
 from pathlib import Path
@@ -131,6 +132,7 @@ from .osu_mania_fly_arena import (
     OsuFlyVisEncoder,
     _v2_osu_plasticity_5ms,
     parse_osu_4k,
+    render_osu_4k_movie as _arena_render_osu_4k_movie,
     score_osu_4k,
     scroll_speed_geometry,
     synthesize_chart_audio_1ms,
@@ -315,32 +317,174 @@ def _causal_tonic_filter_5ms(raw_tonic: np.ndarray, tau_ms: float = TONIC_TAU_MS
     return out
 
 
+def _build_sv_scroll_integrator(
+    chart: OsuChart,
+    v_base_px_per_ms: float,
+    lead_in_ms: int,
+) -> tuple[list[float], list[float], list[float]]:
+    """Build piecewise-linear cumulative scroll-position knots `(times_abs_ms, pos_px, vel_px_ms)`.
+
+    Integrates osu!mania inherited `[TimingPoints]` SV multipliers (`-100 / beat_length_ms`,
+    clamped to `[0.01, 10.0]`) along the vertical scroll axis; uninherited red timing points
+    reset inherited SV to `1.0`.
+    """
+    lead_f = float(lead_in_ms)
+    # Stably process uninherited points before inherited points at identical timestamps
+    ordered_tps = sorted(
+        chart.timing_points,
+        key=lambda tp: (float(tp.time_ms), 0 if tp.uninherited else 1),
+    )
+    knots_t: list[float] = [-1e9]
+    knots_sv: list[float] = [1.0]
+    for tp in ordered_tps:
+        t_abs = float(tp.time_ms) + lead_f
+        if tp.uninherited:
+            sv = 1.0
+        elif tp.beat_length_ms < 0.0:
+            sv = max(0.01, min(10.0, -100.0 / float(tp.beat_length_ms)))
+        else:
+            sv = knots_sv[-1]
+        if abs(t_abs - knots_t[-1]) <= 1e-6:
+            knots_sv[-1] = sv
+        else:
+            knots_t.append(t_abs)
+            knots_sv.append(sv)
+
+    seg_v = [float(v_base_px_per_ms) * sv for sv in knots_sv]
+    seg_pos: list[float] = [0.0]
+    for i in range(len(knots_t) - 1):
+        dt_seg = knots_t[i + 1] - knots_t[i]
+        seg_pos.append(seg_pos[-1] + seg_v[i] * dt_seg)
+    return knots_t, seg_pos, seg_v
+
+
+def _sv_pos_at(
+    t_ms: float,
+    knots_t: list[float],
+    seg_pos: list[float],
+    seg_v: list[float],
+) -> float:
+    idx = bisect_right(knots_t, t_ms) - 1
+    if idx < 0:
+        idx = 0
+    return seg_pos[idx] + seg_v[idx] * (t_ms - knots_t[idx])
+
+
+def _sv_time_for_pos(
+    pos_px: float,
+    knots_t: list[float],
+    seg_pos: list[float],
+    seg_v: list[float],
+) -> float:
+    idx = bisect_right(seg_pos, pos_px) - 1
+    if idx < 0:
+        idx = 0
+    return knots_t[idx] + (pos_px - seg_pos[idx]) / max(seg_v[idx], 1e-6)
+
+
 def build_osu_frame_schedule(
     chart: OsuChart,
     scroll_speed: float = SCROLL_SPEED,
+    *,
+    render_sv: bool = False,
 ) -> tuple[list[list[list[tuple[int, int, int]]]], list[np.ndarray], list[np.ndarray], int, int]:
-    """Build sparse per-frame, per-lane draw items without allocating a full tile bank."""
+    """Build sparse per-frame, per-lane draw items without allocating a full tile bank.
+
+    By default (`render_sv=False`), scroll speed is constant (`scroll_speed_geometry(scroll_speed)`)
+    for bit-exact parity with cached streams. Set `render_sv=True` to opt in to piecewise-linear
+    integration of inherited `[TimingPoints]` SV multipliers along the vertical scroll axis.
+    """
     approach_ms, v_px_per_ms = scroll_speed_geometry(scroll_speed)
     targets_per_key, ln_intervals_per_key, total_ms, lead_in_ms = chart.aligned_targets_and_lns()
     n_frames = total_ms // DT_MS
     per_frame: list[list[list[tuple[int, int, int]]]] = [[[] for _ in range(4)] for _ in range(n_frames)]
 
+    if not render_sv:
+        for note in chart.notes:
+            t_s = float(note.start_ms) + float(lead_in_ms)
+            t_e = float(note.end_ms) + float(lead_in_ms)
+            f_start = max(0, int(math.floor((t_s - approach_ms - 30.0) / DT_MS)))
+            f_end = min(n_frames, int(math.ceil((t_e + 160.0 / max(v_px_per_ms, 0.1)) / DT_MS)) + 2)
+            for f in range(f_start, f_end):
+                t_f = float((f + 1) * DT_MS)
+                yh = int(round(HIT_Y + v_px_per_ms * (t_f - t_s)))
+                if note.is_ln:
+                    yt = int(round(HIT_Y + v_px_per_ms * (t_f - t_e)))
+                    if yh >= -17 and yt < FRAME_SIZE + 17:
+                        per_frame[f][note.lane].append((1, yh, yt))
+                else:
+                    if -17 <= yh < FRAME_SIZE + 17:
+                        per_frame[f][note.lane].append((0, yh, yh))
+        return per_frame, targets_per_key, ln_intervals_per_key, lead_in_ms, n_frames
+
+    knots_t, seg_pos, seg_v = _build_sv_scroll_integrator(chart, v_px_per_ms, lead_in_ms)
+    f_pos = np.fromiter(
+        (_sv_pos_at(float((f + 1) * DT_MS), knots_t, seg_pos, seg_v) for f in range(n_frames)),
+        dtype=np.float64,
+        count=n_frames,
+    )
     for note in chart.notes:
         t_s = float(note.start_ms) + float(lead_in_ms)
         t_e = float(note.end_ms) + float(lead_in_ms)
-        f_start = max(0, int(math.floor((t_s - approach_ms - 30.0) / DT_MS)))
-        f_end = min(n_frames, int(math.ceil((t_e + 160.0 / max(v_px_per_ms, 0.1)) / DT_MS)) + 2)
+        p_s = _sv_pos_at(t_s, knots_t, seg_pos, seg_v)
+        p_e = _sv_pos_at(t_e, knots_t, seg_pos, seg_v)
+        t_enter = _sv_time_for_pos(p_s - float(HIT_Y) - 20.0, knots_t, seg_pos, seg_v)
+        t_exit = _sv_time_for_pos(p_e + float(FRAME_SIZE - HIT_Y) + 20.0, knots_t, seg_pos, seg_v)
+        f_start = max(0, int(math.floor(t_enter / DT_MS)) - 1)
+        f_end = min(n_frames, int(math.ceil(t_exit / DT_MS)) + 2)
         for f in range(f_start, f_end):
-            t_f = float((f + 1) * DT_MS)
-            yh = int(round(HIT_Y + v_px_per_ms * (t_f - t_s)))
+            pf = float(f_pos[f])
+            yh = int(round(HIT_Y + pf - p_s))
             if note.is_ln:
-                yt = int(round(HIT_Y + v_px_per_ms * (t_f - t_e)))
+                yt = int(round(HIT_Y + pf - p_e))
                 if yh >= -17 and yt < FRAME_SIZE + 17:
                     per_frame[f][note.lane].append((1, yh, yt))
             else:
                 if -17 <= yh < FRAME_SIZE + 17:
                     per_frame[f][note.lane].append((0, yh, yh))
     return per_frame, targets_per_key, ln_intervals_per_key, lead_in_ms, n_frames
+
+
+def render_osu_4k_movie(
+    chart: OsuChart,
+    scroll_speed: float = SCROLL_SPEED,
+    *,
+    render_sv: bool = False,
+) -> tuple[Raster, np.ndarray, list[np.ndarray], list[np.ndarray], int]:
+    """Render `416 x 416` 200 Hz `Raster` movie, with opt-in inherited `[TimingPoints]` SV support."""
+    if not render_sv:
+        return _arena_render_osu_4k_movie(chart, scroll_speed=scroll_speed)
+    per_frame, targets_per_key, ln_intervals_per_key, lead_in_ms, n_frames = build_osu_frame_schedule(
+        chart, scroll_speed=scroll_speed, render_sv=True
+    )
+    table: dict[tuple[tuple[int, int, int], ...], int] = {(): 0}
+    screen = np.zeros((n_frames, 4), dtype=np.int32)
+    for f, f_lanes in enumerate(per_frame):
+        for lane in range(4):
+            items = f_lanes[lane]
+            if items:
+                key = tuple(sorted(items))
+                screen[f, lane] = table.setdefault(key, len(table))
+
+    tiles = np.full((len(table), FRAME_SIZE, LANE_WIDTH), 0.5, dtype=np.float32)
+    tiles[:, 270:274, :] = 0.15
+    for items, tile_idx in table.items():
+        for kind, yh, yt in items:
+            if kind == 1:
+                y_top = max(0, yt)
+                y_bot = min(FRAME_SIZE, yh)
+                if y_bot > y_top:
+                    tiles[tile_idx, y_top:y_bot, 20:84] = 0.80
+                if -17 <= yh < FRAME_SIZE + 17:
+                    tiles[tile_idx, max(0, yh - 17) : min(FRAME_SIZE, yh + 17), 12:92] = 1.0
+                if -10 <= yt < FRAME_SIZE + 10:
+                    tiles[tile_idx, max(0, yt - 10) : min(FRAME_SIZE, yt + 10), 12:92] = 1.0
+            else:
+                tiles[tile_idx, max(0, yh - 17) : min(FRAME_SIZE, yh + 17), 12:92] = 1.0
+
+    index, ids = np.unique(screen, axis=0, return_inverse=True)
+    bank = Raster(tiles, index)
+    return bank, ids.reshape(-1).astype(np.int32), targets_per_key, ln_intervals_per_key, lead_in_ms
 
 
 def render_osu_frame_batch(
@@ -542,6 +686,7 @@ def encode_chart_with_tonic_gpu(
     cache_dir: Path | str | None = None,
     tag: str | None = None,
     encoder: OsuUserPoolEncoder | None = None,
+    render_sv: bool = False,
 ) -> dict:
     """Encode an `OsuChart` at `scroll_speed` on RTX 3080 GPU with `tonic4`, caching to disk."""
     targets_per_key, ln_intervals_per_key, total_ms, lead_in_ms = chart.aligned_targets_and_lns()
@@ -551,7 +696,8 @@ def encode_chart_with_tonic_gpu(
     if cache_dir is not None:
         cdir = Path(cache_dir)
         cdir.mkdir(parents=True, exist_ok=True)
-        stem = tag or f"{ch_digest[:12]}_s{int(round(scroll_speed * 10))}"
+        sv_sfx = "_sv" if render_sv else ""
+        stem = tag or f"{ch_digest[:12]}_s{int(round(scroll_speed * 10))}{sv_sfx}"
         meta_path = cdir / f"{stem}.json"
         kl_path = cdir / f"{stem}_kc_l.npy"
         kr_path = cdir / f"{stem}_kc_r.npy"
@@ -568,6 +714,7 @@ def encode_chart_with_tonic_gpu(
             if (
                 meta.get("chart_digest") == ch_digest
                 and abs(float(meta.get("scroll_speed", -1.0)) - float(scroll_speed)) < 1e-6
+                and bool(meta.get("render_sv", False)) == bool(render_sv)
                 and meta["files"].get("kc_l") == sha(kl_path)
                 and meta["files"].get("kc_r") == sha(kr_path)
                 and meta["files"].get("dn4") == sha(d4_path)
@@ -590,7 +737,7 @@ def encode_chart_with_tonic_gpu(
     t0 = time.perf_counter()
     enc = encoder if encoder is not None else OsuUserPoolEncoder()
     per_frame, targets_per_key, ln_intervals_per_key, lead_in_ms, n_frames = build_osu_frame_schedule(
-        chart, scroll_speed=scroll_speed
+        chart, scroll_speed=scroll_speed, render_sv=render_sv
     )
     kc_l, kc_r, dn4, tonic4 = enc.stream_chart_streaming_with_tonic(per_frame, n_frames)
     wall_s = float(time.perf_counter() - t0)
@@ -600,24 +747,24 @@ def encode_chart_with_tonic_gpu(
         np.save(kr_path, kc_r)
         np.save(d4_path, dn4)
         np.save(t4_path, tonic4)
-        write(
-            meta_path,
-            dict(
-                chart_digest=ch_digest,
-                scroll_speed=float(scroll_speed),
-                frames=int(n_frames),
-                unique_tiles=int(n_frames),
-                lead_in_ms=int(lead_in_ms),
-                tonic_tau_ms=TONIC_TAU_MS,
-                encode_wall_s=round(wall_s, 3),
-                files=dict(
-                    kc_l=sha(kl_path),
-                    kc_r=sha(kr_path),
-                    dn4=sha(d4_path),
-                    tonic4=sha(t4_path),
-                ),
+        meta_payload = dict(
+            chart_digest=ch_digest,
+            scroll_speed=float(scroll_speed),
+            frames=int(n_frames),
+            unique_tiles=int(n_frames),
+            lead_in_ms=int(lead_in_ms),
+            tonic_tau_ms=TONIC_TAU_MS,
+            encode_wall_s=round(wall_s, 3),
+            files=dict(
+                kc_l=sha(kl_path),
+                kc_r=sha(kr_path),
+                dn4=sha(d4_path),
+                tonic4=sha(t4_path),
             ),
         )
+        if render_sv:
+            meta_payload["render_sv"] = True
+        write(meta_path, meta_payload)
         return dict(
             kc_l=np.load(kl_path, mmap_mode="r"),
             kc_r=np.load(kr_path, mmap_mode="r"),

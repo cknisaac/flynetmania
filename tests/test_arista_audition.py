@@ -134,12 +134,12 @@ def test_jo_a_vs_jo_b_frequency_and_adaptation_dissociation():
     fs = aa.SAMPLE_RATE
     t = np.arange(fs, dtype=np.float64) / fs
 
-    # 1. Low-frequency (120-160 Hz) drives JO-B strongly relative to 450 Hz
-    r_120 = aa.transduce_audio_arista(0.35 * np.sin(2.0 * np.pi * 120.0 * t), seed=11)
-    r_140 = aa.transduce_audio_arista(0.35 * np.sin(2.0 * np.pi * 140.0 * t), seed=11)
-    r_160 = aa.transduce_audio_arista(0.35 * np.sin(2.0 * np.pi * 160.0 * t), seed=11)
-    r_350 = aa.transduce_audio_arista(0.35 * np.sin(2.0 * np.pi * 350.0 * t), seed=11)
-    r_450 = aa.transduce_audio_arista(0.35 * np.sin(2.0 * np.pi * 450.0 * t), seed=11)
+    # 1. Low-frequency (120-160 Hz) drives JO-B strongly relative to 450 Hz (open-loop raw tones)
+    r_120 = aa.transduce_audio_arista(0.35 * np.sin(2.0 * np.pi * 120.0 * t), seed=11, enable_agc=False)
+    r_140 = aa.transduce_audio_arista(0.35 * np.sin(2.0 * np.pi * 140.0 * t), seed=11, enable_agc=False)
+    r_160 = aa.transduce_audio_arista(0.35 * np.sin(2.0 * np.pi * 160.0 * t), seed=11, enable_agc=False)
+    r_350 = aa.transduce_audio_arista(0.35 * np.sin(2.0 * np.pi * 350.0 * t), seed=11, enable_agc=False)
+    r_450 = aa.transduce_audio_arista(0.35 * np.sin(2.0 * np.pi * 450.0 * t), seed=11, enable_agc=False)
 
     for r_low in (r_120, r_140, r_160):
         assert r_low["telemetry"]["jo_b_hz"] > 90.0
@@ -157,8 +157,8 @@ def test_jo_a_vs_jo_b_frequency_and_adaptation_dissociation():
     click_pos[800:880] = 0.9 * np.sin(2.0 * np.pi * 360.0 * u_c) * np.exp(-u_c / 0.004)
     click_neg = -click_pos
 
-    rc_p = aa.transduce_audio_arista(click_pos, seed=7, return_traces=True)
-    rc_n = aa.transduce_audio_arista(click_neg, seed=7, return_traces=True)
+    rc_p = aa.transduce_audio_arista(click_pos, seed=7, return_traces=True, enable_agc=False)
+    rc_n = aa.transduce_audio_arista(click_neg, seed=7, return_traces=True, enable_agc=False)
     ja = rc_p["is_jo_a"]
     jb = ~ja
     jo_a_click_pos = float(rc_p["spikes"][100:120, ja].mean() * 1000.0)
@@ -172,7 +172,7 @@ def test_jo_a_vs_jo_b_frequency_and_adaptation_dissociation():
     # 3. Sustained step: JO-A fires phasic onset and adapts rapidly (>85%), JO-B sustains tonically
     step = np.zeros(fs, dtype=np.float64)
     step[800:] = 0.5
-    r_step = aa.transduce_audio_arista(step, seed=7, return_traces=True)
+    r_step = aa.transduce_audio_arista(step, seed=7, return_traces=True, enable_agc=False)
     sp_st = r_step["spikes"]
     jo_a_onset = float(sp_st[100:125, ja].mean() * 1000.0)
     jo_a_late = float(sp_st[150:500, ja].mean() * 1000.0)
@@ -185,7 +185,7 @@ def test_jo_a_vs_jo_b_frequency_and_adaptation_dissociation():
     # 4. Sustained 350 Hz burst: JO-A fires strongly at onset and desensitizes toward steady state
     burst = np.zeros(fs, dtype=np.float64)
     burst[800:4000] = 0.45 * np.sin(2.0 * np.pi * 350.0 * np.arange(3200, dtype=np.float64) / fs)
-    r_b = aa.transduce_audio_arista(burst, seed=7, return_traces=True)
+    r_b = aa.transduce_audio_arista(burst, seed=7, return_traces=True, enable_agc=False)
     ja_b_onset = float(r_b["spikes"][100:130, ja].mean() * 1000.0)
     ja_b_late = float(r_b["spikes"][250:500, ja].mean() * 1000.0)
     assert ja_b_onset > 220.0
@@ -311,3 +311,110 @@ def test_dropin_chart_interface_refractory_and_zero_note_leakage():
         aa.transduce_audio_arista(np.zeros(7))
     with pytest.raises(ValueError):
         aa.transduce_audio_arista(np.array([np.nan] * 8))
+
+
+def test_causal_agc_causality_silence_and_soft_clip():
+    """Verify causal AGC preserves exact t+1 causality, exact silence == 0, and [-1, 1] soft limiting."""
+    fs = aa.SAMPLE_RATE
+    rng = np.random.default_rng(77)
+    audio = np.clip(0.5 * rng.standard_normal(1200 * (fs // 1000)), -1.5, 1.5)
+    audio[400 * 8] = 3.2
+    audio[600 * 8] = -2.8
+
+    p = aa.ARISTA_DEFAULT_CFG
+    norm_a = aa._causal_agc_soft_limit_njit(
+        audio,
+        fs,
+        p["agc_f_hp_hz"],
+        p["agc_f_det_lp_hz"],
+        p["agc_target_rms"],
+        p["agc_tau_ms"],
+        p["agc_max_gain"],
+        p["agc_min_gain"],
+        p["agc_soft_limit"],
+        p["agc_rms_floor"],
+    )
+    assert np.all(np.isfinite(norm_a))
+    assert float(np.max(np.abs(norm_a))) <= p["agc_soft_limit"] + 1e-12
+    assert float(np.max(np.abs(norm_a))) <= 1.0
+
+    # Strict t+1 sample-level causality in AGC stage
+    k_cut = 750 * 8 + 3
+    altered = audio.copy()
+    altered[k_cut:] = -altered[k_cut:] * 1.4 + 0.3
+    norm_b = aa._causal_agc_soft_limit_njit(
+        altered,
+        fs,
+        p["agc_f_hp_hz"],
+        p["agc_f_det_lp_hz"],
+        p["agc_target_rms"],
+        p["agc_tau_ms"],
+        p["agc_max_gain"],
+        p["agc_min_gain"],
+        p["agc_soft_limit"],
+        p["agc_rms_floor"],
+    )
+    np.testing.assert_array_equal(norm_a[:k_cut], norm_b[:k_cut])
+    assert norm_a[k_cut] != norm_b[k_cut]
+
+    # Exact silence stability with AGC active
+    silence = np.zeros(1000 * 8, dtype=np.float64)
+    res_sil = aa.transduce_audio_arista(
+        silence, n_jo=359, seed=19, cfg={"basal_spont_hz": 0.0}, enable_agc=True
+    )
+    assert res_sil["telemetry"]["enable_agc"] is True
+    assert res_sil["telemetry"]["input_rms"] == 0.0
+    assert res_sil["telemetry"]["agc_output_rms"] == 0.0
+    assert res_sil["telemetry"]["arista_rms_deg"] == 0.0
+    assert int(res_sil["spikes"].sum()) == 0
+
+
+def test_agc_high_loudness_clipped_vs_synthetic_rates():
+    """Verify high-loudness clipped waveform (RMS=0.45, peak=1.6) normalizes to physiological <= 40 Hz rates."""
+    fs = aa.SAMPLE_RATE
+    rng = np.random.default_rng(123)
+    t = np.arange(4000 * (fs // 1000), dtype=np.float64) / fs
+
+    # Synthetic TimingPoints percussion at RMS ~ 0.11
+    tp = (TimingPoint(time_ms=0.0, beat_length_ms=333.333, meter=4, uninherited=True),)
+    chart = OsuChart(
+        title="SynthCal", artist="Test", creator="Test", version="4K",
+        circle_size=4.0, overall_difficulty=9.0, timing_points=tp,
+        notes=(OsuNote(lane=0, key=0, start_ms=1000.0, end_ms=1000.0, is_ln=False),),
+        duration_ms=4000,
+    )
+    pcm_syn = aa.synthesize_chart_pcm(chart, 4000, lead_in_ms=0, seed=17)
+    syn_rms = float(np.sqrt(np.mean(pcm_syn ** 2)))
+    assert 0.08 <= syn_rms <= 0.16
+
+    # High-loudness clipped music-like signal: RMS = 0.45, peak = 1.6
+    raw_loud = (
+        0.55 * np.sin(2.0 * np.pi * 110.0 * t)
+        + 0.45 * np.sin(2.0 * np.pi * 240.0 * t)
+        + 0.35 * np.sin(2.0 * np.pi * 410.0 * t)
+        + 0.25 * rng.standard_normal(len(t))
+    )
+    env = 0.65 + 0.55 * np.maximum(0.0, np.sin(2.0 * np.pi * 2.0 * t))
+    sig_loud = raw_loud * env
+    sig_loud = sig_loud * (0.45 / np.sqrt(np.mean(sig_loud ** 2)))
+    sig_loud[800] = 1.6
+    sig_loud[4800] = -1.6
+    sig_loud = np.clip(sig_loud, -1.6, 1.6)
+    sig_loud = sig_loud * (0.45 / np.sqrt(np.mean(sig_loud ** 2)))
+    assert np.isclose(np.sqrt(np.mean(sig_loud ** 2)), 0.45, atol=0.01)
+    assert np.max(np.abs(sig_loud)) >= 1.55
+
+    tel_syn = aa.transduce_audio_arista(pcm_syn, seed=17, enable_agc=True)["telemetry"]
+    tel_loud_raw = aa.transduce_audio_arista(sig_loud, seed=17, enable_agc=False)["telemetry"]
+    tel_loud_agc = aa.transduce_audio_arista(sig_loud, seed=17, enable_agc=True)["telemetry"]
+
+    # Without AGC, clipped RMS=0.45 audio severely saturates JO-A/JO-B (> 100 Hz)
+    assert tel_loud_raw["jo_a_hz"] > 100.0
+    assert tel_loud_raw["jo_b_hz"] > 100.0
+
+    # With causal AGC, JO-A & JO-B stay physiological (<= 40 Hz) and close to synthetic calibration
+    assert 0.10 <= tel_loud_agc["arista_rms_deg"] <= 0.32
+    assert 8.0 <= tel_loud_agc["jo_a_hz"] <= 40.0
+    assert 8.0 <= tel_loud_agc["jo_b_hz"] <= 40.0
+    assert 0.08 <= tel_syn["arista_rms_deg"] <= 0.25
+    assert 8.0 <= tel_syn["jo_a_hz"] <= 35.0

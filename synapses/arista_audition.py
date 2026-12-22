@@ -119,6 +119,16 @@ ARISTA_DEFAULT_CFG: dict[str, float] = {
     "t_ref_ms": 2.0,              # absolute refractory period (ms)
     "basal_spont_hz": 1.0,        # basal spontaneous firing rate at silence (Hz)
     "g_spont_ns": 1.6,            # miniature spontaneous channel flicker conductance (nS)
+
+    # 5. Strictly Causal Acoustic Sub-Bass Roll-Off + Sidechain RMS AGC + Soft Limiter
+    "agc_f_hp_hz": 190.0,         # 1-pole causal sub-bass roll-off (Hz; arista particle-velocity band)
+    "agc_f_det_lp_hz": 450.0,     # causal sidechain low-pass for arista-band RMS detection (Hz)
+    "agc_target_rms": 0.058,      # target detector RMS matching synthetic calibration
+    "agc_tau_ms": 500.0,          # causal AGC RMS averaging time constant (ms; 400-800 ms)
+    "agc_max_gain": 1.50,         # maximum quiet-passage gain (prevents silence/noise amplification)
+    "agc_min_gain": 0.05,         # minimum gain floor
+    "agc_soft_limit": 0.95,       # tanh soft-limiter ceiling strictly inside [-1, 1]
+    "agc_rms_floor": 1e-4,        # causal RMS floor (exact 0.0 output in silence)
 }
 
 
@@ -395,6 +405,66 @@ def _simulate_arista_mechanics_njit(
             omega_1ms[ms_idx] += omega * inv_spm
 
     return theta_out, omega_out, theta_1ms, omega_1ms
+
+
+@njit(cache=True)
+def _causal_agc_soft_limit_njit(
+    audio: np.ndarray,
+    sample_rate: int,
+    f_hp_hz: float,
+    f_det_lp_hz: float,
+    target_rms: float,
+    tau_agc_ms: float,
+    max_gain: float,
+    min_gain: float,
+    soft_limit: float,
+    rms_floor: float,
+) -> np.ndarray:
+    """Strictly causal sub-bass roll-off, sidechain RMS AGC, and tanh soft limiter inside [-1, 1]."""
+    n_samples = len(audio)
+    out = np.empty(n_samples, dtype=np.float64)
+    if n_samples == 0:
+        return out
+
+    dt_s = 1.0 / float(sample_rate)
+    dt_ms = 1000.0 * dt_s
+    q_agc = math.exp(-dt_ms / max(tau_agc_ms, 1e-3))
+    rc_hp = 1.0 / (2.0 * math.pi * f_hp_hz) if f_hp_hz > 0.0 else 0.0
+    alpha_hp = rc_hp / (rc_hp + dt_s) if f_hp_hz > 0.0 else 0.0
+    q_lp = math.exp(-2.0 * math.pi * f_det_lp_hz * dt_s) if f_det_lp_hz > 0.0 else 0.0
+
+    u_prev = 0.0
+    u_hp = 0.0
+    u_det = 0.0
+    rms_sq = target_rms * target_rms
+    floor_sq = rms_floor * rms_floor
+    lim = min(1.0, max(soft_limit, 1e-3))
+    inv_lim = 1.0 / lim
+
+    for k in range(n_samples):
+        u = float(audio[k])
+        if f_hp_hz > 0.0:
+            u_hp = alpha_hp * (u_hp + u - u_prev)
+            u_prev = u
+            u_sig = u_hp
+        else:
+            u_sig = u
+        if f_det_lp_hz > 0.0:
+            u_det = q_lp * u_det + (1.0 - q_lp) * u_sig
+        else:
+            u_det = u_sig
+
+        rms_sq = q_agc * rms_sq + (1.0 - q_agc) * (u_det * u_det)
+        rms_est = math.sqrt(rms_sq if rms_sq > floor_sq else floor_sq)
+        g = target_rms / rms_est
+        if g > max_gain:
+            g = max_gain
+        elif g < min_gain:
+            g = min_gain
+
+        u_scaled = g * u_sig
+        out[k] = 0.0 if u_scaled == 0.0 else lim * math.tanh(u_scaled * inv_lim)
+    return out
 
 
 @njit(cache=True)
@@ -723,6 +793,7 @@ def transduce_audio_arista(
     cache: str | Path | None = None,
     cfg: dict[str, float] | None = None,
     return_traces: bool = False,
+    enable_agc: bool = True,
 ) -> dict[str, Any]:
     """Transduce mono acoustic waveform into strictly causal `1 ms` `JO-A/B` COBA spikes + telemetry."""
     arr = np.asarray(audio, dtype=np.float64)
@@ -735,6 +806,25 @@ def transduce_audio_arista(
     p = ARISTA_DEFAULT_CFG if cfg is None else {**ARISTA_DEFAULT_CFG, **cfg}
     params = build_jo_neuron_parameters(n_jo, is_jo_a=is_jo_a, cache=cache, cfg=p)
 
+    arr_contig = np.ascontiguousarray(arr, dtype=np.float64)
+    input_rms = float(np.sqrt(np.mean(arr_contig ** 2))) if len(arr_contig) else 0.0
+    if enable_agc:
+        arr_drive = _causal_agc_soft_limit_njit(
+            arr_contig,
+            int(sample_rate),
+            float(p["agc_f_hp_hz"]),
+            float(p["agc_f_det_lp_hz"]),
+            float(p["agc_target_rms"]),
+            float(p["agc_tau_ms"]),
+            float(p["agc_max_gain"]),
+            float(p["agc_min_gain"]),
+            float(p["agc_soft_limit"]),
+            float(p["agc_rms_floor"]),
+        )
+    else:
+        arr_drive = arr_contig
+    agc_output_rms = float(np.sqrt(np.mean(arr_drive ** 2))) if len(arr_drive) else 0.0
+
     omega0 = 2.0 * math.pi * float(p["f0_hz"])
     gamma0 = omega0 / float(p["q_factor"])
     ref_steps = max(1, int(round(float(p["t_ref_ms"]))))
@@ -744,7 +834,7 @@ def transduce_audio_arista(
 
     spikes, theta_1ms_deg, nompc_p_1ms, nan_p_1ms, rms_deg, peak_deg, v_min, v_max, v_final = (
         _arista_transduce_coba_njit(
-            np.ascontiguousarray(arr, dtype=np.float64),
+            arr_drive,
             int(samples_per_ms),
             int(substeps),
             float(dt_sub),
@@ -819,6 +909,9 @@ def transduce_audio_arista(
         "basal_spont_hz": float(basal_spont_hz),
         "dt_mech_ms": float(dt_sub * 1000.0),
         "n_ms": int(n_ms),
+        "enable_agc": bool(enable_agc),
+        "input_rms": float(input_rms),
+        "agc_output_rms": float(agc_output_rms),
     }
 
     out: dict[str, Any] = {
@@ -922,6 +1015,7 @@ def transduce_chart_audio_arista_to_jo_spikes(
     return_frames: bool = False,
     cache: str | Path | None = None,
     cfg: dict[str, float] | None = None,
+    enable_agc: bool = True,
 ) -> np.ndarray | tuple[np.ndarray, dict[str, Any]]:
     """Drop-in replacement for `transduce_chart_audio_to_jo_spikes` using biomechanical arista audition.
 
@@ -952,6 +1046,7 @@ def transduce_chart_audio_arista_to_jo_spikes(
         cache=cache,
         cfg=cfg,
         return_traces=False,
+        enable_agc=enable_agc,
     )
     sp = res["spikes_5ms"] if return_frames else res["spikes"]
     if return_telemetry:
@@ -968,6 +1063,7 @@ def transduce_audio_to_5ms_frames(
     is_jo_a: np.ndarray | None = None,
     cache: str | Path | None = None,
     cfg: dict[str, float] | None = None,
+    enable_agc: bool = True,
 ) -> tuple[np.ndarray, dict[str, Any]]:
     """Convenience helper returning `(spikes_5ms[(T_frames, 5, n_jo), bool], telemetry)`."""
     res = transduce_audio_arista(
@@ -979,6 +1075,7 @@ def transduce_audio_to_5ms_frames(
         cache=cache,
         cfg=cfg,
         return_traces=False,
+        enable_agc=enable_agc,
     )
     return res["spikes_5ms"], res["telemetry"]
 
@@ -991,6 +1088,7 @@ def build_arista_audio(
     sample_rate: int = SAMPLE_RATE,
     cache: str | Path | None = None,
     cfg: dict[str, float] | None = None,
+    enable_agc: bool = True,
 ) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
     """Map real FlyWire `359` `JO-A/B` roots into `root_ids` and return `(indices, spikes, telemetry)`."""
     part = load_jo_ab_partition(cache)
@@ -1010,6 +1108,7 @@ def build_arista_audio(
         cache=cache,
         cfg=cfg,
         return_traces=False,
+        enable_agc=enable_agc,
     )
     telem = dict(res["telemetry"])
     telem["subtype_counts"] = dict(part["subtype_counts"])

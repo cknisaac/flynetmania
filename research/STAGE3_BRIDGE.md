@@ -32,7 +32,7 @@ is computed in five 1 ms motor ticks. No future motor output enters the brain
 within that frame. The existing brain convention applies visual input and
 reinforcement at the frame boundary.
 
-The bridge records physical key transitions at their actual millisecond times.
+The bridge records physical key transitions at the exact millisecond each motor step flips `keys` (note `SixLegs` currently polls keycap contact on the 5 ms frame clock, `t_ms % 5 == 0`, matching the 200 Hz game loop; `finalize_events()` closes any open hold cleanly at episode end).
 Test causal AN return, channel order, posture forwarding, reset, checkpoint
 delegation and transitions with CPU fixtures. A complete Stage 3 simulation
 still needs the full MANC data audit, motor qualification, recorded baseline

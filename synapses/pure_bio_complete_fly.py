@@ -143,9 +143,10 @@ N_CERVICAL_POSTURE_DNS: int = 8  # 4 spiking COBA hold DNs + 4 spiking COBA exte
 N_VNC_NEURONS: int = 1394
 N_PURE_BIO_TOTAL_NEURONS: int = N_OPTIC_NEURONS + N_BRAIN_NEURONS + N_VNC_NEURONS  # 140,843
 
-# P1-1 Graded non-spiking APL / DPM constants (Papadopoulou et al. 2011; Lin et al. 2014)
+# P1-1 Graded non-spiking APL / DPM constants (Papadopoulou et al. 2011; Lin et al. 2014; Amin et al. 2020)
 PURE_BIO_APL_GRADE_MAX_MS: float = 0.075   # saturating graded GABA release equivalent (75 Hz max)
 PURE_BIO_APL_GRADE_K_MV: float = 12.0      # half-max depolarization above V_rest (-52 mV)
+PURE_BIO_APL_G_AXIAL: float = 0.42         # electrotonic axial conductance (~0.30 passive coupling, Amin et al. 2020)
 PURE_BIO_DPM_GRADE_MAX_MS: float = 0.008   # mild graded DPM GABA output onto real FlyWire DPM->post edges
 PURE_BIO_DPM_GRADE_K_MV: float = 12.0      # half-max depolarization for graded 5-HT & GABA
 
@@ -157,6 +158,17 @@ PURE_BIO_TAU_DSK_DN_MS: float = PINNACLE_TAU_AHP_DN_MS  # 25.0 ms medium dSK (KC
 PURE_BIO_DG_DSK_DN: float = 1.15           # medium dSK mAHP conductance step
 PURE_BIO_MBON_PLATEAU_GAIN: float = 0.115  # complementary slow mAChR-A/GABA_B alongside 1.0x live fast 5 ms
 PURE_BIO_GK_DN_POSTURE: tuple[float, float, float, float] = (1.55, 4.10, 4.70, 3.35)
+
+# C7 Clean physiological native posture DN synaptic & AHP constants (tau_m = 20 ms, t_ref = 3 ms, < 40 Hz peak)
+PURE_BIO_POSTURE_TAU_SYN_MS: float = 2.5   # fast nAChR optic/LAL -> posture DN synaptic time constant
+PURE_BIO_POSTURE_GK_TON: float = 2.0       # perched-fly Kir K+ tone matching playing DNs
+PURE_BIO_POSTURE_GI_GATE: float = 6.0      # central-brain tonic GABAergic gate when disarmed (E_inh = -70 mV)
+PURE_BIO_POSTURE_HOLD_GE: float = 3.5      # physiological LC10 -> DN_hold synaptic conductance (g_L units)
+PURE_BIO_POSTURE_EXT_GE: float = 5.2       # physiological Tm1 -> DN_ext synaptic conductance (g_L units)
+PURE_BIO_POSTURE_OFF_INH: float = 10.0     # feedforward Tm1 OFF GABAergic inhibition onto DN_hold
+PURE_BIO_POSTURE_REC_INH: float = 8.0      # reciprocal DN_ext -> DN_hold GABAergic inhibition step
+PURE_BIO_POSTURE_DG_DSK_HOLD: float = 6.1  # dSK (25 ms) mAHP step capping DN_hold cleanly at ~33-37 Hz
+PURE_BIO_POSTURE_DG_KCNQ_EXT: float = 2.6  # native KCNQ (90 ms) SFA giving crisp OFF onset & ~34-38 Hz sustained rate
 
 PURE_BIO_139K_PARAMS: dict[str, Any] = dict(
     PINNACLE_139K_PARAMS,
@@ -202,12 +214,12 @@ PURE_BIO_MANC_PARAMS: dict[str, Any] = dict(
     g_in_to_mn_exc_ns=0.060,         # uniform class-level feedforward IN->MN conductance per EM synapse
     g_in_to_in_inh_ns=0.042,         # unmodified IN<->IN inhibitory conductance
     g_in_to_mn_inh_ns=0.030,         # uniform class-level feedforward IN->MN reciprocal inhibition (3x stronger)
-    g_sn_per_syn_ns=0.003,           # prevents compliant FeCO stretch-reflex bounce on Leg 3 while keeping AN live
+    g_sn_per_syn_ns=0.0016,          # prevents compliant FeCO stretch-reflex depletion on Leg 3 while keeping AN live
     g_dn_play_to_flex_in_ns=4.8,     # delayed playing DN -> leg-k selective flexor premotor IN pool
     g_dn_play_to_inh_ext_in_ns=0.0,  # short tap preserves tonic Ti_ext antagonist return; DN_hold recruits reciprocal inh
     g_dn_hold_to_flex_in_ns=1.7,     # delayed hold DN -> leg-k selective flexor premotor IN pool (tethered, no ca_fl saturation)
     g_dn_hold_to_flex_in_comp_ns=2.0,  # delayed hold DN -> leg-k selective flexor premotor IN pool (compliant)
-    g_dn_hold_to_inh_ext_in_ns=0.8,  # gentle reciprocal inhibition silencing Ti_ext during hold without release hangover
+    g_dn_hold_to_inh_ext_in_ns=1.4,  # reciprocal inhibition silencing Ti_ext during physiological ~35 Hz hold without release hangover
     g_dn_ext_to_ext_in_ns=16.0,      # delayed extensor DN -> leg-k selective extensor premotor IN pool
     g_dn_ext_to_inh_flex_in_ns=14.0,  # delayed extensor DN -> leg-k reciprocal flex-inhibiting premotor INs
     tau_ca_ext_ms=16.0,              # physiological arthropod extensor Ca2+ transient (rest ca_ex <= 1.03)
@@ -385,6 +397,7 @@ class PureBio139kBrain(Pinnacle139kBrain):
         mb_inh_dn_scale: float = PINNACLE_MB_INH_SCALE,
         apl_grade_max_ms: float = PURE_BIO_APL_GRADE_MAX_MS,
         apl_grade_k_mv: float = PURE_BIO_APL_GRADE_K_MV,
+        apl_g_axial: float = PURE_BIO_APL_G_AXIAL,
         dpm_grade_max_ms: float = PURE_BIO_DPM_GRADE_MAX_MS,
         dpm_grade_k_mv: float = PURE_BIO_DPM_GRADE_K_MV,
         params: dict = PURE_BIO_139K_PARAMS,
@@ -394,6 +407,8 @@ class PureBio139kBrain(Pinnacle139kBrain):
         **kwargs,
     ):
         self.deterministic_fast_path = bool(deterministic_fast_path)
+        # Legacy compatibility kwarg: C7 unconditionally uses CERVICAL_DN_PARAMS['tau_eff_off_ms'] (4 ms)
+        # during Tm1 OFF transitions; retained for wave2_gates/wave2_study cns.config schema parity.
         self.fast_off_decay = bool(fast_off_decay)
         # Fixed global FlyWire indices in hold[L1,L2,R1,R2], ext[L1,L2,R1,R2] order.
         self._native_posture_idxs = None
@@ -410,6 +425,7 @@ class PureBio139kBrain(Pinnacle139kBrain):
         self._dg_bk_dn = float(dg_bk_dn)
         self._apl_grade_max_ms = float(apl_grade_max_ms)
         self._apl_grade_k_mv = float(apl_grade_k_mv)
+        self._apl_g_axial = float(apl_g_axial)
         self._dpm_grade_max_ms = float(dpm_grade_max_ms)
         self._dpm_grade_k_mv = float(dpm_grade_k_mv)
         super().__init__(
@@ -437,17 +453,27 @@ class PureBio139kBrain(Pinnacle139kBrain):
         self.p_bg_mat[self.dpm_i, 0] = 0.0
         self.nonspiking_i = torch.cat([self.apl_i, self.dpm_i])
 
-        # Extract ALL real FlyWire APL_L/R -> post and DPM_L/R -> post GABAergic edges from w_both_sp
-        w_csc = self.anatomy["w_both_sp"].tocsc()
+        # Extract ALL real FlyWire APL_L/R -> post and DPM_L/R -> post GABAergic edges from w_both_sp.
+        # M2 (Amin et al. 2020): Partition each hemisphere's graded APL into electrotonically coupled
+        # visual (0=vis_L, 1=vis_R -> KCg-d/KCab-p) and olfactory (2=olf_L, 3=olf_R -> KC_olf & other)
+        # compartments while preserving ALL 5,574 real FlyWire APL -> post edges intact.
+        w_both_sp = self.anatomy["w_both_sp"]
+        w_csc = w_both_sp.tocsc()
+        vis_kc_set = set(int(x) for x in self.anatomy["kc_423_idxs"])
 
-        def _extract_graded_inh_edges(idxs_np: np.ndarray):
+        def _extract_graded_inh_edges(idxs_np: np.ndarray, *, split_vis_olf: bool = False):
             dsts, srcs, ws_e = [], [], []
             for loc, idx in enumerate(idxs_np):
                 col_r = w_csc.indices[w_csc.indptr[int(idx)] : w_csc.indptr[int(idx) + 1]]
                 col_v = w_csc.data[w_csc.indptr[int(idx)] : w_csc.indptr[int(idx) + 1]]
                 m = col_r >= n
-                dsts.append(col_r[m] - n)
-                srcs.append(np.full(int(m.sum()), loc, dtype=np.int64))
+                d_arr = col_r[m] - n
+                dsts.append(d_arr)
+                if split_vis_olf:
+                    s_arr = np.array([loc if int(d) in vis_kc_set else (2 + loc) for d in d_arr], dtype=np.int64)
+                else:
+                    s_arr = np.full(int(m.sum()), loc, dtype=np.int64)
+                srcs.append(s_arr)
                 ws_e.append(col_v[m].astype(np.float32))
             return (
                 torch.from_numpy(np.concatenate(dsts)).to(dev, dtype=torch.long),
@@ -456,18 +482,31 @@ class PureBio139kBrain(Pinnacle139kBrain):
             )
 
         self.apl_out_dst, self.apl_out_src, self.apl_out_w = _extract_graded_inh_edges(
-            self.anatomy["landmarks"]["apl_idxs"]
+            self.anatomy["landmarks"]["apl_idxs"], split_vis_olf=True
         )
         self.dpm_out_dst, self.dpm_out_src, self.dpm_out_w = _extract_graded_inh_edges(
-            self.anatomy["landmarks"]["dpm_idxs"]
+            self.anatomy["landmarks"]["dpm_idxs"], split_vis_olf=False
         )
         self.n_apl_graded_edges = int(self.apl_out_dst.numel())
         self.n_dpm_graded_edges = int(self.dpm_out_dst.numel())
+
+        # Extract exact real FlyWire visual KC (kc_423) -> APL_L/R excitatory input weights (2, n_kc)
+        kc_lookup = {int(g): l for l, g in enumerate(self.anatomy["kc_423_idxs"])}
+        apl_vis_in = np.zeros((2, self.n_kc), dtype=np.float32)
+        indptr_sp, indices_sp, data_sp = w_both_sp.indptr, w_both_sp.indices, w_both_sp.data
+        for side, apl_idx in enumerate(self.anatomy["landmarks"]["apl_idxs"]):
+            a_i = int(apl_idx)
+            for pos in range(int(indptr_sp[a_i]), int(indptr_sp[a_i + 1])):
+                pre_loc = kc_lookup.get(int(indices_sp[pos]))
+                if pre_loc is not None:
+                    apl_vis_in[side, pre_loc] += float(data_sp[pos])
+        self.apl_vis_in_w = torch.from_numpy(apl_vis_in).to(dev, dtype=torch.float32)
+
         if self.deterministic_fast_path:
-            # Each source contributes at most once to a target in a CSC
-            # column. Separate calls avoid collisions between hemispheres.
+            # Each compartment contributes at most once to a target in a CSC
+            # column. Separate calls avoid collisions between hemispheres/compartments.
             self.apl_graded_parts = self._split_graded_sources(
-                self.apl_out_dst, self.apl_out_src, self.apl_out_w, 2)
+                self.apl_out_dst, self.apl_out_src, self.apl_out_w, 4)
             self.dpm_graded_parts = self._split_graded_sources(
                 self.dpm_out_dst, self.dpm_out_src, self.dpm_out_w, 2)
             pool_ids = self.dan_pool_id_gpu.detach().cpu().numpy()
@@ -561,21 +600,44 @@ class PureBio139kBrain(Pinnacle139kBrain):
     def _alloc_state_buffers(self) -> None:
         super()._alloc_state_buffers()
         dev = self.device
+        # Optional slow GIRK K+ (E_K = -80 mV) mAChR-B conductance on 423 KCs (enabled by Wave2Brain)
+        self.gk_machrb: torch.Tensor | None = None
+        self.machrb_ca_supp: float = 0.0
         if self._native_posture_idxs is not None:
             self.native_posture_i = torch.as_tensor(self._native_posture_idxs, dtype=torch.long, device=dev)
-            # Use the calibrated cervical membrane time constant for these
-            # eight cells. Keep the recurrent input and refractory state.
-            self.p_bg_mat[self.native_posture_i, 0] = 0
-            self.t_ref_vec[self.native_posture_i, 0] = CERVICAL_DN_PARAMS["t_ref_ms"]
-            self.gk_ton[self.native_posture_i, 0] = 3.0
+            # Native tau_m = 20 ms preserved (NO 4 ms overwrite!), physiological t_ref = 3.0 ms,
+            # split BK (3 ms) + dSK (25 ms) AHP, and pre-membrane synaptic conductance gating.
+            self.p_bg_mat[self.native_posture_i, 0] = 0.0
+            self.t_ref_vec[self.native_posture_i, 0] = PURE_BIO_T_REF_DN_MS
+            self.gk_ton[self.native_posture_i, 0] = PURE_BIO_POSTURE_GK_TON
+            dt = float(self.params["dt_ms"])
+            self.q_ahp[self.native_posture_i[:4], 0] = math.exp(-dt / self._tau_ahp_dn_ms)
+            # DN_ext retains native 90 ms KCNQ SFA (already set in q_ahp) for crisp OFF onset + < 38 Hz sustained rate
+            self.dg_ahp_vec[self.native_posture_i[:4], 0] = PURE_BIO_POSTURE_DG_DSK_HOLD
+            self.dg_ahp_vec[self.native_posture_i[4:], 0] = PURE_BIO_POSTURE_DG_KCNQ_EXT
+            self.q_posture_syn = math.exp(-dt / PURE_BIO_POSTURE_TAU_SYN_MS)
+            self.q_posture_rec = math.exp(-dt / float(CERVICAL_DN_PARAMS["tau_ext_inh_ms"]))
+            self.ge_posture = torch.zeros((8, 1), dtype=torch.float32, device=dev)
+            self.gi_posture_rec = torch.zeros((4, 1), dtype=torch.float32, device=dev)
+            self.ahp_bk_posture = torch.zeros((8, 1), dtype=torch.float32, device=dev)
             self.buf_native_posture = torch.zeros((5, 8), dtype=torch.float32, device=dev)
             self.buf_posture_tonic = torch.zeros(4, dtype=torch.float32, device=dev)
             self.posture_eligibility = torch.zeros(4, dtype=torch.float32, device=dev)
+            self.posture_rel_arm = torch.zeros(4, dtype=torch.float32, device=dev)
         # Split slowpoke BK fAHP conductance state on the 4 playing DNs
         self.ahp_bk_dn = torch.zeros((4, 1), dtype=torch.float32, device=dev)
+        # M2: Two electrotonically coupled graded APL compartments per hemisphere (vis vs olf)
+        self.v_apl_vis = torch.full((2,), self.v_rest, dtype=torch.float32, device=dev)
+        self.v_apl_olf = torch.full((2,), self.v_rest, dtype=torch.float32, device=dev)
+        self.ge_apl_vis = torch.zeros(2, dtype=torch.float32, device=dev)
+        self.ge_apl_olf = torch.zeros(2, dtype=torch.float32, device=dev)
         # GPU accumulators for non-spiking graded APL/DPM voltage & graded release telemetry
         self.apl_v_sum_gpu = torch.zeros(2, dtype=torch.float32, device=dev)
         self.apl_v_max_gpu = torch.full((2,), self.v_rest, dtype=torch.float32, device=dev)
+        self.apl_v_vis_sum_gpu = torch.zeros(2, dtype=torch.float32, device=dev)
+        self.apl_v_olf_sum_gpu = torch.zeros(2, dtype=torch.float32, device=dev)
+        self.apl_v_vis_max_gpu = torch.full((2,), self.v_rest, dtype=torch.float32, device=dev)
+        self.apl_v_olf_max_gpu = torch.full((2,), self.v_rest, dtype=torch.float32, device=dev)
         self.dpm_v_sum_gpu = torch.zeros(2, dtype=torch.float32, device=dev)
         self.dpm_v_max_gpu = torch.full((2,), self.v_rest, dtype=torch.float32, device=dev)
         self.apl_r_sum_gpu = torch.zeros(2, dtype=torch.float32, device=dev)
@@ -585,13 +647,27 @@ class PureBio139kBrain(Pinnacle139kBrain):
         reset_membrane = kwargs.get("reset_membrane", True)
         if reset_membrane and hasattr(self, "ahp_bk_dn"):
             self.ahp_bk_dn.zero_()
+            self.v_apl_vis.fill_(self.v_rest)
+            self.v_apl_olf.fill_(self.v_rest)
+            self.ge_apl_vis.zero_()
+            self.ge_apl_olf.zero_()
             self.apl_v_sum_gpu.zero_()
             self.apl_v_max_gpu.fill_(self.v_rest)
+            self.apl_v_vis_sum_gpu.zero_()
+            self.apl_v_olf_sum_gpu.zero_()
+            self.apl_v_vis_max_gpu.fill_(self.v_rest)
+            self.apl_v_olf_max_gpu.fill_(self.v_rest)
             self.dpm_v_sum_gpu.zero_()
             self.dpm_v_max_gpu.fill_(self.v_rest)
             self.apl_r_sum_gpu.zero_()
+            if self.gk_machrb is not None:
+                self.gk_machrb.zero_()
             if self._native_posture_idxs is not None:
+                self.ge_posture.zero_()
+                self.gi_posture_rec.zero_()
+                self.ahp_bk_posture.zero_()
                 self.posture_eligibility.zero_()
+                self.posture_rel_arm.zero_()
                 self.buf_posture_tonic.zero_()
                 self.buf_native_posture.zero_()
         return out
@@ -670,15 +746,23 @@ class PureBio139kBrain(Pinnacle139kBrain):
             self.ge.mul_(self.q_syn).add_(both[:n], alpha=self.dg_exc)
             self.gi.mul_(self.q_syn).add_(both[n:], alpha=self.dg_inh)
 
-            # 2. P1-1: Non-spiking graded-potential APL_L/R & DPM_L/R GABAergic release onto real FlyWire targets
-            v_apl = self.v[self.apl_i, 0]
-            dv_apl = (v_apl - self.v_rest).clamp(min=0.0)
-            r_apl = apl_max * (dv_apl / (apl_k + dv_apl))
+            # 2. P1-1 + M2: Localized 2-compartment electrotonic graded APL_L/R (vis vs olf; Amin et al. 2020)
+            #    & graded DPM_L/R GABAergic release onto ALL 5,574 + 3,165 real FlyWire targets
+            exc_apl_vis = torch.mv(self.apl_vis_in_w, self.sp1[self.kc_i, 0])
+            exc_apl_olf = (both[self.apl_i, 0] - exc_apl_vis).clamp_(min=0.0)
+            self.ge_apl_vis.mul_(self.q_syn).add_(exc_apl_vis, alpha=self.dg_exc)
+            self.ge_apl_olf.mul_(self.q_syn).add_(exc_apl_olf, alpha=self.dg_exc)
+
+            dv_apl_vis = (self.v_apl_vis - self.v_rest).clamp(min=0.0)
+            dv_apl_olf = (self.v_apl_olf - self.v_rest).clamp(min=0.0)
+            r_apl_vis = apl_max * (dv_apl_vis / (apl_k + dv_apl_vis))
+            r_apl_olf = apl_max * (dv_apl_olf / (apl_k + dv_apl_olf))
+            r_apl_4 = torch.cat([r_apl_vis, r_apl_olf])
             if self.deterministic_fast_path:
                 for dst, src, weight in self.apl_graded_parts:
-                    self.gi.index_add_(0, dst, (r_apl[src] * weight).unsqueeze(1))
+                    self.gi.index_add_(0, dst, (r_apl_4[src] * weight).unsqueeze(1))
             else:
-                self.gi.index_add_(0, self.apl_out_dst, (r_apl[self.apl_out_src] * self.apl_out_w).unsqueeze(1))
+                self.gi.index_add_(0, self.apl_out_dst, (r_apl_4[self.apl_out_src] * self.apl_out_w).unsqueeze(1))
 
             v_dpm = self.v[self.dpm_i, 0]
             dv_dpm = (v_dpm - self.v_rest).clamp(min=0.0)
@@ -689,12 +773,17 @@ class PureBio139kBrain(Pinnacle139kBrain):
             else:
                 self.gi.index_add_(0, self.dpm_out_dst, (r_dpm[self.dpm_out_src] * self.dpm_out_w).unsqueeze(1))
 
-            # Track graded V_APL / V_DPM / release telemetry on GPU (zero CPU sync)
-            self.apl_v_sum_gpu.add_(v_apl)
-            self.apl_v_max_gpu.copy_(torch.maximum(self.apl_v_max_gpu, v_apl))
+            # Track graded V_APL (vis, olf, mean) / V_DPM / release telemetry on GPU (zero CPU sync)
+            v_apl_mean = 0.5 * (self.v_apl_vis + self.v_apl_olf)
+            self.apl_v_sum_gpu.add_(v_apl_mean)
+            self.apl_v_max_gpu.copy_(torch.maximum(self.apl_v_max_gpu, torch.maximum(self.v_apl_vis, self.v_apl_olf)))
+            self.apl_v_vis_sum_gpu.add_(self.v_apl_vis)
+            self.apl_v_olf_sum_gpu.add_(self.v_apl_olf)
+            self.apl_v_vis_max_gpu.copy_(torch.maximum(self.apl_v_vis_max_gpu, self.v_apl_vis))
+            self.apl_v_olf_max_gpu.copy_(torch.maximum(self.apl_v_olf_max_gpu, self.v_apl_olf))
             self.dpm_v_sum_gpu.add_(v_dpm)
             self.dpm_v_max_gpu.copy_(torch.maximum(self.dpm_v_max_gpu, v_dpm))
-            self.apl_r_sum_gpu.add_(r_apl)
+            self.apl_r_sum_gpu.add_(0.5 * (r_apl_vis + r_apl_olf))
 
             # 3. P1-7: Complementary slow metabotropic mAChR-A/GABA_B 17-MBON -> DN receptor integration
             self.s_mbon_slow.mul_(self.q_mbon_slow).add_(self.sp1[self.mb_slow_src_gpu, 0])
@@ -707,32 +796,47 @@ class PureBio139kBrain(Pinnacle139kBrain):
             self.ahp_bk_dn.mul_(self.q_bk_dn)
             self.ge.index_add_(0, self.vis_idx_gpu, self.buf_vis_ge[m])
             if self._native_posture_idxs is not None:
-                # Supplemental posture drive uses the causal pixel-derived optic signal.
-                # Native recurrent synapses remain present in the sparse matrix.
+                # C7: Pre-membrane central-brain efference/disinhibition synaptic conductance gating
+                # (tau_m = 20 ms preserved, t_ref = 3.0 ms, BK+dSK AHP, ZERO post-spike masking!).
                 tonic = self.buf_posture_tonic
                 cp = CERVICAL_DN_PARAMS
-                self.posture_eligibility.mul_(math.exp(-1.0 / float(cp["tau_eff_hold_ms"])))
-                if self.fast_off_decay:
-                    # OFF switches the efference copy to the shorter release
-                    # time constant. A continuing bar can still sustain grip.
-                    extra = 1.0 / cp["tau_rel_arm_ms"] - 1.0 / cp["tau_eff_hold_ms"]
-                    self.posture_eligibility.mul_(torch.where(
-                        tonic < -cp["tm1_off_thresh"], math.exp(-extra), 1.0))
-                self.posture_eligibility.copy_(torch.maximum(self.posture_eligibility, self.sp1[self.dn_i, 0]))
-                armed = self.posture_eligibility >= float(cp["eff_hold_thresh"])
-                hold = (tonic.clamp(min=0.0) / float(cp["tonic_ref"])).clamp(max=1.25)
-                ext = ((-tonic).clamp(min=0.0) / float(cp["tonic_ref"])).clamp(max=1.5)
-                hold = hold * (tonic > float(cp["tonic_hold_thresh"])) * armed
-                # A sustained bar maintains a previously initiated hold. Blank
-                # pixels cannot re-arm the efference copy after it decays.
-                self.posture_eligibility.copy_(torch.maximum(
-                    self.posture_eligibility, (hold > 0).float() * 0.65))
-                ext = ext * (tonic < -float(cp["tm1_off_thresh"])) * armed
-                # Stronger afferent drive offsets native synaptic load and AHP.
-                posture_ge = torch.cat((hold * 3 * float(cp["g_lc10_to_hold_dn_ns"]),
-                                        ext * 2 * float(cp["g_tm1_to_ext_dn_ns"]))).unsqueeze(1)
-                reciprocal = self.sp1[self.native_posture_i[4:], 0] * float(cp["g_ext_inh_hold_dn_ns"])
-                posture_gi = reciprocal + ext * float(cp["g_tm1_inh_hold_dn_ns"])
+                off_active = tonic < -float(cp["tm1_off_thresh"])
+                self.ahp_bk_posture.mul_(self.q_bk_dn)
+                self.gi_posture_rec.mul_(self.q_posture_rec)
+                # Decay efference hold & release arming; playing DN spikes re-arm both
+                q_eff_hold = math.exp(-1.0 / float(cp["tau_eff_hold_ms"]))
+                q_eff_off = math.exp(-1.0 / float(cp["tau_eff_off_ms"]))
+                q_rel = math.exp(-1.0 / float(cp["tau_rel_arm_ms"]))
+                self.posture_eligibility.mul_(torch.where(off_active, q_eff_off, q_eff_hold))
+                self.posture_rel_arm.mul_(q_rel)
+                self.posture_rel_arm.copy_(torch.maximum(self.posture_rel_arm, self.posture_eligibility))
+                play_sp = self.sp1[self.dn_i, 0]
+                self.posture_eligibility.copy_(torch.maximum(self.posture_eligibility, play_sp))
+                self.posture_rel_arm.copy_(torch.maximum(self.posture_rel_arm, play_sp))
+                # Clear reciprocal hold inhibition when a new playing DN tap arrives
+                self.gi_posture_rec.mul_(1.0 - play_sp.unsqueeze(1))
+
+                hold_gate = (self.posture_eligibility >= float(cp["eff_hold_thresh"])) & (~off_active)
+                rel_gate = self.posture_rel_arm >= float(cp["eff_hold_thresh"])
+                hold_raw = (tonic.clamp(min=0.0) / float(cp["tonic_ref"])).clamp(max=1.25)
+                ext_raw = ((-tonic).clamp(min=0.0) / float(cp["tonic_ref"])).clamp(max=1.5)
+                hold_on = hold_gate & (tonic > float(cp["tonic_hold_thresh"]))
+                ext_on = rel_gate & off_active
+                hold = hold_raw * hold_on.float()
+                ext = ext_raw * ext_on.float()
+                # Sustained bar-hold maintains central-brain hold & release-arming state
+                self.posture_eligibility.copy_(torch.maximum(self.posture_eligibility, hold_on.float() * 0.65))
+                self.posture_rel_arm.copy_(torch.maximum(self.posture_rel_arm, hold_on.float() * 0.65))
+
+                # Physiological fast synaptic conductance update (tau_syn = 2.5 ms) gated BEFORE membrane
+                target_ge = torch.cat((hold * PURE_BIO_POSTURE_HOLD_GE, ext * PURE_BIO_POSTURE_EXT_GE)).unsqueeze(1)
+                self.ge_posture.mul_(self.q_posture_syn).add_(target_ge, alpha=1.0 - self.q_posture_syn)
+                # Shut off residual ge_posture immediately when disarmed/OFF so 0 post-OFF hold spikes fire
+                on_mask = torch.cat((hold_on, ext_on)).unsqueeze(1)
+                self.ge_posture.mul_(on_mask.float())
+                gi_gate = (~on_mask).float() * PURE_BIO_POSTURE_GI_GATE
+                gi_hold_extra = self.gi_posture_rec + (ext * PURE_BIO_POSTURE_OFF_INH).unsqueeze(1)
+                gi_posture = gi_gate + torch.cat((gi_hold_extra, torch.zeros_like(gi_hold_extra)))
 
             self.g_us_pool.mul_(self.q_us_1ms)
             self.s_dan_pool.mul_(self.q_dan_syn)
@@ -747,18 +851,17 @@ class PureBio139kBrain(Pinnacle139kBrain):
             self.ref.sub_(self.dt).clamp_(min=0.0)
             gk_tot = self.ahp + self.gk_ton
             gk_tot.index_add_(0, self.dn_i, self.ahp_bk_dn)
+            if self._native_posture_idxs is not None:
+                gk_tot.index_add_(0, self.native_posture_i, self.ahp_bk_posture)
+            if self.gk_machrb is not None:
+                gk_tot.index_add_(0, self.kc_i, self.gk_machrb)
 
             num = self.v + self.inv_tau * (self.v_rest + self.gi * self.e_inh + gk_tot * self.e_k)
             den = 1.0 + self.inv_tau * (1.0 + self.ge + self.ge_ton + self.gi + gk_tot)
             if self._native_posture_idxs is not None:
-                # Apply supplemental conductances to this integration step only.
-                # Adding them to ge/gi would accumulate them on every millisecond.
-                idx = self.native_posture_i
-                q = self.dt * cp["g_l_ns"] / cp["c_m_pf"]
-                inh = self.gi[idx] + torch.cat((posture_gi, torch.zeros_like(posture_gi)))[:, None]
-                exc = self.ge[idx] + self.ge_ton[idx] + posture_ge
-                num[idx] = self.v[idx] + q * (self.v_rest + inh * self.e_inh + gk_tot[idx] * self.e_k)
-                den[idx] = 1 + q * (1 + exc + inh + gk_tot[idx])
+                # Inject gated synaptic conductances using the brain's real tau_m = 20 ms (self.inv_tau)!
+                num.index_add_(0, self.native_posture_i, gi_posture * (self.e_inh * self.inv_tau))
+                den.index_add_(0, self.native_posture_i, (self.ge_posture + gi_posture) * self.inv_tau)
 
             if gap_scale > 0.0:
                 v_gap = self.v[self.gap_global_gpu]
@@ -772,6 +875,26 @@ class PureBio139kBrain(Pinnacle139kBrain):
 
             v_new = num / den
             self.v.copy_(torch.where(active, v_new, self.v))
+
+            # M2: Exact 2-compartment electrotonic update for graded APL_L/R (vis vs olf)
+            g_ax = self._apl_g_axial
+            gi_a = self.gi[self.apl_i, 0]
+            gi_vis = 0.08 * gi_a
+            v_dpm_c = self.v[self.dpm_i, 0]
+            g_gap_ad = float(p["g_gap_apl_dpm"]) * gap_scale
+            num_vis = self.v_apl_vis + self.inv_tau * (
+                self.v_rest + gi_vis * self.e_inh + g_ax * self.v_apl_olf + g_gap_ad * v_dpm_c
+            )
+            den_vis = 1.0 + self.inv_tau * (1.0 + self.ge_apl_vis + gi_vis + g_ax + g_gap_ad)
+            num_olf = self.v_apl_olf + self.inv_tau * (
+                self.v_rest + gi_a * self.e_inh + g_ax * self.v_apl_vis + g_gap_ad * v_dpm_c
+            )
+            den_olf = 1.0 + self.inv_tau * (1.0 + self.ge_apl_olf + gi_a + g_ax + g_gap_ad)
+            v_vis_new = num_vis / den_vis
+            v_olf_new = num_olf / den_olf
+            self.v_apl_vis.copy_(v_vis_new)
+            self.v_apl_olf.copy_(v_olf_new)
+            self.v[self.apl_i, 0] = 0.5 * (self.v_apl_vis + self.v_apl_olf)
 
             self.v_min_t.copy_(torch.minimum(self.v_min_t, self.v.min()))
             self.v_max_t.copy_(torch.maximum(self.v_max_t, self.v.max()))
@@ -795,6 +918,8 @@ class PureBio139kBrain(Pinnacle139kBrain):
                 m_inf = torch.sigmoid((v_bouton - v_half_ca) * inv_k_ca)
                 self.m_ca_kc.copy_(m_inf + (self.m_ca_kc - m_inf) * self.qm_ca_1ms)
                 drive_ca = (cac_scale * (self.m_ca_kc * self.m_ca_kc) * (e_ca - v_bouton)).clamp_(min=0.0)
+                if self.gk_machrb is not None and self.machrb_ca_supp > 0.0:
+                    drive_ca = drive_ca / (1.0 + self.machrb_ca_supp * self.gk_machrb[:, 0])
                 self.ca_kc.mul_(self.q_ca_1ms).add_(drive_ca, alpha=self.cac_ca_dt)
             else:
                 self.ca_kc.zero_()
@@ -804,6 +929,15 @@ class PureBio139kBrain(Pinnacle139kBrain):
             self.ahp.addcmul_(sp.float(), self.dg_ahp_vec)
             sp_dn_f = sp[self.dn_i].float()
             self.ahp_bk_dn.add_(sp_dn_f, alpha=dg_bk)
+            if self._native_posture_idxs is not None:
+                sp_posture_f = sp[self.native_posture_i].float()
+                self.ahp_bk_posture.add_(sp_posture_f, alpha=dg_bk)
+                sp_ext_f = sp_posture_f[4:, 0]
+                # Central-brain reciprocal inhibition: DN_ext spike suppresses efference hold & inhibits DN_hold
+                self.posture_eligibility.mul_(
+                    torch.where(sp_ext_f > 0.5, float(CERVICAL_DN_PARAMS["eff_hold_ext_spike_decay"]), 1.0)
+                )
+                self.gi_posture_rec.add_(sp_posture_f[4:], alpha=PURE_BIO_POSTURE_REC_INH)
             self.sp_cnt.add_(sp.int())
 
             self.u_ves.copy_(da_u0 + self.q_fac_1ms * (self.u_ves - da_u0))
@@ -840,10 +974,8 @@ class PureBio139kBrain(Pinnacle139kBrain):
                 self.buf_aud_sp_5ms.add_(sp[self.aud_pre_i, 0].float())
             self.buf_dn_out[m].copy_(sp_dn_f[:, 0])
             if self._native_posture_idxs is not None:
-                # The native cells remain part of the brain. Only armed posture
-                # output is routed to the modeled neck tract.
-                self.buf_native_posture[m, :4].copy_((sp[self.native_posture_i[:4], 0] & armed).float())
-                self.buf_native_posture[m, 4:].copy_((sp[self.native_posture_i[4:], 0] & armed).float())
+                # C7: Direct readout of true native FlyWire spikes — ZERO post-spike masking!
+                self.buf_native_posture[m].copy_(sp[self.native_posture_i, 0].float())
 
             self.sp1.copy_(self.sp0)
             self.sp0.copy_(sp.float())
@@ -856,6 +988,10 @@ class PureBio139kBrain(Pinnacle139kBrain):
         dpm_idxs = self.anatomy["landmarks"]["dpm_idxs"]
         apl_v_mean = (self.apl_v_sum_gpu.cpu().numpy() / float(steps)).tolist()
         apl_v_max = self.apl_v_max_gpu.cpu().numpy().tolist()
+        apl_v_vis_mean = (self.apl_v_vis_sum_gpu.cpu().numpy() / float(steps)).tolist()
+        apl_v_olf_mean = (self.apl_v_olf_sum_gpu.cpu().numpy() / float(steps)).tolist()
+        apl_v_vis_max = self.apl_v_vis_max_gpu.cpu().numpy().tolist()
+        apl_v_olf_max = self.apl_v_olf_max_gpu.cpu().numpy().tolist()
         dpm_v_mean = (self.dpm_v_sum_gpu.cpu().numpy() / float(steps)).tolist()
         dpm_v_max = self.dpm_v_max_gpu.cpu().numpy().tolist()
         apl_r_eq_hz = ((self.apl_r_sum_gpu.cpu().numpy() / float(steps)) * 1000.0).tolist()
@@ -864,6 +1000,11 @@ class PureBio139kBrain(Pinnacle139kBrain):
             dpm_spikes=int(cnt[dpm_idxs].sum()),
             apl_v_mean_mv=[round(float(x), 3) for x in apl_v_mean],
             apl_v_max_mv=[round(float(x), 3) for x in apl_v_max],
+            apl_v_vis_mean_mv=[round(float(x), 3) for x in apl_v_vis_mean],
+            apl_v_olf_mean_mv=[round(float(x), 3) for x in apl_v_olf_mean],
+            apl_v_vis_max_mv=[round(float(x), 3) for x in apl_v_vis_max],
+            apl_v_olf_max_mv=[round(float(x), 3) for x in apl_v_olf_max],
+            apl_g_axial=round(float(self._apl_g_axial), 4),
             apl_v_scalar_mean_mv=round(float(np.mean(apl_v_mean)), 3),
             dpm_v_mean_mv=[round(float(x), 3) for x in dpm_v_mean],
             dpm_v_max_mv=[round(float(x), 3) for x in dpm_v_max],

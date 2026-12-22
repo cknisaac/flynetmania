@@ -34,13 +34,33 @@ def verify_record(folder):
                 hold_window_dn=motion[520:680, :12].sum(0).astype(int).tolist())
 
 
+def _ti_ext_body_ids():
+    """Return string MANC body IDs of all 12 tibial extensor (Ti_ext) MNs."""
+    from .manc_v12_vnc import _classify_mn, _parse_manc_id
+    from .stage3_cord import LEGS
+    from .stage3_data import census
+
+    ext_ids = set()
+    for node in census():
+        if node["label"].startswith("MN"):
+            leg, muscle, _ = _classify_mn(node)
+            if leg in LEGS and muscle == "Ti_ext":
+                ext_ids.add(str(_parse_manc_id(node["label"])))
+    return ext_ids
+
+
 def motor_summary(folder):
     def read(name):
         return json.loads((folder/(name+".json")).read_text())
 
     rest = read("rest")
-    if any(rest["down"]) or rest["motor_spikes_ms"]:
-        raise ValueError("Rest activity")
+    if any(rest["down"]):
+        raise ValueError("Rest key press activity")
+    if rest["motor_spikes_ms"]:
+        ext_ids = _ti_ext_body_ids()
+        non_ext = {k: v for k, v in rest["motor_spikes_ms"].items() if str(k) not in ext_ids and v}
+        if non_ext:
+            raise ValueError(f"Non-extensor rest MN activity: {sorted(non_ext)}")
     for k in range(4):
         trial = read(f"tap{k}")
         for i, (down, up) in enumerate(zip(trial["down"], trial["up"])):

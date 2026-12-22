@@ -17,7 +17,7 @@ Before building the simulation, we traced how a real *Drosophila melanogaster* t
 
 ## What we do
 
-The model sees a 416 × 416 grayscale screen every 5 ms. It also hears a generated 120 BPM percussion track. The game keeps note timestamps, target keys and documentary overlays outside the sensory inputs.
+The model sees a 416 × 416 grayscale screen every 5 ms and hears causal audio (real song PCM or `[TimingPoints]`-only percussion through a biomechanical vibrating-arista ear in Levels 1–2, or 6-band percussion in the original Level 5 baseline). The game keeps note timestamps, target keys and documentary overlays outside the sensory inputs.
 
 ```mermaid
 flowchart TD
@@ -55,7 +55,7 @@ flowchart TD
 
 ## The 5 levels
 
-The levels describe which biological systems the simulation includes, building bottom-up from the isolated learning circuit to a full multi-sensory brain and embodied fly — culminating in a single unified **`140,827`-neuron Complete Digital Fly**.
+The levels describe which biological systems the simulation includes, building bottom-up from the isolated learning circuit to a full multi-sensory brain and embodied fly — culminating in the **`140,923`-neuron Wave 2 Level 1 Fly** and opt-in **`163,194`-slot Stage 3 Fly** (full `23,665`-cell `MANC v1.2.3` GPU cord + 6 actuated Hill-muscle legs).
 
 | Level | Main research question | Latest Pinnacle & Baseline Evidence |
 |---|---|---|
@@ -71,11 +71,9 @@ The levels describe which biological systems the simulation includes, building b
 
 ## Results (latest)
 
-### Wave 2 · Level 1 with native posture and online learning
+### Wave 2 & Stage 3 · Level 1 with native posture, full `23,665` `MANC` cord & post-sweep hardening
 
-The [140,923-neuron evaluation](results/wave2-native-003/README.md) averaged **97.23% on four Easy maps** and **85.31% on seven bosses**. The synthetic blind map scored 96.87% with synthesized percussion. All 23 scored runs stayed below 50 Hz across the 1,303 descending neurons. Only the Easy Pool reached 95%.
-
-On the three real training maps, [training from scratch](results/wave2-native-002/README.md) improved accuracy from a calibrated 96.27% to 97.34% at fixed evaluation settings. Vision off scored 0.02%. The [Level 1 walkthrough](research/LEVEL1_COMPLETE_FLY_DETAILED.md) describes the model, including its hand-assigned motor roles and partial VNC.
+The [140,923-neuron Wave 2 evaluation](results/wave2-native-003/README.md) averaged **97.23% on four Easy maps** and **85.31% on seven bosses** (blind synthetic chart 96.87%; all 23 runs `< 50 Hz` across `1,303` DNs). A subsequent end-to-end audit ([CAVEAT_SWEEP_2026_12_22.md](research/CAVEAT_SWEEP_2026_12_22.md)) resolved all 7 Tier-1 and 5 Tier-2 caveats (`124/124` CPU + `17/17` GPU tests PASS), lifting the `163,194`-slot Stage 3 full-cord fly (`23,665` `MANC` + 6 actuated legs + causal AGC arista + localized `APL`) from `58.02% → 96.59%` on untrained `04_cc_omega` (`0` under-keycap traps, `0/1,303` runaway DNs, peak `22.90 Hz` at `t_ref = 3.0 ms`). See the [Level 1 walkthrough](research/LEVEL1_COMPLETE_FLY_DETAILED.md) and [Stage 3 qualification](research/STAGE3_QUALIFICATION.md).
 
 ### Earlier evaluations
 

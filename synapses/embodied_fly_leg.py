@@ -249,7 +249,7 @@ def build_fly_mjcf_xml(mode: str = "tethered", cfg: dict | None = None) -> str:
             <body name="tarsus_{leg_name}" pos="0.034 0 -0.055">
               <joint name="tibia_tarsus_{leg_name}" type="hinge" axis="0 1 0" limited="true" range="-0.45 0.45" stiffness="{tars_stiff:.4f}" damping="{tars_damp:.5f}"/>
               <geom name="tarsus_geom_{leg_name}" type="capsule" fromto="0 0 0 0.018 0 -0.052" size="0.0039" density="1000" contype="0" conaffinity="0" rgba="0.72 0.50 0.25 1"/>
-              <geom name="tarsus_tip_{leg_name}" type="sphere" pos="0.018 0 -0.052" size="0.0075" density="1000" contype="1" conaffinity="2" friction="1.0 0.01 0.001" solref="0.003 1.0" rgba="{rgba}"/>
+              <geom name="tarsus_tip_{leg_name}" type="sphere" pos="0.018 0 -0.052" size="0.0075" density="1000" contype="1" conaffinity="14" friction="1.0 0.01 0.001" solref="0.003 1.0" rgba="{rgba}"/>
               <site name="tarsus_site_{leg_name}" pos="0.018 0 -0.052" size="0.0092" rgba="1 1 1 0"/>
             </body>
           </body>
@@ -258,8 +258,8 @@ def build_fly_mjcf_xml(mode: str = "tethered", cfg: dict | None = None) -> str:
 """)
         keys_xml.append(f"""
     <body name="key_base_{key_name}" pos="{kx:.4f} {ky:.4f} 0.013">
-      <geom name="key_housing_{key_name}" type="box" size="0.033 0.033 0.013" contype="0" conaffinity="0" rgba="0.11 0.14 0.19 1"/>
-      <geom name="key_rim_{key_name}" type="box" pos="0 0 0.012" size="0.034 0.034 0.0018" contype="0" conaffinity="0" rgba="0.20 0.25 0.33 1"/>
+      <geom name="key_housing_{key_name}" type="box" size="0.033 0.033 0.013" contype="8" conaffinity="1" solref="0.001 1.0" solmix="100" rgba="0.11 0.14 0.19 1"/>
+      <geom name="key_rim_{key_name}" type="box" pos="0 0 0.012" size="0.034 0.034 0.0018" contype="8" conaffinity="1" solref="0.001 1.0" solmix="100" rgba="0.20 0.25 0.33 1"/>
       <geom name="key_spring_stem_{key_name}" type="cylinder" pos="0 0 0.016" size="0.006 0.008" contype="0" conaffinity="0" rgba="0.50 0.55 0.62 1"/>
       <body name="key_cap_{key_name}" pos="0 0 {key_center_z - 0.013:.4f}">
         <joint name="key_slide_{key_name}" type="slide" axis="0 0 -1" limited="true"
@@ -271,12 +271,15 @@ def build_fly_mjcf_xml(mode: str = "tethered", cfg: dict | None = None) -> str:
               friction="1.0 0.01 0.001" solref="0.003 1.0" rgba="{rgba}"/>
         <geom name="keycap_top_{key_name}" type="box" pos="0 0 {key_half_z + 0.0005:.4f}"
               size="0.023 0.023 0.0008" contype="0" conaffinity="0" rgba="0.08 0.11 0.16 0.55"/>
+        <geom name="keycap_plunger_{key_name}" type="box" pos="0 0 -0.015"
+              size="0.028 0.028 0.010" density="0" contype="2" conaffinity="1"
+              friction="0.3 0.01 0.001" solref="0.001 1.0" solmix="100" rgba="0.11 0.14 0.19 0"/>
       </body>
     </body>
 """)
         actuators_xml.append(f"""
-    <motor name="act_coxa_{leg_name}" joint="coxa_pitch_{leg_name}" gear="1.0"/>
-    <motor name="act_ft_{leg_name}" joint="femur_tibia_{leg_name}" gear="1.0"/>
+    <motor name="act_coxa_{leg_name}" joint="coxa_pitch_{leg_name}" gear="1.0" ctrllimited="true" ctrlrange="-2.2 3.3"/>
+    <motor name="act_ft_{leg_name}" joint="femur_tibia_{leg_name}" gear="1.0" ctrllimited="true" ctrlrange="-0.7 1.0"/>
 """)
         sensors_xml.append(f"""
     <jointpos name="s_ft_pos_{leg_name}" joint="femur_tibia_{leg_name}"/>
@@ -331,8 +334,9 @@ def build_fly_mjcf_xml(mode: str = "tethered", cfg: dict | None = None) -> str:
     <light name="rim_light" pos="-0.38 -0.35 0.55" dir="0.55 0.48 -0.70" diffuse="0.36 0.46 0.62" specular="0.25 0.30 0.40" castshadow="false"/>
     <camera name="hero_cam" pos="0.365 -0.255 0.275" xyaxes="0.58 0.81 0.0 -0.40 0.29 0.87" fovy="44"/>
     <camera name="front_cam" pos="0.44 0.0 0.25" xyaxes="0.0 1.0 0.0 -0.45 0.0 0.89" fovy="44"/>
-    <geom name="stage" type="plane" size="0.65 0.65 0.05" material="stage_mat" contype="4" conaffinity="4"/>
-    <geom name="key_deck" type="box" pos="0.052 0 0.002" size="0.135 0.205 0.002" contype="0" conaffinity="0" rgba="0.07 0.09 0.13 1"/>
+    <geom name="stage" type="plane" size="0.65 0.65 0.05" material="stage_mat" contype="4" conaffinity="5"/>
+    <geom name="key_deck" type="box" pos="0.052 0 0.002" size="0.135 0.205 0.002" contype="8" conaffinity="1" solref="0.001 1.0" solmix="100" rgba="0.07 0.09 0.13 1"/>
+    <geom name="key_switch_plate" type="box" pos="0.052 0 0.015" size="0.35 0.35 0.015" contype="8" conaffinity="1" friction="0.3 0.01 0.001" solref="0.001 1.0" solmix="100" solimp="0.96 0.995 0.0005" rgba="0.07 0.09 0.13 0"/>
     {tether_visual}
     <body name="thorax" pos="0 0 {thorax_z:.4f}">
       {thorax_joints}

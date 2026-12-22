@@ -30,12 +30,12 @@ def run(folder, blank=False):
     seed = 8100
     cns, w = create_fly("compartment_da", "motor", True)
     b = cns.brain
-    b.t_ref_vec[b.native_posture_i[:4], 0] = 4.
     bridge = Stage3Bridge.from_wave2(cns, Cord())
     bridge.reset(rng_seed=seed)
+    hold_ref_ms = float(b.t_ref_vec[b.native_posture_i[:4], 0].mean().item())
     info = dict(stage="visual_off" if blank else "untrained", step=0, seed=seed,
                 revision=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-                config=dict(cns.config, hold_ref_ms=4, body="stage3", audio="silent",
+                config=dict(cns.config, hold_ref_ms=hold_ref_ms, body="stage3", audio="silent",
                             world="off", feedback=True, modeled_neck=True),
                 digest=chart.digest(), checkpoint="checkpoint.npz", learn=False)
     (folder/"config.json").write_text(json.dumps(info, indent=2))
@@ -58,7 +58,7 @@ def run(folder, blank=False):
     with np.load(folder/"initial.npz") as a, np.load(folder/"checkpoint.npz") as z:
         if any(not np.array_equal(a[k], z[k]) for k in a.files):
             raise RuntimeError("Frozen state changed")
-    downs, ups = bridge.key_events()
+    downs, ups = bridge.finalize_events()
     lead = visual["lead_in_ms"]
     rates = b.get_summary_rates()["rates_hz"][cns.brain_anatomy["cmap"]["all_dn_idxs"]]
     info.update(runaway=int((rates > 50).sum()), peak_hz=float(np.max(rates)),

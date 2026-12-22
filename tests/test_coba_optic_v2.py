@@ -38,6 +38,7 @@ from synapses.coba_optic_v2 import (
     compute_dark_equilibria,
     measure_t4_t5_direction_selectivity,
     run_coba_optic_v2_5ms,
+    sample_microsaccadic_boxeye,
     verify_coba_optic_v2_gates,
 )
 from synapses.level5_pure_bio_v2 import load_pure_bio_weights_npz
@@ -45,7 +46,16 @@ from synapses.level5_v2_fast_engine import prepare_fast_connectomes, run_v2_fast
 from synapses.level5_v2_spaced_training import load_trained_weights_npz
 from synapses.level5_v2_unified import load_v2_connectomes
 from synapses.osu_5k_challenger import _score_episode_challenger
-from synapses.osu_mania_fly_arena import FRAME_SIZE, parse_osu_4k
+from synapses.osu_mania_fly_arena import (
+    DT_MS,
+    FRAME_SIZE,
+    OsuChart,
+    OsuNote,
+    TimingPoint,
+    parse_osu_4k,
+    render_osu_4k_movie as arena_render_osu_4k_movie,
+    scroll_speed_geometry,
+)
 from synapses.osu_optic_lobe_v7 import (
     build_multistrip_boxeye_projections,
     get_boxeye,
@@ -53,7 +63,13 @@ from synapses.osu_optic_lobe_v7 import (
 )
 from synapses.osu_pinnacle import OUT_DIR as PINNACLE_OUT_DIR, WEIGHTS_OUT_NPZ
 from synapses.osu_user_pool_multispeed import load_cached_speed_stream
-from synapses.osu_user_pool_trainer import POOL_DIR, synthesize_chart_audio_1ms
+from synapses.osu_user_pool_trainer import (
+    POOL_DIR,
+    build_osu_frame_schedule,
+    render_osu_4k_movie,
+    render_osu_frame_batch,
+    synthesize_chart_audio_1ms,
+)
 
 PURE_BIO_L5_DIR = Path("results/pure-bio-level5-001")
 PURE_BIO_L5_WEIGHTS_NPZ = PURE_BIO_L5_DIR / "pure_bio_l5_weights.npz"
@@ -505,3 +521,258 @@ def test_coba_v2_full_gates_and_04_cc_omega_cpu_drop_in_parity():
         assert abs(
             (ev_pb2["ln_hold_coverage"] or 0.0) - (ev_pb1["ln_hold_coverage"] or 0.0)
         ) <= 0.015
+
+
+def _render_synthetic_strips_cpu(
+    notes: list[OsuNote],
+    duration_ms: int,
+    scroll_speed: float,
+    *,
+    timing_points: tuple[TimingPoint, ...] = (TimingPoint(0.0, 500.0, 4, True),),
+    render_sv: bool = False,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, int, int]:
+    """Render synthetic notes through CPU BoxEye 4-strip projection for optic tests."""
+    ch = OsuChart(
+        title="synth",
+        artist="synth",
+        creator="test",
+        version="4K",
+        circle_size=4.0,
+        overall_difficulty=9.0,
+        timing_points=timing_points,
+        notes=tuple(notes),
+        duration_ms=duration_ms,
+    )
+    pf, _, _, lead, n_frames = build_osu_frame_schedule(
+        ch, scroll_speed=scroll_speed, render_sv=render_sv
+    )
+    eye, yx, dev = get_boxeye(device="cpu")
+    p_stack = torch.as_tensor(
+        np.stack(build_multistrip_boxeye_projections(yx), axis=1),
+        dtype=torch.float32,
+        device=dev,
+    )
+    chunks = []
+    with torch.no_grad(), torch.device(dev):
+        for s0 in range(0, n_frames, 128):
+            s1 = min(n_frames, s0 + 128)
+            arr = render_osu_frame_batch(pf, s0, s1)
+            e = eye(torch.as_tensor(arr, dtype=torch.float32, device=dev)[None])[0, :, 0]
+            chunks.append(torch.einsum("tr,rsk->tsk", e, p_stack).clamp(min=0.0).cpu().numpy())
+    st = np.concatenate(chunks, axis=0)
+    k = int(np.argmax(np.max(st[:, 0, :], axis=0))) if notes else 0
+    return st[:, 0, :], st[:, 1, :], st[:, 2, :], st[:, 3, :], lead, k
+
+
+def test_coba_v2_c5_speed_accuracy_lc4_stability_and_low_contrast_t4():
+    """Verify <=6% speed error & <=6 ms LC4 drift across S=15..35 plus low-contrast amp=0.10 T4."""
+    lc4_dts: list[float] = []
+    for spd in (15.0, 20.0, 25.0, 28.0, 30.0, 35.0):
+        _, v_true = scroll_speed_geometry(spd)
+        notes = [
+            OsuNote(lane=0, key=1, start_ms=1200.0 + i * 500.0, end_ms=1200.0 + i * 500.0, is_ln=False)
+            for i in range(8)
+        ]
+        sh, sp, sm, shi, lead, k = _render_synthetic_strips_cpu(notes, 6000, spd)
+        res = compute_coba_optic_v2_streams(
+            np.zeros_like(sh), sh, sp, sm, shi, include_cfg_probes=False
+        )
+        v_est = float(res["v_speed_env_trace"][-1])
+        rel_err = abs(v_est - v_true) / v_true
+        assert rel_err <= 0.06, f"S={spd}: v_est={v_est:.4f} vs v_true={v_true:.4f} ({rel_err:.2%})"
+        if spd == 28.0:
+            assert rel_err <= 0.04
+
+        t_last = 1200.0 + lead + 7 * 500.0
+        f_last = int(round(t_last / DT_MS))
+        win = -res["dn4_eff"][f_last - 20 : f_last + 20, k]
+        assert float(np.max(win)) > 0.015
+        dt_pk = (f_last - 20 + int(np.argmax(win))) * float(DT_MS) - t_last
+        lc4_dts.append(dt_pk)
+
+    assert max(lc4_dts) - min(lc4_dts) <= 6.0
+
+    # Verify T4 does not drop out at S=15 or low-contrast amp=0.10
+    for spd in (15.0, 20.0, 28.0):
+        notes_amp = [OsuNote(lane=0, key=1, start_ms=1200.0, end_ms=1200.0, is_ln=False)]
+        sh, sp, sm, shi, _, _ = _render_synthetic_strips_cpu(notes_amp, 3000, spd)
+        scale = 0.10 / max(1e-6, float(np.max(sh)))
+        r_amp = compute_coba_optic_v2_streams(
+            np.zeros_like(sh), sh * scale, sp * scale, sm * scale, shi * scale, include_cfg_probes=False
+        )
+        assert r_amp["stats"]["t4_out_peak"] > 0.01
+
+
+def test_coba_v2_c5_sv_step_settling_and_dark_pause_hold():
+    """Verify fast (<1.0 s) SV-step tracking AND zero-leak speed hold over a 10 s dark pause."""
+    # 1. Synthetic 2.0x up / 0.5x down SV-step fixture via opt-in render_sv=True (S=25: 0.65x <-> 1.30x)
+    tps = (
+        TimingPoint(0.0, 500.0, 4, True),
+        TimingPoint(1000.0, -153.84615, 4, False),  # 0.65x (0.3221 px/ms)
+        TimingPoint(4000.0, -76.92308, 4, False),   # 1.30x (0.6443 px/ms, 2x step)
+        TimingPoint(7000.0, -153.84615, 4, False),  # 0.65x (0.3221 px/ms, 0.5x step)
+    )
+    notes_sv = (
+        [OsuNote(lane=0, key=1, start_ms=1300.0 + i * 250.0, end_ms=1300.0 + i * 250.0, is_ln=False) for i in range(11)]
+        + [OsuNote(lane=0, key=1, start_ms=4200.0 + i * 200.0, end_ms=4200.0 + i * 200.0, is_ln=False) for i in range(14)]
+        + [OsuNote(lane=0, key=1, start_ms=7300.0 + i * 250.0, end_ms=7300.0 + i * 250.0, is_ln=False) for i in range(11)]
+    )
+    sh, sp, sm, shi, lead, _ = _render_synthetic_strips_cpu(
+        notes_sv, 10500, 25.0, timing_points=tps, render_sv=True
+    )
+    r_sv = compute_coba_optic_v2_streams(
+        np.zeros_like(sh), sh, sp, sm, shi, include_cfg_probes=False
+    )
+    ve = r_sv["v_speed_env_trace"]
+    _, v25 = scroll_speed_geometry(25.0)
+    v_lo, v_hi = 0.65 * v25, 1.30 * v25
+    v_p1 = float(ve[int((3900 + lead) / DT_MS)])
+    v_up_1s = float(ve[int((5000 + lead) / DT_MS)])
+    v_p2 = float(ve[int((6900 + lead) / DT_MS)])
+    v_dn_1s = float(ve[int((8000 + lead) / DT_MS)])
+    v_p3 = float(ve[int((9900 + lead) / DT_MS)])
+    assert abs(v_p1 - v_lo) / v_lo <= 0.05
+    assert abs(v_up_1s - v_hi) / v_hi <= 0.05
+    assert abs(v_p2 - v_hi) / v_hi <= 0.05
+    assert abs(v_dn_1s - v_lo) / v_lo <= 0.06
+    assert abs(v_p3 - v_lo) / v_lo <= 0.05
+
+    # 2. 10 s dark pause after S=20 must hold v_speed_env within <2% (no leak back to 0.58)
+    notes_p = [
+        OsuNote(lane=0, key=1, start_ms=1200.0 + i * 350.0, end_ms=1200.0 + i * 350.0, is_ln=False)
+        for i in range(6)
+    ]
+    sh_p, sp_p, sm_p, shi_p, lead_p, _ = _render_synthetic_strips_cpu(notes_p, 14000, 20.0)
+    r_p = compute_coba_optic_v2_streams(
+        np.zeros_like(sh_p), sh_p, sp_p, sm_p, shi_p, include_cfg_probes=False
+    )
+    v_before = float(r_p["v_speed_env_trace"][int((1200 + lead_p + 5 * 350 + 200) / DT_MS)])
+    v_after_10s = float(r_p["v_speed_env_trace"][-1])
+    assert abs(v_after_10s - v_before) / v_before <= 0.02
+
+
+def test_coba_v2_c5_post_ln_short_gap_lc4_recovery_and_lc10_release():
+    """Verify post-LN 55-80 ms gaps recover LC4 ON detection cleanly without LC10 hold hangover."""
+    iso_sh, iso_sp, iso_sm, iso_shi, _, k_iso = _render_synthetic_strips_cpu(
+        [OsuNote(lane=0, key=1, start_ms=1200.0, end_ms=1200.0, is_ln=False)], 3000, 28.0
+    )
+    r_iso = compute_coba_optic_v2_streams(
+        np.zeros_like(iso_sh), iso_sh, iso_sp, iso_sm, iso_shi, include_cfg_probes=False
+    )
+    iso_lc4 = float(np.max(-r_iso["dn4_eff"][:, k_iso]))
+    assert iso_lc4 > 0.015
+
+    for gap_ms, min_ratio in ((55.0, 0.20), (60.0, 0.55), (80.0, 0.85)):
+        notes = [
+            OsuNote(lane=0, key=1, start_ms=1200.0, end_ms=1500.0, is_ln=True),
+            OsuNote(lane=0, key=1, start_ms=1500.0 + gap_ms, end_ms=1500.0 + gap_ms, is_ln=False),
+        ]
+        sh, sp, sm, shi, lead, k = _render_synthetic_strips_cpu(notes, 3500, 28.0)
+        r = compute_coba_optic_v2_streams(
+            np.zeros_like(sh), sh, sp, sm, shi, include_cfg_probes=False
+        )
+        f_tap = int(round((1500.0 + gap_ms + lead) / DT_MS))
+        pk_next = float(np.max(-r["dn4_eff"][f_tap - 10 : f_tap + 10, k]))
+        assert pk_next >= min_ratio * iso_lc4
+        # Subsequent tap is NOT held as a fake LN after tap settles
+        assert float(np.max(r["tonic4_signed"][f_tap + 8 :, k])) <= 0.05
+
+
+def test_coba_v2_c5_rapid_taps_zero_false_lc10_and_genuine_lns_hold():
+    """Verify 0 false LC10 holds on rapid 50/100 ms taps while genuine LNs hold cleanly."""
+    for spd, isi in ((28.0, 50.0), (20.0, 50.0), (15.0, 100.0)):
+        for n_taps in (2, 6):
+            notes = [
+                OsuNote(lane=0, key=1, start_ms=1200.0 + i * isi, end_ms=1200.0 + i * isi, is_ln=False)
+                for i in range(n_taps)
+            ]
+            sh, sp, sm, shi, _, k = _render_synthetic_strips_cpu(notes, 3500, spd)
+            r = compute_coba_optic_v2_streams(
+                np.zeros_like(sh), sh, sp, sm, shi, include_cfg_probes=False
+            )
+            assert int(np.sum(r["tonic4_signed"][:, k] > 0.2)) == 0
+
+    for spd in (15.0, 20.0, 28.0):
+        for dur in (100.0, 200.0, 300.0):
+            notes = [OsuNote(lane=0, key=1, start_ms=1200.0, end_ms=1200.0 + dur, is_ln=True)]
+            sh, sp, sm, shi, lead, k = _render_synthetic_strips_cpu(notes, 3000, spd)
+            r = compute_coba_optic_v2_streams(
+                np.zeros_like(sh), sh, sp, sm, shi, include_cfg_probes=False
+            )
+            f0 = int(round((1200.0 + lead) / DT_MS))
+            f1 = int(round((1200.0 + dur + lead) / DT_MS))
+            pos_mask = r["tonic4_signed"][f0:f1, k] > 0.2
+            assert bool(pos_mask[0])  # latches promptly at LN hit (0 ms delay)
+            assert float(np.mean(pos_mask)) >= 0.70
+
+
+def test_coba_v2_m3_opt_in_render_sv_and_microsaccadic_boxeye_2d():
+    """Verify opt-in render_sv SV integration, render_sv=False parity, and 2D microsaccade shift."""
+    ch_sv = OsuChart(
+        title="sv_fixture",
+        artist="test",
+        creator="test",
+        version="4K",
+        circle_size=4.0,
+        overall_difficulty=9.0,
+        timing_points=(
+            TimingPoint(0.0, 500.0, 4, True),
+            TimingPoint(1000.0, -200.0, 4, False),  # 0.5x SV
+            TimingPoint(3000.0, -50.0, 4, False),   # 2.0x SV
+        ),
+        notes=(
+            OsuNote(lane=0, key=1, start_ms=1500.0, end_ms=1500.0, is_ln=False),
+            OsuNote(lane=0, key=1, start_ms=3400.0, end_ms=3400.0, is_ln=False),
+        ),
+        duration_ms=5000,
+    )
+
+    # 1. render_sv=False (default) is bit-exact with osu_mania_fly_arena.render_osu_4k_movie
+    bank_arena, ids_arena, *_ = arena_render_osu_4k_movie(ch_sv, scroll_speed=22.0)
+    bank_def, ids_def, *_ = render_osu_4k_movie(ch_sv, scroll_speed=22.0, render_sv=False)
+    assert np.array_equal(bank_arena.tiles, bank_def.tiles)
+    assert np.array_equal(ids_arena, ids_def)
+
+    # 2. render_sv=True produces distinct 0.5x and 2.0x scroll velocities along Y
+    pf_sv, _, _, lead_sv, _ = build_osu_frame_schedule(ch_sv, scroll_speed=22.0, render_sv=True)
+    _, v_base = scroll_speed_geometry(22.0)
+    # Note 1 within strictly 0.5x window [1050, 1500]
+    y_slow = [
+        pf_sv[f][0][0][1]
+        for f in range(int((1080 + lead_sv) / DT_MS), int((1490 + lead_sv) / DT_MS))
+        if pf_sv[f][0]
+    ]
+    v_slow = (y_slow[-1] - y_slow[0]) / (float(DT_MS) * (len(y_slow) - 1))
+    # Note 2 within strictly 2.0x window [3050, 3400]
+    y_fast = [
+        pf_sv[f][0][0][1]
+        for f in range(int((3080 + lead_sv) / DT_MS), int((3390 + lead_sv) / DT_MS))
+        if pf_sv[f][0]
+    ]
+    v_fast = (y_fast[-1] - y_fast[0]) / (float(DT_MS) * (len(y_fast) - 1))
+    assert abs(v_slow - 0.5 * v_base) / (0.5 * v_base) <= 0.03
+    assert abs(v_fast - 2.0 * v_base) / (2.0 * v_base) <= 0.03
+    assert v_fast > 3.5 * v_slow
+
+    # 3. 2D sample_microsaccadic_boxeye: exact 0 on blank, causal at t+1, active spatial shift
+    eye, yx, _ = get_boxeye(device="cpu")
+    proj_np = np.stack(build_multistrip_boxeye_projections(yx), axis=1)
+    blank_2d = np.full((25, FRAME_SIZE, FRAME_SIZE), 0.5, dtype=np.float32)
+    blank_2d[:, 270:274, :] = 0.15
+    st_bl, xm_bl = sample_microsaccadic_boxeye(blank_2d, eye, proj_np, enable_microsaccades=True)
+    assert float(np.max(np.abs(st_bl))) == 0.0
+    assert float(np.max(np.abs(xm_bl))) == 0.0
+
+    arr_bar = render_osu_frame_batch(pf_sv, int((1350 + lead_sv) / DT_MS), int((1550 + lead_sv) / DT_MS))
+    st_on, xm_on = sample_microsaccadic_boxeye(arr_bar, eye, proj_np, enable_microsaccades=True)
+    st_off, xm_off = sample_microsaccadic_boxeye(arr_bar, eye, proj_np, enable_microsaccades=False)
+    assert float(np.max(xm_on)) > 0.3
+    assert float(np.max(xm_off)) == 0.0
+    assert float(np.max(np.abs(st_on - st_off))) > 1e-4
+
+    # Strict causality: perturbing t >= 20 leaves frames < 20 bit-identical
+    arr_pert = arr_bar.copy()
+    arr_pert[20:] = 1.0
+    st_pert, xm_pert = sample_microsaccadic_boxeye(arr_pert, eye, proj_np, enable_microsaccades=True)
+    assert np.array_equal(st_on[:20], st_pert[:20])
+    assert np.array_equal(xm_on[:20], xm_pert[:20])

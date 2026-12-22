@@ -42,14 +42,18 @@ major *Drosophila* visual-system biophysical mechanisms (`281` named core optic 
        delayed OFF GABA inhibition (`E_inh = -75 mV`).
      - Both `T4` (ON) and `T5` (OFF) drive wide-field **`VS`** (`1` cell, true physiological
        `C_m = 20.0 pF, g_L = 1.0 nS => tau_VS = 20.0 ms`; Joesch et al. 2008; Schnell et al. 2010)
-       in push-pull, feeding the separate slow central speed-adaptation envelope (`tau = 7.5 s`).
+       in push-pull, feeding a causal activity-gated dual-timescale central optic-flow tracker
+       (fast + slow conductance-weighted tracking during active `T4/T5` motion events, zero leak
+       hold during silent/dark pauses).
 
   4. **Active Photomechanical Rhabdomere Microsaccades
      (*Juusola et al. 2017 eLife*; *Kemppainen et al. 2022 PNAS*):**
-     Causal `PIP2`-hydrolysis-triggered photomechanical rhabdomere contraction state per
-     ommatidial strip (`tau_rise = 6.0 ms`, `tau_relax = 25.0 ms`, lateral/axial shift
-     `0.0..1.8 um`, dynamic spatial acceptance narrowing) that transiently sharpens moving-bar
-     edge contrast during onset (`enable_microsaccades: bool = True` toggle for direct ablation).
+     Inside `_run_coba_optic_v2_njit`, causal `PIP2`-hydrolysis-triggered contraction state per
+     ommatidial strip (`tau_rise = 6.0 ms`, `tau_relax = 25.0 ms`, `0.0..1.8 um`) models
+     dynamic acceptance-narrowing contrast and inter-strip edge-gradient sharpening on the 1D
+     pre-extracted strip traces (`enable_microsaccades: bool = True` toggle for ablation).
+     For true 2D spatial sub-pixel ommatidial shifts on raw 2D frames `(T, H, W)`, use the
+     optional `sample_microsaccadic_boxeye(...)` helper.
 """
 from __future__ import annotations
 
@@ -142,6 +146,8 @@ COBA_OPTIC_V2_DEFAULT_CFG: dict[str, float] = {
     "g_his_max_ns": 5.0,
     "g_his_l3_max_ns": 5.5,
     "tau_l1_ad_ms": 13.0,
+    "tau_l1_fall_ms": 4.0,            # fast dimming recovery for short post-LN gaps
+    "l1_gap_gain": 0.65,              # post-dip contrast-increment recovery gain on s_hit
     "tau_l2_ad_ms": 22.0,
     "tau_l2_tap_ad_ms": 12.0,
     # Medulla: True L1 GluCl-alpha disinhibition onto Mi1/Tm3 (16) & Mi4 (16),
@@ -163,34 +169,42 @@ COBA_OPTIC_V2_DEFAULT_CFG: dict[str, float] = {
     "v_th_tm1_mv": -55.0,
     "tm1_out_scale": 42.0,
     # True 3-Arm Hybrid T4 ON (64 subunits) + T5 OFF (64 subunits) -> VS (1 cell, tau_m = 20 ms)
-    # -> Central Speed-Adaptation Envelope (tau = 7.5 s)
+    # -> Activity-Gated Dual-Timescale Speed Tracker (fast + slow active, zero-leak pause hold)
     "vs_dy_px": 26.0,
     "vs_v_init_px_ms": 0.58,
-    "vs_v_ref_px_ms": 0.5948,
-    "vs_v_min_px_ms": 0.30,
-    "vs_v_max_px_ms": 1.00,
+    "vs_v_ref_px_ms": 0.6939,
+    "vs_v_min_px_ms": 0.25,
+    "vs_v_max_px_ms": 1.15,
     "vs_v_gain_mv": 40.0,
-    "v_th_t4_mi1_mv": -46.0,
-    "g_mi9_to_t4_glucl_ns": 5.5,      # trailing preferred-side Mi9 tonic GluCl-alpha onto T4
+    "v_th_t4_mi1_mv": -59.0,
+    "t4_mi1_scale": 8.5,
+    "t4_mi1_lag_ms": -6.0,            # trailing-arm centroid phase alignment (clamped to [1, 126] ms)
+    "tau_t4_ct1_ms": 8.5,
+    "t4_ct1_shunt": 0.72,
+    "g_mi9_to_t4_glucl_ns": 7.5,      # trailing preferred-side Mi9 tonic GluCl-alpha onto T4
     "ablate_mi9_t4": 0.0,             # 1.0 freezes Mi9 at dark tonic inhibition (ablation test)
-    "g_t4_mi1_base_ns": 0.35,         # central direct Mi1/Tm3 fast ON ACh onto T4
-    "g_t4_coinc_ns": 11.0,            # velocity-matched dendritic ACh coincidence on T4
+    "g_t4_mi1_base_ns": 0.10,         # central direct Mi1/Tm3 fast ON ACh onto T4
+    "g_t4_coinc_ns": 18.0,            # geometric-mean dendritic ACh coincidence on T4
     "g_mi4_to_t4_gaba_ns": 12.0,      # leading null-side Mi4/CT1 delayed ON GABA onto T4
-    "v_th_t4_out_mv": -40.0,
+    "v_th_t4_out_mv": -47.0,
     "g_t4_to_vs_ns": 72.0,            # T4 ON push-pull conductance onto 20 pF / 1.0 nS VS
     # T5 OFF EMD (64 subunits)
     "v_th_tm9_t5_mv": -47.0,          # trailing Tm9 OFF rebound threshold (above -50 mV rest)
+    "t5_tm9_lag_ms": 2.0,             # causal Tm9_hi trailing-arm lag compensation (ms)
+    "t5_ct1_shunt": 0.95,             # crisp T5 CT1 onset shunting
     "v_th_t5_tm1_mv": -45.0,          # central Tm1/Tm2 fast OFF threshold
-    "g_t5_tm1_base_ns": 0.30,         # central direct Tm1/Tm2 OFF excitation onto T5
+    "g_t5_tm1_base_ns": 0.15,         # central direct Tm1/Tm2 OFF excitation onto T5
     "g_t5_coinc_ns": 8.0,             # trailing Tm9 x central Tm1/Tm2 OFF coincidence on T5
     "g_ct1_to_t5_gaba_ns": 14.0,      # leading null-side Tm4/CT1 delayed OFF GABA onto T5
     "tau_tm4_ct1_ms": 14.0,           # leading Tm4/CT1 OFF inhibition time constant
     "v_th_t5_out_mv": -40.0,
-    "g_t5_to_vs_ns": 12.0,            # T5 OFF push-pull conductance onto 20 pF / 1.0 nS VS
+    "g_t5_to_vs_ns": 16.0,            # T5 OFF push-pull conductance onto 20 pF / 1.0 nS VS
     "tau_speed_adapt_ms": TAU_SPEED_ADAPT_MS,
-    "c_speed_adapt_pf": 6000.0,
+    "c_speed_adapt_pf": 2200.0,       # fast active speed-tracking capacitance (~250 ms eff tau)
+    "c_speed_slow_pf": 8000.0,        # slow active speed stabilizer capacitance
+    "w_speed_fast": 0.70,             # dual-timescale fast/slow blend weight
     # LC4/LPLC2 speed-compensated ON projection (4 cells)
-    "vs_comp_gain_px": 16.0,
+    "vs_comp_gain_px": 18.0,
     "g_lc4_max_ns": 4.5,
     "v_th_lc4_mv": -58.5,
     "lc4_out_scale": 190.0,
@@ -198,6 +212,7 @@ COBA_OPTIC_V2_DEFAULT_CFG: dict[str, float] = {
     "off_delay_px": 12.0,
     "bar_thresh": 0.28,
     "bar_confirm_px": 14.0,
+    "mi4_body_ceil_s": 0.485,         # upper s_mid plateau rejecting 1.0 overlapping tap heads
     "mid_off_thresh": 0.18,
     "hit_off_thresh": 0.15,
     "lc10_hold_base": 0.42,
@@ -367,6 +382,8 @@ def _run_coba_optic_v2_njit(
     g_his_max_ns: float,
     g_his_l3_max_ns: float,
     tau_l1_ad_ms: float,
+    tau_l1_fall_ms: float,
+    l1_gap_gain: float,
     tau_l2_ad_ms: float,
     tau_l2_tap_ad_ms: float,
     g_bg_mi1_ns: float,
@@ -392,6 +409,10 @@ def _run_coba_optic_v2_njit(
     vs_v_max_px_ms: float,
     vs_v_gain_mv: float,
     v_th_t4_mi1_mv: float,
+    t4_mi1_scale: float,
+    t4_mi1_lag_ms: float,
+    tau_t4_ct1_ms: float,
+    t4_ct1_shunt: float,
     g_mi9_to_t4_glucl_ns: float,
     ablate_mi9_t4: float,
     g_t4_mi1_base_ns: float,
@@ -400,6 +421,8 @@ def _run_coba_optic_v2_njit(
     v_th_t4_out_mv: float,
     g_t4_to_vs_ns: float,
     v_th_tm9_t5_mv: float,
+    t5_tm9_lag_ms: float,
+    t5_ct1_shunt: float,
     v_th_t5_tm1_mv: float,
     g_t5_tm1_base_ns: float,
     g_t5_coinc_ns: float,
@@ -409,6 +432,8 @@ def _run_coba_optic_v2_njit(
     g_t5_to_vs_ns: float,
     tau_speed_adapt_ms: float,
     c_speed_adapt_pf: float,
+    c_speed_slow_pf: float,
+    w_speed_fast: float,
     vs_comp_gain_px: float,
     g_lc4_max_ns: float,
     v_th_lc4_mv: float,
@@ -416,6 +441,7 @@ def _run_coba_optic_v2_njit(
     off_delay_px: float,
     bar_thresh: float,
     bar_confirm_px: float,
+    mi4_body_ceil_s: float,
     mid_off_thresh: float,
     hit_off_thresh: float,
     lc10_hold_base: float,
@@ -563,12 +589,14 @@ def _run_coba_optic_v2_njit(
 
     cm_vs = C_M_VS_PF
     gl_vs = G_L_VS_NS
-    r_env_leak = 1.0 / tau_speed_adapt_ms
-    inv_c_speed_adapt = 1.0 / c_speed_adapt_pf
+    inv_c_speed_fast = 1.0 / c_speed_adapt_pf
+    inv_c_speed_slow = 1.0 / c_speed_slow_pf
 
     # Decay factors at dt = 1 ms
     q_l1 = math.exp(-dt / tau_l1_ad_ms)
     one_m_ql1 = 1.0 - q_l1
+    q_l1_fall = math.exp(-dt / tau_l1_fall_ms)
+    one_m_ql1_fall = 1.0 - q_l1_fall
     q_l2 = math.exp(-dt / tau_l2_ad_ms)
     one_m_ql2 = 1.0 - q_l2
     q_l2_tap = math.exp(-dt / tau_l2_tap_ad_ms)
@@ -578,16 +606,24 @@ def _run_coba_optic_v2_njit(
     q_micro_relax = math.exp(-dt / tau_micro_relax_ms)
     q_pip2 = math.exp(-dt / tau_pip2_adapt_ms)
     one_m_qpip2 = 1.0 - q_pip2
+    q_pip2_fall = math.exp(-dt / 8.0)
+    one_m_qpip2_fall = 1.0 - q_pip2_fall
     inv_micro_max = 1.0 / micro_max_um if micro_max_um > 1e-6 else 0.0
     use_micro = enable_microsaccades > 0.5
     mi9_ablated = ablate_mi9_t4 > 0.5
 
     q_ct1 = math.exp(-dt / 4.0)
     one_m_qct1 = 1.0 - q_ct1
+    q_t4_ct1 = math.exp(-dt / tau_t4_ct1_ms)
+    one_m_qt4_ct1 = 1.0 - q_t4_ct1
     q_tm4 = math.exp(-dt / tau_tm4_ct1_ms)
     one_m_qtm4 = 1.0 - q_tm4
     q_mi4_pre = math.exp(-dt / 8.0)
     one_m_qmi4_pre = 1.0 - q_mi4_pre
+    t4_lag_steps = int(round(t4_mi1_lag_ms / dt))
+    t5_lag_steps = int(round(t5_tm9_lag_ms / dt))
+    if t5_lag_steps < 0:
+        t5_lag_steps = 0
 
     # Exact steady-state Mi4 thresholds calibrated to v2 GluCl-alpha disinhibition
     v_mi4_bar_th = _steady_mi4_v_for_s(
@@ -622,6 +658,12 @@ def _run_coba_optic_v2_njit(
         s_full_ref = mid_off_thresh + s_mid_gap
     v_mi4_full = _steady_mi4_v_for_s(
         s_full_ref,
+        g_photo_max_ns, v_half_hist_mv, k_hist_mv, g_his_l3_max_ns, v_l3_dark,
+        g_l3_to_mi9_ns, v_mi9_rest, v_mi9_glu_zero_mv,
+        g_bg_mi4_ns, g_glucl_mi4_dark, w_l1_mi4_glucl, w_mi9_mi4_glucl,
+    )
+    v_mi4_body_ceil = _steady_mi4_v_for_s(
+        mi4_body_ceil_s,
         g_photo_max_ns, v_half_hist_mv, k_hist_mv, g_his_l3_max_ns, v_l3_dark,
         g_l3_to_mi9_ns, v_mi9_rest, v_mi9_glu_zero_mv,
         g_bg_mi4_ns, g_glucl_mi4_dark, w_l1_mi4_glucl, w_mi9_mi4_glucl,
@@ -694,12 +736,15 @@ def _run_coba_optic_v2_njit(
         emd_alpha[m] = (v_eq_m - e_inh) * inv_span_ei
 
     v_vs = e_lvs
+    v_env_fast_mv = e_lvs
+    v_env_slow_mv = e_lvs
     v_vs_env_mv = e_lvs
 
-    # LC4, LC10, NMDA priming, and v_off_snap relay compartments (4 lanes)
+    # LC4, LC10, NMDA priming, body-continuity confirmation, and v_off_snap relay compartments (4 lanes)
     v_lc4 = np.full(4, e_lm, dtype=np.float64)
     v_lc10 = np.full(4, e_lm, dtype=np.float64)
     s_nmda = np.zeros(4, dtype=np.float64)
+    s_body_nmda = np.zeros(4, dtype=np.float64)
     v_off_snap = np.full(4, e_lm, dtype=np.float64)
 
     # 1 ms causal axonal delay ring buffers (length 128 >= max delay 93 ms)
@@ -806,7 +851,10 @@ def _run_coba_optic_v2_njit(
                                 x_new = x_tgt + (x_old - x_tgt) * q_micro_relax
                             if x_new < 1e-12 and x_tgt == 0.0:
                                 x_new = 0.0
-                            p_new = q_pip2 * p_old + one_m_qpip2 * sb
+                            if sb >= p_old:
+                                p_new = q_pip2 * p_old + one_m_qpip2 * sb
+                            else:
+                                p_new = q_pip2_fall * p_old + one_m_qpip2_fall * sb
                             if p_new < 1e-15 and sb == 0.0:
                                 p_new = 0.0
                             p_pip2[b, k] = p_new
@@ -866,19 +914,26 @@ def _run_coba_optic_v2_njit(
                     if rh > r_hist_peak:
                         r_hist_peak = rh
 
-                    # L1 (ON-transient, tau=13 ms) under tonic dark Ort Cl- conductance
+                    # L1 (ON-transient, tau=13 ms rise, 4 ms dimming recovery) under tonic dark Ort Cl-
                     al1 = a_l1[b, k]
                     if rh == r_hist_dark and al1 == r_hist_dark and v_l1[b, k] == v_l_dark:
                         vl1_new = v_l_dark
                     else:
                         gh = g_his_max_ns * rh
+                        da_pos = rh - al1
+                        # Causal post-dip contrast-increment recovery on s_hit (prevents post-LN gap blinding)
+                        if b == 0 and da_pos > 0.05 and al1 > r_hist_dark + 0.25:
+                            gh += l1_gap_gain * g_his_max_ns * (da_pos - 0.03) * (1.0 + 4.0 * (al1 - r_hist_dark))
                         da1 = al1 - r_hist_dark
                         gr = g_reb_max_ns * da1 if da1 > 0.0 else 0.0
                         vl1_new = _exp_euler_coba(
                             v_l1[b, k], cm_l,
                             gl_l + gh + gr, gl_l * e_ll + gh * e_cl + gr * e_h, dt,
                         )
-                        al1_new = q_l1 * al1 + one_m_ql1 * rh
+                        if rh >= al1:
+                            al1_new = q_l1 * al1 + one_m_ql1 * rh
+                        else:
+                            al1_new = q_l1_fall * al1 + one_m_ql1_fall * rh
                         if abs(al1_new - r_hist_dark) < 1e-14 and rh == r_hist_dark:
                             al1_new = r_hist_dark
                         a_l1[b, k] = al1_new
@@ -1115,13 +1170,13 @@ def _run_coba_optic_v2_njit(
             for k in range(4):
                 # T4 trailing ON-edge timing (Mi1_hi with CT1 fast onset shunting) + Mi9_hi GluCl
                 v_hi = v_mi1[3, k]
-                a_hi_raw = (v_hi - v_th_t4_mi1_mv) / 14.0 if v_hi > v_th_t4_mi1_mv else 0.0
+                a_hi_raw = (v_hi - v_th_t4_mi1_mv) / t4_mi1_scale if v_hi > v_th_t4_mi1_mv else 0.0
                 if a_hi_raw > 1.5:
                     a_hi_raw = 1.5
-                a_hi_t4 = a_hi_raw - 0.90 * b_t4_hi[k]
+                a_hi_t4 = a_hi_raw - t4_ct1_shunt * b_t4_hi[k]
                 if a_hi_t4 < 0.0:
                     a_hi_t4 = 0.0
-                b_t4_hi[k] = q_ct1 * b_t4_hi[k] + one_m_qct1 * a_hi_raw
+                b_t4_hi[k] = q_t4_ct1 * b_t4_hi[k] + one_m_qt4_ct1 * a_hi_raw
                 if b_t4_hi[k] < 1e-15 and a_hi_raw == 0.0:
                     b_t4_hi[k] = 0.0
 
@@ -1130,7 +1185,7 @@ def _run_coba_optic_v2_njit(
                 a_tm9_raw = (v_tm9_hi - v_th_tm9_t5_mv) / 10.0 if v_tm9_hi > v_th_tm9_t5_mv else 0.0
                 if a_tm9_raw > 1.5:
                     a_tm9_raw = 1.5
-                a_hi_t5 = a_tm9_raw - 0.90 * b_t5_hi[k]
+                a_hi_t5 = a_tm9_raw - t5_ct1_shunt * b_t5_hi[k]
                 if a_hi_t5 < 0.0:
                     a_hi_t5 = 0.0
                 b_t5_hi[k] = q_ct1 * b_t5_hi[k] + one_m_qct1 * a_tm9_raw
@@ -1152,13 +1207,13 @@ def _run_coba_optic_v2_njit(
             for k in range(4):
                 # Central T4 arm: Mi1_mid fast ON ACh with CT1 onset shunting
                 v_mid = v_mi1[2, k]
-                a_mid_raw = (v_mid - v_th_t4_mi1_mv) / 14.0 if v_mid > v_th_t4_mi1_mv else 0.0
+                a_mid_raw = (v_mid - v_th_t4_mi1_mv) / t4_mi1_scale if v_mid > v_th_t4_mi1_mv else 0.0
                 if a_mid_raw > 1.5:
                     a_mid_raw = 1.5
-                a_mid_t4 = a_mid_raw - 0.90 * b_t4_mid[k]
+                a_mid_t4 = a_mid_raw - t4_ct1_shunt * b_t4_mid[k]
                 if a_mid_t4 < 0.0:
                     a_mid_t4 = 0.0
-                b_t4_mid[k] = q_ct1 * b_t4_mid[k] + one_m_qct1 * a_mid_raw
+                b_t4_mid[k] = q_t4_ct1 * b_t4_mid[k] + one_m_qt4_ct1 * a_mid_raw
                 if b_t4_mid[k] < 1e-15 and a_mid_raw == 0.0:
                     b_t4_mid[k] = 0.0
 
@@ -1177,7 +1232,7 @@ def _run_coba_optic_v2_njit(
                 a_tm1_raw = (v_tm1_mid - v_th_t5_tm1_mv) / 14.0 if v_tm1_mid > v_th_t5_tm1_mv else 0.0
                 if a_tm1_raw > 1.5:
                     a_tm1_raw = 1.5
-                a_mid_t5 = a_tm1_raw - 0.90 * b_t5_mid[k]
+                a_mid_t5 = a_tm1_raw - t5_ct1_shunt * b_t5_mid[k]
                 if a_mid_t5 < 0.0:
                     a_mid_t5 = 0.0
                 b_t5_mid[k] = q_ct1 * b_t5_mid[k] + one_m_qct1 * a_tm1_raw
@@ -1200,7 +1255,13 @@ def _run_coba_optic_v2_njit(
                     al_m = emd_alpha[m]
 
                     # --- 3-arm hybrid T4 ON subunit ---
-                    a_hi_del = buf_mi1_hi[idx_d, k]
+                    d_t4_hi = d_m - t4_lag_steps
+                    if d_t4_hi < 1:
+                        d_t4_hi = 1
+                    elif d_t4_hi > 126:
+                        d_t4_hi = 126
+                    idx_d_t4 = (ring_idx - d_t4_hi) & 127
+                    a_hi_del = buf_mi1_hi[idx_d_t4, k]
                     # Mi9 has ~6 ms intrinsic L3->Mi9 sustained lag; align axonal read causally (d_m - 6 >= 1)
                     d_mi9 = d_m - 6
                     if d_mi9 < 1:
@@ -1208,7 +1269,9 @@ def _run_coba_optic_v2_njit(
                     idx_d_mi9 = (ring_idx - d_mi9) & 127
                     r_mi9_del = 1.0 if mi9_ablated else buf_mi9_glu_hi[idx_d_mi9, k]
                     g_glucl_mi9 = g_mi9_to_t4_glucl_ns * r_mi9_del
-                    g_exc_t4 = g_t4_mi1_base_ns * a_mid_t4 + g_t4_coinc_ns * (a_hi_del * a_mid_t4)
+                    coinc_t4 = a_hi_del * a_mid_t4
+                    g_coinc_t4 = g_t4_coinc_ns * math.sqrt(coinc_t4) if coinc_t4 > 0.0 else 0.0
+                    g_exc_t4 = g_t4_mi1_base_ns * a_mid_t4 + g_coinc_t4
                     if (
                         g_exc_t4 == 0.0
                         and g_gaba_mi4_t4 == 0.0
@@ -1252,8 +1315,12 @@ def _run_coba_optic_v2_njit(
                         g_vs_exc += al_m * g_m4
                         g_vs_inh += (1.0 - al_m) * g_m4
 
-                    # --- True 3-arm T5 OFF subunit ---
-                    a_tm9_del = buf_tm9_hi[idx_d, k]
+                    # --- True 3-arm T5 OFF subunit (with Tm9_hi trailing-arm lag compensation) ---
+                    d_tm9 = d_m - t5_lag_steps
+                    if d_tm9 < 1:
+                        d_tm9 = 1
+                    idx_d_tm9 = (ring_idx - d_tm9) & 127
+                    a_tm9_del = buf_tm9_hi[idx_d_tm9, k]
                     g_exc_t5 = g_t5_tm1_base_ns * a_mid_t5 + g_t5_coinc_ns * (a_tm9_del * a_mid_t5)
                     if g_exc_t5 == 0.0 and g_gaba_ct1_t5 == 0.0 and v_t5[k, m] == e_lm:
                         vt5_new = e_lm
@@ -1309,14 +1376,14 @@ def _run_coba_optic_v2_njit(
             if v_vs > vs_max_mv:
                 vs_max_mv = v_vs
 
-            # Separate central-brain slow speed-adaptation envelope (tau = 7500.0 ms)
-            if g_vs_syn > 0.0 or v_vs_env_mv != e_lvs:
-                r_env_drive = g_vs_syn * inv_c_speed_adapt
-                r_env_tot = r_env_leak + r_env_drive
-                v_env_inf = (r_env_leak * e_lvs + r_env_drive * v_vs) / r_env_tot
-                v_vs_env_mv = v_env_inf + (v_vs_env_mv - v_env_inf) * math.exp(-dt * r_env_tot)
-                if abs(v_vs_env_mv - e_lvs) < 1e-12 and g_vs_syn == 0.0:
-                    v_vs_env_mv = e_lvs
+            # Causal activity-gated dual-timescale optic-flow tracker:
+            # Updates fast + slow toward pure synaptic reversal target during T4/T5 motion (g_vs_syn > 0),
+            # and HOLDS last estimated speed with zero leak during silent/dark pauses (g_vs_syn == 0).
+            if g_vs_syn > 0.0:
+                v_syn_tgt = (g_vs_exc * e_exc + g_vs_inh * e_inh) / g_vs_syn
+                v_env_fast_mv = v_syn_tgt + (v_env_fast_mv - v_syn_tgt) * math.exp(-dt * g_vs_syn * inv_c_speed_fast)
+                v_env_slow_mv = v_syn_tgt + (v_env_slow_mv - v_syn_tgt) * math.exp(-dt * g_vs_syn * inv_c_speed_slow)
+                v_vs_env_mv = w_speed_fast * v_env_fast_mv + (1.0 - w_speed_fast) * v_env_slow_mv
 
             # Decode current causal scroll speed from central speed-adaptation envelope
             v_speed = vs_v_init_px_ms + (v_vs_env_mv - e_lvs) / vs_v_gain_mv
@@ -1402,11 +1469,24 @@ def _run_coba_optic_v2_njit(
                     sn_new = q_nr * sn_old + (1.0 - q_nr) * 1.0
                     if sn_new > 1.0:
                         sn_new = 1.0
+                    # Bar-body confirmation: requires s_mid to occupy the dimmer LN-body plateau
+                    # (<= v_mi4_body_ceil) for ~confirm_req_ms rather than solid 1.0 tap heads
+                    if v_mi4_mid_k <= v_mi4_body_ceil:
+                        tau_body_rise = confirm_req_ms if confirm_req_ms > 18.0 else 18.0
+                        q_br = math.exp(-dt / tau_body_rise)
+                        s_body_nmda[k] = q_br * s_body_nmda[k] + (1.0 - q_br) * 1.0
+                        if s_body_nmda[k] > 1.0:
+                            s_body_nmda[k] = 1.0
+                    else:
+                        s_body_nmda[k] *= math.exp(-dt / 8.0)
                 else:
                     q_nd = math.exp(-dt / 3.0)
                     sn_new = q_nd * sn_old
                     if sn_new < 1e-12:
                         sn_new = 0.0
+                    s_body_nmda[k] *= q_nd
+                    if s_body_nmda[k] < 1e-12:
+                        s_body_nmda[k] = 0.0
                 s_nmda[k] = sn_new
 
                 hold_active_prev = v_lc10[k] > v_th_lc10_nmda_mv
@@ -1424,6 +1504,7 @@ def _run_coba_optic_v2_njit(
                 elif (
                     (not hold_active_prev)
                     and sn_new > 0.68
+                    and s_body_nmda[k] > 0.50
                     and v_mi4_hit_k > v_mi4_bar_th
                     and v_mi4_mid_k > v_mi4_mid_th
                 ):
@@ -1571,7 +1652,8 @@ def _invoke_v2_njit(
         c["tau_pip2_adapt_ms"], c["micro_max_um"], c["micro_half_drive"],
         c["micro_contrast_gain"], c["micro_edge_gain"],
         c["g_his_max_ns"], c["g_his_l3_max_ns"],
-        c["tau_l1_ad_ms"], c["tau_l2_ad_ms"], c["tau_l2_tap_ad_ms"],
+        c["tau_l1_ad_ms"], c["tau_l1_fall_ms"], c["l1_gap_gain"],
+        c["tau_l2_ad_ms"], c["tau_l2_tap_ad_ms"],
         c["g_bg_mi1_ns"], c["c_m_mi1_pf"], c["v_l1_glu_zero_mv"],
         c["g_bg_mi4_ns"], c["c_m_mi4_pf"],
         c["w_l1_mi4_glucl"], c["w_mi9_mi4_glucl"], c["v_mi9_glu_zero_mv"],
@@ -1579,15 +1661,16 @@ def _invoke_v2_njit(
         c["v_th_mi1_mv"], c["mi1_out_scale"], c["v_th_tm1_mv"], c["tm1_out_scale"],
         c["vs_dy_px"], c["vs_v_init_px_ms"], c["vs_v_ref_px_ms"],
         c["vs_v_min_px_ms"], c["vs_v_max_px_ms"], c["vs_v_gain_mv"],
-        c["v_th_t4_mi1_mv"], c["g_mi9_to_t4_glucl_ns"], c["ablate_mi9_t4"],
+        c["v_th_t4_mi1_mv"], c["t4_mi1_scale"], c["t4_mi1_lag_ms"], c["tau_t4_ct1_ms"], c["t4_ct1_shunt"],
+        c["g_mi9_to_t4_glucl_ns"], c["ablate_mi9_t4"],
         c["g_t4_mi1_base_ns"], c["g_t4_coinc_ns"], c["g_mi4_to_t4_gaba_ns"],
         c["v_th_t4_out_mv"], c["g_t4_to_vs_ns"],
-        c["v_th_tm9_t5_mv"], c["v_th_t5_tm1_mv"],
+        c["v_th_tm9_t5_mv"], c["t5_tm9_lag_ms"], c["t5_ct1_shunt"], c["v_th_t5_tm1_mv"],
         c["g_t5_tm1_base_ns"], c["g_t5_coinc_ns"], c["g_ct1_to_t5_gaba_ns"],
         c["tau_tm4_ct1_ms"], c["v_th_t5_out_mv"], c["g_t5_to_vs_ns"],
-        c["tau_speed_adapt_ms"], c["c_speed_adapt_pf"],
+        c["tau_speed_adapt_ms"], c["c_speed_adapt_pf"], c["c_speed_slow_pf"], c["w_speed_fast"],
         c["vs_comp_gain_px"], c["g_lc4_max_ns"], c["v_th_lc4_mv"], c["lc4_out_scale"],
-        c["off_delay_px"], c["bar_thresh"], c["bar_confirm_px"],
+        c["off_delay_px"], c["bar_thresh"], c["bar_confirm_px"], c["mi4_body_ceil_s"],
         c["mid_off_thresh"], c["hit_off_thresh"], c["lc10_hold_base"],
         c["off_pulse_amp"], c["tau_off_snap_ms"], c["tap_off_gain"],
         c["g_lc10_coinc_ns"], c["g_lc10_sustain_ns"], c["g_lc10_nmda_rec_ns"],
@@ -1864,6 +1947,124 @@ def compute_coba_optic_v2_streams(
         "microsaccade_peak_um": stats["microsaccade_peak_um"],
         "coba_blank_exact_zero": stats["coba_blank_exact_zero"],
     }
+
+
+def sample_microsaccadic_boxeye(
+    frames_2d: np.ndarray,
+    boxeye: Any,
+    proj_stack: np.ndarray,
+    cfg: dict[str, Any] | None = None,
+    *,
+    dt_ms: float = float(DT_MS),
+    um_to_px: float = 0.85,
+    enable_microsaccades: bool | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Optional causal 2D spatial-shift BoxEye sampler modeling photomechanical rhabdomere shifts.
+
+    Unlike the 1D strip contrast/edge-sharpening dynamics inside `_run_coba_optic_v2_njit`
+    (which operate on pre-extracted 1D strip scalars), this helper operates directly on raw
+    2D `(T, H, W)` image frames: at each 5 ms frame `t`, a strictly causal `PIP2` contraction
+    state `x_micro_um[t]` (computed from frames `<= t` only) shifts the 2D frame spatially by
+    `x_micro_um * um_to_px` pixels via bilinear `grid_sample` before `BoxEye` receptor pooling
+    and multi-strip projection.
+
+    Returns `(strips [T, 4, 4] float32, x_micro_um_trace [T, 4, 4] float32)`.
+    """
+    import torch
+    import torch.nn.functional as F
+
+    c = build_coba_optic_v2_cfg(cfg)
+    if enable_microsaccades is not None:
+        c["enable_microsaccades"] = 1.0 if enable_microsaccades else 0.0
+    use_micro = c["enable_microsaccades"] > 0.5
+
+    arr = np.asarray(frames_2d, dtype=np.float32)
+    if arr.ndim != 3:
+        raise ValueError(f"Expected (T, H, W) frames_2d, got {arr.shape}")
+    n_frames, h, w = arr.shape
+    if n_frames == 0:
+        return np.zeros((0, 4, 4), dtype=np.float32), np.zeros((0, 4, 4), dtype=np.float32)
+
+    dev = boxeye.receptor_centers.device
+    p_t = torch.as_tensor(proj_stack, dtype=torch.float32, device=dev)
+    if p_t.ndim != 3 or p_t.shape[1:] != (4, 4):
+        raise ValueError(f"Expected proj_stack shape (R, 4, 4), got {tuple(p_t.shape)}")
+
+    # Unshifted baseline strips strictly at <= t drive causal PIP2 contraction state
+    with torch.no_grad(), torch.device(dev):
+        seq_t = torch.as_tensor(arr, dtype=torch.float32, device=dev)
+        e_base = boxeye(seq_t[None])[0, :, 0]
+        base_strips = torch.einsum("tr,rsk->tsk", e_base, p_t).clamp(min=0.0).cpu().numpy()
+
+    s_dark_floor = float(c["s_dark_floor"])
+    micro_max_um = float(c["micro_max_um"])
+    micro_half = float(c["micro_half_drive"])
+    q_rise = math.exp(-float(dt_ms) / float(c["tau_micro_rise_ms"]))
+    q_relax = math.exp(-float(dt_ms) / float(c["tau_micro_relax_ms"]))
+    q_pip2 = math.exp(-float(dt_ms) / float(c["tau_pip2_adapt_ms"]))
+    q_pip2_fall = math.exp(-float(dt_ms) / 8.0)
+
+    p_pip2 = np.zeros((4, 4), dtype=np.float64)
+    x_micro = np.zeros((4, 4), dtype=np.float64)
+    x_trace = np.zeros((n_frames, 4, 4), dtype=np.float32)
+    shift_px_trace = np.zeros(n_frames, dtype=np.float32)
+
+    for f in range(n_frames):
+        if use_micro:
+            # Causal state: update using frame f unshifted receptor contrast (never reads f+1)
+            for b in range(4):
+                for k in range(4):
+                    raw_s = float(base_strips[f, b, k])
+                    sb = raw_s - s_dark_floor if raw_s > s_dark_floor else 0.0
+                    p_old = p_pip2[b, k]
+                    x_old = x_micro[b, k]
+                    if sb == 0.0 and p_old == 0.0 and x_old == 0.0:
+                        continue
+                    u_pip2 = sb - p_old
+                    x_tgt = (
+                        micro_max_um * (u_pip2 / (u_pip2 + micro_half))
+                        if u_pip2 > 0.0
+                        else 0.0
+                    )
+                    q_x = q_rise if x_tgt > x_old else q_relax
+                    x_new = x_tgt + (x_old - x_tgt) * q_x
+                    if x_new < 1e-12 and x_tgt == 0.0:
+                        x_new = 0.0
+                    qp = q_pip2 if sb >= p_old else q_pip2_fall
+                    p_new = qp * p_old + (1.0 - qp) * sb
+                    if p_new < 1e-15 and sb == 0.0:
+                        p_new = 0.0
+                    p_pip2[b, k] = p_new
+                    x_micro[b, k] = x_new
+                    x_trace[f, b, k] = np.float32(x_new)
+            shift_px_trace[f] = np.float32(float(np.mean(x_micro)) * float(um_to_px))
+
+    if float(np.max(np.abs(shift_px_trace))) == 0.0:
+        return base_strips.astype(np.float32), x_trace
+
+    with torch.no_grad(), torch.device(dev):
+        ys = torch.linspace(-1.0, 1.0, h, dtype=torch.float32, device=dev)
+        xs = torch.linspace(-1.0, 1.0, w, dtype=torch.float32, device=dev)
+        gy, gx = torch.meshgrid(ys, xs, indexing="ij")
+        # Positive dy shift in normalized [-1, 1] coordinates = 2 * shift_px / max(H - 1, 1)
+        dy_norm = torch.as_tensor(
+            2.0 * shift_px_trace / float(max(h - 1, 1)), dtype=torch.float32, device=dev
+        )[:, None, None]
+        grid = torch.stack(
+            [gx.unsqueeze(0).expand(n_frames, h, w), gy.unsqueeze(0) - dy_norm],
+            dim=-1,
+        )
+        shifted = F.grid_sample(
+            seq_t.unsqueeze(1),
+            grid,
+            mode="bilinear",
+            padding_mode="border",
+            align_corners=True,
+        )[:, 0]
+        e_shifted = boxeye(shifted[None])[0, :, 0]
+        out_strips = torch.einsum("tr,rsk->tsk", e_shifted, p_t).clamp(min=0.0).cpu().numpy()
+
+    return out_strips.astype(np.float32), x_trace
 
 
 # ---------------------------------------------------------------------------
@@ -2191,5 +2392,6 @@ __all__ = [
     "compute_dark_equilibria",
     "measure_t4_t5_direction_selectivity",
     "run_coba_optic_v2_5ms",
+    "sample_microsaccadic_boxeye",
     "verify_coba_optic_v2_gates",
 ]
