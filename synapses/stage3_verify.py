@@ -59,8 +59,34 @@ def motor_summary(folder):
     return summary
 
 
+def treadmill_summary(folder):
+    errors = {}
+    for condition in ("live", "silenced", "swap"):
+        values = []
+        for seed in (19, 31):
+            for side in (-1, 1):
+                path = folder/f"{seed}_{side}_{condition}.json"
+                trace = np.array(json.loads(path.read_text()))
+                if trace.shape != (100, 5) or not np.isfinite(trace).all():
+                    raise ValueError("Invalid treadmill trace")
+                x, y, yaw, contrast, turns = trace.T
+                np.testing.assert_allclose(yaw, np.pi + np.cumsum(turns))
+                np.testing.assert_allclose(x, 6 + .04*np.cumsum(np.cos(yaw)))
+                np.testing.assert_allclose(y, 2*side + .04*np.cumsum(np.sin(yaw)))
+                if condition == "silenced" and np.any(turns):
+                    raise ValueError("Movement with descending channels silenced")
+                values.append(float(abs(y[-1])))
+        errors[condition] = dict(errors_mm=values, mean_mm=float(np.mean(values)))
+    return errors
+
+
 if __name__ == "__main__":
     import sys
     for name in sys.argv[1:]:
         folder = Path("runs")/name
-        print(name, motor_summary(folder) if (folder/"rest.json").exists() else verify_record(folder))
+        if (folder/"rest.json").exists():
+            print(name, motor_summary(folder))
+        elif (folder/"19_-1_live.json").exists():
+            print(name, treadmill_summary(folder))
+        else:
+            print(name, verify_record(folder))
