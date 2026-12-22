@@ -192,7 +192,8 @@ def _prepare_visual(
     vis_arr = np.zeros((n_frames, brain_obj.n_vis), dtype=np.float32)
     vis_arr[:, pos_kl] += on_kl[:, kl_u] * g_kc
     vis_arr[:, pos_kr] += on_kr[:, kr_u] * g_kc
-    vis_arr[:, pos_dn] += on_d4 * np.asarray(PINNACLE_G_DN_VEC, dtype=np.float32)[None, :]
+    gain = getattr(brain_obj, "visual_gain", PINNACLE_G_DN_VEC)
+    vis_arr[:, pos_dn] += on_d4 * np.asarray(gain, dtype=np.float32)[None, :]
     if g_ab > 0.0:
         vis_arr[:, pos_ab] += (on_295 @ w_sh_norm) * g_ab
 

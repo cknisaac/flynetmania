@@ -130,6 +130,8 @@ class Wave2Brain(PureBio139kBrain):
     graph invokes the overridden learning method on each learning tick.
     """
 
+    rule = Wave2Plasticity
+
     def __init__(self, *args, da_mode="global_da", **kwargs):
         self.da_mode = da_mode
         super().__init__(*args, **kwargs)
@@ -137,7 +139,7 @@ class Wave2Brain(PureBio139kBrain):
     def _init_plastic_edge_tensors(self):
         super()._init_plastic_edge_tensors()
         k, a = self.kc_meta, self.aud_meta
-        self.wave2 = Wave2Plasticity(
+        self.wave2 = self.rule(
             k["pre_loc"], k["ch"], a["pre_loc"], a["ch"],
             mode=self.da_mode, device=self.device,
             w_max=float(self.params["w_max"]), kc_pol=k["eff_pol"], aud_pol=a["eff_pol"],

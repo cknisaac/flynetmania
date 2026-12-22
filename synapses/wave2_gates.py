@@ -11,21 +11,27 @@ from .wave2_learning import Wave2Brain
 from .wave2_streams import prepare_wave2_inputs
 
 
-def build(mode="compartment_da", gk=(1.55, 4.1, 4.4, 3.35), plateau=0.115):
+def build(mode="compartment_da", gk=(1.55, 4.1, 4.4, 3.35), plateau=0.115,
+          *, adaptation=0.45, fast=False, brain_type=Wave2Brain,
+          visual_gain=pb.PINNACLE_G_DN_VEC):
     import os
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
-    torch.use_deterministic_algorithms(True)
+    torch.use_deterministic_algorithms(not fast)
     anatomy, w, ton = pb.load_shaping_assets()
     conn = pb.load_manc_v12_connectome(pb.MANC_CONNECTOME_NPZ)
     cns = pb.PureBioCompleteFlyCNS(
         brain_anatomy=anatomy, manc_conn=conn, ppl1_gk_ton=ton,
-        brain_class=partial(Wave2Brain, da_mode=mode, mbon_plateau_gain=plateau),
+        brain_class=partial(brain_type, da_mode=mode, mbon_plateau_gain=plateau,
+                            deterministic_fast_path=fast),
         brain_params=dict(pb.PURE_BIO_139K_PARAMS, gk_dn_posture=gk),
         native_posture=True, device=torch.device("cuda"))
     # Apply the same modest increase in adaptation to every background DN.
     motor = np.r_[anatomy["cmap"]["dn_idxs"], cns.brain._native_posture_idxs]
     other = np.setdiff1d(anatomy["cmap"]["all_dn_idxs"], motor)
-    cns.brain.dg_ahp_vec[other, 0] = 0.45
+    cns.brain.dg_ahp_vec[other, 0] = adaptation
+    cns.brain.visual_gain = visual_gain
+    cns.config = dict(gk=gk, plateau=plateau, adaptation=adaptation, fast=fast, visual_gain=visual_gain,
+                      brain_type=brain_type.__name__, mode=mode, body=cns.mujoco_mode)
     return cns, w
 
 
@@ -75,7 +81,9 @@ def gates(cns, w):
     inp = prepare_wave2_inputs(cns, w, "04_cc_omega", 8100, 3000)
     a = torch.from_numpy(inp["audio_spikes"]).cuda()
     s = torch.from_numpy(world(cns, 15000, 13100)).cuda()
-    report = dict(neurons=cns.n_total_neurons, dale=b.check_kc_mbon_dales_law(),
+    report = dict(neurons=cns.n_total_neurons, config=cns.config,
+                  direct_optic_to_vnc_bypass=cns.body.direct_optic_to_vnc_bypass,
+                  dale=b.check_kc_mbon_dales_law(),
                   fast=b.check_native_fast_mbon_dn_intact(), audio_edges=b.aud_meta["n"])
     print(report, flush=True)
     graph = b._graph
@@ -107,7 +115,8 @@ def gates(cns, w):
     print(report, flush=True)
     report["hold"] = [hold_probe(cns,k) for k in range(4)]
     report["passed"] = bool(
-        graph is not None and report["neurons"] == 140923 and report["audio_edges"] > 0
+        graph is not None and report["neurons"] == 140923 and report["audio_edges"] == 11
+        and not report["direct_optic_to_vnc_bypass"] and report["dale"]["n_kc_mbon_edges"] == 1399
         and report["dale"]["dales_law_valid"] and report["fast"]["native_fast_mbon_edges_intact"]
         and all(report["parity"].values())
         and all(sum(m["downs"]) == m["runaway"] == m["apl"] == m["dpm"] == m["nmj"] == 0

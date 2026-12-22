@@ -78,7 +78,7 @@ def episode(cns, w, root, step, stage, slug, seed, weights=None):
     after = checkpoint(folder, brain, "checkpoint")
     delta = {key: int(np.count_nonzero(after[key] != before[key])) for key in before}
     downs, ups = cns.body.finalize_events()
-    rec = dict(stage=stage, step=step, slug=slug, seed=seed, mode=brain.da_mode,
+    rec = dict(stage=stage, step=step, slug=slug, seed=seed, mode=brain.da_mode, config=cns.config,
                revision=subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),
                checkpoint="checkpoint.npz", n_frames=n, neurons=cns.n_total_neurons,
                wall_s=time.perf_counter()-start, changed=delta, **metrics(cns))
@@ -97,9 +97,20 @@ def episode(cns, w, root, step, stage, slug, seed, weights=None):
     return after, rec
 
 
-def study(root, mode, passes, final):
+def create_fly(mode, profile, fast):
+    if profile == "original":
+        return build(mode, fast=fast)
+    if profile == "motor":
+        from .wave2_motor_learning import MotorEligibleBrain
+        return build(mode, gk=(1.55, 3.85, 4.10, 3.35), adaptation=0.65,
+                     visual_gain=(0.20, 0.31, 0.37, 0.23),
+                     brain_type=MotorEligibleBrain, fast=fast)
+    raise ValueError(profile)
+
+
+def study(root, mode, passes, final, profile="original", fast=False, source=None):
     root.mkdir(exist_ok=False)
-    cns, w = build(mode)
+    cns, w = create_fly(mode, profile, fast)
     report = gates(cns, w)
     (root/"gates.json").write_text(json.dumps(report, indent=2))
     if not report["passed"]:
@@ -107,16 +118,25 @@ def study(root, mode, passes, final):
     step = 0
     seed = 8100
     probe = "04_cc_omega"
-    episode(cns, w, root, step, "naive", probe, seed)
-    weights = None
-    for epoch in range(passes):
-        for slug in TRAIN_SLUGS:
+    if source is None:
+        episode(cns, w, root, step, "naive", probe, seed)
+        weights = None
+        for epoch in range(passes):
+            for slug in TRAIN_SLUGS:
+                step += 1
+                weights, _ = episode(cns, w, root, step, "train", slug, seed+step, weights)
+        np.savez_compressed(root/"trained.npz", **weights)
+        for stage in ("trained", "mb_ablated", "shifted", "visual_off"):
             step += 1
-            weights, _ = episode(cns, w, root, step, "train", slug, seed+step, weights)
-    np.savez_compressed(root/"trained.npz", **weights)
-    for stage in ("trained", "mb_ablated", "shifted", "visual_off"):
-        step += 1
-        episode(cns, w, root, step, stage, probe, seed, weights)
+            episode(cns, w, root, step, stage, probe, seed, weights)
+    else:
+        info = json.loads((source/"gates.json").read_text())
+        if not info["passed"] or info.get("config") != json.loads(json.dumps(cns.config)):
+            raise ValueError("Source and evaluation profiles must match")
+        with np.load(source/"trained.npz", allow_pickle=False) as z:
+            weights = {key:z[key] for key in ("kc_w","aud_w")}
+        np.savez_compressed(root/"trained.npz", **weights)
+        episode(cns, w, root, step, "trained", probe, seed, weights)
     if final:
         for slug in (*[s for s in TRAIN_SLUGS if s != probe], *EXECUTION_ORDER, BLIND):
             step += 1
@@ -130,7 +150,11 @@ if __name__ == "__main__":
     p.add_argument("--mode", choices=["compartment_da", "global_da"], default="compartment_da")
     p.add_argument("--passes", type=int, default=1)
     p.add_argument("--final", action="store_true")
+    p.add_argument("--source", type=Path, help="Evaluate a previous study without retraining")
+    p.add_argument("--profile", choices=["original", "motor"], default="original")
+    p.add_argument("--fast", action="store_true")
     args = p.parse_args()
     if Path(args.name).name != args.name or args.passes < 1:
         p.error("Choose a new run name and at least one pass")
-    study(Path("runs")/args.name, args.mode, args.passes, args.final)
+    study(Path("runs")/args.name, args.mode, args.passes, args.final,
+          args.profile, args.fast, args.source)
