@@ -71,6 +71,14 @@ The levels describe which biological systems the simulation includes, building b
 
 ## Results (latest)
 
+### Wave 2 · Level 1 with native posture and online learning
+
+The [140,923-neuron evaluation](results/wave2-native-003/README.md) averaged **97.23% on four Easy maps** and **85.31% on seven bosses**. The synthetic blind map scored 96.87% with synthesized percussion. All 23 scored runs stayed below 50 Hz across the 1,303 descending neurons. Only the Easy Pool reached 95%.
+
+On the three real training maps, [training from scratch](results/wave2-native-002/README.md) improved accuracy from a calibrated 96.27% to 97.34% at fixed evaluation settings. Vision off scored 0.02%. The [Level 1 walkthrough](research/LEVEL1_COMPLETE_FLY_DETAILED.md) describes the model, including its hand-assigned motor roles and partial VNC.
+
+### Earlier evaluations
+
 All headline evaluations below are strictly causal, pixels-only (`BoxEye` receptor intensities, zero chart peeking or lookahead), graded with native [osu!mania OD9 timing windows](research/PIPELINE.md#timing-reference), and paired with **`Naive` (`w = None`)**, **`MB-Ablated` (`kc_syn_scale = 0`)**, circularly lane-**`Rotated`**, and **`visual_off`** controls.
 
 ### 1. All 5 Biological Levels Unified (`Level 5 → 1` · `140,827`-Neuron Complete Digital Fly)
