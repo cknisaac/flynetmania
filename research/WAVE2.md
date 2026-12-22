@@ -1,0 +1,7 @@
+# Level 1 integration protocol · 2026-12-22
+
+Reuse the [FlyWire network dataset and analysis](https://www.nature.com/articles/s41586-024-07968-y), local FAFB v783 CSR, the [MANC subset](../synapses/manc_v12_vnc.py), and [Wave 1 root audit](../synapses/native_flywire_posture_dns.py). The eight motor assignments and supplementary reciprocal inhibition are hypotheses. Connectome overlap cannot establish a scalar reward mechanism.
+
+[Handler et al.](https://pubmed.ncbi.nlm.nih.gov/31230716/) motivate timing-dependent bidirectional learning in the mushroom body. Reuse the [Level 5 model](../synapses/level5_pure_bio_v2.py) and [native training loop](../synapses/global_da_pinnacle.py). Extension to signed auditory pathways and the chosen rates require testing. No measured percentage of biological fidelity follows from adding these mechanisms.
+
+Use rendered S28 streams and extracted song PCM only for audiovisual drive. Keep [OD9](PIPELINE.md#timing-reference) judgments outside the observations. Record the naive state and every subsequent stage, verify replay before advancing, and keep unsuccessful runs. Check eager/graph agreement, live and dark rest, graded cells, MN-only transmission and native hold/release before training. Tune only on AiAe, CC and FD. Compare frozen, rotated, vision-off, MB-ablated and 187 ms delayed sound. Reserve a single blind evaluation and seven bosses for a fixed qualified model. Report the existing arena's LN and close-jack matching conventions separately from the reference tap windows.
