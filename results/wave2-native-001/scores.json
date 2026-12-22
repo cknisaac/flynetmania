@@ -1,0 +1,697 @@
+[
+  {
+    "stage": "naive",
+    "step": 0,
+    "slug": "04_cc_omega",
+    "seed": 8100,
+    "mode": "compartment_da",
+    "revision": "a7d132858cf9c205cb9d4047dcaeddb09f4c701a",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 133.69819580001058,
+    "changed": {
+      "kc_w": 0,
+      "aud_w": 0
+    },
+    "downs": [
+      205,
+      17,
+      95,
+      192
+    ],
+    "runaway": 1,
+    "hot": [
+      5054
+    ],
+    "peak": 54.386882958311524,
+    "dn_hz": [
+      5.221233792662364,
+      0.19768591197162624,
+      1.2093726379440664,
+      3.244374672946101
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        3568,
+        322,
+        1995,
+        4149
+      ],
+      "ext_total": [
+        3912,
+        328,
+        1870,
+        3748
+      ]
+    },
+    "acc": 0.628792325864414,
+    "misses": 419,
+    "judgments": [
+      678,
+      32,
+      16,
+      0,
+      0,
+      419
+    ],
+    "rotated": 0.1631040160355072,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": -1.0,
+    "median_tail_ms": 9.0,
+    "feedback_ticks": 0,
+    "weights": {
+      "kc_w": {
+        "min": 0.675000011920929,
+        "max": 0.675000011920929,
+        "mean": 0.6750001311302185,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      },
+      "aud_w": {
+        "min": 0.675000011920929,
+        "max": 0.675000011920929,
+        "mean": 0.6750000715255737,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      }
+    }
+  },
+  {
+    "stage": "train",
+    "step": 1,
+    "slug": "01_aiae_nm",
+    "seed": 8101,
+    "mode": "compartment_da",
+    "revision": "3b84a1e40cfd7147fd85c4e4b9f2141d73fb2d75",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 47295,
+    "neurons": 140923,
+    "wall_s": 388.64051830000244,
+    "changed": {
+      "kc_w": 1129,
+      "aud_w": 10
+    },
+    "downs": [
+      213,
+      17,
+      90,
+      221
+    ],
+    "runaway": 0,
+    "hot": [],
+    "peak": 49.392113331218944,
+    "dn_hz": [
+      1.991753885188709,
+      0.07188920604715086,
+      0.39750502167248125,
+      1.3236071466328365
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        0,
+        0,
+        245,
+        0
+      ],
+      "ext_total": [
+        3392,
+        271,
+        1424,
+        3435
+      ]
+    },
+    "acc": 0.6057776210014295,
+    "misses": 348,
+    "judgments": [
+      529,
+      6,
+      0,
+      0,
+      0,
+      348
+    ],
+    "rotated": 0.09399773499433749,
+    "key_targets": [
+      213,
+      226,
+      216,
+      225
+    ],
+    "median_head_ms": -1.0,
+    "median_tail_ms": 3.0,
+    "feedback_ticks": 825,
+    "weights": {
+      "kc_w": {
+        "min": 0.675000011920929,
+        "max": 1.4999728202819824,
+        "mean": 0.9853105545043945,
+        "zero": 0,
+        "mean_abs_change": 0.31031060218811035
+      },
+      "aud_w": {
+        "min": 0.675000011920929,
+        "max": 1.4999110698699951,
+        "mean": 1.2157000303268433,
+        "zero": 0,
+        "mean_abs_change": 0.5407001972198486
+      }
+    }
+  },
+  {
+    "stage": "train",
+    "step": 2,
+    "slug": "04_cc_omega",
+    "seed": 8102,
+    "mode": "compartment_da",
+    "revision": "3b84a1e40cfd7147fd85c4e4b9f2141d73fb2d75",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 141.0780693999841,
+    "changed": {
+      "kc_w": 1218,
+      "aud_w": 11
+    },
+    "downs": [
+      205,
+      23,
+      141,
+      197
+    ],
+    "runaway": 1,
+    "hot": [
+      5054
+    ],
+    "peak": 54.80551194836909,
+    "dn_hz": [
+      5.070062212919355,
+      0.27908599337170764,
+      1.8140589569160996,
+      3.1280888423745563
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        3568,
+        410,
+        2712,
+        4094
+      ],
+      "ext_total": [
+        3911,
+        435,
+        2700,
+        3818
+      ]
+    },
+    "acc": 0.6915169303457657,
+    "misses": 347,
+    "judgments": [
+      739,
+      43,
+      16,
+      0,
+      0,
+      347
+    ],
+    "rotated": 0.18416493664542916,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": -1.0,
+    "median_tail_ms": 9.0,
+    "feedback_ticks": 977,
+    "weights": {
+      "kc_w": {
+        "min": 0.42216771841049194,
+        "max": 1.499974012374878,
+        "mean": 1.0459376573562622,
+        "zero": 0,
+        "mean_abs_change": 0.06959278136491776
+      },
+      "aud_w": {
+        "min": 0.6756320595741272,
+        "max": 1.4999473094940186,
+        "mean": 1.24052095413208,
+        "zero": 0,
+        "mean_abs_change": 0.024820782244205475
+      }
+    }
+  },
+  {
+    "stage": "train",
+    "step": 3,
+    "slug": "05_fd_another",
+    "seed": 8103,
+    "mode": "compartment_da",
+    "revision": "a4aa4912aec7c681762f944165819ccc76883312",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 52427,
+    "neurons": 140923,
+    "wall_s": 427.9254144000006,
+    "changed": {
+      "kc_w": 1202,
+      "aud_w": 11
+    },
+    "downs": [
+      905,
+      74,
+      447,
+      737
+    ],
+    "runaway": 2,
+    "hot": [
+      74749,
+      107820
+    ],
+    "peak": 55.044156636847426,
+    "dn_hz": [
+      7.004024643790413,
+      0.27848246132717874,
+      1.8768954927804375,
+      4.306941079977874
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        849,
+        982,
+        1715,
+        586
+      ],
+      "ext_total": [
+        14429,
+        1175,
+        7163,
+        13395
+      ]
+    },
+    "acc": 0.7096516527463573,
+    "misses": 885,
+    "judgments": [
+      2117,
+      53,
+      1,
+      0,
+      2,
+      885
+    ],
+    "rotated": 0.22763726425714867,
+    "key_targets": [
+      905,
+      597,
+      618,
+      904
+    ],
+    "median_head_ms": -2.0,
+    "median_tail_ms": 5.0,
+    "feedback_ticks": 2881,
+    "weights": {
+      "kc_w": {
+        "min": 0.13530413806438446,
+        "max": 1.4999741315841675,
+        "mean": 1.105857014656067,
+        "zero": 0,
+        "mean_abs_change": 0.08808088302612305
+      },
+      "aud_w": {
+        "min": 0.6763001680374146,
+        "max": 1.4999618530273438,
+        "mean": 1.3274375200271606,
+        "zero": 0,
+        "mean_abs_change": 0.08691651374101639
+      }
+    }
+  },
+  {
+    "stage": "trained",
+    "step": 4,
+    "slug": "04_cc_omega",
+    "seed": 8100,
+    "mode": "compartment_da",
+    "revision": "a4aa4912aec7c681762f944165819ccc76883312",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 132.54358959995443,
+    "changed": {
+      "kc_w": 0,
+      "aud_w": 0
+    },
+    "downs": [
+      205,
+      21,
+      130,
+      196
+    ],
+    "runaway": 1,
+    "hot": [
+      5054
+    ],
+    "peak": 54.49154020582592,
+    "dn_hz": [
+      5.023547880690738,
+      0.2442002442002442,
+      1.6396302110587824,
+      2.988545845688703
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        3568,
+        450,
+        2521,
+        4289
+      ],
+      "ext_total": [
+        3898,
+        404,
+        2542,
+        3845
+      ]
+    },
+    "acc": 0.6839716515140669,
+    "misses": 355,
+    "judgments": [
+      732,
+      42,
+      14,
+      2,
+      0,
+      355
+    ],
+    "rotated": 0.17170878373541412,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": 0.0,
+    "median_tail_ms": 9.0,
+    "feedback_ticks": 0,
+    "weights": {
+      "kc_w": {
+        "min": 0.13530413806438446,
+        "max": 1.4999741315841675,
+        "mean": 1.105857014656067,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      },
+      "aud_w": {
+        "min": 0.6763001680374146,
+        "max": 1.4999618530273438,
+        "mean": 1.3274375200271606,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      }
+    }
+  },
+  {
+    "stage": "mb_ablated",
+    "step": 5,
+    "slug": "04_cc_omega",
+    "seed": 8100,
+    "mode": "compartment_da",
+    "revision": "a4aa4912aec7c681762f944165819ccc76883312",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 131.700700699992,
+    "changed": {
+      "kc_w": 0,
+      "aud_w": 0
+    },
+    "downs": [
+      205,
+      15,
+      15,
+      189
+    ],
+    "runaway": 1,
+    "hot": [
+      5054
+    ],
+    "peak": 54.42176870748299,
+    "dn_hz": [
+      5.023547880690738,
+      0.18605732891447177,
+      0.17442874585731727,
+      2.988545845688703
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        3568,
+        555,
+        339,
+        4009
+      ],
+      "ext_total": [
+        3913,
+        295,
+        307,
+        3714
+      ]
+    },
+    "acc": 0.5234734053976663,
+    "misses": 539,
+    "judgments": [
+      562,
+      27,
+      16,
+      1,
+      0,
+      539
+    ],
+    "rotated": 0.13837783663827047,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": 0.0,
+    "median_tail_ms": 9.0,
+    "feedback_ticks": 0,
+    "weights": {
+      "kc_w": {
+        "min": 0.13530413806438446,
+        "max": 1.4999741315841675,
+        "mean": 1.105857014656067,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      },
+      "aud_w": {
+        "min": 0.6763001680374146,
+        "max": 1.4999618530273438,
+        "mean": 1.3274375200271606,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      }
+    }
+  },
+  {
+    "stage": "shifted",
+    "step": 6,
+    "slug": "04_cc_omega",
+    "seed": 8100,
+    "mode": "compartment_da",
+    "revision": "a4aa4912aec7c681762f944165819ccc76883312",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 131.96640939998906,
+    "changed": {
+      "kc_w": 0,
+      "aud_w": 0
+    },
+    "downs": [
+      205,
+      23,
+      130,
+      193
+    ],
+    "runaway": 1,
+    "hot": [
+      5054
+    ],
+    "peak": 54.20082562939705,
+    "dn_hz": [
+      5.0584336298622015,
+      0.27908599337170764,
+      1.6396302110587824,
+      3.0583173440316296
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        3568,
+        514,
+        2494,
+        4210
+      ],
+      "ext_total": [
+        3902,
+        474,
+        2512,
+        3792
+      ]
+    },
+    "acc": 0.6777865273104732,
+    "misses": 363,
+    "judgments": [
+      720,
+      47,
+      15,
+      0,
+      0,
+      363
+    ],
+    "rotated": 0.17895339680721598,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": -1.0,
+    "median_tail_ms": 9.0,
+    "feedback_ticks": 0,
+    "weights": {
+      "kc_w": {
+        "min": 0.13530413806438446,
+        "max": 1.4999741315841675,
+        "mean": 1.105857014656067,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      },
+      "aud_w": {
+        "min": 0.6763001680374146,
+        "max": 1.4999618530273438,
+        "mean": 1.3274375200271606,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      }
+    }
+  },
+  {
+    "stage": "visual_off",
+    "step": 7,
+    "slug": "04_cc_omega",
+    "seed": 8100,
+    "mode": "compartment_da",
+    "revision": "a4aa4912aec7c681762f944165819ccc76883312",
+    "checkpoint": "checkpoint.npz",
+    "n_frames": 17199,
+    "neurons": 140923,
+    "wall_s": 130.11591319995932,
+    "changed": {
+      "kc_w": 0,
+      "aud_w": 0
+    },
+    "downs": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "runaway": 1,
+    "hot": [
+      5054
+    ],
+    "peak": 54.398511541368684,
+    "dn_hz": [
+      0.0,
+      0.0,
+      0.0,
+      0.02325716611430897
+    ],
+    "apl": 0,
+    "dpm": 0,
+    "nmj": 0,
+    "neck": 5,
+    "posture": {
+      "hold_total": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ext_total": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "acc": 0.0005726966855179326,
+    "misses": 1144,
+    "judgments": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1144
+    ],
+    "rotated": 0.0005726966855179326,
+    "key_targets": [
+      205,
+      196,
+      202,
+      204
+    ],
+    "median_head_ms": 56.0,
+    "median_tail_ms": null,
+    "feedback_ticks": 0,
+    "weights": {
+      "kc_w": {
+        "min": 0.13530413806438446,
+        "max": 1.4999741315841675,
+        "mean": 1.105857014656067,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      },
+      "aud_w": {
+        "min": 0.6763001680374146,
+        "max": 1.4999618530273438,
+        "mean": 1.3274375200271606,
+        "zero": 0,
+        "mean_abs_change": 0.0
+      }
+    }
+  }
+]

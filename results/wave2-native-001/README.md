@@ -1,5 +1,21 @@
 # Wave 2 native qualification
 
+## First compartment-DA trial
+
+The [eight recorded stages](scores.json) passed replay, judgment and checkpoint continuity checks. The process loaded the original study code at launch (study implementation in `6308d7a`). The revision field sampled Git HEAD when each stage finished, including later commits that were not loaded by this process.
+
+| CC, same seed | Accuracy | Misses |
+|---|---:|---:|
+| Untrained | 62.88% | 419 |
+| Frozen after one pass | 68.40% | 355 |
+| KC and auditory plastic inputs removed | 52.35% | 539 |
+| Audio delayed 187 ms | 67.78% | 363 |
+| Vision off | 0.06% | 1,144 |
+
+Rotated keys scored 17.17%. The three online learning stages scored 60.58% on AiAe, 69.15% on CC and 70.97% on FD. These training scores use changing weights. The 0.62 percentage point sync advantage is a single comparison and cannot isolate the effect of auditory plasticity.
+
+The trained controller produced 21 downs against 196 second-key heads. One DN exceeded 50 Hz during CC and two release DNs exceeded it during FD. The [next configuration](../../research/WAVE2.md) shortens the efference trace during OFF from 80 to 20 ms in addition to adjusting adaptation, input balance and learning. No blind or boss chart was used in this trial.
+
 The [fourth configuration](gates.json) passed the same tests twice, including at the start of the first study. [Earlier probes](qualification-history.json) preserve failures. A 400 ms fixture excites one playing DN at a time and supplies the bar and OFF signal. It tests release mechanics independently of learned onset timing.
 
 | Probe | False presses, live | DNs above 50 Hz, live | Graph voltages exact | Release after OFF, ms |
