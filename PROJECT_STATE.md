@@ -2,6 +2,14 @@
 
 **Last handoff · 2026-12-22 · main**
 
+## Stage 3 start · 2026-12-22 · main
+
+Proceed with Stage 3, then freeze biological architecture and focus on training. Preserve the causal sensory–brain–VNC–muscle feedback loop and the working Wave 2 configuration. Target a GPU MANC v1.2.3 VNC, six actuated Hill-muscle legs, drifting 3D odor plumes and independent escape, chemotaxis and grooming checks. First verify the proposed 23,665-neuron census, edge coverage and DN mapping against primary data and [the existing loader](synapses/manc_v12_vnc.py). Full coverage remains unverified.
+
+At transition, main matched origin at `f538f9a`. Last evaluation implementation `cea5a39`, [published results](results/wave2-native-003/README.md) `8a8e3f7`. No Stage 3 code, tests or experiment launched. Checked running processes and GPU use. No project job needs recovery.
+
+**What to avoid** — Keep blind and boss charts closed, serialize GPU runs, preserve archived results and local weights, and leave the real-fly walkthrough, pending C# edit and both VISION_TO_MOTOR drafts untouched. Verify baseline recordings before training.
+
 ## Real-fly walkthrough review · 2026-12-22 · main
 
 Checked GitHub main at `852718d`. [How a real fly works](research/HOW_A_REAL_FLY_WORKS.md) was last changed at `5e6dc3e`. Its visual-to-motor outline remains useful. Next qualify [L5 inputs](https://www.nature.com/articles/s41467-023-43566-8), [localized APL inhibition](https://elifesciences.org/articles/56954) and [timing-dependent plasticity](https://pmc.ncbi.nlm.nih.gov/articles/PMC9012144/). Distinguish the two 5 ms model delays from biological measurements. README line 20 still describes fixed 120 BPM audio, unlike the [final evaluation](results/wave2-native-003/README.md). Review only, no model changes or tests. After Stage 3, freeze the biological architecture and focus on training.
