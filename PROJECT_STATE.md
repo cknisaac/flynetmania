@@ -2,6 +2,14 @@
 
 **Last handoff · 2026-12-22 · main**
 
+## Stage 3 opt-in qualification · 2026-12-22 · main
+
+Freeze the biological comparison configuration at `fc1715a`. The [qualification report](research/STAGE3_QUALIFICATION.md) at `97ccbde` includes the last diagnostic implementation `cc0accc`. The 23,665-cell VFB export matched 3,105,275 connections and 28,734,247 summed weight. Unknown transmitter signs silence 18,306 edges. The GPU cord drives six actuated MuJoCo legs with modeled slow and fast units. 47 tests passed including CPU/GPU parity. No training or active job remains. Wave 2 remains the default.
+
+Local runs stage3-probes-004 and stage3-treadmill-002 verified isolated switches, jump and grooming MN recruitment and conditional plume steering (0.406 mm mean crosswind error versus 2.000 silenced). Physical jumps and grooming sweeps remain unverified. The verified stage3-baseline-003/004 synthetic replays scored 71.43%, five MAX taps, missed hold head and tail, one extra switch-1 press, zero runaway DNs. Stage3-blank-003 had no presses. Exact fixed-input replay implicated extensor recruitment in the extra press with and without stretch feedback. No playing or posture spikes during the hold window.
+
+Next use independent synthetic tap and hold fixtures to assess learning with the frozen architecture, recording all stages and measuring excess presses separately. Preserve every failed run. **What to avoid** — no blind or boss charts, overlapping GPU jobs, local weight publication, edits to user drafts or changes to the default player. Do not disable the release pathway to improve the score.
+
 ## Stage 3 start · 2026-12-22 · main
 
 Proceed with Stage 3, then freeze biological architecture and focus on training. Preserve the causal sensory–brain–VNC–muscle feedback loop and the working Wave 2 configuration. Target a GPU MANC v1.2.3 VNC, six actuated Hill-muscle legs, drifting 3D odor plumes and independent escape, chemotaxis and grooming checks. First verify the proposed 23,665-neuron census, edge coverage and DN mapping against primary data and [the existing loader](synapses/manc_v12_vnc.py). Full coverage remains unverified.
