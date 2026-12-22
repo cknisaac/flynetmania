@@ -168,3 +168,61 @@ def test_pure_bio_summary_and_readme_integrity():
     assert md.startswith("# Pure-Biology Complete Digital Fly")
     assert "140,843" in md
     assert "n_in_at_nmj" in md or "MN-Only" in md
+
+
+def test_cervical_dn_reciprocal_inhibition():
+    cdn = pbf.CentralBrainCervicalPostureDNs()
+    z_dn = np.zeros((5, 4), dtype=np.int8)
+    dn_prime = np.zeros((5, 4), dtype=np.int8)
+    dn_prime[0, :] = 1
+    cdn.step_5ms(dn_prime, optic_tonic4=np.zeros(4))
+
+    # Sustained LC10 hold drives DN_hold and sustains s_eff_hold >= 0.65
+    hold_sp = 0
+    for _ in range(20):
+        dh, de = cdn.step_5ms(z_dn, optic_tonic4=np.full(4, 0.46))
+        hold_sp += int(dh.sum())
+        assert int(de.sum()) == 0
+    assert hold_sp > 0
+    assert np.all(cdn.s_eff_hold >= 0.64)
+
+    # Tm1 OFF edge immediately shuts off DN_hold, fires DN_ext, and suppresses s_eff_hold below threshold
+    off_hold_sp = 0
+    off_ext_sp = 0
+    for f in range(4):  # 20 ms of OFF pulse
+        t4_off = np.full(4, -0.45 * np.exp(-(f * 5.0) / 22.0))
+        dh, de = cdn.step_5ms(z_dn, optic_tonic4=t4_off)
+        off_hold_sp += int(dh.sum())
+        off_ext_sp += int(de.sum())
+    assert off_hold_sp == 0, "DN_hold must shut off immediately on Tm1 OFF edge"
+    assert off_ext_sp > 0, "DN_ext must burst cleanly on Tm1 OFF edge"
+    assert np.all(cdn.s_eff_hold < cdn.eff_thresh), "s_eff_hold must be rapidly suppressed on OFF edge"
+
+    # Subsequent positive optic flicker without a fresh DN_play onset must NOT re-fire DN_hold
+    re_dh, _ = cdn.step_5ms(z_dn, optic_tonic4=np.full(4, 0.46))
+    assert int(re_dh.sum()) == 0
+
+
+def test_ln_hold_and_release_gate(pure_bio_assets):
+    _, _, _, mc, _ = pure_bio_assets
+    res = pbf.verify_ln_hold_and_release_gate(mc)
+
+    assert res["passed"] is True
+    assert res["direct_optic_to_vnc_bypass"] is False
+    assert res["neck_delay_ms"] == 5
+
+    for mode in ("tethered", "compliant"):
+        m = res["modes"][mode]
+        assert m["passed"] is True, f"LN hold & release gate failed in {mode}: {m}"
+        assert m["invariants_ok"] is True
+        assert m["rest_5s_downs"] == 0
+        assert 9.0 <= m["rest_5s_mn_ext_hz"] <= 12.0
+        assert all(t >= 9 for t in m["taps_10hz_per_leg"])
+        assert m["cross_leg_false_taps_10hz"] == [0, 0, 0, 0]
+        assert all(45.0 <= h <= 85.0 for h in m["mean_hold_10hz_ms"])
+        assert m["short_tap_cross_downs"] == 0
+        assert all(40 <= h <= 95 for h in m["short_tap_hold_ms"])
+        assert m["min_hold_coverage"] >= 0.95
+        assert m["max_release_latency_ms"] <= 40
+        assert m["total_cross_leg_false_presses"] == 0
+        assert m["total_post_off_hold_dn_spikes"] == 0

@@ -175,12 +175,18 @@ CERVICAL_DN_PARAMS: dict[str, float] = dict(
     g_l_ns=1.0,
     t_ref_ms=3.0,
     g_lc10_to_hold_dn_ns=3.5,
-    g_tm1_to_ext_dn_ns=9.0,
-    g_tm1_inh_hold_dn_ns=6.0,
+    g_tm1_to_ext_dn_ns=12.0,
+    g_tm1_inh_hold_dn_ns=18.0,
+    g_ext_inh_hold_dn_ns=16.0,
+    tau_ext_inh_ms=12.0,
     tau_eff_hold_ms=80.0,
+    tau_eff_off_ms=4.0,
+    eff_hold_ext_spike_decay=0.35,
+    tau_rel_arm_ms=20.0,
     eff_hold_thresh=0.20,
     an_hold_boost=0.30,
     tonic_hold_thresh=PINNACLE_TONIC_HOLD_THRESH,
+    tm1_off_thresh=0.05,
     tonic_ref=PINNACLE_TONIC_REF,
 )
 
@@ -195,18 +201,21 @@ PURE_BIO_MANC_PARAMS: dict[str, Any] = dict(
     g_in_to_in_exc_ns=0.0014,        # unmodified non-epileptic IN<->IN recurrent conductance
     g_in_to_mn_exc_ns=0.060,         # uniform class-level feedforward IN->MN conductance per EM synapse
     g_in_to_in_inh_ns=0.042,         # unmodified IN<->IN inhibitory conductance
-    g_in_to_mn_inh_ns=0.010,         # uniform class-level feedforward IN->MN reciprocal inhibition
-    g_sn_per_syn_ns=0.005,           # prevents positive-feedback FeCO stretch-hold runaway onto Leg 3 Ti_flex MNs
+    g_in_to_mn_inh_ns=0.030,         # uniform class-level feedforward IN->MN reciprocal inhibition (3x stronger)
+    g_sn_per_syn_ns=0.003,           # prevents compliant FeCO stretch-reflex bounce on Leg 3 while keeping AN live
     g_dn_play_to_flex_in_ns=4.8,     # delayed playing DN -> leg-k selective flexor premotor IN pool
     g_dn_play_to_inh_ext_in_ns=0.0,  # short tap preserves tonic Ti_ext antagonist return; DN_hold recruits reciprocal inh
-    g_dn_hold_to_flex_in_ns=3.5,     # delayed hold DN -> leg-k selective flexor premotor IN pool (tethered)
-    g_dn_hold_to_flex_in_comp_ns=4.0,  # delayed hold DN -> leg-k selective flexor premotor IN pool (compliant)
-    g_dn_hold_to_inh_ext_in_ns=3.0,  # delayed hold DN -> reciprocal inhibition of Ti_ext during hold
+    g_dn_hold_to_flex_in_ns=1.7,     # delayed hold DN -> leg-k selective flexor premotor IN pool (tethered, no ca_fl saturation)
+    g_dn_hold_to_flex_in_comp_ns=2.0,  # delayed hold DN -> leg-k selective flexor premotor IN pool (compliant)
+    g_dn_hold_to_inh_ext_in_ns=0.8,  # gentle reciprocal inhibition silencing Ti_ext during hold without release hangover
     g_dn_ext_to_ext_in_ns=16.0,      # delayed extensor DN -> leg-k selective extensor premotor IN pool
     g_dn_ext_to_inh_flex_in_ns=14.0,  # delayed extensor DN -> leg-k reciprocal flex-inhibiting premotor INs
+    tau_ca_ext_ms=16.0,              # physiological arthropod extensor Ca2+ transient (rest ca_ex <= 1.03)
+    tau_force_ext_ms=26.0,           # fast tibial extensor sarcomere twitch relaxation
+    k_force_ext=0.038,               # resting-force-matched tonic extensor gain (exact rest tone preserved)
     mn_flex_nmj_gain=1.25,           # uniform flexor MN->NMJ gain
     mn_ext_nmj_gain=1.0,             # uniform extensor MN->NMJ gain
-    ext_burst_snap_boost=32.0,       # cooperative troponin-C Ca2+ facilitation on high-frequency Ti_ext bursts
+    ext_burst_snap_boost=26.0,       # saturating Hill cooperative troponin-C burst facilitation (0.0 exact at rest)
 )
 
 # Study arms for the full pure-bio complete digital fly benchmark
@@ -379,8 +388,20 @@ class PureBio139kBrain(Pinnacle139kBrain):
         dpm_grade_max_ms: float = PURE_BIO_DPM_GRADE_MAX_MS,
         dpm_grade_k_mv: float = PURE_BIO_DPM_GRADE_K_MV,
         params: dict = PURE_BIO_139K_PARAMS,
+        native_posture_idxs: np.ndarray | None = None,
         **kwargs,
     ):
+        # Fixed global FlyWire indices in hold[L1,L2,R1,R2], ext[L1,L2,R1,R2] order.
+        self._native_posture_idxs = None
+        if native_posture_idxs is not None:
+            idx = np.asarray(native_posture_idxs, dtype=np.int64)
+            if idx.shape != (8,) or len(np.unique(idx)) != 8:
+                raise ValueError("native_posture_idxs must contain eight distinct indices")
+            n = len(anatomy["csr_data"]["root_ids"])
+            playing = anatomy["landmarks"]["dn_idxs"]
+            if np.any(idx < 0) or np.any(idx >= n) or np.intersect1d(idx, playing).size:
+                raise ValueError("native posture indices must be in range and distinct from playing DNs")
+            self._native_posture_idxs = idx.copy()
         self._tau_bk_dn_ms = float(tau_bk_dn_ms)
         self._dg_bk_dn = float(dg_bk_dn)
         self._apl_grade_max_ms = float(apl_grade_max_ms)
@@ -505,6 +526,16 @@ class PureBio139kBrain(Pinnacle139kBrain):
     def _alloc_state_buffers(self) -> None:
         super()._alloc_state_buffers()
         dev = self.device
+        if self._native_posture_idxs is not None:
+            self.native_posture_i = torch.as_tensor(self._native_posture_idxs, dtype=torch.long, device=dev)
+            # Use the calibrated cervical membrane time constant for these
+            # eight cells. Keep the recurrent input and refractory state.
+            self.p_bg_mat[self.native_posture_i, 0] = 0
+            self.t_ref_vec[self.native_posture_i, 0] = CERVICAL_DN_PARAMS["t_ref_ms"]
+            self.gk_ton[self.native_posture_i, 0] = 3.0
+            self.buf_native_posture = torch.zeros((5, 8), dtype=torch.float32, device=dev)
+            self.buf_posture_tonic = torch.zeros(4, dtype=torch.float32, device=dev)
+            self.posture_eligibility = torch.zeros(4, dtype=torch.float32, device=dev)
         # Split slowpoke BK fAHP conductance state on the 4 playing DNs
         self.ahp_bk_dn = torch.zeros((4, 1), dtype=torch.float32, device=dev)
         # GPU accumulators for non-spiking graded APL/DPM voltage & graded release telemetry
@@ -524,6 +555,10 @@ class PureBio139kBrain(Pinnacle139kBrain):
             self.dpm_v_sum_gpu.zero_()
             self.dpm_v_max_gpu.fill_(self.v_rest)
             self.apl_r_sum_gpu.zero_()
+            if self._native_posture_idxs is not None:
+                self.posture_eligibility.zero_()
+                self.buf_posture_tonic.zero_()
+                self.buf_native_posture.zero_()
         return out
 
     @torch.no_grad()
@@ -628,6 +663,27 @@ class PureBio139kBrain(Pinnacle139kBrain):
             self.ahp.mul_(self.q_ahp)
             self.ahp_bk_dn.mul_(self.q_bk_dn)
             self.ge.index_add_(0, self.vis_idx_gpu, self.buf_vis_ge[m])
+            if self._native_posture_idxs is not None:
+                # Supplemental posture drive uses the causal pixel-derived optic signal.
+                # Native recurrent synapses remain present in the sparse matrix.
+                tonic = self.buf_posture_tonic
+                cp = CERVICAL_DN_PARAMS
+                self.posture_eligibility.mul_(math.exp(-1.0 / float(cp["tau_eff_hold_ms"])))
+                self.posture_eligibility.copy_(torch.maximum(self.posture_eligibility, self.sp1[self.dn_i, 0]))
+                armed = self.posture_eligibility >= float(cp["eff_hold_thresh"])
+                hold = (tonic.clamp(min=0.0) / float(cp["tonic_ref"])).clamp(max=1.25)
+                ext = ((-tonic).clamp(min=0.0) / float(cp["tonic_ref"])).clamp(max=1.5)
+                hold = hold * (tonic > float(cp["tonic_hold_thresh"])) * armed
+                # A sustained bar maintains a previously initiated hold. Blank
+                # pixels cannot re-arm the efference copy after it decays.
+                self.posture_eligibility.copy_(torch.maximum(
+                    self.posture_eligibility, (hold > 0).float() * 0.65))
+                ext = ext * (tonic < -float(cp["tm1_off_thresh"])) * armed
+                # Stronger afferent drive offsets native synaptic load and AHP.
+                posture_ge = torch.cat((hold * 3 * float(cp["g_lc10_to_hold_dn_ns"]),
+                                        ext * 2 * float(cp["g_tm1_to_ext_dn_ns"]))).unsqueeze(1)
+                reciprocal = self.sp1[self.native_posture_i[4:], 0] * float(cp["g_ext_inh_hold_dn_ns"])
+                posture_gi = reciprocal + ext * float(cp["g_tm1_inh_hold_dn_ns"])
 
             self.g_us_pool.mul_(self.q_us_1ms)
             self.s_dan_pool.mul_(self.q_dan_syn)
@@ -645,6 +701,15 @@ class PureBio139kBrain(Pinnacle139kBrain):
 
             num = self.v + self.inv_tau * (self.v_rest + self.gi * self.e_inh + gk_tot * self.e_k)
             den = 1.0 + self.inv_tau * (1.0 + self.ge + self.ge_ton + self.gi + gk_tot)
+            if self._native_posture_idxs is not None:
+                # Apply supplemental conductances to this integration step only.
+                # Adding them to ge/gi would accumulate them on every millisecond.
+                idx = self.native_posture_i
+                q = self.dt * cp["g_l_ns"] / cp["c_m_pf"]
+                inh = self.gi[idx] + torch.cat((posture_gi, torch.zeros_like(posture_gi)))[:, None]
+                exc = self.ge[idx] + self.ge_ton[idx] + posture_ge
+                num[idx] = self.v[idx] + q * (self.v_rest + inh * self.e_inh + gk_tot[idx] * self.e_k)
+                den[idx] = 1 + q * (1 + exc + inh + gk_tot[idx])
 
             if gap_scale > 0.0:
                 v_gap = self.v[self.gap_global_gpu]
@@ -721,6 +786,11 @@ class PureBio139kBrain(Pinnacle139kBrain):
             if self.n_aud_pre > 0:
                 self.buf_aud_sp_5ms.add_(sp[self.aud_pre_i, 0].float())
             self.buf_dn_out[m].copy_(sp_dn_f[:, 0])
+            if self._native_posture_idxs is not None:
+                # The native cells remain part of the brain. Only armed posture
+                # output is routed to the modeled neck tract.
+                self.buf_native_posture[m, :4].copy_((sp[self.native_posture_i[:4], 0] & armed).float())
+                self.buf_native_posture[m, 4:].copy_((sp[self.native_posture_i[4:], 0] & armed).float())
 
             self.sp1.copy_(self.sp0)
             self.sp0.copy_(sp.float())
@@ -784,10 +854,16 @@ class CentralBrainCervicalPostureDNs:
         self.g_hold_scale = float(p["g_lc10_to_hold_dn_ns"])
         self.g_ext_scale = float(p["g_tm1_to_ext_dn_ns"])
         self.g_inh_hold_scale = float(p["g_tm1_inh_hold_dn_ns"])
+        self.g_ext_inh_hold = float(p["g_ext_inh_hold_dn_ns"])
+        self.q_ext_inh = math.exp(-1.0 / float(p["tau_ext_inh_ms"]))
         self.q_eff = math.exp(-1.0 / float(p["tau_eff_hold_ms"]))
+        self.q_eff_off = math.exp(-1.0 / float(p["tau_eff_off_ms"]))
+        self.eff_ext_decay = float(p["eff_hold_ext_spike_decay"])
+        self.q_rel_arm = math.exp(-1.0 / float(p["tau_rel_arm_ms"]))
         self.eff_thresh = float(p["eff_hold_thresh"])
         self.an_boost = float(p["an_hold_boost"])
         self.tonic_hold_thresh = float(p["tonic_hold_thresh"])
+        self.tm1_off_thresh = float(p["tm1_off_thresh"])
         self.inv_tref = 1.0 / max(float(p["tonic_ref"]), 1e-6)
         self.reset()
 
@@ -797,6 +873,8 @@ class CentralBrainCervicalPostureDNs:
         self.v_ext = np.full(4, self.v_rest, dtype=np.float64)
         self.ref_ext = np.zeros(4, dtype=np.float64)
         self.s_eff_hold = np.zeros(4, dtype=np.float64)
+        self.s_rel_arm = np.zeros(4, dtype=np.float64)
+        self.g_ext_to_hold_inh = np.zeros(4, dtype=np.float64)
         self.hold_spikes_total = np.zeros(4, dtype=np.int64)
         self.ext_spikes_total = np.zeros(4, dtype=np.int64)
         self.v_min_mv = self.v_rest
@@ -820,29 +898,40 @@ class CentralBrainCervicalPostureDNs:
 
         for m in range(5):
             for k in range(4):
+                self.g_ext_to_hold_inh[k] *= self.q_ext_inh
+                tk = 0.0 if t4 is None else float(t4[k])
+                off_active = tk < -self.tm1_off_thresh
+
                 # Central-brain corollary discharge (efference copy from playing DN + delayed cervical AN feedback)
+                # with reciprocal suppression of s_eff_hold on Tm1 OFF edges.
                 if dn_play_5x4[m, k] > 0.5:
                     self.s_eff_hold[k] = 1.0
+                    self.s_rel_arm[k] = 1.0
+                    self.g_ext_to_hold_inh[k] = 0.0
                 else:
-                    self.s_eff_hold[k] *= self.q_eff
-                if an_active[k] > 0.05 and self.s_eff_hold[k] > 0.05:
+                    self.s_eff_hold[k] *= self.q_eff_off if off_active else self.q_eff
+                    self.s_rel_arm[k] *= self.q_rel_arm
+                    if self.s_eff_hold[k] > self.s_rel_arm[k]:
+                        self.s_rel_arm[k] = self.s_eff_hold[k]
+                if (not off_active) and an_active[k] > 0.05 and self.s_eff_hold[k] > 0.05:
                     self.s_eff_hold[k] = min(1.0, self.s_eff_hold[k] + self.an_boost * an_active[k] * 0.05)
 
-                tk = 0.0 if t4 is None else float(t4[k])
-                gate_on = self.s_eff_hold[k] >= self.eff_thresh
+                hold_gate = self.s_eff_hold[k] >= self.eff_thresh
+                rel_gate = self.s_rel_arm[k] >= self.eff_thresh
 
                 ge_h = 0.0
-                gi_h = 0.0
+                gi_h = self.g_ext_to_hold_inh[k]
                 ge_e = 0.0
-                if gate_on and tk > self.tonic_hold_thresh:
+                if hold_gate and tk > self.tonic_hold_thresh:
                     ratio = min(1.25, tk * self.inv_tref)
                     ge_h = self.g_hold_scale * ratio
-                    # Sustained bar-hold maintains central-brain hold-posture state
+                    # Sustained bar-hold maintains central-brain hold-posture & release-arming state
                     self.s_eff_hold[k] = max(self.s_eff_hold[k], 0.65)
-                elif gate_on and tk < 0.0:
+                    self.s_rel_arm[k] = max(self.s_rel_arm[k], 0.65)
+                elif rel_gate and off_active:
                     off_ratio = min(1.5, (-tk) * self.inv_tref)
                     ge_e = self.g_ext_scale * off_ratio
-                    gi_h = self.g_inh_hold_scale * off_ratio
+                    gi_h += self.g_inh_hold_scale * off_ratio
 
                 # 1 ms exact exponential-Euler COBA update for DN_hold[k]
                 if self.ref_hold[k] > 0.5:
@@ -877,6 +966,9 @@ class CentralBrainCervicalPostureDNs:
                         self.ref_ext[k] = self.t_ref
                         sp_ext[m, k] = 1
                         self.ext_spikes_total[k] += 1
+                        # Central-brain reciprocal inhibition: DN_ext spike suppresses s_eff_hold and hyperpolarizes DN_hold
+                        self.s_eff_hold[k] *= self.eff_ext_decay
+                        self.g_ext_to_hold_inh[k] += self.g_ext_inh_hold
                     else:
                         self.v_ext[k] = vn
                         if vn < self.v_min_mv:
@@ -960,13 +1052,24 @@ def build_pure_bio_manc_premotor_and_mn_maps(conn: dict) -> dict[str, Any]:
                 elif int(mn_is_ti_flex[mi]) == 1:
                     in_inh_flex[ui, lg] += float(inh_w[e])
 
-    def _pack_pool(mat: np.ndarray, min_syn: float, min_sel: float = 0.85):
+    def _pack_pool(
+        mat: np.ndarray,
+        opp: np.ndarray,
+        min_syn: float,
+        min_sel: float = 0.85,
+        opp_ratio: float = 2.0,
+    ):
         ip = np.zeros(5, dtype=np.int32)
         idxs = []
-        tot = mat.sum(axis=1) + 1e-9
+        tot_same = mat.sum(axis=1) + 1e-9
+        tot_opp = opp.sum(axis=1)
         counts = []
         for k in range(4):
-            sel = np.where((mat[:, k] >= min_syn) & (mat[:, k] / tot >= min_sel))[0]
+            sel = np.where(
+                (mat[:, k] >= min_syn)
+                & (mat[:, k] / tot_same >= min_sel)
+                & (mat[:, k] >= opp_ratio * tot_opp)
+            )[0]
             # Sort descending by real EM synapse count onto leg k
             sel = sel[np.argsort(-mat[sel, k])]
             for ui in sel:
@@ -975,10 +1078,11 @@ def build_pure_bio_manc_premotor_and_mn_maps(conn: dict) -> dict[str, Any]:
             counts.append(len(sel))
         return ip, np.asarray(idxs, dtype=np.int32), counts
 
-    flex_in_ip, flex_in_idx, flex_in_counts = _pack_pool(in_exc_flex, min_syn=10.0)
-    ext_in_ip, ext_in_idx, ext_in_counts = _pack_pool(in_exc_ext, min_syn=5.0)
-    inh_flex_in_ip, inh_flex_in_idx, inh_flex_in_counts = _pack_pool(in_inh_flex, min_syn=10.0)
-    inh_ext_in_ip, inh_ext_in_idx, inh_ext_in_counts = _pack_pool(in_inh_ext, min_syn=5.0)
+    # Filter strictly by real MANC EM agonist-vs-antagonist selectivity (excludes co-activating/co-inhibiting INs)
+    flex_in_ip, flex_in_idx, flex_in_counts = _pack_pool(in_exc_flex, in_exc_ext, min_syn=10.0, opp_ratio=4.0)
+    ext_in_ip, ext_in_idx, ext_in_counts = _pack_pool(in_exc_ext, in_exc_flex, min_syn=2.0, opp_ratio=1.5)
+    inh_flex_in_ip, inh_flex_in_idx, inh_flex_in_counts = _pack_pool(in_inh_flex, in_inh_ext, min_syn=10.0, opp_ratio=2.0)
+    inh_ext_in_ip, inh_ext_in_idx, inh_ext_in_counts = _pack_pool(in_inh_ext, in_inh_flex, min_syn=5.0, opp_ratio=2.0)
 
     # Uniform per-leg premotor synaptic normalization factors from real MANC IN->Ti_flex / IN->Ti_ext EM sums
     flex_syn_sums = np.array(
@@ -1320,7 +1424,8 @@ def _pure_bio_manc_substep_1ms(
         if arr_e > 0.0:
             u_e = u_e + u0_e * (1.0 - u_e)
             rel_e = arr_e * (u_e * x_e) / u0_e
-            x_ex[k] = x_e * (1.0 - u_e)
+            # Per-terminal vesicle depletion across the 2 independent Ti_ext MNs per leg
+            x_ex[k] = x_e * max(0.0, 1.0 - u_e * min(1.0, 0.5 * arr_e))
         else:
             x_ex[k] = x_e
         u_ex[k] = u_e
@@ -1328,12 +1433,14 @@ def _pure_bio_manc_substep_1ms(
         ca_fl[k] = q_ca_f * ca_fl[k] + rel_f
         f_fl[k] = f_fl[k] + a_f_f * (k_f_f * ca_fl[k] - f_fl[k])
         ca_ex[k] = q_ca_e * ca_ex[k] + rel_e
-        # Cooperative troponin-C Ca2+ binding on Ti_ext: exact 0.0 boost at resting ~9.9 Hz tonic
-        # tone (ca_ex <= 1.05), rapid cooperative snap-release during high-frequency DN_ext bursts!
+        # Saturating Hill cooperative troponin-C Ca2+ binding on Ti_ext above single-spike ceiling (1.51):
+        # exact 0.0 boost at resting ~9.9 Hz tonic tone (ca_ex <= 1.03) and on any isolated single MN spike
+        # (<= 1.50); rapid bounded snap-release during genuine high-frequency DN_ext bursts!
         ca_e_cur = ca_ex[k]
-        if ca_e_cur > 1.18:
-            ex_ca = ca_e_cur - 1.18
-            ext_drive = k_f_e * ca_e_cur * (1.0 + ext_burst_snap_boost * ex_ca * ex_ca)
+        if ca_e_cur > 1.51:
+            ex_ca = ca_e_cur - 1.51
+            hill = (ex_ca * ex_ca) / (0.025 + ex_ca * ex_ca)
+            ext_drive = k_f_e * (ca_e_cur + ext_burst_snap_boost * hill)
         else:
             ext_drive = k_f_e * ca_e_cur
         f_ex[k] = f_ex[k] + a_f_e * (ext_drive - f_ex[k])
@@ -1945,6 +2052,8 @@ class PureBioCompleteFlyCNS:
         brain_params: dict = PURE_BIO_139K_PARAMS,
         manc_params: dict | None = None,
         cervical_dn_params: dict[str, float] | None = None,
+        native_posture: bool = False,
+        brain_class=PureBio139kBrain,
         use_cuda_graph: bool = True,
         device: torch.device | None = None,
     ):
@@ -1954,8 +2063,15 @@ class PureBioCompleteFlyCNS:
         self.manc_conn = manc_conn
         self.mujoco_mode = str(mujoco_mode)
         self.an_closed_loop = bool(an_closed_loop)
+        self.native_posture = bool(native_posture)
+        posture_idxs = None
+        if self.native_posture:
+            from .native_flywire_posture_dns import select_native_flywire_posture_dns
 
-        self.brain = PureBio139kBrain(
+            selection = select_native_flywire_posture_dns(brain_anatomy)
+            posture_idxs = np.concatenate([selection["dn_hold_idxs"], selection["dn_ext_idxs"]])
+
+        self.brain = brain_class(
             brain_anatomy,
             ppl1_gk_ton=ppl1_gk_ton,
             bg_hz=bg_hz,
@@ -1966,8 +2082,9 @@ class PureBioCompleteFlyCNS:
             enable_dpm_5ht=enable_dpm_5ht,
             use_cuda_graph=use_cuda_graph,
             device=device,
+            native_posture_idxs=posture_idxs,
         )
-        self.cervical_dns = CentralBrainCervicalPostureDNs(params=cervical_dn_params)
+        self.cervical_dns = None if self.native_posture else CentralBrainCervicalPostureDNs(params=cervical_dn_params)
         self.body = PureBioMancBody(
             conn=manc_conn,
             mode=self.mujoco_mode,
@@ -1977,7 +2094,7 @@ class PureBioCompleteFlyCNS:
         neck = build_neck_tract_an_map(manc_conn, brain_anatomy)
         self.neck_tract_map = neck["fafb_to_manc"]
         self.neck_tract_audit = neck["audit"]
-        self.n_optic_neurons = N_OPTIC_NEURONS
+        self.n_optic_neurons = 281 if self.native_posture else N_OPTIC_NEURONS
         self.n_brain_neurons = int(self.brain.n_neurons)
         self.n_vnc_neurons = int(self.body.n_nodes)
         self.n_total_neurons = self.n_optic_neurons + self.n_brain_neurons + self.n_vnc_neurons  # 140,843
@@ -1986,16 +2103,21 @@ class PureBioCompleteFlyCNS:
         self.an_manc_emitted_total = 0
         self.an_brain_injected_total = 0
         self.frame_count = 0
+        self._native_hold_total = np.zeros(4, dtype=np.int64)
+        self._native_ext_total = np.zeros(4, dtype=np.int64)
 
     def reset(self, *, rng_seed: int | None = None, reset_weights: bool = True, reset_membrane: bool = True) -> None:
         self.brain.reset(rng_seed=rng_seed, reset_weights=reset_weights, reset_membrane=reset_membrane)
-        self.cervical_dns.reset()
+        if self.cervical_dns is not None:
+            self.cervical_dns.reset()
         self.body.reset()
         self._prev_an_5x131.fill(False)
         self._prev_an_rate_4.fill(0.0)
         self.an_manc_emitted_total = 0
         self.an_brain_injected_total = 0
         self.frame_count = 0
+        self._native_hold_total.fill(0)
+        self._native_ext_total.fill(0)
 
     def set_plastic_state(self, state: dict[str, np.ndarray]) -> None:
         if "kc_direct_mult" in state:
@@ -2019,6 +2141,9 @@ class PureBioCompleteFlyCNS:
             self.an_brain_injected_total += int(an_in.sum())
 
         # 1. Advance 139,248-neuron FlyWire brain -> 4 primary playing DNs (5x4 spikes)
+        if self.native_posture:
+            tonic = np.zeros(4, dtype=np.float32) if optic_tonic4 is None else np.asarray(optic_tonic4, dtype=np.float32).reshape(4)
+            self.brain.buf_posture_tonic.copy_(torch.as_tensor(tonic, device=self.brain.device))
         dn_play_5x4 = self.brain.step_5ms(
             vis_frame,
             audio_5ms=audio_5ms,
@@ -2029,11 +2154,17 @@ class PureBioCompleteFlyCNS:
         )
 
         # 2. P0-5: Advance 8 central-brain COBA spiking Hold/Extensor DNs strictly inside central brain
-        dn_hold_5x4, dn_ext_5x4 = self.cervical_dns.step_5ms(
-            dn_play_5x4,
-            optic_tonic4=optic_tonic4,
-            an_leg_rate_hz_4=self._prev_an_rate_4 if self.an_closed_loop else None,
-        )
+        if self.native_posture:
+            posture = self.brain.buf_native_posture.cpu().numpy().astype(np.int8)
+            dn_hold_5x4, dn_ext_5x4 = posture[:, :4], posture[:, 4:]
+            self._native_hold_total += dn_hold_5x4.sum(axis=0)
+            self._native_ext_total += dn_ext_5x4.sum(axis=0)
+        else:
+            dn_hold_5x4, dn_ext_5x4 = self.cervical_dns.step_5ms(
+                dn_play_5x4,
+                optic_tonic4=optic_tonic4,
+                an_leg_rate_hz_4=self._prev_an_rate_4 if self.an_closed_loop else None,
+            )
 
         # 3. P0-5 + P1-2: Transmit ONLY binary 1 ms DN spikes across strict 5 ms cervical neck buffer -> PureBioMancBody
         body_out = self.body.step_5ms(
@@ -2062,14 +2193,17 @@ class PureBioCompleteFlyCNS:
         an_targets = self.brain_anatomy["pops"]["monitors"]["AN_targets"]
         brain_an_idxs = self.brain_anatomy["periph"]["an_idxs"]
         dur_s = max(float(br_sr["duration_s"]), 1e-6)
-        v_min = float(min(br_sr["v_min_mv"], bd_m["v_min_mv"], self.cervical_dns.v_min_mv))
-        v_max = float(max(br_sr["v_max_mv"], bd_m["v_max_mv"], self.cervical_dns.v_max_mv))
+        neck_v_min = br_sr["v_min_mv"] if self.cervical_dns is None else self.cervical_dns.v_min_mv
+        neck_v_max = br_sr["v_max_mv"] if self.cervical_dns is None else self.cervical_dns.v_max_mv
+        v_min = float(min(br_sr["v_min_mv"], bd_m["v_min_mv"], neck_v_min))
+        v_max = float(max(br_sr["v_max_mv"], bd_m["v_max_mv"], neck_v_max))
         return dict(
             n_total_neurons=self.n_total_neurons,
             n_optic_neurons=self.n_optic_neurons,
             n_brain_neurons=self.n_brain_neurons,
             n_vnc_neurons=self.n_vnc_neurons,
             n_cervical_posture_dns=N_CERVICAL_POSTURE_DNS,
+            native_posture=self.native_posture,
             mujoco_mode=self.mujoco_mode,
             duration_s=dur_s,
             v_min_mv=v_min,
@@ -2080,8 +2214,8 @@ class PureBioCompleteFlyCNS:
             brain_summary=br_sr,
             body_metrics=bd_m,
             cervical_dn_spikes=dict(
-                hold_total=[int(x) for x in self.cervical_dns.hold_spikes_total],
-                ext_total=[int(x) for x in self.cervical_dns.ext_spikes_total],
+                hold_total=[int(x) for x in (self._native_hold_total if self.cervical_dns is None else self.cervical_dns.hold_spikes_total)],
+                ext_total=[int(x) for x in (self._native_ext_total if self.cervical_dns is None else self.cervical_dns.ext_spikes_total)],
             ),
             an_manc_emitted_spikes=int(self.an_manc_emitted_total),
             an_brain_injected_spikes=int(self.an_brain_injected_total),
@@ -2577,6 +2711,235 @@ def verify_pure_bio_complete_fly_gates(
         zero_optic_vnc_bypass_5ms_neck_delay=gate3,
         pure_mn_only_nmj=gate4,
         full_5level_pure_bio_rest_gate=gate5,
+    )
+
+
+def verify_ln_hold_and_release_gate(
+    manc_conn: dict,
+    *,
+    modes: tuple[str, ...] = ("tethered", "compliant"),
+    hold_duration_ms: int = 400,
+    max_release_latency_ms: int = 40,
+    min_hold_coverage: float = 0.95,
+    manc_params: dict[str, Any] | None = None,
+    cervical_dn_params: dict[str, float] | None = None,
+) -> dict[str, Any]:
+    """Biophysical Stage-1 VNC LN hold & crisp OFF-release gate across all 4 legs and 2-key chords.
+
+    Drives realistic `coba_optic_lobe.py`-matched `optic_tonic4` waveforms (`DN_play` onset ->
+    `LC10` tonic bar-hold `+0.46` -> `Tm1` OFF-snap release `-0.45 * exp(-dt / 22 ms)`) strictly
+    through `CentralBrainCervicalPostureDNs` -> `5 ms` cervical neck delay -> `PureBioMancBody`
+    (`n_in_at_nmj == 0`, `direct_optic_to_vnc_bypass == False`, uniform class-level conductances,
+    all `11,681` L<->R and `5,443` T1<->T2 `MANC` edges intact) in BOTH `tethered` and `compliant`
+    modes, verifying:
+      - `5 s` rest produces `0` false presses (`rest_5s_mn_ext_hz` in `[9.0, 12.0] Hz`)
+      - `10 Hz` tap test produces `>= 9` taps/leg, `0` cross-leg false taps, and `45-85 ms` mean hold
+      - Short taps (no `LC10` hold) release crisply without stuck keys
+      - Every `400 ms` LN single-leg hold (`4` legs) AND `2`-key concurrent chord (`6` pairs) achieves
+        `hold_coverage >= 95%`, zero mid-hold drops, `release_latency_ms <= 40 ms`, `0` cross-leg false
+        presses, and `0` post-OFF `DN_hold` spikes via central-brain reciprocal inhibition.
+    """
+    onset_ms = 50
+    hold_start_ms = onset_ms + 25
+    off_onset_ms = onset_ms + int(hold_duration_ms)  # 450 ms for 400 ms LN
+    off_end_ms = off_onset_ms + 70
+    total_ms = off_onset_ms + 300
+    n_frames = total_ms // 5
+    cov_start_ms = hold_start_ms + 15  # 90 ms (after physical keycap actuation)
+    z_dn = np.zeros((5, 4), dtype=np.int8)
+
+    chord_pairs: tuple[tuple[int, int], ...] = (
+        (0, 1),
+        (0, 2),
+        (0, 3),
+        (1, 2),
+        (1, 3),
+        (2, 3),
+    )
+
+    mode_results: dict[str, Any] = {}
+    all_modes_passed = True
+
+    for mode in modes:
+        body = PureBioMancBody(conn=manc_conn, mode=mode, params=manc_params)
+        cdn = CentralBrainCervicalPostureDNs(params=cervical_dn_params)
+        nmj_a = body.nmj_audit
+
+        # 1. 5 s rest gate (0 false presses, physiological 9-12 Hz tonic Ti_ext)
+        body.reset()
+        for _ in range(1000):
+            body.step_5ms(z_dn)
+        m_rest = body.get_metrics()
+        rest_5s_downs = int(sum(len(d) for d in m_rest["downs"]))
+        rest_5s_mn_ext_hz = round(float(m_rest["mn_ext_hz"]), 2)
+
+        # 2. 10 Hz tapping test (no LC10 hold, natural crisp release + cross-leg isolation)
+        taps_10hz: list[int] = []
+        cross_10hz: list[int] = []
+        hold_10hz_ms: list[float] = []
+        for k in range(4):
+            body.reset()
+            dn_10 = np.zeros((1200, 4), dtype=np.int8)
+            dn_10[50:1050:100, k] = 1
+            for f in range(240):
+                body.step_5ms(dn_10[f * 5 : f * 5 + 5])
+            m10 = body.get_metrics()
+            cnts = [len(d) for d in m10["downs"]]
+            taps_10hz.append(cnts[k])
+            cross_10hz.append(sum(cnts[j] for j in range(4) if j != k))
+            hold_10hz_ms.append(round(float(m10["mean_hold_ms"][k]), 1))
+
+        # 3. Single short tap with realistic Tm1 tap-OFF pulse (no LC10 hold)
+        short_tap_hold_ms: list[int] = []
+        short_tap_cross_downs = 0
+        for k in range(4):
+            body.reset()
+            cdn.reset()
+            prev_an = np.zeros(4, dtype=np.float64)
+            for f in range(60):  # 300 ms
+                t0 = f * 5
+                dn_p = np.zeros((5, 4), dtype=np.int8)
+                t4 = np.zeros(4, dtype=np.float64)
+                if t0 == 50:
+                    dn_p[0, k] = 1
+                if 85 <= t0 < 120:
+                    t4[k] = -0.25 * math.exp(-(t0 - 85.0) / 12.0)
+                dh, de = cdn.step_5ms(dn_p, optic_tonic4=t4, an_leg_rate_hz_4=prev_an)
+                out = body.step_5ms(dn_p, dn_hold_5x4=dh, dn_ext_5x4=de)
+                prev_an = out["an_rate_hz_4legs"]
+            mt = body.get_metrics()
+            ds, us = mt["downs"][k], mt["ups"][k]
+            short_tap_cross_downs += sum(len(mt["downs"][j]) for j in range(4) if j != k)
+            short_tap_hold_ms.append(int(us[0] - ds[0]) if (len(ds) == 1 and len(us) == 1) else -1)
+
+        def _run_ln_case(legs: tuple[int, ...]) -> dict[str, Any]:
+            body.reset()
+            cdn.reset()
+            prev_an = np.zeros(4, dtype=np.float64)
+            kd_hist = np.zeros((total_ms, 4), dtype=np.int8)
+            post_off_hold_sp = 0
+            post_off_ext_sp = 0
+            s_eff_10ms_post: list[float] = []
+            for f in range(n_frames):
+                t0 = f * 5
+                dn_p = np.zeros((5, 4), dtype=np.int8)
+                t4 = np.zeros(4, dtype=np.float64)
+                for lg in legs:
+                    if t0 == onset_ms:
+                        dn_p[0, lg] = 1
+                    elif t0 == onset_ms + 5:
+                        dn_p[3, lg] = 1
+                    if hold_start_ms <= t0 < off_onset_ms:
+                        t4[lg] = 0.46
+                    elif off_onset_ms <= t0 < off_end_ms:
+                        t4[lg] = -0.45 * math.exp(-(t0 - float(off_onset_ms)) / 22.0)
+                dh, de = cdn.step_5ms(dn_p, optic_tonic4=t4, an_leg_rate_hz_4=prev_an)
+                out = body.step_5ms(dn_p, dn_hold_5x4=dh, dn_ext_5x4=de)
+                prev_an = out["an_rate_hz_4legs"]
+                kd_hist[t0 : t0 + 5] = out["key_down_5x4"]
+                if t0 >= off_onset_ms:
+                    for lg in legs:
+                        post_off_hold_sp += int(dh[:, lg].sum())
+                        post_off_ext_sp += int(de[:, lg].sum())
+                if t0 == off_onset_ms + 5:  # end of frame is +10 ms post-OFF
+                    s_eff_10ms_post = [round(float(cdn.s_eff_hold[lg]), 4) for lg in legs]
+
+            m = body.get_metrics()
+            cross_downs = int(sum(len(m["downs"][j]) for j in range(4) if j not in legs))
+            covs: list[float] = []
+            rels: list[int] = []
+            single_press_ok = True
+            for lg in legs:
+                ds, us = m["downs"][lg], m["ups"][lg]
+                cov = float(kd_hist[cov_start_ms:off_onset_ms, lg].mean())
+                covs.append(round(cov, 4))
+                if len(ds) == 1 and len(us) == 1:
+                    rels.append(int(us[0] - off_onset_ms))
+                else:
+                    single_press_ok = False
+                    rels.append(999)
+            case_ok = bool(
+                single_press_ok
+                and cross_downs == 0
+                and post_off_hold_sp == 0
+                and post_off_ext_sp > 0
+                and all(s < cdn.eff_thresh for s in s_eff_10ms_post)
+                and all(c >= min_hold_coverage for c in covs)
+                and all(0 <= r <= max_release_latency_ms for r in rels)
+            )
+            return dict(
+                legs=list(legs),
+                passed=case_ok,
+                hold_coverage=covs,
+                release_latency_ms=rels,
+                cross_leg_false_presses=cross_downs,
+                post_off_hold_dn_spikes=post_off_hold_sp,
+                post_off_ext_dn_spikes=post_off_ext_sp,
+                s_eff_hold_10ms_post_off=s_eff_10ms_post,
+            )
+
+        single_cases = [_run_ln_case((k,)) for k in range(4)]
+        chord_cases = [_run_ln_case(pair) for pair in chord_pairs]
+
+        invariants_ok = bool(
+            body.direct_optic_to_vnc_bypass is False
+            and body._neck_delay == 5
+            and nmj_a["n_in_at_nmj"] == 0
+            and nmj_a["n_an_at_nmj"] == 0
+            and nmj_a["commissural_lr_in_in_edges"] == 11681
+            and nmj_a["inter_leg_t1_t2_in_in_edges"] == 5443
+        )
+        rest_ok = bool(rest_5s_downs == 0 and 9.0 <= rest_5s_mn_ext_hz <= 12.0)
+        tap10_ok = bool(
+            all(t >= 9 for t in taps_10hz)
+            and all(cf == 0 for cf in cross_10hz)
+            and all(45.0 <= h <= 85.0 for h in hold_10hz_ms)
+        )
+        short_tap_ok = bool(
+            short_tap_cross_downs == 0
+            and all(40 <= h <= 95 for h in short_tap_hold_ms)
+        )
+        ln_ok = bool(all(c["passed"] for c in single_cases) and all(c["passed"] for c in chord_cases))
+        mode_pass = bool(invariants_ok and rest_ok and tap10_ok and short_tap_ok and ln_ok)
+        all_modes_passed = all_modes_passed and mode_pass
+
+        mode_results[mode] = dict(
+            passed=mode_pass,
+            invariants_ok=invariants_ok,
+            rest_5s_downs=rest_5s_downs,
+            rest_5s_mn_ext_hz=rest_5s_mn_ext_hz,
+            taps_10hz_per_leg=taps_10hz,
+            cross_leg_false_taps_10hz=cross_10hz,
+            mean_hold_10hz_ms=hold_10hz_ms,
+            short_tap_hold_ms=short_tap_hold_ms,
+            short_tap_cross_downs=short_tap_cross_downs,
+            single_leg_release_ms=[c["release_latency_ms"][0] for c in single_cases],
+            single_leg_hold_coverage=[c["hold_coverage"][0] for c in single_cases],
+            chord_release_ms={f"{c['legs'][0]}_{c['legs'][1]}": c["release_latency_ms"] for c in chord_cases},
+            max_release_latency_ms=int(
+                max(r for c in (single_cases + chord_cases) for r in c["release_latency_ms"])
+            ),
+            min_hold_coverage=float(
+                min(cv for c in (single_cases + chord_cases) for cv in c["hold_coverage"])
+            ),
+            total_cross_leg_false_presses=int(
+                sum(c["cross_leg_false_presses"] for c in (single_cases + chord_cases))
+            ),
+            total_post_off_hold_dn_spikes=int(
+                sum(c["post_off_hold_dn_spikes"] for c in (single_cases + chord_cases))
+            ),
+            single_cases=single_cases,
+            chord_cases=chord_cases,
+        )
+
+    return dict(
+        passed=all_modes_passed,
+        direct_optic_to_vnc_bypass=False,
+        neck_delay_ms=5,
+        hold_duration_ms=int(hold_duration_ms),
+        max_release_latency_target_ms=int(max_release_latency_ms),
+        min_hold_coverage_target=float(min_hold_coverage),
+        modes=mode_results,
     )
 
 
