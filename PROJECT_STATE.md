@@ -2,6 +2,14 @@
 
 **Last handoff · 2026-12-22 · main**
 
+## Wave 2 native Level 1 · 2026-12-22 · main
+
+Wave 1 and the native 140,923-neuron study are on main through `6308d7a`. [GPU qualification and failures](results/wave2-native-001/README.md) at `a7d1328` cover four probes. Probe 4 passed twice, with exact all-neuron counts and voltages, 0 dark/live downs, 0 runaway DNs at rest and 35/40/30/35 ms single-leg releases. The untrained compliant CC replay verified at 62.88%, 419 misses, 205/17/95/192 downs. DN index 5054 reached 54.39 Hz in gameplay despite passing rest. Wave 1 verification passed 26 tests. The subsequent CPU selection passed 61 with two whole-brain cases deselected.
+
+One serial compartment-DA study started in `runs/wave2-native-001` (see sibling `.log`, `scores.jsonl` and per-stage replay, timeline, feedback and checkpoint files). Check the live process before continuing. Do not launch another GPU job alongside it. Inspect the three training episodes and frozen controls for real weight changes and transfer before using the [one-shot blind marker](synapses/wave2_study.py). Do not tune on the blind or boss charts. Preserve the local C# edit and both VISION_TO_MOTOR writeups.
+
+## Earlier Pure-Bio baseline
+
 All 5 biological realism levels (`Level 5` learning circuit → `Level 4` `MANC v1.2.3` 3D articulated legs → `Level 3` `139,248`-neuron FlyWire whole brain → `Level 2` `JO-A/B` auditory → `Level 1` DoOR 2.0 multi-sensory world) are unified into a **`140,827 → 140,843`-neuron Complete Digital Fly** (`97.43%` 4-map mean, `98.68%` blind unseen, `1.94×` real time, `0/1,303` runaway DNs), proven learnable from scratch under **pure 1-channel `global_da`** (`99.33%` L5 COBA, `99.85%` L4 `MANC 3D`, `96.42%` unified fly, `97.86%` native `139k`), and hardened via full [Biological Fidelity](results/biological-fidelity-audit-001/README.md) & [Codebase Bug](results/codebase-audit-001/README.md) audits with **all `P0`/`P1` biological shortcuts resolved** ([pure-bio-level5-001](results/pure-bio-level5-001/README.md): `98.49%` / `98.38%` `global_da` under Strict Dale's Law + Handler 2019 + `mAChR-B`; [pure-bio-complete-fly-001](results/pure-bio-complete-fly-001/README.md): `5/5` Pure-Bio `140,843`-neuron gates PASS with graded `APL/DPM`, `5 ms` neck DNs, `100%` `MN`-only NMJ, and live fast+slow `MBON→DN`). Earlier recorded OD9 test sets remain closed and immutable; keep [local-001](results/local-001/README.md) as the original baseline reference and preserve unstaged local `native/Program.cs` untouched.
 
 ## Pinnacle, Frontier 3, Unified `140,827`-Neuron Fly & Pure 1-Channel `global_da` (2026-12-21)
