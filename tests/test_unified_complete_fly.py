@@ -29,10 +29,10 @@ def unified_fly_assets():
 
 
 def test_architecture_counts_and_zero_v7_filter():
-    assert ucf.N_OPTIC_NEURONS == 185
+    assert ucf.N_OPTIC_NEURONS == 201
     assert ucf.N_BRAIN_NEURONS == 139248
     assert ucf.N_VNC_NEURONS == 1394
-    assert ucf.N_UNIFIED_TOTAL_NEURONS == 140827
+    assert ucf.N_UNIFIED_TOTAL_NEURONS == 140843
 
     src = inspect.getsource(ucf)
     assert "compute_optic_v7_streams" not in src, "Abstract v7 filter must NOT be used in unified_complete_fly.py"
@@ -66,7 +66,7 @@ def test_unified_140827_biophysical_gates(unified_fly_assets):
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     g = ucf.verify_unified_complete_fly_gates(an, w_sh, mc, gk, ws, device=dev, dur_s=5.0)
     assert g["passed"] is True
-    assert g["n_total_neurons"] == 140827
+    assert g["n_total_neurons"] == 140843
 
     # Gate 1: COBA optic dark zero-press (tethered & compliant)
     g1 = g["coba_optic_dark_zero_press"]
@@ -159,13 +159,13 @@ def test_coba_optic_to_139k_5level_smoke(unified_fly_assets):
     if dev.type == "cuda":
         torch.cuda.empty_cache()
 
-    assert rec["n_total_neurons"] == 140827
-    assert rec["n_optic_neurons"] == 185
+    assert rec["n_total_neurons"] == 140843
+    assert rec["n_optic_neurons"] == 201
     assert rec["n_brain_neurons"] == 139248
     assert rec["n_vnc_neurons"] == 1394
     assert rec["n_dns_gt_50hz"] == 0
     assert -85.0 <= rec["v_bounds_mv"][0] <= rec["v_bounds_mv"][1] <= 10.0
-    assert rec["coba_optic"]["n_coba_cells"] == 185
+    assert rec["coba_optic"]["n_coba_cells"] == 201
     per = rec["sensory_telemetry"]["peripherals"]
     for k in ("ORN", "GRN_total", "wind_JO_CE", "bristle_BM", "JO_AB"):
         assert per[k]["total_spikes"] > 0, f"Expected live spikes on {k}"
