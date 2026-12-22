@@ -19,6 +19,12 @@ NMJ_DELAY_MS = 5
 
 def _muscle_model() -> mujoco.MjModel:
     root = ET.fromstring(build_fly_mjcf_xml(mode="compliant"))
+    # MJCF uses degrees for body yaw. Convert only leg hinge limits,
+    # which are specified in radians by the mechanical feedback model.
+    for joint in root.iter("joint"):
+        if joint.get("name", "").startswith(("coxa_pitch_", "femur_tibia_", "tibia_tarsus_")):
+            limits = np.fromstring(joint.attrib["range"], sep=" ")
+            joint.set("range", " ".join(map(str, np.degrees(limits))))
     actuators = root.find("actuator")
     if actuators is None:
         raise RuntimeError("Missing actuator section")
@@ -46,6 +52,9 @@ class SixLegs:
         self.data = mujoco.MjData(self.model)
         self._knee = np.array([self.model.jnt_qposadr[self._id(mujoco.mjtObj.mjOBJ_JOINT, f"femur_tibia_{l}")] for l in LEG_NAMES])
         self._knee_v = np.array([self.model.jnt_dofadr[self._id(mujoco.mjtObj.mjOBJ_JOINT, f"femur_tibia_{l}")] for l in LEG_NAMES])
+        limits = self.model.jnt_range[[self.model.joint(f"femur_tibia_{leg}").id for leg in LEG_NAMES]]
+        self._upper = limits[:, 1]
+        self._span = self._upper - limits[:, 0]
         self._key = np.array([self.model.jnt_qposadr[self._id(mujoco.mjtObj.mjOBJ_JOINT, f"key_slide_{k}")] for k in KEY_NAMES])
         self._ctrl = np.array([[self._id(mujoco.mjtObj.mjOBJ_ACTUATOR, f"act_coxa_{l}"),
                                 self._id(mujoco.mjtObj.mjOBJ_ACTUATOR, f"act_ft_{l}")] for l in LEG_NAMES])
@@ -72,8 +81,8 @@ class SixLegs:
 
     def _sense(self):
         # Joint flexion shortens the flexor; clip to the hinge range.
-        self.stretch[:] = np.clip((0.35 - self.data.qpos[self._knee]) / 0.80, 0, 1)
-        self.velocity[:] = -self.data.qvel[self._knee_v] / 0.80
+        self.stretch[:] = np.clip((self._upper - self.data.qpos[self._knee]) / self._span, 0, 1)
+        self.velocity[:] = -self.data.qvel[self._knee_v] / self._span
         self.travel[:] = self.data.qpos[self._key] / KEY_TRAVEL_M
 
     def step(self, spikes):

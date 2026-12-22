@@ -90,3 +90,13 @@ def test_fifty_hz_motor_train_summates():
 def test_invalid_spikes_rejected(bad):
     with pytest.raises(ValueError):
         SixLegs().step(bad)
+
+
+def test_leg_hinge_units_and_normalized_rear_feedback():
+    body = SixLegs()
+    np.testing.assert_allclose(body._span, [.8]*4 + [.9]*2)
+    np.testing.assert_allclose(body._upper, [.35]*4 + [.55]*2)
+    for k in (0, 4):
+        body.data.qpos[body._knee[k]] = body._upper[k] - body._span[k]/2
+    body._sense()
+    np.testing.assert_allclose(body.stretch[[0, 4]], .5)
