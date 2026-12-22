@@ -10,8 +10,8 @@ class Brain:
     device = torch.device("cpu")
 
     def __init__(self):
-        self.buf_posture_tonic = torch.zeros(4)
-        self.buf_native_posture = torch.zeros(5, 8)
+        self.buf_posture_tonic = torch.zeros(4, device=self.device)
+        self.buf_native_posture = torch.zeros(5, 8, device=self.device)
         self.inputs = []
         self.weight = 1
 
