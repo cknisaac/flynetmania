@@ -108,9 +108,16 @@ def create_fly(mode, profile, fast):
     raise ValueError(profile)
 
 
-def study(root, mode, passes, final, profile="original", fast=False, source=None):
+def study(root, mode, passes, final, profile="original", fast=False, source=None,
+          hold_ref=None, controls=False):
     root.mkdir(exist_ok=False)
     cns, w = create_fly(mode, profile, fast)
+    source_config = json.loads(json.dumps(cns.config))
+    if hold_ref is not None:
+        # Only the four tonic posture cells. Playing and OFF DNs keep 3 ms.
+        b = cns.brain
+        b.t_ref_vec[b.native_posture_i[:4], 0] = hold_ref
+        cns.config["hold_ref_ms"] = hold_ref
     report = gates(cns, w)
     (root/"gates.json").write_text(json.dumps(report, indent=2))
     if not report["passed"]:
@@ -131,17 +138,29 @@ def study(root, mode, passes, final, profile="original", fast=False, source=None
             episode(cns, w, root, step, stage, probe, seed, weights)
     else:
         info = json.loads((source/"gates.json").read_text())
-        if not info["passed"] or info.get("config") != json.loads(json.dumps(cns.config)):
+        if not info["passed"] or info.get("config") != source_config:
             raise ValueError("Source and evaluation profiles must match")
         with np.load(source/"trained.npz", allow_pickle=False) as z:
             weights = {key:z[key] for key in ("kc_w","aud_w")}
         np.savez_compressed(root/"trained.npz", **weights)
+        if controls:
+            episode(cns, w, root, step, "naive", probe, seed)
+            step += 1
         episode(cns, w, root, step, "trained", probe, seed, weights)
+        if controls:
+            for stage in ("mb_ablated", "shifted", "visual_off"):
+                step += 1
+                episode(cns, w, root, step, stage, probe, seed, weights)
     if final:
         for slug in (*[s for s in TRAIN_SLUGS if s != probe], *EXECUTION_ORDER, BLIND):
             step += 1
             episode(cns, w, root, step, "final_blind" if slug == BLIND else "trained",
                     slug, seed, weights)
+            if controls and slug in TRAIN_SLUGS:
+                for stage in ("naive", "mb_ablated", "shifted", "visual_off"):
+                    step += 1
+                    episode(cns, w, root, step, stage, slug, seed,
+                            None if stage == "naive" else weights)
 
 
 if __name__ == "__main__":
@@ -153,8 +172,10 @@ if __name__ == "__main__":
     p.add_argument("--source", type=Path, help="Evaluate a previous study without retraining")
     p.add_argument("--profile", choices=["original", "motor"], default="original")
     p.add_argument("--fast", action="store_true")
+    p.add_argument("--hold-ref", type=float, choices=[3.0, 4.0])
+    p.add_argument("--controls", action="store_true", help="Repeat controls on all nonblind easy songs")
     args = p.parse_args()
     if Path(args.name).name != args.name or args.passes < 1:
         p.error("Choose a new run name and at least one pass")
     study(Path("runs")/args.name, args.mode, args.passes, args.final,
-          args.profile, args.fast, args.source)
+          args.profile, args.fast, args.source, args.hold_ref, args.controls)

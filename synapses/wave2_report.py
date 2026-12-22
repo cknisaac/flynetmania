@@ -12,6 +12,11 @@ from .osu_mania_fly_arena import JUDGMENT_NAMES
 def audit(root):
     records = []
     previous = None
+    evaluating = not any(json.loads(line)["stage"] == "train"
+                         for line in (root/"scores.jsonl").read_text().splitlines())
+    if evaluating and (root/"trained.npz").exists():
+        with np.load(root/"trained.npz") as z:
+            previous = {k:z[k] for k in ("kc_w", "aud_w")}
     for line in (root/"scores.jsonl").read_text().splitlines():
         rec = json.loads(line)
         step, stage, slug = rec["step"], rec["stage"], rec["slug"]
@@ -55,7 +60,7 @@ def audit(root):
                     raise ValueError(f"Discontinuous {name} in {folder}")
                 stats[name] = dict(min=float(v.min()), max=float(v.max()), mean=float(v.mean()),
                                    zero=int((v==0).sum()), mean_abs_change=float(np.abs(diff).mean()))
-            if stage in ("naive", "train"):
+            if not evaluating and stage in ("naive", "train"):
                 previous = {k:b[k].copy() for k in stats}
         rec["weights"] = stats
         records.append(rec)
