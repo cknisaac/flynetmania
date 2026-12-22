@@ -389,8 +389,10 @@ class PureBio139kBrain(Pinnacle139kBrain):
         dpm_grade_k_mv: float = PURE_BIO_DPM_GRADE_K_MV,
         params: dict = PURE_BIO_139K_PARAMS,
         native_posture_idxs: np.ndarray | None = None,
+        deterministic_fast_path: bool = False,
         **kwargs,
     ):
+        self.deterministic_fast_path = bool(deterministic_fast_path)
         # Fixed global FlyWire indices in hold[L1,L2,R1,R2], ext[L1,L2,R1,R2] order.
         self._native_posture_idxs = None
         if native_posture_idxs is not None:
@@ -459,6 +461,17 @@ class PureBio139kBrain(Pinnacle139kBrain):
         )
         self.n_apl_graded_edges = int(self.apl_out_dst.numel())
         self.n_dpm_graded_edges = int(self.dpm_out_dst.numel())
+        if self.deterministic_fast_path:
+            # Each source contributes at most once to a target in a CSC
+            # column. Separate calls avoid collisions between hemispheres.
+            self.apl_graded_parts = self._split_graded_sources(
+                self.apl_out_dst, self.apl_out_src, self.apl_out_w, 2)
+            self.dpm_graded_parts = self._split_graded_sources(
+                self.dpm_out_dst, self.dpm_out_src, self.dpm_out_w, 2)
+            pool_ids = self.dan_pool_id_gpu.detach().cpu().numpy()
+            pool_matrix = np.zeros((8, len(pool_ids)), dtype=np.float32)
+            pool_matrix[pool_ids, np.arange(len(pool_ids))] = 1
+            self.dan_reduce_matrix = torch.from_numpy(pool_matrix).to(dev)
 
         # P1-7: Split dSK mAHP (25 ms) + slowpoke BK fAHP (3 ms) + physiological 3.0 ms DN refractory
         q_brain = math.exp(-dt / float(self.params["tau_ahp_ms"]))
@@ -522,6 +535,26 @@ class PureBio139kBrain(Pinnacle139kBrain):
         self.mb_slow_w_inh = w_slow_inh
         self.q_mbon_slow = math.exp(-dt / self._tau_mbon_dn_ms)
         self.s_mbon_slow = torch.zeros(len(src_list), dtype=torch.float32, device=dev)
+
+        if self.deterministic_fast_path:
+            # Remaining indexed additions below require distinct destinations.
+            for indices in (self.mb_slow_dst_gpu, self.vis_idx_gpu, self.dn_i,
+                            self.dan_i, self.gap_global_gpu):
+                if indices.unique().numel() != indices.numel():
+                    raise ValueError("deterministic fast path requires unique destinations")
+
+    @staticmethod
+    def _split_graded_sources(dst, src, weight, n_sources):
+        """Partition graded edges into collision-free destination sets."""
+        parts = []
+        src_cpu = src.detach().cpu().numpy()
+        for i in range(n_sources):
+            ix = torch.as_tensor(np.flatnonzero(src_cpu == i), device=src.device)
+            d, w = dst[ix], weight[ix]
+            if d.unique().numel() != d.numel():
+                raise ValueError("duplicate destination within graded source")
+            parts.append((d, src[ix], w))
+        return parts
 
     def _alloc_state_buffers(self) -> None:
         super()._alloc_state_buffers()
@@ -639,12 +672,20 @@ class PureBio139kBrain(Pinnacle139kBrain):
             v_apl = self.v[self.apl_i, 0]
             dv_apl = (v_apl - self.v_rest).clamp(min=0.0)
             r_apl = apl_max * (dv_apl / (apl_k + dv_apl))
-            self.gi.index_add_(0, self.apl_out_dst, (r_apl[self.apl_out_src] * self.apl_out_w).unsqueeze(1))
+            if self.deterministic_fast_path:
+                for dst, src, weight in self.apl_graded_parts:
+                    self.gi.index_add_(0, dst, (r_apl[src] * weight).unsqueeze(1))
+            else:
+                self.gi.index_add_(0, self.apl_out_dst, (r_apl[self.apl_out_src] * self.apl_out_w).unsqueeze(1))
 
             v_dpm = self.v[self.dpm_i, 0]
             dv_dpm = (v_dpm - self.v_rest).clamp(min=0.0)
             r_dpm = dpm_max * (dv_dpm / (dpm_k + dv_dpm))
-            self.gi.index_add_(0, self.dpm_out_dst, (r_dpm[self.dpm_out_src] * self.dpm_out_w).unsqueeze(1))
+            if self.deterministic_fast_path:
+                for dst, src, weight in self.dpm_graded_parts:
+                    self.gi.index_add_(0, dst, (r_dpm[src] * weight).unsqueeze(1))
+            else:
+                self.gi.index_add_(0, self.dpm_out_dst, (r_dpm[self.dpm_out_src] * self.dpm_out_w).unsqueeze(1))
 
             # Track graded V_APL / V_DPM / release telemetry on GPU (zero CPU sync)
             self.apl_v_sum_gpu.add_(v_apl)
@@ -766,10 +807,14 @@ class PureBio139kBrain(Pinnacle139kBrain):
             rel = torch.where(sp_dan, self.u_ves * self.x_ves * self.gamma_per_dan_gpu, torch.zeros_like(self.u_ves))
             self.x_ves.copy_(torch.where(sp_dan, self.x_ves * (1.0 - self.u_ves), self.x_ves))
 
-            da_rel_pool = torch.zeros(8, dtype=torch.float32, device=self.device)
-            da_rel_pool.index_add_(0, self.dan_pool_id_gpu, rel)
-            sp_dan_pool = torch.zeros(8, dtype=torch.float32, device=self.device)
-            sp_dan_pool.index_add_(0, self.dan_pool_id_gpu, sp_dan_f)
+            if self.deterministic_fast_path:
+                da_rel_pool = torch.mv(self.dan_reduce_matrix, rel)
+                sp_dan_pool = torch.mv(self.dan_reduce_matrix, sp_dan_f)
+            else:
+                da_rel_pool = torch.zeros(8, dtype=torch.float32, device=self.device)
+                da_rel_pool.index_add_(0, self.dan_pool_id_gpu, rel)
+                sp_dan_pool = torch.zeros(8, dtype=torch.float32, device=self.device)
+                sp_dan_pool.index_add_(0, self.dan_pool_id_gpu, sp_dan_f)
             self.buf_dan_sp_5ms.add_(sp_dan_pool)
             self.s_dan_pool.add_(sp_dan_pool / self.dan_pool_sizes)
 

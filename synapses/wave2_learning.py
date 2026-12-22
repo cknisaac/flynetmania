@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
 import torch
 from torch import nn
 
@@ -114,6 +115,14 @@ class Wave2Plasticity(nn.Module):
 from .pure_bio_complete_fly import PureBio139kBrain
 
 
+def dense_edge_matrix(n, dst, src, weights):
+    """Build a fixed CPU matrix for collision-free runtime matrix products."""
+    matrix = np.zeros((n, n), dtype=np.float32)
+    np.add.at(matrix, (np.asarray(dst, dtype=np.int64), np.asarray(src, dtype=np.int64)),
+              np.asarray(weights, dtype=np.float32))
+    return matrix
+
+
 class Wave2Brain(PureBio139kBrain):
     """Native brain with edge-local, positive KC/audio plasticity.
 
@@ -157,6 +166,9 @@ class Wave2Brain(PureBio139kBrain):
         vals[pos] = 0
         self.mb_trace = torch.zeros(self.n_kc, device=dev)
         self.mb_post = torch.zeros(self.n_kc, device=dev)
+        if self.deterministic_fast_path:
+            matrix = dense_edge_matrix(self.n_kc, dst, src, self.mb_w.detach().cpu().numpy())
+            self.mb_matrix = torch.from_numpy(matrix).to(dev)
 
     @torch.no_grad()
     def _one_frame_5ms_gpu_ops(self):
@@ -165,8 +177,11 @@ class Wave2Brain(PureBio139kBrain):
         self.mb_trace.mul_(math.exp(-5 / 150)).add_(
             self.buf_kc_sp_5ms, alpha=1 - math.exp(-5 / 150)
         )
-        drive = torch.zeros_like(self.mb_post)
-        drive.index_add_(0, self.mb_dst, self.mb_w * self.mb_trace[self.mb_src])
+        if self.deterministic_fast_path:
+            drive = torch.mv(self.mb_matrix, self.mb_trace)
+        else:
+            drive = torch.zeros_like(self.mb_post)
+            drive.index_add_(0, self.mb_dst, self.mb_w * self.mb_trace[self.mb_src])
         self.mb_post.copy_(drive)
         self.gi[self.kc_i, 0] += drive
         self.ca_kc.mul_(torch.exp(-0.05 * drive))
