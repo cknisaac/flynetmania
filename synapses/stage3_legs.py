@@ -88,7 +88,7 @@ class SixLegs:
         # physiological-rate trains to summate into muscle activation.
         self.calcium *= np.exp(-1.0 / np.array([22.0, 12.0]))
         self.calcium += (1.0 - self.calcium) * (1.0 - np.exp(-0.35 * incoming))
-        excitation = self.calcium
+        excitation = self.calcium**3 / (0.45**3 + self.calcium**3)
         tau_ms = np.where(excitation > self.activation, [18.0, 7.0], [30.0, 12.0])
         self.activation += (excitation - self.activation) * (1 - np.exp(-1.0 / tau_ms))
         q = self.data.qpos[self._knee]
@@ -100,7 +100,7 @@ class SixLegs:
         f_length = np.exp(-((length - 1.0) / 0.65) ** 2)
         shortening = qdot[:, None] * signs[None, :]
         f_velocity = np.clip(1.0 - shortening / 35.0, 0.25, 1.5)
-        force = (self.activation * np.array([0.40, 1.25])).sum(axis=2) * f_length * f_velocity
+        force = (self.activation * np.array([0.16, 0.68])).sum(axis=2) * f_length * f_velocity
         torque = 3.0 * (force[:, 0] - force[:, 1])
         self.data.ctrl[self._ctrl[:, 0]] = 3.5 * torque
         self.data.ctrl[self._ctrl[:, 1]] = torque
