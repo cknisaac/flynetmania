@@ -2,7 +2,7 @@
 
 Rhythm Swarm investigates whether a biologically grounded simulation of a fruit fly’s nervous system can learn to play a four-key rhythm game through sensory input, motor control and dopamine-dependent synaptic plasticity.
 
-[Watch the Level 5 model play](https://cknisaac.github.io/rhythm-swarm/#watch-level5-unified) · [Explore the interactive demo](https://cknisaac.github.io/rhythm-swarm/demo.html) · [Browse all recordings](https://cknisaac.github.io/rhythm-swarm/) · [Read the project state](PROJECT_STATE.md)
+[Watch the Level 1 Living Fly clear Delta Dan](https://cknisaac.github.io/rhythm-swarm/#watch-dan-delta-l1) · [Explore the interactive demo](https://cknisaac.github.io/rhythm-swarm/demo.html) · [Browse Dan replays](https://cknisaac.github.io/rhythm-swarm/) · [Read the project state](PROJECT_STATE.md)
 
 ---
 
@@ -154,7 +154,7 @@ python -m synapses.fly_vs_human_match
 
 ## Replays
 
-- **Watch online:** [Level 5 unified run](https://cknisaac.github.io/rhythm-swarm/#watch-level5-unified) · [3D MuJoCo articulated legs](https://cknisaac.github.io/rhythm-swarm/#watch-embodied-leg) · [Interactive browser brain demo](https://cknisaac.github.io/rhythm-swarm/demo.html) · [All recordings](https://cknisaac.github.io/rhythm-swarm/)
+- **Watch online (Dan ~ REFORM ~ 3D Replays):** [Level 1 Delta CLEAR (`96.44%`)](https://cknisaac.github.io/rhythm-swarm/#watch-dan-delta-l1) · [Level 1 Alpha CLEAR (`98.11%`)](https://cknisaac.github.io/rhythm-swarm/#watch-dan-alpha-l1) · [L1 vs L5 Epsilon Speed](https://cknisaac.github.io/rhythm-swarm/#watch-dan-l1-vs-l5-epsilon) · [Interactive brain demo](https://cknisaac.github.io/rhythm-swarm/demo.html) · [All Dan replays](https://cknisaac.github.io/rhythm-swarm/)
 - **Play Undertow:** Open [game/index.html](game/index.html) from a local checkout in Chrome or Edge. Use **D F J K** to play the included track or import a four-key `.osz` beatmap. See the [game guide](game/README.md) for controls and file support.
 - **Inspect a local replay:** Open [the replay viewer](tools/sensory_replay.html) locally and select [7201_audio.json](results/sensory-ladder-001/7201_audio.json) to inspect key presses and judgments beside the simulated screen.
 - **Reproduce the research:** Start with [environment setup](results/vision-001/README.md#evidence-and-reproduction), [behavioral replay](behavior/README.md) and the [research requirements](AGENTS.md). Individual study reports list their data dependencies and verification commands.
@@ -170,7 +170,7 @@ If you are a human researcher, developer, or AI agent reading, summarizing, repr
 <details>
 <summary>Earlier experiments & milestones</summary>
 
-The original one-key controller improved first-attempt Great or better from 5.2% to 32.1% on familiar notes and from 4.1% to 31.6% on unfamiliar speeds and rhythms. It missed about half the notes. Shuffled wiring performed better. [Read the evidence](results/local-001/README.md) · [Watch before and after](https://cknisaac.github.io/rhythm-swarm/#watch-comparison) · [Watch a failed run](https://cknisaac.github.io/rhythm-swarm/#watch-failure)
+The original one-key controller improved first-attempt Great or better from 5.2% to 32.1% on familiar notes and from 4.1% to 31.6% on unfamiliar speeds and rhythms. It missed about half the notes. Shuffled wiring performed better. [Read the evidence](results/local-001/README.md)
 
 - **Early circuit & plasticity studies:** [Descending map](results/descending-001/README.md) · [Visual KCs](results/synapse-001/README.md) · [Pairing order](results/pairing-001/README.md) · [Spike probe](results/transmission-001/README.md) · [Visual delay](results/visual-delay-001/README.md) · [Recorded DA physiology](results/physiology-001/README.md) · [Clearance](results/clearance-001/README.md) · [Specificity](results/specificity-001/crossed/README.md) · [Tonic DA](results/tonic-001/README.md)
 - **Visual & behavioral milestones:** [Vision](results/vision-001/README.md) · [50 models](results/vision-002/README.md) · [Projection](results/projection-001/README.md) · [Crossing](results/crossing-001/README.md) · [Age control](results/age-001/README.md) · [Motor](results/motor-002/README.md) · [Prediction](results/prediction-001/README.md) · [Local OD9](results/local-001/README.md) · [Registration](results/registration-001/README.md) · [Four keys](results/keys-001/README.md) · [Continuous sequence](results/sequence-001/README.md) · [Visual interface assumptions](research/PROJECTION.md)

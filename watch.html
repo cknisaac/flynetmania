@@ -1,101 +1,367 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rhythm Swarm · Experiment recordings</title>
+<title>Rhythm Swarm · 4K Dan ~ REFORM ~ (Alpha → Epsilon) 3D Replays</title>
 <style>
-  :root { color-scheme:dark; font:16px/1.5 system-ui,sans-serif; background:#0b1420; color:#eff6ff }
-  body { max-width:1480px; margin:auto; padding:clamp(14px,3vw,48px) }
-  header,footer { display:flex; align-items:center; justify-content:space-between; gap:1em }
-  header { border-bottom:1px solid #304459; padding-bottom:18px; margin-bottom:28px }
-  strong { text-transform:uppercase; letter-spacing:.13em; color:#76efd3 }
-  a { color:#a9cfff; text-underline-offset:4px }
-  main { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,28%); gap:clamp(24px,3vw,44px) }
-  h1 { font-size:clamp(21px,2.4vw,36px); line-height:1.2; margin:20px 0 }
-  h2 { font-size:17px; margin:0 0 12px }
-  video { display:block; width:100%; aspect-ratio:16/9; background:#050b13; border-radius:10px }
-  nav a { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:11px 12px; color:inherit; text-decoration:none; border-radius:7px; font-size:15px }
-  nav a:hover { background:#1b2d42 }
-  nav a[aria-current] { color:#76efd3; background:#163637; font-weight:600 }
-  time,footer { color:#b2c3d6; font-size:14px; font-variant-numeric:tabular-nums }
-  @media(max-width:920px) { main { grid-template-columns:1fr } }
+  :root {
+    color-scheme: dark;
+    font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
+    --bg: #08101c;
+    --panel: #0f1a2b;
+    --card: #15243a;
+    --border: #253b56;
+    --text: #eff6ff;
+    --dim: #9ab0c7;
+    --mint: #76efd3;
+    --cyan: #38bdf8;
+    --gold: #fbbf24;
+    --green: #34d399;
+    --red: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  .wrap { max-width: 1500px; margin: auto; padding: clamp(14px, 2.6vw, 38px); }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px;
+  }
+  .brand { font-weight: 800; text-transform: uppercase; letter-spacing: .13em; color: var(--mint); font-size: 14px; }
+  .sub-brand { font-size: 12.5px; color: var(--dim); margin-top: 2px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 14px; }
+  a { color: #a9cfff; text-underline-offset: 4px; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 31%); gap: clamp(20px, 2.5vw, 36px); align-items: start; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+
+  video {
+    display: block; width: 100%; aspect-ratio: 16 / 9;
+    background: #040911; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 6px; }
+  h1 { font-size: clamp(20px, 2.1vw, 30px); line-height: 1.2; margin: 0; }
+  .badge {
+    font-size: 11.5px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px;
+    border-radius: 6px; text-transform: uppercase;
+  }
+  .badge.clear { background: rgba(52, 211, 153, 0.2); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.5); }
+  .badge.wall { background: rgba(251, 191, 36, 0.16); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.45); }
+  .desc { color: var(--dim); margin: 0 0 14px; font-size: 14px; }
+
+  .jump-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; }
+  .jump-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin-right: 2px; }
+  .jump-btn {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 11px; font: inherit; font-size: 12.5px; cursor: pointer;
+    transition: border-color .12s, background .12s;
+  }
+  .jump-btn:hover { border-color: var(--cyan); background: #1c314d; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .stat .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); }
+  .stat .v { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+  footer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    color: var(--dim); font-size: 13.5px; padding-top: 10px; border-top: 1px solid var(--border);
+  }
+
+  nav {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+  nav h2 {
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--dim);
+    margin: 0 0 8px; padding: 0 6px;
+  }
+  nav h2.sec { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+  nav a {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 9px 10px; color: inherit; text-decoration: none; border-radius: 8px;
+    font-size: 13.5px; margin-bottom: 2px; transition: background .12s;
+  }
+  nav a:hover { background: #1b2d44; text-decoration: none; }
+  nav a[aria-current] { color: var(--mint); background: #14363a; font-weight: 600; }
+  .clip-meta { display: flex; flex-direction: column; min-width: 0; }
+  .clip-sub { font-size: 11.5px; color: var(--dim); font-weight: 400; }
+  nav a[aria-current] .clip-sub { color: #a7e9da; }
+  .clip-right { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .clip-acc { font-size: 12.5px; font-weight: 700; display: block; }
+  time { color: var(--dim); font-size: 11.5px; display: block; }
 </style>
-<header><strong>Rhythm Swarm</strong><span style="display:flex;gap:18px;align-items:center"><a href="demo.html" style="color:#76efd3;font-weight:600">Live Interactive Brain Demo ↗</a><a href="https://github.com/cknisaac/rhythm-swarm">GitHub ↗</a></span></header>
-<main>
-  <section>
-    <video controls playsinline muted autoplay preload="metadata" aria-labelledby="title"
-      src="results/local-001/comparison.mp4"></video>
-    <h1 id="title">Before and after training</h1>
-    <p id="music" hidden>Unmute for the original score. Music starts at 0:16 after practice.</p>
-    <footer>
-      <a id="report" href="https://github.com/cknisaac/rhythm-swarm/tree/main/results/local-001">View study</a>
-      <a id="file" href="results/local-001/comparison.mp4">Open MP4</a>
-    </footer>
-  </section>
-  <nav aria-label="Experiment recordings">
-    <h2>Experiment recordings</h2>
-    <a id="level1-world" href="results/level1-world-001/level1_7201.mp4">Level 1 · Full Living Fly World · Seed 7201<time>0:24</time></a>
-    <a id="level2-audiovisual" href="results/level2-audiovisual-001/level2_7201.mp4">Level 2 · Vision + Audio Whole Fly · Seed 7201<time>0:24</time></a>
-    <a id="whole-brain-139k" href="results/whole-brain-139k-001/whole_brain_7201.mp4">Level 3 · 139k Whole Fly Brain · Seed 7201<time>0:24</time></a>
-    <a id="embodied-leg" href="results/embodied-leg-001/embodied_7201.mp4">Level 4 · 3D MuJoCo Fly Legs · Seed 7201<time>0:25</time></a>
-    <a id="level5-unified" href="results/level5-unified-bio-001/level5_unified_7201.mp4">Level 5 · Unified Bio Brain (~95%) · Seed 7201<time>0:24</time></a>
-    <a id="level5-coba" href="results/bio-fly-6seed-coba-001/level5_coba_7201.mp4">Level 5 · COBA-2C Circuit Core · Seed 7201<time>0:24</time></a>
-    <a id="bio-fly-bilateral" href="results/bio-fly-bilateral-001/bilateral_7201.mp4">Bilateral 295-KC + VNC · Seed 7201<time>1:36</time></a>
-    <a id="bio-fly-4dn" href="results/bio-fly-4dn-001/fly4dn_7201.mp4">Unified 4-DN + VNC · Seed 7201<time>1:36</time></a>
-    <a id="bio-lanes" href="results/bio-lanes-001/song_7201.mp4">4-lane full-spiking · Seed 7201<time>1:36</time></a>
-    <a id="bio-od9-spiking" href="results/bio-od9-002/spiking_6101.mp4">Spiking LIF + live DA · Seed 6101<time>1:36</time></a>
-    <a id="bio-od9" href="results/bio-od9-001/seed6103.mp4">Biological circuit · Seed 6103<time>1:36</time></a>
-    <a id="bio-od9-failure" href="results/bio-od9-001/comparison.mp4">Biological silence · Seed 6101<time>1:36</time></a>
-    <a id="clearance" href="results/clearance-001/clearance.mp4">Dopamine before the note<time>0:32</time></a>
-    <a id="specificity" href="results/specificity-001/specificity.mp4">Separating the note from the stripe<time>0:36</time></a>
-    <a id="tonic" href="results/tonic-001/tonic.mp4">What happens without feedback?<time>0:36</time></a>
-    <a id="recorded" href="results/recorded-001/recorded.mp4">Real spikes, simulated note<time>0:36</time></a>
-    <a id="delay" href="results/visual-delay-001/delay.mp4">Can a pulse move the peak?<time>0:40</time></a>
-    <a id="pairing" href="results/pairing-001/pairing.mp4">One synapse, two timings<time>0:36</time></a>
-    <a id="comparison" href="results/local-001/comparison.mp4">Before and after training<time>0:57</time></a>
-    <a id="repeat" href="results/repeat-001/repeat.mp4">Memory after a repeat press<time>1:46</time></a>
-    <a id="fields" href="results/registration-001/fields.mp4">Mapping the left eye<time>0:42</time></a>
-    <a id="order" href="results/order-001/order.mp4">Order of reinforcement<time>1:20</time></a>
-    <a id="keys" href="results/keys-001/keys.mp4">Four keys and the first chords<time>1:12</time></a>
-    <a id="sequence" href="results/sequence-001/sequence.mp4">Full piece · Seed 5201<time>1:22</time></a>
-    <a id="regression" href="results/sequence-001/regression.mp4">Lost accuracy · Seed 5203<time>1:22</time></a>
-    <a id="training" href="results/local-001/timing.mp4">Learning to time a tap<time>1:25</time></a>
-    <a id="failure" href="results/local-001/failure.mp4">A failed run · Seed 2208<time>0:58</time></a>
-    <a id="vision" href="results/vision-001/vision.mp4">Vision · Motion detection<time>1:12</time></a>
-    <a id="followup" href="results/vision-002/followup.mp4">Vision · 50 models<time>0:40</time></a>
-    <a id="crossing" href="results/crossing-001/crossing.mp4">Crossing the stripe<time>0:32</time></a>
-    <a id="motor" href="results/motor-002/motor.mp4">Controlling the key<time>0:42</time></a>
-    <a id="first-reversal" href="results/reversal-001/reversal.mp4">Reversal · First attempt<time>1:00</time></a>
-    <a id="second-reversal" href="results/reversal-002/failure.mp4">Reversal · Second attempt<time>0:37</time></a>
-    <a id="prediction" href="results/prediction-001/reversal.mp4">Reversal · Learning the switch<time>0:59</time></a>
-    <a id="early-comparison" href="results/timing-001/comparison.mp4">Early taps · Comparison<time>0:57</time></a>
-    <a id="early-training" href="results/timing-001/timing.mp4">Early taps · Training<time>1:25</time></a>
-  </nav>
-</main>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">Rhythm Swarm · 4K Dan ~ REFORM ~ (Alpha → Epsilon)</div>
+      <div class="sub-brand">163,194-slot Stage 3 Living Fly (139,248 FlyWire Brain + 23,665 MANC VNC + 6 MuJoCo Legs + 359 Arista + 4,056 World) · Strict 1-Ch global_da · 100% Blind Sight-Read · by @cknisaac</div>
+    </div>
+    <div class="nav-links">
+      <a href="demo.html" style="color:var(--mint);font-weight:700">Live Interactive Brain Demo ↗</a>
+      <a href="https://github.com/cknisaac/rhythm-swarm/tree/main/results/dan-reform-alpha-epsilon-001">Dan Benchmark Study ↗</a>
+      <a href="https://github.com/cknisaac/rhythm-swarm">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <video id="player" controls playsinline muted autoplay preload="metadata" aria-labelledby="title"></video>
+      <div class="title-row">
+        <h1 id="title">Delta Dan (δ) · Level 1 Living Fly</h1>
+        <span id="badge" class="badge clear">96.44% CLEAR</span>
+      </div>
+      <p id="desc" class="desc"></p>
+      <div id="jumps" class="jump-row" hidden></div>
+      <div id="stats" class="stats"></div>
+      <footer>
+        <span>Tip: unmute for real song MP3 audio (starts at 50% volume).</span>
+        <span style="display:flex;gap:16px">
+          <a id="report" href="https://github.com/cknisaac/rhythm-swarm/tree/main/results/dan-reform-alpha-epsilon-001">View Dan Study</a>
+          <a id="file" href="#">Open MP4</a>
+        </span>
+      </footer>
+    </section>
+
+    <nav aria-label="4K Dan ~ REFORM ~ recordings">
+      <h2>Level 1 Living Fly · Full 7–8 Min Marathons</h2>
+      <div id="navFull"></div>
+      <h2 class="sec">Cross-Level Showcases (L5 · L4 · L2 · Side-by-Side)</h2>
+      <div id="navHighlights"></div>
+    </nav>
+  </main>
+</div>
+
 <script>
-  const clips = Array.from(document.querySelectorAll('nav a'));
-  const player = document.querySelector('video');
-  player.volume = 0.5;
-  for (const clip of clips) {
-    clip.dataset.path = clip.getAttribute('href');
-    clip.href = '#watch-' + clip.id;
+const CLIPS = [
+  {
+    id: "dan-delta-l1",
+    group: "full",
+    title: "Delta Dan (δ) · Level 1 Living Fly",
+    navTitle: "Delta Dan (δ) · 4th Marathon",
+    navSub: "163k Living Fly · Full 7:33 blind sight-read",
+    acc: "96.44%",
+    cleared: true,
+    dur: "7:33",
+    path: "replays/dan/dan_delta_L1_living_fly.mp4",
+    desc: "Full 7:33 continuous OD9 blind sight-read by the 163,194-slot Stage 3 Living Fly (strict 1-channel global_da). Clears Delta Dan at 96.44% (Speed 98.75%, Stamina 98.63%, 0 / 1,303 runaway DNs).",
+    stats: { "OD9 Acc": "96.44% CLEAR", "Exact Keys": "85.55%", "Misses": "319 / 10,517", "Max Combo": "637", "Timing": "+6.13 ± 10.23 ms", "Density": "23.3 NPS (peak 40)" },
+    archs: [
+      { name: "Jack", s: 0.8, acc: "91.80%", m: 146, nps: 22.0 },
+      { name: "Tech", s: 95.15, acc: "95.10%", m: 112, nps: 24.6 },
+      { name: "Speed", s: 210.31, acc: "98.75%", m: 34, nps: 23.6 },
+      { name: "Stamina", s: 348.37, acc: "98.63%", m: 27, nps: 26.2 }
+    ]
+  },
+  {
+    id: "dan-alpha-l1",
+    group: "full",
+    title: "Alpha Dan (α) · Level 1 Living Fly",
+    navTitle: "Alpha Dan (α) · 1st Marathon",
+    navSub: "163k Living Fly · Full 8:15 blind sight-read",
+    acc: "98.11%",
+    cleared: true,
+    dur: "8:15",
+    path: "replays/dan/dan_alpha_L1_living_fly.mp4",
+    desc: "Full 8:15 blind sight-read of 4K Dan ~ REFORM ~ Alpha by the complete Level 1 Living Fly. Clears all four archetypes above 97.3% with only 85 misses out of 9,487 targets.",
+    stats: { "OD9 Acc": "98.11% CLEAR", "Exact Keys": "95.18%", "Misses": "85 / 9,487", "Max Combo": "473", "Timing": "+4.78 ± 12.74 ms", "Density": "19.2 NPS (peak 30)" },
+    archs: [
+      { name: "Jack", s: 0.0, acc: "97.38%", m: 19, nps: 19.0 },
+      { name: "Tech", s: 125.03, acc: "97.96%", m: 17, nps: 20.1 },
+      { name: "Speed", s: 206.55, acc: "98.30%", m: 26, nps: 18.4 },
+      { name: "Stamina", s: 338.29, acc: "98.56%", m: 23, nps: 21.9 }
+    ]
+  },
+  {
+    id: "dan-beta-l1",
+    group: "full",
+    title: "Beta Dan (β) · Level 1 Living Fly",
+    navTitle: "Beta Dan (β) · 2nd Marathon",
+    navSub: "163k Living Fly · Full 7:39 blind sight-read",
+    acc: "97.55%",
+    cleared: true,
+    dur: "7:39",
+    path: "replays/dan/dan_beta_L1_living_fly.mp4",
+    desc: "Full 7:39 blind sight-read of Beta Dan by the Level 1 Living Fly. Peak 38 NPS bursts handled cleanly across 8,700 targets with a 559 max combo.",
+    stats: { "OD9 Acc": "97.55% CLEAR", "Exact Keys": "92.99%", "Misses": "124 / 8,700", "Max Combo": "559", "Timing": "+4.80 ± 12.90 ms", "Density": "18.9 NPS (peak 38)" },
+    archs: [
+      { name: "Jack", s: 0.0, acc: "97.33%", m: 27, nps: 20.6 },
+      { name: "Tech", s: 114.14, acc: "97.69%", m: 29, nps: 18.9 },
+      { name: "Speed", s: 242.63, acc: "96.87%", m: 50, nps: 19.8 },
+      { name: "Stamina", s: 337.27, acc: "98.14%", m: 18, nps: 19.6 }
+    ]
+  },
+  {
+    id: "dan-gamma-l1",
+    group: "full",
+    title: "Gamma Dan (γ) · Level 1 Living Fly",
+    navTitle: "Gamma Dan (γ) · 3rd Marathon",
+    navSub: "163k Living Fly · Full 7:27 blind sight-read",
+    acc: "96.75%",
+    cleared: true,
+    dur: "7:27",
+    path: "replays/dan/dan_gamma_L1_living_fly.mp4",
+    desc: "Full 7:27 blind sight-read of Gamma Dan (20.9 mean NPS, 302 <100ms gaps). Stamina climbs to 98.38% and Speed clears at 97.39%.",
+    stats: { "OD9 Acc": "96.75% CLEAR", "Exact Keys": "91.91%", "Misses": "220 / 9,392", "Max Combo": "353", "Timing": "+6.12 ± 12.09 ms", "Density": "20.9 NPS (peak 35)" },
+    archs: [
+      { name: "Jack", s: 0.0, acc: "96.41%", m: 32, nps: 23.1 },
+      { name: "Tech", s: 88.25, acc: "93.40%", m: 123, nps: 19.7 },
+      { name: "Speed", s: 193.96, acc: "97.39%", m: 34, nps: 17.4 },
+      { name: "Stamina", s: 282.78, acc: "98.38%", m: 31, nps: 24.7 }
+    ]
+  },
+  {
+    id: "dan-epsilon-l1",
+    group: "full",
+    title: "Epsilon Dan (ε) · Level 1 Living Fly",
+    navTitle: "Epsilon Dan (ε) · 5th Marathon",
+    navSub: "163k Living Fly · Biophysical wall (3,563 <100ms gaps)",
+    acc: "92.63%",
+    cleared: false,
+    dur: "6:49",
+    path: "replays/dan/dan_epsilon_L1_living_fly.mp4",
+    desc: "Full 6:49 blind sight-read of Epsilon Dan (23.9 mean NPS, peak 44 NPS, 3,563 same-lane <100ms gaps). Clears Epsilon Speed at 96.87%, while Epsilon Jack (89.19%) exposes the physical 16 Hz Hill-muscle twitch fusion wall.",
+    stats: { "OD9 Acc": "92.63% (Wall)", "Speed Arch": "96.87% CLEAR", "Misses": "628 / 9,706", "Max Combo": "198", "Timing": "+8.81 ± 12.46 ms", "Density": "23.9 NPS (peak 44)" },
+    archs: [
+      { name: "Jack", s: 0.0, acc: "89.19%", m: 212, nps: 24.0 },
+      { name: "Tech", s: 93.84, acc: "90.46%", m: 211, nps: 25.1 },
+      { name: "Speed", s: 201.07, acc: "96.87%", m: 45, nps: 25.3 },
+      { name: "Stamina", s: 292.54, acc: "93.88%", m: 160, nps: 25.1 }
+    ]
+  },
+  {
+    id: "dan-l1-vs-l5-epsilon",
+    group: "highlight",
+    title: "Side-by-Side · L1 Living Fly vs L5 Pure-Bio (Epsilon Speed)",
+    navTitle: "L1 vs L5 Side-by-Side · Epsilon Speed",
+    navSub: "163k Living Fly (96.87%) vs Pure-Bio v2 (98.11%)",
+    acc: "VS 60fps",
+    cleared: true,
+    dur: "0:45",
+    path: "replays/dan/dan_l1_vs_l5_epsilon_speed_45s.mp4",
+    desc: "Synchronized 45-second 60 fps comparison of Level 1 (full 163,194-slot embodied Living Fly) vs Level 5 (Pure-Bio v2 423-KC learning core) sight-reading Epsilon Speed at 25.3 NPS.",
+    stats: { "Level 1 Speed": "96.87% (45m)", "Level 5 Speed": "98.11% (38m)", "Density": "25.3 NPS", "Peak 1s": "44 NPS", "Runaway DNs": "0 / 1,303", "Format": "60 fps Sync" }
+  },
+  {
+    id: "dan-delta-l5",
+    group: "highlight",
+    title: "Level 5 Pure-Bio v2 · Delta Dan CLEAR (60s Showcase)",
+    navTitle: "Level 5 Pure-Bio v2 · Delta Speed",
+    navSub: "423 KC Strict Dale + Handler 2019 · 98.15% CLEAR",
+    acc: "98.15%",
+    cleared: true,
+    dur: "1:00",
+    path: "replays/dan/dan_delta_L5_pure_bio_60s.mp4",
+    desc: "60-second showcase from Level 5 Pure-Bio v2's blind 98.15% Delta Dan clear (Speed 98.66%, 177 misses across 10,517 targets, +3.88 ± 8.09 ms timing).",
+    stats: { "Full Dan Acc": "98.15% CLEAR", "Delta Speed": "98.66%", "Exact Keys": "90.58%", "Misses": "177 / 10,517", "Timing": "+3.88 ± 8.09 ms", "Architecture": "423 KC Strict Dale" }
+  },
+  {
+    id: "dan-gamma-l4",
+    group: "highlight",
+    title: "Level 4 Pure-Bio Trained · Gamma Dan CLEAR (60s Showcase)",
+    navTitle: "Level 4 Pure-Bio 3D · Gamma Stamina",
+    navSub: "Closed-loop 5ms neck + MN-only NMJ · 96.23% CLEAR",
+    acc: "96.23%",
+    cleared: true,
+    dur: "1:00",
+    path: "replays/dan/dan_gamma_L4_pure_bio_trained_60s.mp4",
+    desc: "60-second Stamina showcase from Pure-Bio Level 4 (natively trained in closed-loop 5 ms cervical posture DNs + 1,394 MANC 100% MN-only NMJ + compliant 3D legs), lifting blind Dan clears from 0/5 to 3/5.",
+    stats: { "Full Dan Acc": "96.23% CLEAR", "Gamma Stamina": "98.28%", "Exact Keys": "80.26%", "Misses": "270 / 9,392", "Neck Delay": "5 ms Cervical", "NMJ Purity": "100% MN-Only" }
+  },
+  {
+    id: "dan-epsilon-l2",
+    group: "highlight",
+    title: "Level 2 Audiovisual (+Arista) · Epsilon Speed (60s Showcase)",
+    navTitle: "Level 2 Audiovisual · Epsilon (+0.48 pp)",
+    navSub: "359 Mechanical Arista JO-A/B · 93.00% (-49 misses vs L3)",
+    acc: "93.00%",
+    cleared: false,
+    dur: "1:00",
+    path: "replays/dan/dan_epsilon_L2_audiovisual_60s.mp4",
+    desc: "60-second Epsilon Speed showcase from Level 2 (139k Brain + 23.6k MANC + 6 Legs + 359 Mechanical Arista JO-A/B). Real song MP3 audio boosted Epsilon by +0.48 pp and cut 49 misses vs vision-only Level 3.",
+    stats: { "Full Dan Acc": "93.00% (+0.48 pp)", "Epsilon Speed": "97.55% (38m)", "Misses Cut": "-49 vs L3 Vision", "Max Combo": "326", "Timing": "+8.72 ± 12.58 ms", "Audition": "359 Arista JO-A/B" }
   }
-  function selectClip() {
-    const current = clips.find(link => link.hash === location.hash) || clips[0];
-    for (const link of clips) link.toggleAttribute('aria-current', link === current);
-    current.setAttribute('aria-current', 'true');
-    const path = current.dataset.path;
-    const title = current.firstChild.textContent;
-    document.title = title + ' · Rhythm Swarm';
-    document.querySelector('h1').textContent = title;
-    document.querySelector('#music').hidden = !path.startsWith('results/sequence-001/');
-    document.querySelector('#file').href = path;
-    document.querySelector('#report').href = 'https://github.com/cknisaac/rhythm-swarm/tree/main/' + path.slice(0, path.lastIndexOf('/'));
-    if (player.getAttribute('src') !== path) player.src = path;
-    player.play().catch(() => { /* Native play remains available when autoplay is disabled. */ });
-    window.scrollTo(0,0);
+];
+
+const player = document.getElementById("player");
+player.volume = 0.5;
+
+function fmtDur(s) {
+  const m = Math.floor(s / 60), r = Math.floor(s % 60);
+  return `${m}:${String(r).padStart(2, "0")}`;
+}
+
+function buildNav() {
+  const navFull = document.getElementById("navFull");
+  const navHl = document.getElementById("navHighlights");
+  for (const c of CLIPS) {
+    const a = document.createElement("a");
+    a.id = c.id;
+    a.href = "#watch-" + c.id;
+    const accColor = c.cleared ? "var(--green)" : "var(--gold)";
+    a.innerHTML = `
+      <span class="clip-meta">
+        <span>${c.navTitle}</span>
+        <span class="clip-sub">${c.navSub}</span>
+      </span>
+      <span class="clip-right">
+        <span class="clip-acc" style="color:${accColor}">${c.acc}</span>
+        <time>${c.dur}</time>
+      </span>`;
+    (c.group === "full" ? navFull : navHl).appendChild(a);
   }
-  window.addEventListener('hashchange', selectClip);
-  selectClip();
+}
+
+function seekTo(sec) {
+  player.currentTime = sec;
+  player.play().catch(() => {});
+}
+
+function selectClip() {
+  const hash = location.hash;
+  const clip = CLIPS.find(c => "#watch-" + c.id === hash) || CLIPS[0];
+  document.querySelectorAll("nav a").forEach(a => {
+    const active = a.id === clip.id;
+    a.toggleAttribute("aria-current", active);
+    if (active) a.setAttribute("aria-current", "true");
+  });
+  document.title = clip.title + " · Rhythm Swarm";
+  document.getElementById("title").textContent = clip.title;
+  const badge = document.getElementById("badge");
+  badge.textContent = clip.cleared ? (clip.acc === "VS 60fps" ? "60 FPS SIDE-BY-SIDE" : clip.acc + " CLEAR") : (clip.acc + " BIOPHYSICAL WALL");
+  badge.className = "badge " + (clip.cleared ? "clear" : "wall");
+  document.getElementById("desc").textContent = clip.desc;
+  document.getElementById("file").href = clip.path;
+
+  const jumps = document.getElementById("jumps");
+  if (clip.archs && clip.archs.length) {
+    jumps.hidden = false;
+    jumps.innerHTML = `<span class="jump-lbl">Jump to Archetype:</span>` + clip.archs.map(a =>
+      `<button class="jump-btn" onclick="seekTo(${a.s})">${a.name} (${fmtDur(a.s)}) · <b>${a.acc}</b> (${a.m}m, ${a.nps} NPS)</button>`
+    ).join("");
+  } else {
+    jumps.hidden = true;
+    jumps.innerHTML = "";
+  }
+
+  document.getElementById("stats").innerHTML = Object.entries(clip.stats).map(([k, v]) =>
+    `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`
+  ).join("");
+
+  if (player.getAttribute("src") !== clip.path) {
+    player.src = clip.path;
+  }
+  player.play().catch(() => {});
+  window.scrollTo(0, 0);
+}
+
+buildNav();
+window.addEventListener("hashchange", selectClip);
+selectClip();
 </script>
+</body>
 </html>
