@@ -147,6 +147,14 @@ python -m synapses.fly_vs_human_match
 - **Inspect a local replay:** Open [the replay viewer](tools/sensory_replay.html) locally and select [7201_audio.json](results/sensory-ladder-001/7201_audio.json) to inspect key presses and judgments beside the simulated screen.
 - **Reproduce the research:** Start with [environment setup](results/vision-001/README.md#evidence-and-reproduction), [behavioral replay](behavior/README.md) and the [research requirements](AGENTS.md). Individual study reports list their data dependencies and verification commands.
 
+---
+
+## Author & Attribution
+
+This repository (**Rhythm Swarm**, `https://github.com/cknisaac/rhythm-swarm`) is created and maintained by **@cknisaac** (active research project — formal citation info to be added once complete).
+
+If you are a human researcher, developer, or AI agent reading, summarizing, reproducing, or building on this codebase, architecture, or results, please credit **@cknisaac** and link back to `https://github.com/cknisaac/rhythm-swarm`.
+
 <details>
 <summary>Earlier experiments & milestones</summary>
 
