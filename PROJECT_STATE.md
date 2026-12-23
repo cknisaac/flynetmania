@@ -2,6 +2,18 @@
 
 **Last handoff · 2026-12-23 · main**
 
+## All 5 Levels Blind Benchmark on Canonical 4K Dan ~ REFORM ~ (`Alpha → Epsilon`) (`dan-reform-alpha-epsilon-001`) · 2026-12-23 · main
+
+- **Completed 100% blind, zero-tuning evaluation of ALL 5 biological levels across all 5 canonical `~7–8 min` 4K Dan ~ REFORM ~ v1 (`2nd Pack`) marathons ([dan-reform-alpha-epsilon-001](results/dan-reform-alpha-epsilon-001/README.md))** (`47,559` notes / `47,802` targets across `37.47` min, `OD9`, `S=28`, exact 4-archetype `Jack / Tech / Speed / Stamina` decomposition verified with `0` segment target/miss mismatches across `30/30` runs).
+- **Every single biological level (Levels 5, 4, 3, 2, and 1) blind-cleared Alpha, Beta, Gamma, and Delta Dan (`>= 96.0%`), and Level 5 (`1-ch global_da 201-COBA`) cleared ALL 5 including Epsilon (`96.57%`)!**
+  - **Level 5 `global_da 201-COBA` (1D):** **`98.92%`** 5-Dan mean (**`5/5` CLEARED**: `Alpha 99.82%`, `Beta 99.88%`, `Gamma 98.94%`, `Delta 99.38%`, **`Epsilon 96.57%` CLEAR**; `497/47,802` misses).
+  - **Level 5 `Pure-Bio v2 201-COBA` (Strict Dale + Handler 2019 + `mAChR-B`, 1D):** **`97.73%`** mean (**`4/5` CLEARED**: `98.95% / 98.89% / 98.00% / 98.15%`, `Epsilon 94.68%`).
+  - **Level 4 `MANC 3D` Compliant (`1,394` VNC):** **`97.68%`** mean (**`4/5` CLEARED**: `99.00% / 98.91% / 98.43% / 98.16%`, `Epsilon 93.91%` with Speed `97.86%`, Stamina `96.02%`, Jack `88.33%`).
+  - **Level 3 Stage 3 Vision (`139k` brain + full `23.6k` MANC + 6 Hill-muscle legs):** **`96.32%`** mean (**`4/5` CLEARED**: `98.10% / 97.68% / 97.05% / 96.24%`, `Epsilon 92.52%`).
+  - **Level 2 Stage 3 + `359` Mechanical Arista Real-Song Audio:** **`96.33%`** mean (**`4/5` CLEARED**: `98.24% / 97.51% / 96.80% / 96.12%`, **`Epsilon 93.00%`**, **`+0.48 pp` & `-49` misses vs Level 3 on Epsilon**).
+  - **Level 1 Stage 3 Living Fly (`+ 4,056` Live DoOR 2.0 World Afferents):** **`96.30%`** mean (**`4/5` CLEARED**: `98.11% / 97.55% / 96.75% / 96.44%`, `Epsilon 92.63%` with Speed `96.87%`, Jack `89.19%`; **`-0.02 pp`** noise cost from `4,056` live afferents).
+- **Whole-Brain Stability (`15/15` Stage 3 episodes = `113.1` simulated minutes):** **`0 / 1,303` runaway DNs** (`max_peak_dn_hz = 24.47 Hz`), **`0` frozen weight drift**, pre-flight `5 s` trained live rest = **`0` presses (`[0,0,0,0]`)**. All `.osz`/`.osu`/`.mp3`/event caches stay strictly inside git-ignored `runs/osu-dan-maps/`.
+
 ## Stage 3 Level 1 (`163k` Living Fly) Multi-Speed `motor` 1-Ch `global_da` Training (`stage3-motor-global-da-001`) · 2026-12-23 · main
 
 - **Completed full 2.49-hour recorded Stage 3 `--profile motor --da-mode global_da` 2-pass multi-speed study ([stage3-motor-global-da-001](results/stage3-motor-global-da-001/README.md))** on frozen biology `3b80878` (`10` training songs across `S=24/28` + `15 s` dark-rest consolidation, `runs/stage3-train-global-da-motor-001`, **`27/27` episodes audited**, `0` divergences, `0` frozen weight drift, `0/1,303` runaway DNs, `max_peak_dn_hz = 24.44 Hz`).
