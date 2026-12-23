@@ -117,3 +117,28 @@ def test_m4_audio_frame_skew_and_m5_v_vs_median_px_ms():
     pcm_raw, _ = w.load_wave2_song_pcm(chart, "04_cc_omega", n_ms + 5, inp["lead_in_ms"])
     expected_full = aa.transduce_audio_arista(pcm_raw, seed=8100)["spikes"]
     np.testing.assert_array_equal(inp["audio_spikes"], expected_full[5 : 5 + n_ms])
+
+
+def test_prepare_wave2_inputs_and_prepare_visual_accept_scroll_speed(tmp_path):
+    import inspect
+
+    sig_inp = inspect.signature(w.prepare_wave2_inputs)
+    assert "scroll_speed" in sig_inp.parameters
+    assert sig_inp.parameters["scroll_speed"].default == w.SCROLL_SPEED
+
+    sig_vis = inspect.signature(w._prepare_visual)
+    assert "scroll_speed" in sig_vis.parameters
+    assert sig_vis.parameters["scroll_speed"].default == w.SCROLL_SPEED
+
+    with pytest.raises(ValueError, match="scroll_speed must be positive"):
+        w.prepare_wave2_inputs(None, None, "04_cc_omega", 0, scroll_speed=0.0)
+    with pytest.raises(ValueError, match="scroll_speed must be positive"):
+        w.prepare_wave2_inputs(None, None, "04_cc_omega", 0, scroll_speed=-24.0)
+
+    marker = tmp_path / "blind.started"
+    with pytest.raises(ValueError, match="Blind map requires scroll_speed"):
+        w.prepare_wave2_inputs(
+            None, None, "unseen_human_pick", 0,
+            final_blind_marker=marker, scroll_speed=24.0,
+        )
+    assert not marker.exists()

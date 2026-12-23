@@ -186,17 +186,23 @@ def _claim_blind_evaluation(marker: Path):
 
 
 def prepare_wave2_inputs(cns, w_sh_norm, slug: str, seed: int, max_frames=None,
-                         *, audio_mode="sync", final_blind_marker: Path | None = None):
+                         *, audio_mode="sync", final_blind_marker: Path | None = None,
+                         scroll_speed: float = SCROLL_SPEED):
     """Prepare an easy or boss episode using cached screen pixels and actual song."""
+    spd = float(scroll_speed)
+    if not math.isfinite(spd) or spd <= 0.0:
+        raise ValueError(f"scroll_speed must be positive, got {scroll_speed}")
     if audio_mode not in ("sync", "shifted187ms", "muted"):
         raise ValueError("Unknown audio mode")
     if slug == "unseen_human_pick":
         if final_blind_marker is None or max_frames is not None:
             raise ValueError("Blind map requires a separately controlled final evaluation")
+        if abs(spd - SCROLL_SPEED) > 1e-6:
+            raise ValueError(f"Blind map requires scroll_speed={SCROLL_SPEED}, got {scroll_speed}")
         _claim_blind_evaluation(final_blind_marker)
     elif final_blind_marker is not None:
         raise ValueError("Final blind marker is only valid for the blind map")
-    from .complete_cns_osu_benchmark import load_osu_chart_and_cached_s28
+    from .complete_cns_osu_benchmark import MAP_INFO, POOL_DIR, load_osu_chart_and_cached_s28
     from .complete_cns_boss_gauntlet import CHARTS_DIR, STREAMS_DIR, OPTIC_DIR, EXECUTION_ORDER
     from .osu_mania_fly_arena import parse_osu_4k
     from .osu_user_pool_multispeed import load_cached_speed_stream
@@ -204,12 +210,32 @@ def prepare_wave2_inputs(cns, w_sh_norm, slug: str, seed: int, max_frames=None,
     strips = None
     if slug in EXECUTION_ORDER:
         chart = parse_osu_4k(CHARTS_DIR / f"{slug}.osu")
-        enc = load_cached_speed_stream(chart, slug, SCROLL_SPEED, streams_dir=STREAMS_DIR, verify_sha=False)
-        strips = load_cached_optic_v7_stream(chart, slug, SCROLL_SPEED, cache_dir=OPTIC_DIR, verify_sha=False)
-    else:
+        enc = load_cached_speed_stream(chart, slug, spd, streams_dir=STREAMS_DIR, verify_sha=False)
+        strips = load_cached_optic_v7_stream(chart, slug, spd, cache_dir=OPTIC_DIR, verify_sha=False)
+    elif slug == "unseen_human_pick" or (abs(spd - 28.0) < 1e-6 and slug in MAP_INFO):
         _, chart, enc = load_osu_chart_and_cached_s28(slug)
+    else:
+        if slug in MAP_INFO:
+            fname, _ = MAP_INFO[slug]
+            chart_path = POOL_DIR / fname
+        else:
+            if Path(slug).name != slug:
+                raise ValueError(f"Invalid osu slug: {slug!r}")
+            chart_path = Path("runs/osu-user-maps/charts") / f"{slug}.osu"
+        if not chart_path.is_file():
+            raise FileNotFoundError(f"Missing osu chart for {slug!r}: {chart_path}")
+        chart = parse_osu_4k(chart_path)
+        s_tag = int(round(spd))
+        streams_dir = Path("runs/osu-user-maps") / f"streams_s{s_tag}"
+        if not (streams_dir / f"{slug}_s{s_tag}.json").is_file():
+            interp_dir = Path("runs/osu-user-maps/streams_eval_interp")
+            if (interp_dir / f"{slug}_s{s_tag}.json").is_file():
+                streams_dir = interp_dir
+        enc = load_cached_speed_stream(
+            chart, slug, spd, streams_dir=streams_dir, verify_sha=False
+        )
     visual = _prepare_visual(cns.brain_anatomy, w_sh_norm, cns.brain, slug, chart, enc,
-                             max_frames=max_frames, strips=strips)
+                             max_frames=max_frames, strips=strips, scroll_speed=spd)
     n_ms = visual["n_frames"] * 5
     # Visual frame f renders at t_f = 5*(f+1) ms; advance audio by 5 ms so audio_spikes[5*f:5*f+5]
     # aligns to visual frame-end t_f = 5*(f+1) instead of [5*f, 5*f+5).
@@ -264,6 +290,7 @@ def _prepare_visual(
     coba_cfg: dict[str, Any] | None = None,
     max_frames: int | None = None,
     strips: dict | None = None,
+    scroll_speed: float = SCROLL_SPEED,
 ) -> dict[str, Any]:
     """Run the 281-cell COBA optic lobe on four rendered pixel strips.
 
@@ -298,7 +325,7 @@ def _prepare_visual(
             ),
         )
 
-    raw_strips = strips if strips is not None else load_cached_optic_v7_stream(chart, slug, SCROLL_SPEED, verify_sha=False)
+    raw_strips = strips if strips is not None else load_cached_optic_v7_stream(chart, slug, float(scroll_speed), verify_sha=False)
     coba = compute_coba_optic_v2_streams(
         enc["dn4"][:n_frames],
         raw_strips["s_hit"][:n_frames],

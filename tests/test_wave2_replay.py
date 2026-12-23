@@ -481,3 +481,215 @@ def test_wave2_report_audit_multiseed_and_w_slow_continuity(tmp_path):
     ])
     with pytest.raises(ValueError, match="Inconsistent naive kc_w"):
         wave2_report.audit(bad_naive_dir)
+
+
+def test_parse_schedule_and_validate_open_slug(tmp_path, monkeypatch):
+    assert stage3_train.parse_schedule("08_archive_zip_novice@24,04_cc_omega") == [
+        ("08_archive_zip_novice", 24.0),
+        ("04_cc_omega", 28.0),
+    ]
+    assert stage3_train.parse_schedule("01_aiae_nm@25.5") == [("01_aiae_nm", 25.5)]
+
+    for bad in ("", "  ", "slug@0", "slug@-5", "slug@abc", "@24", "slug@", "a@24@28", "../evil@28", "a/b@24"):
+        with pytest.raises(ValueError):
+            stage3_train.parse_schedule(bad)
+
+    for forbidden in ("unseen_human_pick", "galaxy_collapse", "sendan_170", "hall"):
+        for pilot in (False, True):
+            for learn in (False, True):
+                with pytest.raises(ValueError, match="Blind or boss"):
+                    stage3_train._validate_open_slug(forbidden, pilot=pilot, learn=learn)
+
+    with pytest.raises(ValueError, match="Outside training pool"):
+        stage3_train._validate_open_slug("fixture", pilot=False, learn=False)
+    stage3_train._validate_open_slug("fixture", pilot=True, learn=True)
+    stage3_train._validate_open_slug("04_cc_omega", pilot=False, learn=True)
+
+    monkeypatch.setattr(stage3_train, "OPEN_CHARTS_DIR", tmp_path)
+    with pytest.raises(ValueError, match="Outside training pool"):
+        stage3_train._validate_open_slug("open_custom", pilot=False, learn=True)
+    (tmp_path / "open_custom.osu").write_text("", encoding="utf8")
+    stage3_train._validate_open_slug("open_custom", pilot=False, learn=True)
+
+
+def test_multispeed_compact_movie_and_save_replay_roundtrip(tmp_path):
+    notes = (OsuNote(0, 2, 1000, 1000, False), OsuNote(1, 0, 1500, 1800, True))
+    chart = OsuChart("test", "test", "test", "test", 4, 9, (), notes, 2200)
+
+    rendered = {}
+    for spd in (24.0, 28.0, 30.0):
+        bank, ids, _, _, lead = render_osu_4k_movie(chart, spd)
+        compact, compact_ids, compact_lead = render_compact_movie(chart, scroll_speed=spd)
+        assert compact_lead == lead
+        np.testing.assert_array_equal(compact_ids, ids)
+        sample = np.unique(np.linspace(0, len(ids) - 1, 16, dtype=int))
+        np.testing.assert_array_equal(compact[compact_ids[sample]], bank[ids[sample]])
+        rendered[spd] = (compact, compact_ids, compact_lead)
+
+    assert not np.array_equal(rendered[24.0][1], rendered[28.0][1])
+    assert not np.array_equal(rendered[28.0][1], rendered[30.0][1])
+
+    downs = [np.array([1500.0]), np.array([]), np.array([1000.0]), np.array([])]
+    ups = [np.array([1800.0]), np.array([]), np.array([1040.0]), np.array([])]
+
+    _, ids24, lead24 = rendered[24.0]
+    s24_dir = tmp_path / "s24"
+    sc24 = save_replay(s24_dir, chart, lead24, len(ids24), downs, ups, {"stage": "train"}, scroll_speed=24.0)
+    assert sc24["misses"] == 0
+    manifest24 = json.loads((s24_dir / "replay.json").read_text(encoding="utf8"))
+    assert manifest24["scroll_speed"] == 24.0
+    assert manifest24["playback_verified"] is True
+
+    _, ids28, lead28 = rendered[28.0]
+    s28_dir = tmp_path / "s28"
+    save_replay(s28_dir, chart, lead28, len(ids28), downs, ups, {"stage": "train"})
+    manifest28 = json.loads((s28_dir / "replay.json").read_text(encoding="utf8"))
+    assert manifest28["scroll_speed"] == 28
+
+
+def test_stage3_train_new_cli_flags_and_consolidate_rest(tmp_path):
+    defaults = stage3_train.build_parser().parse_args(["stage3-train-def"])
+    assert defaults.train_schedule is None
+    assert defaults.eval_slugs is None
+    assert defaults.naive_slugs is None
+    assert defaults.rest_s == 0.0
+    assert defaults.eval_controls is False
+    assert defaults.resume is False
+    assert defaults.max_excess_per_note == pytest.approx(0.35)
+    assert defaults.max_wall_hours == 0.0
+
+    custom = stage3_train.build_parser().parse_args([
+        "stage3-train-ms",
+        "--train-schedule", "08_archive_zip_novice@24,04_cc_omega@28",
+        "--eval-slugs", "04_cc_omega@24,04_cc_omega@28",
+        "--naive-slugs", "08_archive_zip_novice@24",
+        "--rest-s", "15.0",
+        "--eval-controls",
+        "--resume",
+        "--max-excess-per-note", "0.25",
+        "--max-wall-hours", "2.5",
+    ])
+    assert custom.train_schedule == [("08_archive_zip_novice", 24.0), ("04_cc_omega", 28.0)]
+    assert custom.eval_slugs == [("04_cc_omega", 24.0), ("04_cc_omega", 28.0)]
+    assert custom.naive_slugs == [("08_archive_zip_novice", 24.0)]
+    assert custom.rest_s == pytest.approx(15.0)
+    assert custom.eval_controls is True
+    assert custom.resume is True
+    assert custom.max_excess_per_note == pytest.approx(0.25)
+    assert custom.max_wall_hours == pytest.approx(2.5)
+
+    class _FakeFly:
+        def __init__(self):
+            self.resets = []
+            self.steps = []
+
+        def reset(self, **kwargs):
+            self.resets.append(kwargs)
+
+        def step_5ms(self, vis, **kwargs):
+            self.steps.append((vis, kwargs))
+
+    class _FakeBrain:
+        def __init__(self):
+            self.state = {
+                "kc_w": np.array([0.5], np.float32),
+                "kc_w_slow": np.array([0.48], np.float32),
+                "aud_w": np.array([0.45], np.float32),
+                "aud_w_slow": np.array([0.45], np.float32),
+                "da_base": np.array([0.01], np.float32),
+            }
+
+        def get_plastic_state(self):
+            return {k: v.copy() for k, v in self.state.items()}
+
+    fake_fly, fake_brain = _FakeFly(), _FakeBrain()
+    assert stage3_train.consolidate_rest(fake_fly, fake_brain, 0.0, 8100) == {}
+    assert fake_fly.resets == [] and fake_fly.steps == []
+
+    cons = stage3_train.consolidate_rest(fake_fly, fake_brain, 0.02, 8123)
+    assert fake_fly.resets == [{"rng_seed": 8123, "reset_weights": False, "reset_membrane": True}]
+    assert len(fake_fly.steps) == 4
+    assert all(
+        vis is None and kw == dict(
+            optic_tonic4=None, audio_5ms=None, world_senses_5ms=None, reward_us_5ms=None, learn=True
+        )
+        for vis, kw in fake_fly.steps
+    )
+    assert set(cons.keys()) == {"kc_w", "kc_w_slow", "aud_w", "aud_w_slow"}
+
+    with pytest.raises(ValueError, match="Blind or boss"):
+        stage3_train.episode(tmp_path, None, None, fake_fly, "frozen", "unseen_human_pick", 1)
+    with pytest.raises(ValueError, match="Blind or boss"):
+        stage3_train.episode(tmp_path, None, None, fake_fly, "train", "galaxy_collapse", 1)
+
+
+def test_stage3_train_divergence_guard_and_resume(tmp_path, monkeypatch):
+    fake_brain = SimpleNamespace(wave2=SimpleNamespace(w_max=1.5))
+    fake_fly = SimpleNamespace(brain=fake_brain)
+    monkeypatch.setattr(stage3_train, "create_fly", lambda *a, **kw: (SimpleNamespace(), None))
+    monkeypatch.setattr(stage3_train, "Cord", lambda: None)
+    monkeypatch.setattr(stage3_train.Stage3Bridge, "from_wave2", staticmethod(lambda cns, cord: fake_fly))
+
+    calls = []
+
+    def fake_episode(root, cns, w, fly, stage, slug, step, weights=None, *, seed=None,
+                     folder_suffix="", scroll_speed=28.0, max_excess_per_note=None, return_info=False):
+        folder_name = f"{step:02d}-{stage}-{slug}{folder_suffix}"
+        calls.append((folder_name, stage, slug, scroll_speed, weights is not None))
+        w_val = float(step) * 0.1 + 0.5 if stage == "train" else 0.5
+        arr = {
+            "kc_w": np.array([w_val], np.float32),
+            "kc_w_slow": np.array([w_val], np.float32),
+            "aud_w": np.array([0.45], np.float32),
+            "aud_w_slow": np.array([0.45], np.float32),
+        }
+        excess = 0.9 if (stage == "train" and step == 2) else 0.1
+        info = dict(
+            step=step, stage=stage, slug=slug, seed=seed or 8100,
+            folder=folder_name, config={"scroll_speed": float(scroll_speed)},
+            accuracy=0.9, misses=0, excess_per_note=excess, runaway=0,
+        )
+        return (arr, info) if return_info else arr
+
+    monkeypatch.setattr(stage3_train, "episode", fake_episode)
+    monkeypatch.setattr(stage3_train, "check_live_rest", lambda *a, **kw: {"downs": [0, 0, 0, 0], "total_downs": 0, "runaway": 0, "peak_hz": 12.0})
+
+    run_dir = tmp_path / "stage3-train-guard"
+    stage3_train.run(
+        run_dir,
+        baseline_dir=None,
+        train_schedule=[("01_aiae_nm", 24.0), ("04_cc_omega", 28.0), ("05_fd_another", 30.0)],
+        eval_slugs=[("04_cc_omega", 24.0), ("04_cc_omega", 28.0)],
+        eval_controls=True,
+        max_excess_per_note=0.35,
+    )
+
+    assert (run_dir / "divergence_halt.json").is_file()
+    halt = json.loads((run_dir / "divergence_halt.json").read_text(encoding="utf8"))
+    assert halt["step"] == 2
+    assert halt["restored_from_last_healthy"] is True
+    assert halt["last_healthy_step"] == 1
+
+    # Step 3 training must NOT have run; frozen evals should run at step=1 using step 1 healthy weights.
+    train_folders = [c[0] for c in calls if c[1] == "train"]
+    assert train_folders == ["01-train-01_aiae_nm-S24-s8101", "02-train-04_cc_omega-s8102"]
+    frozen_folders = [c[0] for c in calls if c[1] == "frozen"]
+    assert frozen_folders == ["01-frozen-04_cc_omega-S24", "01-frozen-04_cc_omega"]
+    assert any(c[1] == "mb_ablated" for c in calls)
+    assert any(c[1] == "visual_off" for c in calls)
+    assert (run_dir / "live_rest_check.json").is_file()
+    with np.load(run_dir / "trained.npz", allow_pickle=False) as z:
+        assert float(z["kc_w"][0]) == pytest.approx(0.6)
+
+    # Resuming the completed/halted directory should skip every already-recorded episode.
+    calls.clear()
+    stage3_train.run(
+        run_dir,
+        baseline_dir=None,
+        train_schedule=[("01_aiae_nm", 24.0), ("04_cc_omega", 28.0), ("05_fd_another", 30.0)],
+        eval_slugs=[("04_cc_omega", 24.0), ("04_cc_omega", 28.0)],
+        eval_controls=True,
+        resume=True,
+        max_excess_per_note=0.35,
+    )
+    assert calls == []

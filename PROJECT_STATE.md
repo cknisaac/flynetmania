@@ -1,6 +1,18 @@
 # Rhythm Swarm · Project state
 
-**Last handoff · 2026-12-22 · main**
+**Last handoff · 2026-12-23 · main**
+
+## Stage 3 Level 1 (`164k` Living Fly) Multi-Speed `mb_necessity` Training (`stage3-mb-necessity-001`) · 2026-12-23 · main
+
+- **Completed full 6.5-hour recorded Stage 3 multi-speed study ([stage3-mb-necessity-001](results/stage3-mb-necessity-001/README.md))** starting from frozen biological codebase `3b80878` (adding only backward-compatible multi-speed/open-pool/rest-consolidation/`--resume`/`mb_ablated`/`visual_off` plumbing in `wave2_streams.py`, `wave2_replay.py`, `stage3_train.py`, verified by `30/30` CPU tests and `22/22` pre-cached multi-speed streams). `unseen_human_pick.osu` and all 7 Boss Gauntlet maps remain 100% closed.
+- **Strict 1-Channel `global_da` (3-pass multi-speed `S=24/28/30`, 19 songs + `15 s` dark-rest consolidation, `runs/stage3-train-global-da-mbnec-001`, `36/36` episodes verified):**
+  - 6-map `S=28` mean (`3` trained + `3` held-out): Naive `71.28%` → Frozen **`88.20%`** (**`+16.93 pp`**, `exact_keys 60.26% → 82.08%`, **`+21.82 pp`**).
+  - **Zero-shot held-out generalization mean (`+17.89 pp`):** `13_lagtrain_delayed` (`50%` LN) `73.97% →` **`90.02%`**, `06_cc_insane` (`69%` LN) `73.63% →` **`91.01%`**, `15_cyber_inductance_nb4_11x` (`18.4 NPS`) `67.59% →` **`87.85%`** (`+20.26 pp`, misses `1,607 → 582`, only `30` excess).
+  - Multi-speed `04_cc_omega`: **`88.52%`** (`S=24`), **`88.58%`** (`S=28`), **`91.44%`** (`S=30`, `88` misses); controls (`S=28`): `mb_ablated = 54.81%` (**`+33.77 pp` MB necessity**), `visual_off = 0.00%`, `rotated = 22.88%`, trained `5 s` live-rest = **`0` presses / `0` runaway** (`max_peak_dn_hz = 24.20 Hz` across all `36` episodes).
+- **`compartment_da` (2-pass multi-speed `S=24/28`, 10 songs + `15 s` dark-rest consolidation, `runs/stage3-train-comp-da-mbnec-001`, `26/26` episodes verified):**
+  - 6-map `S=28` mean: Naive `71.38%` → Frozen **`90.28%`** (**`+18.90 pp`**, `exact_keys 60.32% → 84.29%`, **`+23.97 pp`**); 3 held-out mean **`90.63%`** (`13_lagtrain_delayed` **`92.40%`**, `06_cc_insane` **`90.16%`**, `15_cyber_inductance_nb4_11x` **`89.33%`**).
+  - Multi-speed `04_cc_omega`: **`88.56%`** (`S=24`), **`91.77%`** (`S=28`, `83` misses), **`90.40%`** (`S=30`); controls (`S=28`): `mb_ablated = 54.81%` (**`+36.97 pp` MB necessity**), `visual_off = 0.00%` (`0` presses), `rotated = 24.05%`, trained `5 s` live-rest = **`0` presses / `0` runaway** (`max_peak_dn_hz = 24.69 Hz` across all `26` episodes).
+- **Local checkpoints ready for user-approved frozen blind/boss evaluation:** `runs/stage3-train-global-da-mbnec-001/trained.npz` and `runs/stage3-train-comp-da-mbnec-001/trained.npz` (`kc_w`, `kc_w_slow`, `aud_w`, `aud_w_slow` all audited & consolidated).
 
 ## End-to-End Material Caveat Sweep & Resolution (`C1–C7`, `M1–M5`) · 2026-12-22 · main
 

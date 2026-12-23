@@ -30,9 +30,9 @@ class CompactRaster:
         return columns.swapaxes(-3, -2).reshape(*columns.shape[:-3], 416, 416)
 
 
-def render_compact_movie(chart):
-    """S28 renderer with the same geometry and tile IDs as render_osu_4k_movie."""
-    approach_ms, speed = scroll_speed_geometry(28)
+def render_compact_movie(chart, scroll_speed: float = 28.0):
+    """Compact screen renderer with the same geometry and tile IDs as render_osu_4k_movie."""
+    approach_ms, speed = scroll_speed_geometry(float(scroll_speed))
     _, _, total_ms, lead = chart.aligned_targets_and_lns()
     n_frames = total_ms // DT_MS
     lane_items = {}
@@ -126,12 +126,13 @@ def load_replay(folder: Path):
     return bank, ids, downs, ups
 
 
-def save_replay(folder: Path, chart, lead_in_ms, n_frames, downs, ups, metadata: dict):
-    """Save and reopen a 200 Hz S28 replay. Existing archives are protected."""
+def save_replay(folder: Path, chart, lead_in_ms, n_frames, downs, ups, metadata: dict, *, scroll_speed: float = 28.0):
+    """Save and reopen a 200 Hz replay. Existing archives are protected."""
     if ("unseen_human_pick" in str(getattr(chart, "source_path", "")).lower()
             and metadata.get("stage") != "final_blind"):
         raise ValueError("Blind replay requires an already supplied final_blind chart")
-    bank, ids, lead = render_compact_movie(chart)
+    spd = float(scroll_speed)
+    bank, ids, lead = render_compact_movie(chart, scroll_speed=spd)
     if int(lead) != int(lead_in_ms) or len(ids) != int(n_frames):
         raise ValueError("Replay timing does not match rendered chart")
     folder = Path(folder)
@@ -172,7 +173,8 @@ def save_replay(folder: Path, chart, lead_in_ms, n_frames, downs, ups, metadata:
     if counts != score["judgment_counts"]:
         raise RuntimeError("Judgment timeline differs from scorer")
     paths[1].write_text(json.dumps(timeline, indent=2), encoding="utf8")
-    paths[2].write_text(json.dumps(dict(metadata=metadata, scroll_speed=28, frame_ms=5,
+    replay_scroll_speed = 28 if abs(spd - 28.0) < 1e-6 else spd
+    paths[2].write_text(json.dumps(dict(metadata=metadata, scroll_speed=replay_scroll_speed, frame_ms=5,
         lead_in_ms=int(lead), n_frames=len(ids), score=score,
         playback_verified=True), indent=2), encoding="utf8")
     return score
