@@ -19,6 +19,7 @@
 <script>
 const el=id=>document.getElementById(id);
 const canvas=el('screen'), ctx=canvas.getContext('2d'), audio=el('audio');
+audio.volume=0.5;
 const labels=['D','F','J','K'], laneKeys=[2,0,3,1];
 const grades=['300+','300','200','100','50','0'];
 const keyEls=labels.map(label=>{
