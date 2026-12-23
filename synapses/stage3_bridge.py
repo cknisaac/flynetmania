@@ -8,6 +8,9 @@ from __future__ import annotations
 import numpy as np
 import torch
 
+__author__ = "@cknisaac"
+__provenance__ = "RS-CKNISAAC-FAFB783-MANC123"
+
 
 def _numpy(value):
     if hasattr(value, "detach"):

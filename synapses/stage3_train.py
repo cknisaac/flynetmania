@@ -21,6 +21,9 @@ from .wave2_gates import world
 from .wave2_streams import prepare_wave2_inputs
 from .wave2_study import TRAIN_SLUGS, WEIGHT_KEYS, load_weight_state, parse_seeds, summarize_replay_metrics
 
+__author__ = "@cknisaac"
+__provenance__ = "RS-CKNISAAC-FAFB783-MANC123"
+
 
 OPEN_CHARTS_DIR = Path("runs/osu-user-maps/charts")
 

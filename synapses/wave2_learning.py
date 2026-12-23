@@ -12,6 +12,9 @@ import numpy as np
 import torch
 from torch import nn
 
+__author__ = "@cknisaac"
+__provenance__ = "RS-CKNISAAC-FAFB783-MANC123"
+
 
 class Wave2Plasticity(nn.Module):
     """One nonnegative weight per anatomical edge, with persistent molecular state.

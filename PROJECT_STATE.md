@@ -2,6 +2,15 @@
 
 **Last handoff · 2026-12-23 · main**
 
+## Stage 3 Level 1 (`163k` Living Fly) Multi-Speed `motor` 1-Ch `global_da` Training (`stage3-motor-global-da-001`) · 2026-12-23 · main
+
+- **Completed full 2.49-hour recorded Stage 3 `--profile motor --da-mode global_da` 2-pass multi-speed study ([stage3-motor-global-da-001](results/stage3-motor-global-da-001/README.md))** on frozen biology `3b80878` (`10` training songs across `S=24/28` + `15 s` dark-rest consolidation, `runs/stage3-train-global-da-motor-001`, **`27/27` episodes audited**, `0` divergences, `0` frozen weight drift, `0/1,303` runaway DNs, `max_peak_dn_hz = 24.44 Hz`).
+- **Peak Full-Organism Level 1 Performance (`S=28`, strict 1-ch `global_da`):**
+  - **3-Map Core Mean (`04_cc_omega`, `01_aiae_nm`, `05_fd_another`):** Naive `97.93%` (`77` misses) → Frozen **`98.64%`** (`+0.71 pp`, **`41` misses = `-46.8%` miss reduction**, mean `|dt|` `3.97 → 2.50 ms`): `01_aiae_nm` **`99.09%`** (`7` misses), `04_cc_omega` **`98.41%`** (`12` misses, `0` on Key 3), `05_fd_another` **`98.42%`** (`22` misses) — beating the earlier Unified `140,827` `global_da` (`96.59%`) by **`+2.05 pp`** and `comp_da` (`97.01%`) by **`+1.63 pp`** despite the full `23,665` VNC + 6 Hill-muscle legs + mechanical arista ear.
+  - **3-Map Zero-Shot Held-Out Mean (`13_lagtrain_delayed`, `06_cc_insane`, `15_cyber_inductance_nb4_11x`):** **`97.39%`** (`205 → 154` misses = `-24.9%`, `15_cyber_inductance_nb4_11x` `18.4 NPS` `97.34% →` **`98.11%`**, `-51` misses); **All-6 `S=28` mean: `98.01%`** (`282 → 195` misses = `-30.9%`, `|dt|` `4.56 → 3.03 ms`; honest trade-off: slight `+0.01` excess/note & `std_dt` rise on LN-heavy maps).
+  - **Multi-speed `04_cc_omega` & Controls:** **`97.68%`** (`S=24`), **`98.41%`** (`S=28`), **`97.65%`** (`S=30` zero-shot speed, `+0.68 ms` mean dt); `mb_ablated = 94.33%` (`60 → 12` misses = **`5×` miss reduction**), `visual_off = 0.01%` (`1` press), `rotated = 26.37%`, trained `5 s` live rest = **`0` presses (`[0,0,0,0]`) / `0` runaway (`23.4 Hz`)**.
+  - Local checkpoint ready: `runs/stage3-train-global-da-motor-001/trained.npz` (`kc_w` mean `0.8622`, `kc_w_slow` mean `0.8642`). All blind/boss/Dan collections remain 100% closed.
+
 ## Stage 3 Level 1 (`164k` Living Fly) Multi-Speed `mb_necessity` Training (`stage3-mb-necessity-001`) · 2026-12-23 · main
 
 - **Completed full 6.5-hour recorded Stage 3 multi-speed study ([stage3-mb-necessity-001](results/stage3-mb-necessity-001/README.md))** starting from frozen biological codebase `3b80878` (adding only backward-compatible multi-speed/open-pool/rest-consolidation/`--resume`/`mb_ablated`/`visual_off` plumbing in `wave2_streams.py`, `wave2_replay.py`, `stage3_train.py`, verified by `30/30` CPU tests and `22/22` pre-cached multi-speed streams). `unseen_human_pick.osu` and all 7 Boss Gauntlet maps remain 100% closed.

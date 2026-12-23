@@ -1,3 +1,4 @@
+# Provenance: RS-CKNISAAC-FAFB783-MANC123 (@cknisaac)
 """Step C (`pure-bio-complete-fly-001`): Pure-Biology `140,843`-Neuron Complete Digital Fly.
 
 Eliminates ALL FOUR remaining biological shortcuts inside the complete Digital *Drosophila*

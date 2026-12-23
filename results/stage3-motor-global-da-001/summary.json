@@ -1,0 +1,1023 @@
+{
+  "study_id": "stage3-motor-global-da-001",
+  "date": "2026-12-23",
+  "author": "@cknisaac",
+  "provenance_id": "RS-CKNISAAC-FAFB783-MANC123",
+  "base_frozen_biology_commit": "3b80878",
+  "run_dir": "runs/stage3-train-global-da-motor-001",
+  "config": {
+    "profile": "motor",
+    "da_mode": "global_da",
+    "body": "stage3",
+    "visual_gain": [
+      0.2,
+      0.31,
+      0.37,
+      0.23
+    ],
+    "hold_ref_ms": 3.0,
+    "rest_s": 15.0,
+    "seed": 8100,
+    "train_schedule": [
+      "08_archive_zip_novice@24",
+      "11_shiawase_3@24",
+      "04_cc_omega@24",
+      "09_archive_zip_adv@24",
+      "01_aiae_nm@28",
+      "04_cc_omega@28",
+      "12_lagtrain_cs_insane@28",
+      "10_archive_zip_grav@28",
+      "05_fd_another@28",
+      "14_cyber_inductance_nb4@28"
+    ]
+  },
+  "audit": {
+    "episodes_verified": 27,
+    "replay_roundtrip_passed": 27,
+    "divergence_halts": 0,
+    "frozen_weight_drift": 0,
+    "max_runaway_dns": 0,
+    "max_peak_dn_hz": 24.444,
+    "total_wall_s": 8953.28,
+    "total_wall_h": 2.487,
+    "live_rest_5s": {
+      "downs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total_downs": 0,
+      "runaway": 0,
+      "peak_hz": 23.4
+    },
+    "trained_weights": {
+      "kc_w": {
+        "shape": [
+          1399
+        ],
+        "min": 0.614845,
+        "mean": 0.862226,
+        "max": 1.170555,
+        "std": 0.167183
+      },
+      "kc_w_slow": {
+        "shape": [
+          1399
+        ],
+        "min": 0.611567,
+        "mean": 0.864213,
+        "max": 1.285154,
+        "std": 0.209685
+      },
+      "aud_w": {
+        "shape": [
+          11
+        ],
+        "min": 0.732426,
+        "mean": 0.841423,
+        "max": 1.074747,
+        "std": 0.109428
+      },
+      "aud_w_slow": {
+        "shape": [
+          11
+        ],
+        "min": 0.6658,
+        "mean": 0.8108,
+        "max": 1.187789,
+        "std": 0.154783
+      }
+    }
+  },
+  "aggregates_s28": {
+    "core_3_maps": {
+      "naive_acc": 0.979312,
+      "frozen_acc": 0.986374,
+      "delta_acc_pp": 0.706,
+      "naive_exact": 0.967222,
+      "frozen_exact": 0.964896,
+      "delta_exact_pp": -0.233,
+      "naive_misses": 77,
+      "frozen_misses": 41,
+      "delta_misses": -36,
+      "miss_reduction_pct": 46.75,
+      "naive_mean_abs_dt_ms": 3.97,
+      "frozen_mean_abs_dt_ms": 2.503
+    },
+    "heldout_3_maps": {
+      "naive_acc": 0.974113,
+      "frozen_acc": 0.973888,
+      "delta_acc_pp": -0.022,
+      "naive_exact": 0.954668,
+      "frozen_exact": 0.949572,
+      "delta_exact_pp": -0.51,
+      "naive_misses": 205,
+      "frozen_misses": 154,
+      "delta_misses": -51,
+      "miss_reduction_pct": 24.88,
+      "naive_mean_abs_dt_ms": 5.147,
+      "frozen_mean_abs_dt_ms": 3.557
+    },
+    "all_6_maps": {
+      "naive_acc": 0.976712,
+      "frozen_acc": 0.980131,
+      "delta_acc_pp": 0.342,
+      "naive_exact": 0.960945,
+      "frozen_exact": 0.957234,
+      "delta_exact_pp": -0.371,
+      "naive_misses": 282,
+      "frozen_misses": 195,
+      "delta_misses": -87,
+      "miss_reduction_pct": 30.85,
+      "naive_mean_abs_dt_ms": 4.558,
+      "frozen_mean_abs_dt_ms": 3.03
+    }
+  },
+  "s28_maps": {
+    "04_cc_omega": {
+      "role": "trained",
+      "naive": {
+        "folder": "00-naive-04_cc_omega",
+        "slug": "04_cc_omega",
+        "scroll_speed": 28.0,
+        "accuracy": 0.973169,
+        "exact_keys": 0.961017,
+        "misses": 26,
+        "judgments": [
+          1071,
+          39,
+          6,
+          3,
+          0,
+          26
+        ],
+        "presses": 807,
+        "excess": 13,
+        "excess_per_note": 0.016109,
+        "mean_dt_ms": 4.15,
+        "std_dt_ms": 6.93,
+        "per_key_misses": [
+          6,
+          0,
+          16,
+          4
+        ],
+        "rotated": 0.258114,
+        "runaway": 0,
+        "peak_hz": 22.897,
+        "wall_s": 170.53
+      },
+      "frozen": {
+        "folder": "10-frozen-04_cc_omega",
+        "slug": "04_cc_omega",
+        "scroll_speed": 28.0,
+        "accuracy": 0.984093,
+        "exact_keys": 0.959322,
+        "misses": 12,
+        "judgments": [
+          1074,
+          46,
+          10,
+          3,
+          0,
+          12
+        ],
+        "presses": 824,
+        "excess": 21,
+        "excess_per_note": 0.026022,
+        "mean_dt_ms": 2.88,
+        "std_dt_ms": 8.56,
+        "per_key_misses": [
+          3,
+          0,
+          9,
+          0
+        ],
+        "rotated": 0.26367,
+        "runaway": 0,
+        "peak_hz": 22.804,
+        "wall_s": 178.67
+      },
+      "delta_acc_pp": 1.092,
+      "delta_misses": -14
+    },
+    "01_aiae_nm": {
+      "role": "trained",
+      "naive": {
+        "folder": "00-naive-01_aiae_nm",
+        "slug": "01_aiae_nm",
+        "scroll_speed": 28.0,
+        "accuracy": 0.979188,
+        "exact_keys": 0.962602,
+        "misses": 18,
+        "judgments": [
+          842,
+          23,
+          0,
+          0,
+          0,
+          18
+        ],
+        "presses": 872,
+        "excess": 8,
+        "excess_per_note": 0.009091,
+        "mean_dt_ms": 3.43,
+        "std_dt_ms": 4.68,
+        "per_key_misses": [
+          0,
+          0,
+          17,
+          1
+        ],
+        "rotated": 0.171249,
+        "runaway": 0,
+        "peak_hz": 23.313,
+        "wall_s": 428.5
+      },
+      "frozen": {
+        "folder": "10-frozen-01_aiae_nm",
+        "slug": "01_aiae_nm",
+        "scroll_speed": 28.0,
+        "accuracy": 0.990866,
+        "exact_keys": 0.964228,
+        "misses": 7,
+        "judgments": [
+          851,
+          24,
+          0,
+          1,
+          0,
+          7
+        ],
+        "presses": 897,
+        "excess": 21,
+        "excess_per_note": 0.023864,
+        "mean_dt_ms": 2.2,
+        "std_dt_ms": 5.55,
+        "per_key_misses": [
+          0,
+          0,
+          5,
+          2
+        ],
+        "rotated": 0.174665,
+        "runaway": 0,
+        "peak_hz": 23.224,
+        "wall_s": 434.42
+      },
+      "delta_acc_pp": 1.168,
+      "delta_misses": -11
+    },
+    "05_fd_another": {
+      "role": "trained",
+      "naive": {
+        "folder": "00-naive-05_fd_another",
+        "slug": "05_fd_another",
+        "scroll_speed": 28.0,
+        "accuracy": 0.985579,
+        "exact_keys": 0.978049,
+        "misses": 33,
+        "judgments": [
+          2898,
+          113,
+          5,
+          0,
+          9,
+          33
+        ],
+        "presses": 3014,
+        "excess": 18,
+        "excess_per_note": 0.005952,
+        "mean_dt_ms": 4.33,
+        "std_dt_ms": 8.62,
+        "per_key_misses": [
+          2,
+          0,
+          23,
+          8
+        ],
+        "rotated": 0.288595,
+        "runaway": 0,
+        "peak_hz": 23.347,
+        "wall_s": 498.78
+      },
+      "frozen": {
+        "folder": "10-frozen-05_fd_another",
+        "slug": "05_fd_another",
+        "scroll_speed": 28.0,
+        "accuracy": 0.984164,
+        "exact_keys": 0.971138,
+        "misses": 22,
+        "judgments": [
+          2894,
+          107,
+          8,
+          4,
+          23,
+          22
+        ],
+        "presses": 3061,
+        "excess": 47,
+        "excess_per_note": 0.015542,
+        "mean_dt_ms": 2.43,
+        "std_dt_ms": 12.49,
+        "per_key_misses": [
+          2,
+          0,
+          11,
+          9
+        ],
+        "rotated": 0.29557,
+        "runaway": 0,
+        "peak_hz": 23.27,
+        "wall_s": 512.34
+      },
+      "delta_acc_pp": -0.142,
+      "delta_misses": -11
+    },
+    "13_lagtrain_delayed": {
+      "role": "held_out",
+      "naive": {
+        "folder": "00-naive-13_lagtrain_delayed",
+        "slug": "13_lagtrain_delayed",
+        "scroll_speed": 28.0,
+        "accuracy": 0.983265,
+        "exact_keys": 0.958036,
+        "misses": 48,
+        "judgments": [
+          3727,
+          173,
+          23,
+          8,
+          3,
+          48
+        ],
+        "presses": 2648,
+        "excess": 25,
+        "excess_per_note": 0.009434,
+        "mean_dt_ms": 4.36,
+        "std_dt_ms": 6.77,
+        "per_key_misses": [
+          4,
+          0,
+          40,
+          4
+        ],
+        "rotated": 0.400565,
+        "runaway": 0,
+        "peak_hz": 23.112,
+        "wall_s": 471.39
+      },
+      "frozen": {
+        "folder": "10-frozen-13_lagtrain_delayed",
+        "slug": "13_lagtrain_delayed",
+        "scroll_speed": 28.0,
+        "accuracy": 0.979543,
+        "exact_keys": 0.950911,
+        "misses": 43,
+        "judgments": [
+          3713,
+          162,
+          27,
+          27,
+          10,
+          43
+        ],
+        "presses": 2686,
+        "excess": 56,
+        "excess_per_note": 0.021132,
+        "mean_dt_ms": 2.47,
+        "std_dt_ms": 9.7,
+        "per_key_misses": [
+          5,
+          0,
+          27,
+          11
+        ],
+        "rotated": 0.406361,
+        "runaway": 0,
+        "peak_hz": 22.975,
+        "wall_s": 477.92
+      },
+      "delta_acc_pp": -0.372,
+      "delta_misses": -5
+    },
+    "06_cc_insane": {
+      "role": "held_out",
+      "naive": {
+        "folder": "00-naive-06_cc_insane",
+        "slug": "06_cc_insane",
+        "scroll_speed": 28.0,
+        "accuracy": 0.965703,
+        "exact_keys": 0.955108,
+        "misses": 36,
+        "judgments": [
+          1622,
+          96,
+          28,
+          13,
+          7,
+          36
+        ],
+        "presses": 1060,
+        "excess": 11,
+        "excess_per_note": 0.010329,
+        "mean_dt_ms": 4.76,
+        "std_dt_ms": 7.65,
+        "per_key_misses": [
+          8,
+          1,
+          19,
+          8
+        ],
+        "rotated": 0.34711,
+        "runaway": 0,
+        "peak_hz": 23.082,
+        "wall_s": 171.6
+      },
+      "frozen": {
+        "folder": "10-frozen-06_cc_insane",
+        "slug": "06_cc_insane",
+        "scroll_speed": 28.0,
+        "accuracy": 0.961027,
+        "exact_keys": 0.942724,
+        "misses": 41,
+        "judgments": [
+          1598,
+          114,
+          22,
+          17,
+          10,
+          41
+        ],
+        "presses": 1069,
+        "excess": 21,
+        "excess_per_note": 0.019718,
+        "mean_dt_ms": 3.51,
+        "std_dt_ms": 8.86,
+        "per_key_misses": [
+          11,
+          1,
+          26,
+          3
+        ],
+        "rotated": 0.357517,
+        "runaway": 0,
+        "peak_hz": 23.07,
+        "wall_s": 167.04
+      },
+      "delta_acc_pp": -0.468,
+      "delta_misses": 5
+    },
+    "15_cyber_inductance_nb4_11x": {
+      "role": "held_out",
+      "naive": {
+        "folder": "00-naive-15_cyber_inductance_nb4_11x",
+        "slug": "15_cyber_inductance_nb4_11x",
+        "scroll_speed": 28.0,
+        "accuracy": 0.97337,
+        "exact_keys": 0.950859,
+        "misses": 121,
+        "judgments": [
+          4626,
+          237,
+          15,
+          1,
+          3,
+          121
+        ],
+        "presses": 4856,
+        "excess": 13,
+        "excess_per_note": 0.002625,
+        "mean_dt_ms": 6.32,
+        "std_dt_ms": 7.03,
+        "per_key_misses": [
+          0,
+          0,
+          96,
+          25
+        ],
+        "rotated": 0.400026,
+        "runaway": 0,
+        "peak_hz": 23.341,
+        "wall_s": 518.47
+      },
+      "frozen": {
+        "folder": "10-frozen-15_cyber_inductance_nb4_11x",
+        "slug": "15_cyber_inductance_nb4_11x",
+        "scroll_speed": 28.0,
+        "accuracy": 0.981093,
+        "exact_keys": 0.95508,
+        "misses": 70,
+        "judgments": [
+          4693,
+          194,
+          33,
+          5,
+          8,
+          70
+        ],
+        "presses": 4938,
+        "excess": 32,
+        "excess_per_note": 0.006461,
+        "mean_dt_ms": 4.69,
+        "std_dt_ms": 9.15,
+        "per_key_misses": [
+          0,
+          2,
+          31,
+          37
+        ],
+        "rotated": 0.395979,
+        "runaway": 0,
+        "peak_hz": 23.189,
+        "wall_s": 509.71
+      },
+      "delta_acc_pp": 0.772,
+      "delta_misses": -51
+    }
+  },
+  "multi_speed_04_cc_omega": {
+    "S24": {
+      "folder": "10-frozen-04_cc_omega-S24",
+      "slug": "04_cc_omega",
+      "scroll_speed": 24.0,
+      "accuracy": 0.97682,
+      "exact_keys": 0.955932,
+      "misses": 18,
+      "judgments": [
+        1076,
+        36,
+        7,
+        7,
+        1,
+        18
+      ],
+      "presses": 824,
+      "excess": 22,
+      "excess_per_note": 0.027261,
+      "mean_dt_ms": 1.26,
+      "std_dt_ms": 9.77,
+      "per_key_misses": [
+        3,
+        2,
+        5,
+        8
+      ],
+      "rotated": 0.264199,
+      "runaway": 0,
+      "peak_hz": 22.885,
+      "wall_s": 177.56
+    },
+    "S28": {
+      "folder": "10-frozen-04_cc_omega",
+      "slug": "04_cc_omega",
+      "scroll_speed": 28.0,
+      "accuracy": 0.984093,
+      "exact_keys": 0.959322,
+      "misses": 12,
+      "judgments": [
+        1074,
+        46,
+        10,
+        3,
+        0,
+        12
+      ],
+      "presses": 824,
+      "excess": 21,
+      "excess_per_note": 0.026022,
+      "mean_dt_ms": 2.88,
+      "std_dt_ms": 8.56,
+      "per_key_misses": [
+        3,
+        0,
+        9,
+        0
+      ],
+      "rotated": 0.26367,
+      "runaway": 0,
+      "peak_hz": 22.804,
+      "wall_s": 178.67
+    },
+    "S30": {
+      "folder": "10-frozen-04_cc_omega-S30",
+      "slug": "04_cc_omega",
+      "scroll_speed": 30.0,
+      "accuracy": 0.976476,
+      "exact_keys": 0.962712,
+      "misses": 16,
+      "judgments": [
+        1082,
+        30,
+        5,
+        8,
+        4,
+        16
+      ],
+      "presses": 827,
+      "excess": 22,
+      "excess_per_note": 0.027261,
+      "mean_dt_ms": 0.68,
+      "std_dt_ms": 11.28,
+      "per_key_misses": [
+        3,
+        2,
+        6,
+        5
+      ],
+      "rotated": 0.26387,
+      "runaway": 0,
+      "peak_hz": 22.711,
+      "wall_s": 177.11
+    }
+  },
+  "controls_04_cc_omega_s28": {
+    "mb_ablated": {
+      "folder": "10-mb_ablated-04_cc_omega",
+      "slug": "04_cc_omega",
+      "scroll_speed": 28.0,
+      "accuracy": 0.943303,
+      "exact_keys": 0.932203,
+      "misses": 60,
+      "judgments": [
+        1035,
+        40,
+        8,
+        1,
+        1,
+        60
+      ],
+      "presses": 771,
+      "excess": 2,
+      "excess_per_note": 0.002478,
+      "mean_dt_ms": 5.08,
+      "std_dt_ms": 5.19,
+      "per_key_misses": [
+        5,
+        0,
+        52,
+        3
+      ],
+      "rotated": 0.249066,
+      "runaway": 0,
+      "peak_hz": 23.013,
+      "wall_s": 164.17
+    },
+    "visual_off": {
+      "folder": "10-visual_off-04_cc_omega",
+      "slug": "04_cc_omega",
+      "scroll_speed": 28.0,
+      "accuracy": 0.000143,
+      "exact_keys": 0.0,
+      "misses": 1144,
+      "judgments": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1144
+      ],
+      "presses": 1,
+      "excess": 0,
+      "excess_per_note": 0.0,
+      "mean_dt_ms": -116.0,
+      "std_dt_ms": 0.0,
+      "per_key_misses": [
+        289,
+        271,
+        291,
+        293
+      ],
+      "rotated": 0.0,
+      "runaway": 0,
+      "peak_hz": 22.99,
+      "wall_s": 152.42
+    },
+    "live_rest_5s": {
+      "downs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total_downs": 0,
+      "runaway": 0,
+      "peak_hz": 23.4
+    }
+  },
+  "train_trajectory": [
+    {
+      "folder": "01-train-08_archive_zip_novice-S24-s8101",
+      "slug": "08_archive_zip_novice",
+      "scroll_speed": 24.0,
+      "accuracy": 0.986335,
+      "exact_keys": 0.973022,
+      "misses": 8,
+      "judgments": [
+        702,
+        19,
+        3,
+        1,
+        0,
+        8
+      ],
+      "presses": 616,
+      "excess": 10,
+      "excess_per_note": 0.01634,
+      "mean_dt_ms": 2.0,
+      "std_dt_ms": 5.19,
+      "per_key_misses": [
+        0,
+        0,
+        5,
+        3
+      ],
+      "rotated": 0.059625,
+      "runaway": 0,
+      "peak_hz": 23.068,
+      "wall_s": 244.15
+    },
+    {
+      "folder": "02-train-11_shiawase_3-S24-s8102",
+      "slug": "11_shiawase_3",
+      "scroll_speed": 24.0,
+      "accuracy": 0.985942,
+      "exact_keys": 0.961847,
+      "misses": 20,
+      "judgments": [
+        1809,
+        50,
+        2,
+        5,
+        2,
+        20
+      ],
+      "presses": 1515,
+      "excess": 31,
+      "excess_per_note": 0.020777,
+      "mean_dt_ms": 2.45,
+      "std_dt_ms": 6.3,
+      "per_key_misses": [
+        1,
+        0,
+        14,
+        5
+      ],
+      "rotated": 0.236845,
+      "runaway": 0,
+      "peak_hz": 22.82,
+      "wall_s": 451.01
+    },
+    {
+      "folder": "03-train-04_cc_omega-S24-s8103",
+      "slug": "04_cc_omega",
+      "scroll_speed": 24.0,
+      "accuracy": 0.977235,
+      "exact_keys": 0.959322,
+      "misses": 20,
+      "judgments": [
+        1075,
+        39,
+        6,
+        5,
+        0,
+        20
+      ],
+      "presses": 819,
+      "excess": 19,
+      "excess_per_note": 0.023544,
+      "mean_dt_ms": 1.68,
+      "std_dt_ms": 7.89,
+      "per_key_misses": [
+        3,
+        0,
+        6,
+        11
+      ],
+      "rotated": 0.262166,
+      "runaway": 0,
+      "peak_hz": 22.687,
+      "wall_s": 183.95
+    },
+    {
+      "folder": "04-train-09_archive_zip_adv-S24-s8104",
+      "slug": "09_archive_zip_adv",
+      "scroll_speed": 24.0,
+      "accuracy": 0.97759,
+      "exact_keys": 0.968031,
+      "misses": 25,
+      "judgments": [
+        1228,
+        28,
+        1,
+        2,
+        2,
+        25
+      ],
+      "presses": 1076,
+      "excess": 24,
+      "excess_per_note": 0.022727,
+      "mean_dt_ms": 0.57,
+      "std_dt_ms": 6.68,
+      "per_key_misses": [
+        1,
+        0,
+        7,
+        17
+      ],
+      "rotated": 0.220649,
+      "runaway": 0,
+      "peak_hz": 23.376,
+      "wall_s": 251.09
+    },
+    {
+      "folder": "05-train-01_aiae_nm-s8105",
+      "slug": "01_aiae_nm",
+      "scroll_speed": 28.0,
+      "accuracy": 0.983866,
+      "exact_keys": 0.964228,
+      "misses": 13,
+      "judgments": [
+        844,
+        25,
+        0,
+        0,
+        1,
+        13
+      ],
+      "presses": 895,
+      "excess": 24,
+      "excess_per_note": 0.027273,
+      "mean_dt_ms": 2.13,
+      "std_dt_ms": 6.17,
+      "per_key_misses": [
+        0,
+        0,
+        9,
+        4
+      ],
+      "rotated": 0.175092,
+      "runaway": 0,
+      "peak_hz": 23.495,
+      "wall_s": 478.1
+    },
+    {
+      "folder": "06-train-04_cc_omega-s8106",
+      "slug": "04_cc_omega",
+      "scroll_speed": 28.0,
+      "accuracy": 0.981044,
+      "exact_keys": 0.955932,
+      "misses": 11,
+      "judgments": [
+        1071,
+        43,
+        11,
+        8,
+        1,
+        11
+      ],
+      "presses": 825,
+      "excess": 21,
+      "excess_per_note": 0.026022,
+      "mean_dt_ms": 2.63,
+      "std_dt_ms": 10.49,
+      "per_key_misses": [
+        3,
+        0,
+        4,
+        4
+      ],
+      "rotated": 0.259661,
+      "runaway": 0,
+      "peak_hz": 23.048,
+      "wall_s": 181.41
+    },
+    {
+      "folder": "07-train-12_lagtrain_cs_insane-s8107",
+      "slug": "12_lagtrain_cs_insane",
+      "scroll_speed": 28.0,
+      "accuracy": 0.98461,
+      "exact_keys": 0.954762,
+      "misses": 30,
+      "judgments": [
+        3090,
+        111,
+        24,
+        9,
+        5,
+        30
+      ],
+      "presses": 2313,
+      "excess": 55,
+      "excess_per_note": 0.024208,
+      "mean_dt_ms": 2.06,
+      "std_dt_ms": 8.85,
+      "per_key_misses": [
+        9,
+        3,
+        10,
+        8
+      ],
+      "rotated": 0.35708,
+      "runaway": 0,
+      "peak_hz": 23.011,
+      "wall_s": 521.0
+    },
+    {
+      "folder": "08-train-10_archive_zip_grav-s8108",
+      "slug": "10_archive_zip_grav",
+      "scroll_speed": 28.0,
+      "accuracy": 0.975485,
+      "exact_keys": 0.954887,
+      "misses": 30,
+      "judgments": [
+        1542,
+        42,
+        8,
+        6,
+        3,
+        30
+      ],
+      "presses": 1439,
+      "excess": 25,
+      "excess_per_note": 0.017532,
+      "mean_dt_ms": 1.63,
+      "std_dt_ms": 8.89,
+      "per_key_misses": [
+        1,
+        0,
+        6,
+        23
+      ],
+      "rotated": 0.274628,
+      "runaway": 0,
+      "peak_hz": 23.26,
+      "wall_s": 243.05
+    },
+    {
+      "folder": "09-train-05_fd_another-s8109",
+      "slug": "05_fd_another",
+      "scroll_speed": 28.0,
+      "accuracy": 0.984668,
+      "exact_keys": 0.971545,
+      "misses": 31,
+      "judgments": [
+        2888,
+        117,
+        8,
+        3,
+        11,
+        31
+      ],
+      "presses": 3051,
+      "excess": 42,
+      "excess_per_note": 0.013889,
+      "mean_dt_ms": 2.81,
+      "std_dt_ms": 10.09,
+      "per_key_misses": [
+        2,
+        3,
+        15,
+        11
+      ],
+      "rotated": 0.295768,
+      "runaway": 0,
+      "peak_hz": 23.026,
+      "wall_s": 544.01
+    },
+    {
+      "folder": "10-train-14_cyber_inductance_nb4-s8110",
+      "slug": "14_cyber_inductance_nb4",
+      "scroll_speed": 28.0,
+      "accuracy": 0.97724,
+      "exact_keys": 0.956889,
+      "misses": 94,
+      "judgments": [
+        4747,
+        120,
+        34,
+        3,
+        5,
+        94
+      ],
+      "presses": 4940,
+      "excess": 41,
+      "excess_per_note": 0.008278,
+      "mean_dt_ms": 2.77,
+      "std_dt_ms": 8.42,
+      "per_key_misses": [
+        0,
+        5,
+        24,
+        65
+      ],
+      "rotated": 0.296314,
+      "runaway": 0,
+      "peak_hz": 23.102,
+      "wall_s": 636.48
+    }
+  ]
+}
