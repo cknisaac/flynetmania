@@ -75,6 +75,7 @@
 <script>
   const clips = Array.from(document.querySelectorAll('nav a'));
   const player = document.querySelector('video');
+  player.volume = 0.5;
   for (const clip of clips) {
     clip.dataset.path = clip.getAttribute('href');
     clip.href = '#watch-' + clip.id;
