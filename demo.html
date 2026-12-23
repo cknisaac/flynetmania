@@ -14,34 +14,43 @@
     --dim: #9ab0c7;
     --mint: #76efd3;
     --blue: #6fb5ff;
-    --coral: #ff7a7a;
-    --gold: #ffd166;
+    --cyan: #38bdf8;
+    --coral: #fb7185;
+    --gold: #fbbf24;
+    --green: #34d399;
+    --violet: #a78bfa;
     color-scheme: dark;
     font: 15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); }
-  .wrap { max-width: 1400px; margin: auto; padding: 20px clamp(14px, 3vw, 36px) 40px; }
+  .wrap { max-width: 1440px; margin: auto; padding: 20px clamp(14px, 3vw, 36px) 44px; }
   header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 20px;
   }
-  .brand { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mint); font-size: 14px; }
-  .links { display: flex; gap: 16px; font-size: 14px; }
+  .brand { font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mint); font-size: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
   a { color: var(--blue); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  h1 { margin: 0 0 6px; font-size: clamp(20px, 2.4vw, 30px); }
-  .sub { color: var(--dim); margin: 0 0 18px; font-size: 14px; }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 2.3vw, 29px); }
+  .sub { color: var(--dim); margin: 0 0 18px; font-size: 14px; max-width: 1120px; }
 
   .toolbar {
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
     background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-    padding: 12px 14px; margin-bottom: 18px;
+    padding: 12px 14px; margin-bottom: 14px;
   }
-  .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .subbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    background: #0c1624; border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 12px; margin-bottom: 16px; font-size: 13px;
+  }
+  .group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin-right: 2px; }
   button, select {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer;
+    border-radius: 8px; padding: 7px 11px; font: inherit; font-size: 13px; cursor: pointer;
     transition: background .12s, border-color .12s;
   }
   button:hover, select:hover { background: #1c314c; border-color: #3a5b82; }
@@ -51,21 +60,19 @@
 
   .grid { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 18px; align-items: start; }
   @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
-  .panel {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
-  }
-  .panel h2 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .panel h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
 
   canvas { display: block; width: 100%; border-radius: 10px; background: #050b13; }
   #highway { height: 460px; }
-  #traces { height: 300px; }
-  #eyes { height: 112px; margin-top: 12px; }
+  #traces { height: 280px; }
+  #eyes { height: 104px; margin-top: 12px; }
 
   .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
   @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
   .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
-  .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); }
-  .stat .v { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .stat .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); }
+  .stat .v { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
   .mint { color: var(--mint); }
   .blue { color: var(--blue); }
   .gold { color: var(--gold); }
@@ -73,7 +80,7 @@
   .keys-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
   .key-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center;
-    transition: background .06s, transform .06s;
+    transition: background .05s, transform .05s;
   }
   .key-card.down { background: var(--mint); color: #07131a; border-color: var(--mint); transform: translateY(2px); }
   .key-card .klabel { font-size: 22px; font-weight: 800; line-height: 1.1; }
@@ -85,140 +92,172 @@
   .scrub input[type=range] { flex: 1; accent-color: var(--mint); }
 
   .sandbox-bar {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px;
-    padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--dim);
+    display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 12px;
+    padding-top: 10px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--dim);
   }
   .matrix {
-    display: grid; grid-template-columns: 70px repeat(4, 1fr); gap: 4px; margin-top: 12px; font-size: 12px; text-align: center;
+    display: grid; grid-template-columns: 74px repeat(4, 1fr); gap: 4px; margin-top: 10px; font-size: 12px; text-align: center;
   }
   .matrix div { padding: 5px 4px; border-radius: 6px; background: var(--card); }
   .matrix .hdr { background: transparent; color: var(--dim); font-weight: 600; }
   .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--dim); margin-top: 8px; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+  .sb-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .sb-table th, .sb-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: center; }
+  .sb-table th { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .sb-table td:first-child, .sb-table th:first-child { text-align: left; }
+  .sb-table tr.sel { background: rgba(56, 189, 248, 0.12); }
+  .sb-table tr { cursor: pointer; }
+  .sb-table tr:hover { background: rgba(118, 239, 211, 0.08); }
+  .clr { color: var(--green); font-weight: 700; }
+  .wall { color: var(--gold); font-weight: 600; }
+  .arch-note { font-size: 12.5px; color: var(--dim); margin-top: 10px; line-height: 1.5; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <div class="brand">Rhythm Swarm · Live Drosophila Brain</div>
+      <div class="brand">Rhythm Swarm · Live Drosophila Brain Demo</div>
     </div>
     <div class="links">
-      <a href="index.html">← Experiment Videos</a>
-      <a href="https://github.com/cknisaac/rhythm-swarm/tree/main/results/bio-fly-6seed-coba-001">6-Seed COBA Study</a>
+      <a href="index.html">← Dan 3D Replays</a>
+      <a href="https://github.com/cknisaac/rhythm-swarm/tree/main/results/dan-reform-alpha-epsilon-001">Dan Alpha→Epsilon Study</a>
+      <a href="https://github.com/cknisaac/rhythm-swarm/tree/main/results/stage3-motor-global-da-001">Stage 3 Living Fly</a>
       <a href="https://github.com/cknisaac/rhythm-swarm">GitHub ↗</a>
     </div>
   </header>
 
-  <h1>Unified Bilateral <em>Drosophila melanogaster</em> Brain (295 KC · 11 MBON · 4 DN · VNC/FeCO)</h1>
+  <h1>163,194-Slot Living <em>Drosophila</em> CNS &amp; 5-Level Pure-Bio Sight-Read Inspector</h1>
   <p class="sub">
-    Watch the actual recorded FlyWire FAFB v783 spiking circuit play the unseen 32-bar OD9 song, switch live between
-    <strong>Untrained</strong>, <strong>COBA-2C + Spiking VPN</strong>, <strong>1-Channel Global DA</strong>, and <strong>Blind Control</strong>—or switch to
-    <strong>Interactive Sandbox</strong> and press <code>J / D / K / F</code> (or click lanes) to spawn notes and watch the trained fly's COBA-2C DNs &amp; VNC muscles react live.
+    Inspect the actual blind-recorded <strong>4K Dan ~ REFORM ~ (Alpha → Epsilon)</strong> sight-reads across all <strong>5 Pure-Bio biological levels</strong>
+    (<code>139,248</code> FlyWire brain + <code>23,665</code> MANC cord + 6 Hill-muscle legs + <code>359</code> vibrating arista + <code>4,056</code> DoOR 2.0 afferents, strict 1-ch <code>global_da</code>),
+    inspect bilateral <strong>COBA-2C V<sub>m</sub> &amp; VNC traces</strong>, or jump into the <strong>Interactive Sandbox</strong> and press <code>J / D / K / F</code> to watch the fly react live.
   </p>
 
   <div class="toolbar">
     <div class="group" id="tabBtns">
-      <button id="tabReplay" class="active">Recorded Unseen Song (Seed 7201)</button>
+      <button id="tabDan" class="active">Dan ~ REFORM ~ (All 5 Levels)</button>
+      <button id="tabTraces">Neural Traces (COBA-2C Vm &amp; VNC)</button>
       <button id="tabSandbox">Interactive Sandbox (Spawn Notes)</button>
-    </div>
-    <div class="group" id="modeBtns">
-      <button data-mode="coba_compartment_da" class="active">COBA-2C + Spiking VPN</button>
-      <button data-mode="global_da_fixed">1-Channel Global DA</button>
-      <button data-mode="initial">Untrained (Initial)</button>
-      <button data-mode="visual_off">Visual Off (Blind)</button>
     </div>
     <div class="group">
       <button id="playBtn" class="primary">Play</button>
       <select id="speedSel" title="Playback speed">
         <option value="0.25">0.25× slow-mo</option>
         <option value="0.5" selected>0.5× slow-mo</option>
+        <option value="0.75">0.75×</option>
         <option value="1">1.0× real-time</option>
       </select>
     </div>
   </div>
 
+  <!-- Sub-toolbar for Dan mode -->
+  <div class="subbar" id="danBar">
+    <div class="group" id="excerptBtns">
+      <span class="lbl">Dan Section</span>
+    </div>
+    <div class="group" id="danLevelBtns">
+      <span class="lbl">Biological Level</span>
+    </div>
+  </div>
+
+  <!-- Sub-toolbar for Neural Traces / Sandbox mode -->
+  <div class="subbar" id="traceBar" style="display:none">
+    <div class="group" id="modeBtns">
+      <span class="lbl">Circuit Mode</span>
+      <button data-mode="coba_compartment_da" class="active">COBA-2C + Spiking VPN</button>
+      <button data-mode="global_da_fixed">1-Channel Global DA</button>
+      <button data-mode="initial">Untrained (Initial)</button>
+      <button data-mode="visual_off">Visual Off (Blind)</button>
+    </div>
+    <span style="color:var(--dim);font-size:12.5px">Recorded unseen 32-bar OD9 song (Seed 7201) + live sandbox COBA-2C engine</span>
+  </div>
+
   <div class="grid">
     <div class="panel">
-      <h2 id="leftTitle">4-Lane Visual Highway (Seen by Left + Right Eyes)</h2>
+      <h2 id="leftTitle">4-Lane Visual Highway (Seen by Fly Compound Eyes · S=28)</h2>
       <canvas id="highway" width="420" height="460"></canvas>
       <div class="scrub" id="scrubRow">
         <span id="timeNow">00.00s</span>
-        <input id="scrubber" type="range" min="0" max="65600" value="0" step="25">
-        <span id="timeEnd">65.60s</span>
+        <input id="scrubber" type="range" min="0" max="40000" value="0" step="20">
+        <span id="timeEnd">40.00s</span>
       </div>
       <div class="sandbox-bar" id="sandboxBar" style="display:none">
-        <span>Spawn notes: press <strong>J, D, K, F</strong> or click a lane ·</span>
-        <button id="btnChord">Spawn 2-Key Chord</button>
-        <button id="btnBurst">Spawn 4-Lane Roll</button>
+        <span>Spawn: <strong>J, D, K, F</strong> or click lane ·</span>
+        <button id="btnJack">Jack Burst</button>
+        <button id="btnChord">2-Key Chord</button>
+        <button id="btnBurst">4-Lane Roll</button>
         <button id="btnClear">Clear</button>
       </div>
-      <canvas id="eyes" width="420" height="112"></canvas>
-      <div class="legend">
-        <span><i class="dot" style="background:var(--mint)"></i>Left Eye 147 KCg-d</span>
-        <span><i class="dot" style="background:var(--blue)"></i>Right Eye 148 KCg-d</span>
+      <div id="eyesWrap" style="display:none">
+        <canvas id="eyes" width="420" height="104"></canvas>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--mint)"></i>Left Eye KCg-d</span>
+          <span><i class="dot" style="background:var(--blue)"></i>Right Eye KCg-d</span>
+        </div>
       </div>
+      <div id="danExcerptDesc" class="arch-note"></div>
     </div>
 
     <div class="panel">
-      <h2 id="rightTitle">Live Neural &amp; VNC Telemetry</h2>
+      <h2 id="rightTitle">Live Recorded OD9 Sight-Read &amp; Timing Telemetry</h2>
       <div class="stats">
-        <div class="stat"><div class="k">osu!lazer Acc</div><div class="v mint" id="stAcc">—</div></div>
-        <div class="stat"><div class="k">Exact Keys</div><div class="v blue" id="stExact">—</div></div>
-        <div class="stat"><div class="k">First Great+</div><div class="v gold" id="stFG">—</div></div>
-        <div class="stat"><div class="k">Utility</div><div class="v" id="stUtil">—</div></div>
-        <div class="stat"><div class="k">Key Presses</div><div class="v" id="stDowns">—</div></div>
+        <div class="stat"><div class="k" id="kSt1">Excerpt Acc</div><div class="v mint" id="st1">—</div></div>
+        <div class="stat"><div class="k" id="kSt2">Full Dan Acc</div><div class="v blue" id="st2">—</div></div>
+        <div class="stat"><div class="k" id="kSt3">Misses</div><div class="v gold" id="st3">—</div></div>
+        <div class="stat"><div class="k" id="kSt4">Timing Error</div><div class="v" id="st4">—</div></div>
+        <div class="stat"><div class="k" id="kSt5">Key Presses</div><div class="v" id="st5">—</div></div>
       </div>
 
       <div class="keys-row" id="keysRow"></div>
 
-      <canvas id="traces" width="840" height="300"></canvas>
-      <div class="legend">
-        <span><i class="dot" style="background:var(--mint)"></i>COBA-2C DN Somatic V<sub>m</sub> (threshold -45 mV)</span>
-        <span><i class="dot" style="background:var(--blue)"></i>VNC Joint Displacement x<sub>joint</sub> (Slow+Fast Flexor − Tonic Extensor + FeCO)</span>
-        <span><i class="dot" style="background:var(--coral)"></i>Spike Threshold / x<sub>on</sub></span>
+      <canvas id="traces" width="840" height="280"></canvas>
+      <div class="legend" id="traceLegend"></div>
+
+      <div id="danScoreboardWrap">
+        <h2 style="margin-top:16px">Blind 4K Dan ~ REFORM ~ (Alpha → Epsilon) · Click Any Row to Switch Level Live</h2>
+        <div style="overflow-x:auto">
+          <table class="sb-table" id="sbTable"></table>
+        </div>
       </div>
 
-      <h2 style="margin-top:16px">Learned Bilateral Visual-Lane → Real DN Weight Matrix (Zero Hardwiring)</h2>
-      <div class="matrix" id="prefMatrix"></div>
+      <div id="matrixWrap" style="display:none">
+        <h2 style="margin-top:16px">Learned Bilateral Visual-Lane → Real DN Weight Matrix (Zero Hardwiring)</h2>
+        <div class="matrix" id="prefMatrix"></div>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
-const JUDG_NAMES = ["Marvelous", "Perfect", "Great", "Good", "Meh", "Miss"];
-const JUDG_COLORS = ["#76efd3", "#76efd3", "#6fb5ff", "#ffd166", "#f4a261", "#ff7a7a"];
+const JUDG_NAMES = ["MAX", "300", "200", "100", "50", "Miss"];
+const JUDG_COLORS = ["#76efd3", "#38bdf8", "#6fb5ff", "#fbbf24", "#f97316", "#fb7185"];
 const LANE_KEYS = ["j", "d", "k", "f"];
 const LANE_NAMES = ["J", "D", "K", "F"];
-const SCROLL_MS = 1100;
-const STRIKE_Y = 390;
+const STRIKE_Y = 396;
 
-let DATA = null;
-let tab = "replay"; // "replay" | "sandbox"
+let DAN = null;
+let TRACE_DATA = null;
+let tab = "dan"; // "dan" | "traces" | "sandbox"
+let excerptId = "delta_speed";
+let danLevelId = "L1_stage3_living_fly";
 let modeKey = "coba_compartment_da";
 let playing = false;
 let tMs = 0;
 let lastTs = null;
 
-// Sandbox live COBA-2C + VNC state (4 real DNs driven by exported learned lane->DN weights)
+// Interactive Sandbox COBA-2C + VNC state
 const sb = {
-  t: 0,
-  notes: [], // {tHit, lane, judged}
-  vd: [-55,-55,-55,-55],
-  vs: [-55,-55,-55,-55],
-  ahp: [0,0,0,0],
-  ref: [0,0,0,0],
-  ca: [0,0,0,0],
-  fFlex: [0,0,0,0],
-  fExt: [0.032,0.032,0.032,0.032],
+  t: 0, notes: [],
+  vd: [-55,-55,-55,-55], vs: [-55,-55,-55,-55],
+  ahp: [0,0,0,0], ref: [0,0,0,0],
+  ca: [0,0,0,0], fFlex: [0,0,0,0], fExt: [0.032,0.032,0.032,0.032],
   pressed: [false,false,false,false],
-  judg: ["","","",""],
-  judgCol: ["#9ab0c7","#9ab0c7","#9ab0c7","#9ab0c7"],
-  vHist: [[],[],[],[]],
-  xHist: [[],[],[],[]],
-  hits: 0,
-  total: 0,
-  downs: 0,
+  judg: ["","","",""], judgCol: ["#9ab0c7","#9ab0c7","#9ab0c7","#9ab0c7"],
+  vHist: [[],[],[],[]], xHist: [[],[],[],[]],
+  hits: 0, total: 0, downs: 0
 };
 
 const hwCanvas = document.getElementById("highway");
@@ -227,6 +266,19 @@ const trCanvas = document.getElementById("traces");
 const trCtx = trCanvas.getContext("2d");
 const eyeCanvas = document.getElementById("eyes");
 const eyeCtx = eyeCanvas.getContext("2d");
+
+function bsearchRight(arr, x) {
+  let lo = 0, hi = arr.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (arr[mid] <= x) lo = mid + 1; else hi = mid;
+  }
+  return lo;
+}
+
+function getCurExcerpt() {
+  return DAN ? (DAN.excerpts.find(e => e.id === excerptId) || DAN.excerpts[0]) : null;
+}
 
 function buildKeyCards(dnNames) {
   const row = document.getElementById("keysRow");
@@ -252,47 +304,141 @@ function buildPrefMatrix(mat, dnNames) {
       const norm = v / maxAbs;
       const bg = norm > 0
         ? `rgba(118,239,211,${(0.12 + 0.45 * norm).toFixed(2)})`
-        : `rgba(255,122,122,${(0.08 + 0.35 * (-norm)).toFixed(2)})`;
+        : `rgba(251,113,133,${(0.08 + 0.35 * (-norm)).toFixed(2)})`;
       const col = norm > 0.55 ? "#07131a" : "#eff6ff";
       el.innerHTML += `<div style="background:${bg};color:${col};font-weight:${r===c?700:400}">${v >= 0 ? "+" : ""}${v.toFixed(2)}</div>`;
     }
   }
 }
 
-function updateStats() {
-  if (!DATA) return;
-  if (tab === "replay") {
-    const m = DATA.modes[modeKey];
-    document.getElementById("stAcc").textContent = m.lazer_acc.toFixed(2) + "%";
-    document.getElementById("stExact").textContent = m.exact_keys.toFixed(2) + "%";
-    document.getElementById("stFG").textContent = m.first_great.toFixed(2) + "%";
-    document.getElementById("stUtil").textContent = (m.utility >= 0 ? "+" : "") + m.utility.toFixed(3);
-    document.getElementById("stDowns").textContent = m.total_downs;
-  } else {
-    const rate = sb.total ? (100 * sb.hits / sb.total).toFixed(1) + "%" : "—";
-    document.getElementById("stAcc").textContent = rate;
-    document.getElementById("stExact").textContent = sb.hits + "/" + sb.total;
-    document.getElementById("stFG").textContent = "Live";
-    document.getElementById("stUtil").textContent = modeKey === "visual_off" ? "Blind" : "COBA";
-    document.getElementById("stDowns").textContent = sb.downs;
+function buildDanControls() {
+  const exBox = document.getElementById("excerptBtns");
+  exBox.innerHTML = `<span class="lbl">Dan Section</span>` + DAN.excerpts.map(e =>
+    `<button data-ex="${e.id}" class="${e.id === excerptId ? 'active' : ''}">${e.title}</button>`
+  ).join("");
+  exBox.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      excerptId = btn.dataset.ex;
+      tMs = 0;
+      exBox.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+      syncScrubber();
+      updateStats();
+      renderFrame();
+    };
+  });
+
+  const lvBox = document.getElementById("danLevelBtns");
+  lvBox.innerHTML = `<span class="lbl">Level</span>` + DAN.scoreboard.map(r =>
+    `<button data-lv="${r.id}" class="${r.id === danLevelId ? 'active' : ''}" style="border-left:3px solid ${r.color}">${r.short}</button>`
+  ).join("");
+  lvBox.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => selectDanLevel(btn.dataset.lv);
+  });
+
+  renderScoreboard();
+}
+
+function selectDanLevel(lid) {
+  danLevelId = lid;
+  document.querySelectorAll("#danLevelBtns button").forEach(b => b.classList.toggle("active", b.dataset.lv === lid));
+  renderScoreboard();
+  updateStats();
+  renderFrame();
+}
+
+function renderScoreboard() {
+  if (!DAN) return;
+  const dans = [["dan_alpha","Alpha α"],["dan_beta","Beta β"],["dan_gamma","Gamma γ"],["dan_delta","Delta δ"],["dan_epsilon","Epsilon ε"]];
+  const tbl = document.getElementById("sbTable");
+  tbl.innerHTML = `<thead><tr><th>Pure-Bio Biological Level</th>${dans.map(d => `<th>${d[1]}</th>`).join("")}<th>5-Dan Mean</th></tr></thead><tbody>` +
+    DAN.scoreboard.map(r => {
+      const cells = dans.map(([dk]) => {
+        const sc = r.dans[dk];
+        return `<td class="${sc.cleared ? 'clr' : 'wall'}">${sc.acc.toFixed(2)}%${sc.cleared ? ' ✓' : ''}</td>`;
+      }).join("");
+      return `<tr class="${r.id === danLevelId ? 'sel' : ''}" onclick="selectDanLevel('${r.id}')">
+        <td><span style="color:${r.color};font-weight:700">●</span> <b>${r.title}</b></td>${cells}
+        <td><b>${r.mean_acc.toFixed(2)}%</b> (${r.clears}/5)</td>
+      </tr>`;
+    }).join("") + `</tbody>`;
+}
+
+function syncScrubber() {
+  const sc = document.getElementById("scrubber");
+  if (tab === "dan" && DAN) {
+    const ex = getCurExcerpt();
+    sc.max = ex.duration_ms;
+    sc.value = Math.floor(tMs);
+    document.getElementById("timeEnd").textContent = (ex.duration_ms / 1000).toFixed(2) + "s";
+    document.getElementById("danExcerptDesc").innerHTML = `<strong>${ex.title}:</strong> ${ex.desc}`;
+  } else if (tab === "traces" && TRACE_DATA) {
+    sc.max = TRACE_DATA.duration_ms;
+    sc.value = Math.floor(tMs);
+    document.getElementById("timeEnd").textContent = (TRACE_DATA.duration_ms / 1000).toFixed(2) + "s";
   }
 }
 
-function bsearchRight(arr, x) {
-  let lo = 0, hi = arr.length;
-  while (lo < hi) {
-    const mid = (lo + hi) >> 1;
-    if (arr[mid] <= x) lo = mid + 1; else hi = mid;
+function updateStats() {
+  if (tab === "dan" && DAN) {
+    const ex = getCurExcerpt();
+    const lv = ex.levels[danLevelId];
+    document.getElementById("kSt1").textContent = "Excerpt OD9 Acc";
+    document.getElementById("kSt2").textContent = "Full Dan Score";
+    document.getElementById("kSt3").textContent = "Excerpt Misses";
+    document.getElementById("kSt4").textContent = "Mean ± Std dt";
+    document.getElementById("kSt5").textContent = "Key Presses";
+    document.getElementById("st1").textContent = lv.excerpt_acc.toFixed(2) + "%";
+    document.getElementById("st2").textContent = lv.full_dan_acc.toFixed(2) + "%" + (lv.full_dan_cleared ? " CLR" : "");
+    document.getElementById("st3").textContent = lv.excerpt_misses + "/" + lv.excerpt_targets;
+    document.getElementById("st4").textContent = `${lv.mean_dt_ms >= 0 ? "+" : ""}${lv.mean_dt_ms.toFixed(1)} ± ${lv.std_dt_ms.toFixed(1)}ms`;
+    document.getElementById("st5").textContent = lv.total_downs;
+    document.getElementById("traceLegend").innerHTML = `
+      <span><i class="dot" style="background:#76efd3"></i>MAX (±16.5ms)</span>
+      <span><i class="dot" style="background:#38bdf8"></i>300 (±37.5ms)</span>
+      <span><i class="dot" style="background:#6fb5ff"></i>200 (±70.5ms)</span>
+      <span><i class="dot" style="background:#fbbf24"></i>100/50 (±124.5ms)</span>
+      <span><i class="dot" style="background:#fb7185"></i>Miss</span>
+      <span style="margin-left:auto">Rolling 5s OD9 Hit-Error Scatter (ms, 0 = exact target)</span>`;
+  } else if (tab === "traces" && TRACE_DATA) {
+    const m = TRACE_DATA.modes[modeKey];
+    document.getElementById("kSt1").textContent = "osu!lazer Acc";
+    document.getElementById("kSt2").textContent = "Exact Keys";
+    document.getElementById("kSt3").textContent = "First Great+";
+    document.getElementById("kSt4").textContent = "Utility";
+    document.getElementById("kSt5").textContent = "Key Presses";
+    document.getElementById("st1").textContent = m.lazer_acc.toFixed(2) + "%";
+    document.getElementById("st2").textContent = m.exact_keys.toFixed(2) + "%";
+    document.getElementById("st3").textContent = m.first_great.toFixed(2) + "%";
+    document.getElementById("st4").textContent = (m.utility >= 0 ? "+" : "") + m.utility.toFixed(3);
+    document.getElementById("st5").textContent = m.total_downs;
+    document.getElementById("traceLegend").innerHTML = `
+      <span><i class="dot" style="background:var(--mint)"></i>COBA-2C DN Somatic V<sub>m</sub> (threshold -45 mV)</span>
+      <span><i class="dot" style="background:var(--blue)"></i>VNC Joint Displacement x<sub>joint</sub></span>
+      <span><i class="dot" style="background:var(--coral)"></i>Spike Threshold / x<sub>on</sub></span>`;
+  } else if (tab === "sandbox") {
+    const rate = sb.total ? (100 * sb.hits / sb.total).toFixed(1) + "%" : "—";
+    document.getElementById("kSt1").textContent = "Hit Rate";
+    document.getElementById("kSt2").textContent = "Hits / Total";
+    document.getElementById("kSt3").textContent = "Engine";
+    document.getElementById("kSt4").textContent = "Mode";
+    document.getElementById("kSt5").textContent = "Key Presses";
+    document.getElementById("st1").textContent = rate;
+    document.getElementById("st2").textContent = sb.hits + "/" + sb.total;
+    document.getElementById("st3").textContent = "COBA-2C";
+    document.getElementById("st4").textContent = modeKey === "visual_off" ? "Blind" : "Live";
+    document.getElementById("st5").textContent = sb.downs;
+    document.getElementById("traceLegend").innerHTML = `
+      <span><i class="dot" style="background:var(--mint)"></i>Live COBA-2C DN Somatic V<sub>m</sub></span>
+      <span><i class="dot" style="background:var(--blue)"></i>Live VNC Muscle Displacement x<sub>joint</sub></span>`;
   }
-  return lo;
 }
 
 function stepSandbox(dtMs) {
+  if (!TRACE_DATA) return;
   const steps = Math.max(1, Math.round(dtMs));
-  const mat = DATA.learned_lane_to_dn_matrix;
+  const mat = TRACE_DATA.learned_lane_to_dn_matrix;
   for (let s = 0; s < steps; s++) {
     sb.t += 1;
-    // Compute visual lane intensity near strike zone (-90..+40 ms around note hit)
     const laneAct = [0, 0, 0, 0];
     if (modeKey !== "visual_off") {
       for (const nt of sb.notes) {
@@ -304,40 +450,28 @@ function stepSandbox(dtMs) {
       }
     }
     const totalVis = laneAct[0] + laneAct[1] + laneAct[2] + laneAct[3];
-
     for (let ln = 0; ln < 4; ln++) {
-      // COBA-2C dendrite conductance driven by exported real FlyWire v783 learned lane->DN matrix
       let mbDrive = 0;
-      if (modeKey === "initial") {
-        mbDrive = 0.08 * totalVis;
-      } else if (modeKey !== "visual_off") {
+      if (modeKey === "initial") mbDrive = 0.08 * totalVis;
+      else if (modeKey !== "visual_off") {
         for (let v = 0; v < 4; v++) mbDrive += mat[v][ln] * laneAct[v];
       }
       const visOn = modeKey === "visual_off" ? 0 : (0.55 * laneAct[ln] + 0.22 * totalVis);
       const ge = Math.max(0, 0.25 + 1.4 * Math.max(0, mbDrive) + 0.9 * visOn + (Math.random() < 0.05 ? 0.35 : 0));
       const gi = Math.max(0, 0.45 + 2.1 * Math.max(0, -mbDrive) + (Math.random() < 0.05 ? 0.25 : 0));
 
-      // Semi-implicit 1 ms COBA-2C step (E_exc=0, E_inh=-70, E_L=-55, E_K=-80)
       sb.ahp[ln] *= Math.exp(-1 / 90);
       const gTotD = 1.0 + ge + gi + 2.0;
       const numD = -55.0 + gi * (-70.0) + 2.0 * sb.vs[ln];
       sb.vd[ln] += (1 / 15) * (numD - gTotD * sb.vd[ln]);
       let sp = false;
-      if (sb.ref[ln] > 0) {
-        sb.ref[ln]--;
-        sb.vs[ln] = -60.0;
-      } else {
+      if (sb.ref[ln] > 0) { sb.ref[ln]--; sb.vs[ln] = -60.0; }
+      else {
         const gTotS = 1.0 + 2.0 + sb.ahp[ln];
         const numS = -55.0 + 2.0 * sb.vd[ln] + sb.ahp[ln] * (-80.0);
         sb.vs[ln] += (1 / 15) * (numS - gTotS * sb.vs[ln]);
-        if (sb.vs[ln] >= -45.0) {
-          sb.vs[ln] = -60.0;
-          sb.ref[ln] = 10;
-          sb.ahp[ln] += 0.85;
-          sp = true;
-        }
+        if (sb.vs[ln] >= -45.0) { sb.vs[ln] = -60.0; sb.ref[ln] = 10; sb.ahp[ln] += 0.85; sp = true; }
       }
-      // Biophysical VNC twitch + tonic extensor + FeCO release
       sb.ca[ln] = sb.ca[ln] * Math.exp(-1 / 8) + (sp ? 1.0 : 0.0);
       sb.fFlex[ln] += (1 - Math.exp(-1 / 20)) * (sb.ca[ln] - sb.fFlex[ln]);
       const extRipple = 0.032 + 0.008 * Math.sin(sb.t * 0.0628 + ln);
@@ -345,9 +479,7 @@ function stepSandbox(dtMs) {
       const xj = sb.fFlex[ln] - sb.fExt[ln];
 
       if (!sb.pressed[ln] && xj >= 0.12) {
-        sb.pressed[ln] = true;
-        sb.downs++;
-        // Judge nearest unjudged note in this lane
+        sb.pressed[ln] = true; sb.downs++;
         let best = null, bestErr = 999;
         for (const nt of sb.notes) {
           if (!nt.judged && nt.lane === ln) {
@@ -356,56 +488,47 @@ function stepSandbox(dtMs) {
           }
         }
         if (best) {
-          best.judged = true;
-          sb.total++;
-          const grade = [15.5, 37.5, 70.5, 100.5, 124.5].filter(w => bestErr > w).length;
+          best.judged = true; sb.total++;
+          const grade = [16.5, 37.5, 70.5, 100.5, 124.5].filter(w => bestErr > w).length;
           if (grade < 5) sb.hits++;
-          sb.judg[ln] = JUDG_NAMES[grade];
-          sb.judgCol[ln] = JUDG_COLORS[grade];
+          sb.judg[ln] = JUDG_NAMES[grade]; sb.judgCol[ln] = JUDG_COLORS[grade];
         }
       } else if (sb.pressed[ln] && xj <= 0.045) {
         sb.pressed[ln] = false;
       }
-
       if (sb.t % 25 === 0) {
         sb.vHist[ln].push(sp ? -44.0 : sb.vs[ln]);
         sb.xHist[ln].push(xj);
         if (sb.vHist[ln].length > 120) { sb.vHist[ln].shift(); sb.xHist[ln].shift(); }
       }
     }
-    // Mark missed notes
     for (const nt of sb.notes) {
       if (!nt.judged && sb.t - nt.tHit > 125) {
-        nt.judged = true;
-        sb.total++;
-        sb.judg[nt.lane] = "Miss";
-        sb.judgCol[nt.lane] = JUDG_COLORS[5];
+        nt.judged = true; sb.total++;
+        sb.judg[nt.lane] = "Miss"; sb.judgCol[nt.lane] = JUDG_COLORS[5];
       }
     }
     sb.notes = sb.notes.filter(nt => sb.t - nt.tHit < 400);
   }
 }
 
-function drawHighway(nowMs, noteList, pressedArr) {
+function drawHighway(nowMs, noteList, pressedArr, scrollMs) {
   const W = hwCanvas.width, H = hwCanvas.height;
-  hwCtx.fillStyle = "#5c6066";
+  hwCtx.fillStyle = "#161d29";
   hwCtx.fillRect(0, 0, W, H);
   const colW = W / 4;
-  // Subtle lane dividers
-  hwCtx.strokeStyle = "rgba(8,16,26,0.35)";
+  hwCtx.strokeStyle = "rgba(148,163,184,0.18)";
   hwCtx.lineWidth = 1;
   for (let i = 1; i < 4; i++) {
     hwCtx.beginPath(); hwCtx.moveTo(i * colW, 0); hwCtx.lineTo(i * colW, H); hwCtx.stroke();
   }
-  // Strike line (exact dark stripe seen by the fly)
-  hwCtx.fillStyle = "#181b20";
-  hwCtx.fillRect(0, STRIKE_Y - 3, W, 6);
+  hwCtx.fillStyle = "#38bdf8";
+  hwCtx.fillRect(0, STRIKE_Y - 2, W, 4);
 
-  // Active key highlight at bottom
   for (let ln = 0; ln < 4; ln++) {
     if (pressedArr[ln]) {
-      hwCtx.fillStyle = "rgba(118,239,211,0.35)";
-      hwCtx.fillRect(ln * colW + 2, STRIKE_Y + 3, colW - 4, H - STRIKE_Y - 5);
+      hwCtx.fillStyle = "rgba(118,239,211,0.32)";
+      hwCtx.fillRect(ln * colW + 2, STRIKE_Y + 2, colW - 4, H - STRIKE_Y - 4);
     }
     hwCtx.fillStyle = pressedArr[ln] ? "#76efd3" : "rgba(255,255,255,0.65)";
     hwCtx.font = "700 18px system-ui";
@@ -413,16 +536,80 @@ function drawHighway(nowMs, noteList, pressedArr) {
     hwCtx.fillText(LANE_NAMES[ln], ln * colW + colW / 2, H - 18);
   }
 
-  // Falling notes
-  hwCtx.fillStyle = "#ffffff";
   for (const nt of noteList) {
     const tHit = Array.isArray(nt) ? nt[0] : nt.tHit;
     const ln = Array.isArray(nt) ? nt[1] : nt.lane;
+    const tEnd = (Array.isArray(nt) && nt.length > 2 && nt[2] > tHit) ? nt[2] : 0;
     const dt = tHit - nowMs;
-    if (dt < -140 || dt > SCROLL_MS) continue;
-    const y = STRIKE_Y - (dt / SCROLL_MS) * (STRIKE_Y - 12);
-    hwCtx.fillRect(ln * colW + 10, y - 14, colW - 20, 28);
+    const dtEnd = tEnd ? (tEnd - nowMs) : dt;
+    if (dtEnd < -130 || dt > scrollMs) continue;
+    const yHead = STRIKE_Y - (dt / scrollMs) * (STRIKE_Y - 12);
+    if (tEnd) {
+      const yTail = STRIKE_Y - (dtEnd / scrollMs) * (STRIKE_Y - 12);
+      const yTop = Math.max(0, yTail);
+      const yBot = Math.min(STRIKE_Y + 24, yHead);
+      if (yBot > yTop) {
+        hwCtx.fillStyle = "rgba(56,189,248,0.42)";
+        hwCtx.fillRect(ln * colW + 20, yTop, colW - 40, yBot - yTop);
+      }
+    }
+    if (dt >= -130 && dt <= scrollMs) {
+      hwCtx.fillStyle = (ln === 1 || ln === 2) ? "#76efd3" : "#f8fafc";
+      hwCtx.fillRect(ln * colW + 10, yHead - 10, colW - 20, 20);
+    }
   }
+}
+
+function drawDanTimingPlot(lv, nowMs) {
+  const W = trCanvas.width, H = trCanvas.height;
+  trCtx.fillStyle = "#050b13";
+  trCtx.fillRect(0, 0, W, H);
+  const padL = 56, padR = 16, padT = 18, padB = 22;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const winMs = 5000;
+  const mapY = dt => padT + plotH * (0.5 - Math.max(-130, Math.min(130, dt)) / 260);
+
+  // Shaded OD9 bands
+  const bands = [[124.5, "rgba(249,115,22,0.06)"], [70.5, "rgba(111,181,255,0.07)"], [37.5, "rgba(56,189,248,0.09)"], [16.5, "rgba(118,239,211,0.12)"]];
+  for (const [w, col] of bands) {
+    const y1 = mapY(w), y2 = mapY(-w);
+    trCtx.fillStyle = col;
+    trCtx.fillRect(padL, y1, plotW, y2 - y1);
+  }
+  // Zero & ±16.5 / ±37.5 / ±125 grid lines
+  trCtx.font = "11px system-ui";
+  trCtx.textAlign = "right";
+  for (const v of [-125, -37.5, 0, 37.5, 125]) {
+    const y = mapY(v);
+    trCtx.strokeStyle = v === 0 ? "rgba(118,239,211,0.55)" : "rgba(148,163,184,0.22)";
+    trCtx.lineWidth = v === 0 ? 1.5 : 1;
+    trCtx.beginPath(); trCtx.moveTo(padL, y); trCtx.lineTo(W - padR, y); trCtx.stroke();
+    trCtx.fillStyle = "#8ea2c8";
+    trCtx.fillText((v > 0 ? "+" : "") + v + "ms", padL - 6, y + 4);
+  }
+
+  // Plot all judgments inside [nowMs - winMs, nowMs]
+  const t0 = nowMs - winMs;
+  for (let ln = 0; ln < 4; ln++) {
+    const js = lv.judgments[ln];
+    for (let i = 0; i < js.length; i++) {
+      const [jt, grade, dtVal] = js[i];
+      if (jt < t0) continue;
+      if (jt > nowMs) break;
+      const px = padL + ((jt - t0) / winMs) * plotW;
+      const py = mapY(grade === 5 ? 125 : dtVal);
+      trCtx.fillStyle = JUDG_COLORS[grade];
+      if (grade === 5) {
+        trCtx.fillRect(px - 3, py - 3, 6, 6);
+      } else {
+        trCtx.beginPath(); trCtx.arc(px, py, 3.2, 0, Math.PI * 2); trCtx.fill();
+      }
+    }
+  }
+  trCtx.fillStyle = "#9ab0c7";
+  trCtx.textAlign = "left";
+  trCtx.fillText("Late (+ms)", padL + 8, padT + 12);
+  trCtx.fillText("Early (-ms)", padL + 8, H - padB - 6);
 }
 
 function drawTraces(vArrs, xArrs, dnNames) {
@@ -431,24 +618,22 @@ function drawTraces(vArrs, xArrs, dnNames) {
   trCtx.fillRect(0, 0, W, H);
   const stripH = H / 4;
   for (let ln = 0; ln < 4; ln++) {
-    const y0 = ln * stripH + 4;
-    const h = stripH - 8;
+    const y0 = ln * stripH + 4, h = stripH - 8;
     trCtx.fillStyle = "#0e1a2a";
     trCtx.fillRect(4, y0, W - 8, h);
     trCtx.fillStyle = "#eff6ff";
     trCtx.font = "700 13px system-ui";
     trCtx.textAlign = "left";
-    trCtx.fillText(LANE_NAMES[ln], 12, y0 + 22);
+    trCtx.fillText(LANE_NAMES[ln], 12, y0 + 21);
     trCtx.fillStyle = "#8aa5c2";
     trCtx.font = "12px system-ui";
-    trCtx.fillText(dnNames[ln], 12, y0 + 40);
+    trCtx.fillText(dnNames[ln], 12, y0 + 38);
 
     const xLeft = 92, xRight = W - 12, span = xRight - xLeft;
     const mapV = mv => y0 + h - 6 - Math.max(0, Math.min(1, (mv + 72) / 34)) * (h - 12);
     const mapX = xv => y0 + h - 6 - Math.max(0, Math.min(1, (xv + 0.08) / 0.34)) * (h - 12);
 
-    // Threshold lines
-    trCtx.strokeStyle = "rgba(255,122,122,0.5)";
+    trCtx.strokeStyle = "rgba(251,113,133,0.5)";
     trCtx.lineWidth = 1;
     const yTh = mapV(-45);
     trCtx.beginPath(); trCtx.moveTo(xLeft, yTh); trCtx.lineTo(xRight, yTh); trCtx.stroke();
@@ -461,22 +646,15 @@ function drawTraces(vArrs, xArrs, dnNames) {
 
     const vs = vArrs[ln], xs = xArrs[ln];
     if (vs.length > 1) {
-      trCtx.strokeStyle = "#76efd3";
-      trCtx.lineWidth = 1.8;
-      trCtx.beginPath();
+      trCtx.strokeStyle = "#76efd3"; trCtx.lineWidth = 1.8; trCtx.beginPath();
       for (let i = 0; i < vs.length; i++) {
-        const px = xLeft + (i / (vs.length - 1)) * span;
-        const py = mapV(vs[i]);
+        const px = xLeft + (i / (vs.length - 1)) * span, py = mapV(vs[i]);
         if (i === 0) trCtx.moveTo(px, py); else trCtx.lineTo(px, py);
       }
       trCtx.stroke();
-
-      trCtx.strokeStyle = "#6fb5ff";
-      trCtx.lineWidth = 1.8;
-      trCtx.beginPath();
+      trCtx.strokeStyle = "#6fb5ff"; trCtx.lineWidth = 1.8; trCtx.beginPath();
       for (let i = 0; i < xs.length; i++) {
-        const px = xLeft + (i / (xs.length - 1)) * span;
-        const py = mapX(xs[i]);
+        const px = xLeft + (i / (xs.length - 1)) * span, py = mapX(xs[i]);
         if (i === 0) trCtx.moveTo(px, py); else trCtx.lineTo(px, py);
       }
       trCtx.stroke();
@@ -488,45 +666,40 @@ function drawEyes(idx) {
   const W = eyeCanvas.width, H = eyeCanvas.height;
   eyeCtx.fillStyle = "#050b13";
   eyeCtx.fillRect(0, 0, W, H);
-  if (!DATA) return;
-  const win = 120;
-  const i0 = Math.max(0, idx - win + 1);
-  const segL = DATA.kc_l_energy.slice(i0, idx + 1);
-  const segR = DATA.kc_r_energy.slice(i0, idx + 1);
+  if (!TRACE_DATA) return;
+  const win = 120, i0 = Math.max(0, idx - win + 1);
+  const segL = TRACE_DATA.kc_l_energy.slice(i0, idx + 1);
+  const segR = TRACE_DATA.kc_r_energy.slice(i0, idx + 1);
   const blind = modeKey === "visual_off";
-  const maxE = 14.0;
   const plot = (seg, color) => {
     if (seg.length < 2) return;
-    eyeCtx.strokeStyle = color;
-    eyeCtx.lineWidth = 1.8;
-    eyeCtx.beginPath();
+    eyeCtx.strokeStyle = color; eyeCtx.lineWidth = 1.8; eyeCtx.beginPath();
     for (let i = 0; i < seg.length; i++) {
       const val = blind ? 0 : seg[i];
       const px = 8 + (i / (win - 1)) * (W - 16);
-      const py = H - 10 - Math.min(1, val / maxE) * (H - 22);
+      const py = H - 10 - Math.min(1, val / 14.0) * (H - 22);
       if (i === 0) eyeCtx.moveTo(px, py); else eyeCtx.lineTo(px, py);
     }
     eyeCtx.stroke();
   };
-  plot(segL, "#76efd3");
-  plot(segR, "#6fb5ff");
+  plot(segL, "#76efd3"); plot(segR, "#6fb5ff");
 }
 
 function renderFrame() {
-  if (!DATA) return;
-  const dnNames = DATA.dn_by_lane;
-  if (tab === "replay") {
-    const m = DATA.modes[modeKey];
+  if (tab === "dan") {
+    if (!DAN) return;
+    const ex = getCurExcerpt();
+    const lv = ex.levels[danLevelId];
     const pressed = [false, false, false, false];
     for (let ln = 0; ln < 4; ln++) {
-      const ci = bsearchRight(m.downs[ln], tMs);
-      pressed[ln] = ci > 0 && tMs < m.ups[ln][ci - 1];
+      const ci = bsearchRight(lv.downs[ln], tMs);
+      pressed[ln] = ci > 0 && tMs < lv.ups[ln][ci - 1];
       document.getElementById("kcard" + ln).classList.toggle("down", pressed[ln]);
-      const jList = m.judgments[ln];
+      const jList = lv.judgments[ln];
       let jTxt = "—", jCol = "#9ab0c7";
       for (let j = jList.length - 1; j >= 0; j--) {
         if (jList[j][0] <= tMs) {
-          jTxt = JUDG_NAMES[jList[j][1]];
+          jTxt = JUDG_NAMES[jList[j][1]] + (jList[j][1] < 5 ? ` (${jList[j][2] >= 0 ? "+" : ""}${jList[j][2]}ms)` : "");
           jCol = JUDG_COLORS[jList[j][1]];
           break;
         }
@@ -535,14 +708,30 @@ function renderFrame() {
       jel.textContent = jTxt;
       jel.style.color = pressed[ln] ? "#07131a" : jCol;
     }
-    drawHighway(tMs, DATA.notes, pressed);
-    const idx = Math.min(DATA.n_samples - 1, Math.floor(tMs / DATA.stride_ms));
+    drawHighway(tMs, ex.notes, pressed, 520);
+    drawDanTimingPlot(lv, tMs);
+    document.getElementById("timeNow").textContent = (tMs / 1000).toFixed(2) + "s";
+    document.getElementById("scrubber").value = Math.floor(tMs);
+  } else if (tab === "traces") {
+    if (!TRACE_DATA) return;
+    const m = TRACE_DATA.modes[modeKey];
+    const pressed = [false, false, false, false];
+    for (let ln = 0; ln < 4; ln++) {
+      const ci = bsearchRight(m.downs[ln], tMs);
+      pressed[ln] = ci > 0 && tMs < m.ups[ln][ci - 1];
+      document.getElementById("kcard" + ln).classList.toggle("down", pressed[ln]);
+      const jList = m.judgments[ln];
+      let jTxt = "—", jCol = "#9ab0c7";
+      for (let j = jList.length - 1; j >= 0; j--) {
+        if (jList[j][0] <= tMs) { jTxt = JUDG_NAMES[jList[j][1]]; jCol = JUDG_COLORS[jList[j][1]]; break; }
+      }
+      const jel = document.getElementById("kjudg" + ln);
+      jel.textContent = jTxt; jel.style.color = pressed[ln] ? "#07131a" : jCol;
+    }
+    drawHighway(tMs, TRACE_DATA.notes, pressed, 1100);
+    const idx = Math.min(TRACE_DATA.n_samples - 1, Math.floor(tMs / TRACE_DATA.stride_ms));
     const i0 = Math.max(0, idx - 119);
-    drawTraces(
-      [0,1,2,3].map(ln => m.v_dn[ln].slice(i0, idx + 1)),
-      [0,1,2,3].map(ln => m.x_joint[ln].slice(i0, idx + 1)),
-      dnNames
-    );
+    drawTraces([0,1,2,3].map(ln => m.v_dn[ln].slice(i0, idx + 1)), [0,1,2,3].map(ln => m.x_joint[ln].slice(i0, idx + 1)), TRACE_DATA.dn_by_lane);
     drawEyes(idx);
     document.getElementById("timeNow").textContent = (tMs / 1000).toFixed(2) + "s";
     document.getElementById("scrubber").value = Math.floor(tMs);
@@ -553,8 +742,8 @@ function renderFrame() {
       jel.textContent = sb.judg[ln] || "—";
       jel.style.color = sb.pressed[ln] ? "#07131a" : sb.judgCol[ln];
     }
-    drawHighway(sb.t, sb.notes, sb.pressed);
-    drawTraces(sb.vHist, sb.xHist, dnNames);
+    drawHighway(sb.t, sb.notes, sb.pressed, 1100);
+    if (TRACE_DATA) drawTraces(sb.vHist, sb.xHist, TRACE_DATA.dn_by_lane);
     updateStats();
   }
 }
@@ -564,11 +753,15 @@ function tick(ts) {
   const rawDt = Math.min(50, ts - lastTs);
   lastTs = ts;
   const speed = parseFloat(document.getElementById("speedSel").value);
-  if (playing && DATA) {
-    if (tab === "replay") {
+  if (playing) {
+    if (tab === "dan" && DAN) {
+      const ex = getCurExcerpt();
       tMs += rawDt * speed;
-      if (tMs >= DATA.duration_ms) tMs = 0;
-    } else {
+      if (tMs >= ex.duration_ms) tMs = 0;
+    } else if (tab === "traces" && TRACE_DATA) {
+      tMs += rawDt * speed;
+      if (tMs >= TRACE_DATA.duration_ms) tMs = 0;
+    } else if (tab === "sandbox") {
       stepSandbox(rawDt * speed);
     }
     renderFrame();
@@ -576,43 +769,47 @@ function tick(ts) {
   requestAnimationFrame(tick);
 }
 
-// UI Wiring
+function setTab(nextTab) {
+  tab = nextTab;
+  tMs = 0;
+  document.getElementById("tabDan").classList.toggle("active", tab === "dan");
+  document.getElementById("tabTraces").classList.toggle("active", tab === "traces");
+  document.getElementById("tabSandbox").classList.toggle("active", tab === "sandbox");
+  document.getElementById("danBar").style.display = tab === "dan" ? "flex" : "none";
+  document.getElementById("traceBar").style.display = tab !== "dan" ? "flex" : "none";
+  document.getElementById("scrubRow").style.display = tab === "sandbox" ? "none" : "flex";
+  document.getElementById("sandboxBar").style.display = tab === "sandbox" ? "flex" : "none";
+  document.getElementById("eyesWrap").style.display = tab === "traces" ? "block" : "none";
+  document.getElementById("danExcerptDesc").style.display = tab === "dan" ? "block" : "none";
+  document.getElementById("danScoreboardWrap").style.display = tab === "dan" ? "block" : "none";
+  document.getElementById("matrixWrap").style.display = tab !== "dan" ? "block" : "none";
+  document.getElementById("rightTitle").textContent =
+    tab === "dan" ? "Live Recorded OD9 Sight-Read & Timing Scatter" :
+    tab === "traces" ? "Live Bilateral COBA-2C & VNC Telemetry" :
+    "Interactive COBA-2C DN & VNC Muscle Sandbox";
+  if (tab === "sandbox" && !playing) { playing = true; document.getElementById("playBtn").textContent = "Pause"; }
+  syncScrubber();
+  updateStats();
+  renderFrame();
+}
+
+document.getElementById("tabDan").onclick = () => setTab("dan");
+document.getElementById("tabTraces").onclick = () => setTab("traces");
+document.getElementById("tabSandbox").onclick = () => setTab("sandbox");
 document.getElementById("playBtn").onclick = () => {
   playing = !playing;
   document.getElementById("playBtn").textContent = playing ? "Pause" : "Play";
 };
-document.getElementById("scrubber").oninput = e => {
-  tMs = parseFloat(e.target.value);
-  renderFrame();
-};
+document.getElementById("scrubber").oninput = e => { tMs = parseFloat(e.target.value); renderFrame(); };
 document.querySelectorAll("#modeBtns button").forEach(btn => {
   btn.onclick = () => {
     modeKey = btn.dataset.mode;
     document.querySelectorAll("#modeBtns button").forEach(b => b.classList.toggle("active", b === btn));
-    updateStats();
-    renderFrame();
+    updateStats(); renderFrame();
   };
 });
-document.getElementById("tabReplay").onclick = () => {
-  tab = "replay";
-  document.getElementById("tabReplay").classList.add("active");
-  document.getElementById("tabSandbox").classList.remove("active");
-  document.getElementById("scrubRow").style.display = "flex";
-  document.getElementById("sandboxBar").style.display = "none";
-  updateStats(); renderFrame();
-};
-document.getElementById("tabSandbox").onclick = () => {
-  tab = "sandbox";
-  document.getElementById("tabSandbox").classList.add("active");
-  document.getElementById("tabReplay").classList.remove("active");
-  document.getElementById("scrubRow").style.display = "none";
-  document.getElementById("sandboxBar").style.display = "flex";
-  if (!playing) { playing = true; document.getElementById("playBtn").textContent = "Pause"; }
-  updateStats(); renderFrame();
-};
-function spawnNote(ln, delayMs = 950) {
-  sb.notes.push({ tHit: sb.t + delayMs, lane: ln, judged: false });
-}
+
+function spawnNote(ln, delayMs = 950) { sb.notes.push({ tHit: sb.t + delayMs, lane: ln, judged: false }); }
 hwCanvas.onclick = e => {
   if (tab !== "sandbox") return;
   const rect = hwCanvas.getBoundingClientRect();
@@ -624,35 +821,33 @@ window.addEventListener("keydown", e => {
   const idx = LANE_KEYS.indexOf(e.key.toLowerCase());
   if (idx >= 0) spawnNote(idx);
 });
+document.getElementById("btnJack").onclick = () => {
+  const ln = Math.floor(Math.random() * 4);
+  for (let i = 0; i < 4; i++) spawnNote(ln, 900 + i * 140);
+};
 document.getElementById("btnChord").onclick = () => {
-  const a = Math.floor(Math.random() * 4);
-  const b = (a + 1 + Math.floor(Math.random() * 3)) % 4;
+  const a = Math.floor(Math.random() * 4), b = (a + 1 + Math.floor(Math.random() * 3)) % 4;
   spawnNote(a, 950); spawnNote(b, 950);
 };
-document.getElementById("btnBurst").onclick = () => {
-  [0, 1, 2, 3].forEach((ln, i) => spawnNote(ln, 900 + i * 200));
-};
-document.getElementById("btnClear").onclick = () => {
-  sb.notes = []; sb.hits = 0; sb.total = 0; sb.downs = 0; updateStats();
-};
+document.getElementById("btnBurst").onclick = () => { [0,1,2,3].forEach((ln, i) => spawnNote(ln, 900 + i * 160)); };
+document.getElementById("btnClear").onclick = () => { sb.notes = []; sb.hits = 0; sb.total = 0; sb.downs = 0; updateStats(); };
 
-fetch("demo/song_7201_demo.json")
-  .then(r => r.json())
-  .then(d => {
-    DATA = d;
-    document.getElementById("scrubber").max = d.duration_ms;
-    document.getElementById("timeEnd").textContent = (d.duration_ms / 1000).toFixed(2) + "s";
-    buildKeyCards(d.dn_by_lane);
-    buildPrefMatrix(d.learned_lane_to_dn_matrix, d.dn_by_lane);
-    updateStats();
-    renderFrame();
-    playing = true;
-    document.getElementById("playBtn").textContent = "Pause";
-    requestAnimationFrame(tick);
-  })
-  .catch(err => {
-    document.getElementById("rightTitle").textContent = "Failed to load demo/song_7201_demo.json: " + err;
-  });
+Promise.all([
+  fetch("demo/dan_reform_live_demo.json").then(r => r.json()),
+  fetch("demo/song_7201_demo.json").then(r => r.json())
+]).then(([danData, traceData]) => {
+  DAN = danData;
+  TRACE_DATA = traceData;
+  buildKeyCards(DAN.dn_by_lane);
+  buildPrefMatrix(TRACE_DATA.learned_lane_to_dn_matrix, TRACE_DATA.dn_by_lane);
+  buildDanControls();
+  setTab("dan");
+  playing = true;
+  document.getElementById("playBtn").textContent = "Pause";
+  requestAnimationFrame(tick);
+}).catch(err => {
+  document.getElementById("rightTitle").textContent = "Failed to load demo datasets: " + err;
+});
 </script>
 </body>
 </html>
