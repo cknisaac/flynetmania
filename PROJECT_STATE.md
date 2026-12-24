@@ -1,6 +1,12 @@
 # Rhythm Swarm · Project state
 
-**Last handoff · 2026-12-23 · main**
+**Last handoff · 2026-12-24 · main**
+
+## Overnight Pinnacle ZPD Training & Blind `Alpha → Zeta` Benchmark (`overnight-pinnacle-alpha-zeta-001`) · 2026-12-24 · main
+
+- **Completed 7.02-hour overnight pinnacle study ([overnight-pinnacle-alpha-zeta-001](results/overnight-pinnacle-alpha-zeta-001/README.md))** on frozen biology `3b80878`, introducing 6 synthetic Zone-of-Proximal-Development (`170–200 BPM`) 4K Pattern Repository drills + official blind **Reform Zeta (`dan_zeta`, `11,056` notes, `10:16`, `48` peak NPS, `294` `<75 ms` gaps)**.
+- **Level 5 `Pure-Bio v2` (`pure_bio_l5_zpd_weights.npz`) set new records on ALL 6 Reform Dans (`Alpha → Zeta`, 100% blind, strict Dale, `0` blank presses):** **`99.38%`** Alpha (`42`m) / **`99.20%`** Beta (`53`m) / **`98.55%`** Gamma (`121`m) / **`98.68%`** Delta (`116`m) / **`95.86%`** Epsilon (`384`m, just `0.14 pp` from clear!) / **`95.63%`** Zeta (`471`m, just `0.37 pp` from clear!). 5-Dan mean rose **`97.73% → 98.33%`** (`+0.60 pp`, **`-29.1%` fewer misses**, Key 3 cut `-40%` to `-52%`); 6-Dan mean **`97.88%`**. From-scratch 4-seed batches also beat baseline (`98.03%` `comp_da`, `97.43%` strict 1-ch `global_da`, `4/6` CLEAR).
+- **Stage 3 Level 1 `163k` Living Fly (first-ever blind Reform Zeta):** Baseline `stage3-motor-global-da-001` scored **`94.36%`** on Zeta (`95.97%` `α–ζ` mean, `0/1,303` runaway DNs); 4-pass overnight ZPD Stage 3 scored **`94.30%`** on Zeta (**`99.01%` Zeta Speed**, `95.85%` `α–ζ` mean, `-34` total misses, `Epsilon 92.63% → 92.73%` `-29` misses, `0` live-rest presses, `0/1,303` runaway DNs) — proving Stage 3 Level 1 is already converged right against its physical `23.6k` MANC + 6 Hill-muscle plateau.
 
 ## All 5 Levels Blind Benchmark on Canonical 4K Dan ~ REFORM ~ (`Alpha → Epsilon`) (`dan-reform-alpha-epsilon-001`) · 2026-12-23 · main
 

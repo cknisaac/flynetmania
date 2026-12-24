@@ -75,19 +75,20 @@ The levels describe which biological systems the simulation includes, building b
 
 All evaluations below are **100% strictly causal, pixels-only** (`BoxEye` receptor intensities, zero chart peeking or lookahead, zero backpropagation/surrogate gradients), graded with native [osu!mania OD9 timing windows](research/PIPELINE.md#timing-reference), and verified against `Naive`, `MB-Ablated`, lane-`Rotated`, `visual_off`, and `5 s` live-rest (`0` press) controls.
 
-### 1. Blind 4K Dan ~ REFORM ~ (`Alpha → Epsilon`) Across All 5 Pure-Bio Levels (`S = 28`)
+### 1. Blind 4K Dan ~ REFORM ~ (`Alpha → Zeta`) Across All 5 Pure-Bio Levels (`S = 28`)
 
-In [dan-reform-alpha-epsilon-001](results/dan-reform-alpha-epsilon-001/README.md), frozen checkpoints (never trained or tuned on any Dan chart) sight-read all **5 canonical `~7–8 min` continuous `OD9` marathons** (`47,559` notes / `47,802` judged targets across `37.47 min`, `18.9–23.9` mean NPS, `30–44` peak 1 s NPS), each decomposed into its exact 4 archetypes (**Jack / Tech / Speed / Stamina**; official clear = **`>= 96.00%`**):
+In [dan-reform-alpha-epsilon-001](results/dan-reform-alpha-epsilon-001/README.md) and [overnight-pinnacle-alpha-zeta-001](results/overnight-pinnacle-alpha-zeta-001/README.md), frozen checkpoints (never trained or tuned on any Dan chart) sight-read all **6 canonical `~7–10 min` continuous `OD9` marathons** (`58,615` notes / `59,192` judged targets across `47.7 min`, `17.9–23.9` mean NPS, `30–48` peak 1 s NPS), each decomposed into its exact 4 archetypes (**Jack / Tech / Speed / Stamina**; official clear = **`>= 96.00%`**):
 
-| Pure-Bio Biological Level | **`Alpha`**<br>*(`19.2 NPS`)* | **`Beta`**<br>*(`18.9 NPS`)* | **`Gamma`**<br>*(`20.9 NPS`, `100` `<75ms`)* | **`Delta`**<br>*(`23.3 NPS`, `931` `<100ms`)* | **`Epsilon`**<br>*(`23.9 NPS`, `3,563` `<100ms`)* | **5-Dan Mean** *(Clears)* | `Jack / Tech / Speed / Stamina` Mean |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Level 5 · `Pure-Bio v2`** *(1D, Strict Dale + Handler 2019)* | **`98.95%` CLR** | **`98.89%` CLR** | **`98.00%` CLR** | **`98.15%` CLR** | `94.68%` | **`97.73%`** (**`4/5`**) | `96.71 / 96.71 / 98.78 / 98.42%` |
-| **Level 4 · `Pure-Bio Trained`** *(closed-loop, `5ms` neck, `MN`-only)* | **`96.35%` CLR** | **`96.16%` CLR** | **`96.23%` CLR** | `93.94%` | `86.38%` | **`93.81%`** (**`3/5`**) | `90.24 / 91.03 / 96.45 / 96.30%` |
-| **Level 3 · Stage 3 Vision** *(`139k + 23.6k` VNC + 6 Legs)* | **`98.10%` CLR** | **`97.68%` CLR** | **`97.05%` CLR** | **`96.24%` CLR** | `92.52%` | **`96.32%`** (**`4/5`**) | `94.68 / 94.77 / 97.72 / 97.52%` |
-| **Level 2 · Stage 3 + Arista Audio** *(+ `359` `JO-A/B`)* | **`98.24%` CLR** | **`97.51%` CLR** | **`96.80%` CLR** | **`96.12%` CLR** | `93.00%` | **`96.33%`** (**`4/5`**) | `94.63 / 94.99 / 97.34 / 97.59%` |
-| **Level 1 · Stage 3 Living Fly** *(+ `4,056` Live World)* | **`98.11%` CLR** | **`97.55%` CLR** | **`96.75%` CLR** | **`96.44%` CLR** | `92.63%` | **`96.30%`** (**`4/5`**) | `94.42 / 94.92 / 97.64 / 97.52%` |
+| Pure-Bio Biological Level | **`Alpha`**<br>*(`19.2 NPS`)* | **`Beta`**<br>*(`18.9 NPS`)* | **`Gamma`**<br>*(`20.9 NPS`)* | **`Delta`**<br>*(`23.3 NPS`)* | **`Epsilon`**<br>*(`3,563` `<100ms`)* | **`Zeta`**<br>*(`10:16`, `48 NPS`)* | **`α–ε` Mean** *(Clears)* | **`α–ζ` Mean** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Level 5 · `Pure-Bio v2` (ZPD Pinnacle)** | **`99.38%` CLR** | **`99.20%` CLR** | **`98.55%` CLR** | **`98.68%` CLR** | **`95.86%`** | **`95.63%`** | **`98.33%`** (**`4/5`**) | **`97.88%`** |
+| **Level 5 · `Pure-Bio v2` (Baseline)** | **`98.95%` CLR** | **`98.89%` CLR** | **`98.00%` CLR** | **`98.15%` CLR** | `94.68%` | `95.57%` | `97.73%` (`4/5`) | `97.37%` |
+| **Level 4 · `Pure-Bio Trained`** *(5ms neck, `MN`-only)* | **`96.35%` CLR** | **`96.16%` CLR** | **`96.23%` CLR** | `93.94%` | `86.38%` | — | **`93.81%`** (**`3/5`**) | — |
+| **Level 3 · Stage 3 Vision** *(`139k + 23.6k` + 6 Legs)* | **`98.10%` CLR** | **`97.68%` CLR** | **`97.05%` CLR** | **`96.24%` CLR** | `92.52%` | — | **`96.32%`** (**`4/5`**) | — |
+| **Level 2 · Stage 3 + Arista Audio** *(+ `359` `JO-A/B`)* | **`98.24%` CLR** | **`97.51%` CLR** | **`96.80%` CLR** | **`96.12%` CLR** | `93.00%` | — | **`96.33%`** (**`4/5`**) | — |
+| **Level 1 · Stage 3 Living Fly** *(+ `4,056` Live World)* | **`98.11%` CLR** | **`97.55%` CLR** | **`96.75%` CLR** | **`96.44%` CLR** | `92.63%` | **`94.36%`** | **`96.30%`** (**`4/5`**) | **`95.97%`** |
 
-*(Pre-audit reference checkpoints: Level 5 `global-da-pinnacle-001` cleared all **`5/5`** including **Epsilon `96.57%`** [`98.92%` mean]; Pre-audit Level 4 `MANC 3D` cleared **`4/5`** [`97.68%` mean].)*
+*(Pre-audit reference checkpoints: Level 5 `global-da-pinnacle-001` cleared all **`5/5`** `α–ε` including **Epsilon `96.57%`** [`98.92%` mean]; Pre-audit Level 4 `MANC 3D` cleared **`4/5`** [`97.68%` mean]. Overnight 4-pass ZPD Level 1 also cut `34` misses across `α–ζ` and hit **`99.01%`** on Zeta Speed [`95.85%` `α–ζ` mean], confirming Level 1 is already converged right at its physical Hill-muscle/MANC plateau.)*
 
 - **Exact Biophysical Speed Wall on Epsilon (`Jack` vs `Speed`):** Every level clears **Epsilon Speed (`96.87%–98.11%`)**, while **Epsilon Jack (`89.19%` in Level 1)** collides directly with the physical 3D leg Hill-muscle twitch / refractory ceiling across `3,563` `< 100 ms` same-lane gaps (`16 Hz` single-leg ceiling, tetanic fusion at `18–20 Hz`).
 - **Audition & Multimodal World Resilience:** Adding real song PCM through the vibrating arista (`Level 2`) boosted **Epsilon** by **`+0.48 pp` and cut `49` misses** vs vision-only `Level 3` (`92.52% → 93.00%`); adding `4,056` live DoOR 2.0 world afferents (`Level 1`) cost only **`-0.02 pp`** across all 5 marathons (`0 / 1,303` runaway DNs across `113.1` simulated min, `max peak = 24.47 Hz`).
