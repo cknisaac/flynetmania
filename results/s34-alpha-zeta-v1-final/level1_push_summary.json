@@ -1,0 +1,1102 @@
+{
+  "partA_baseline_s34": {
+    "dan_epsilon": {
+      "slug": "dan_epsilon",
+      "version": "~ EXTRA-EPSILON ~ (Marathon)",
+      "notes": 9703,
+      "targets": 9706,
+      "accuracy": 0.945038,
+      "dan_cleared": false,
+      "exact_keys": 0.577873,
+      "misses": 433,
+      "miss_rate": 0.044612,
+      "judgments": [
+        6265,
+        2894,
+        76,
+        30,
+        8,
+        433
+      ],
+      "share_300_plus": 0.943643,
+      "max_combo": 387,
+      "presses": 9341,
+      "excess": 48,
+      "excess_per_note": 0.004947,
+      "mean_dt_ms": 9.92,
+      "std_dt_ms": 12.12,
+      "per_key_misses": [
+        19,
+        43,
+        192,
+        179
+      ],
+      "rotated_acc": 0.513966,
+      "delta_rotated_pp": 43.107,
+      "segment_integrity": {
+        "targets_match": true,
+        "misses_match": true,
+        "seg_target_sum": 9706,
+        "seg_miss_sum": 433
+      },
+      "archetypes": {
+        "Jack": {
+          "archetype": "Jack",
+          "notes": 2128,
+          "targets": 2128,
+          "nps": 23.96,
+          "gaps_lt75": 0,
+          "accuracy": 0.896324,
+          "exact_keys": 0.795983,
+          "misses": 189,
+          "miss_rate": 0.088816,
+          "judgments": [
+            1220,
+            673,
+            33,
+            10,
+            3,
+            189
+          ],
+          "excess": 16,
+          "excess_per_note": 0.007519,
+          "mean_dt_ms": 8.82,
+          "std_dt_ms": 14.92,
+          "per_key_misses": [
+            9,
+            14,
+            98,
+            68
+          ]
+        },
+        "Tech": {
+          "archetype": "Tech",
+          "notes": 2552,
+          "targets": 2554,
+          "nps": 25.1,
+          "gaps_lt75": 73,
+          "accuracy": 0.928791,
+          "exact_keys": 0.551685,
+          "misses": 145,
+          "miss_rate": 0.056774,
+          "judgments": [
+            1500,
+            863,
+            27,
+            15,
+            4,
+            145
+          ],
+          "excess": 14,
+          "excess_per_note": 0.005486,
+          "mean_dt_ms": 10.36,
+          "std_dt_ms": 14.45,
+          "per_key_misses": [
+            9,
+            16,
+            41,
+            79
+          ]
+        },
+        "Speed": {
+          "archetype": "Speed",
+          "notes": 2194,
+          "targets": 2194,
+          "nps": 25.3,
+          "gaps_lt75": 0,
+          "accuracy": 0.98472,
+          "exact_keys": 0.371304,
+          "misses": 24,
+          "miss_rate": 0.010939,
+          "judgments": [
+            1729,
+            434,
+            7,
+            0,
+            0,
+            24
+          ],
+          "excess": 5,
+          "excess_per_note": 0.002279,
+          "mean_dt_ms": 9.21,
+          "std_dt_ms": 7.98,
+          "per_key_misses": [
+            0,
+            0,
+            16,
+            8
+          ]
+        },
+        "Stamina": {
+          "archetype": "Stamina",
+          "notes": 2829,
+          "targets": 2830,
+          "nps": 25.11,
+          "gaps_lt75": 49,
+          "accuracy": 0.965568,
+          "exact_keys": 0.710645,
+          "misses": 75,
+          "miss_rate": 0.026502,
+          "judgments": [
+            1816,
+            924,
+            9,
+            5,
+            1,
+            75
+          ],
+          "excess": 13,
+          "excess_per_note": 0.004595,
+          "mean_dt_ms": 10.89,
+          "std_dt_ms": 10.13,
+          "per_key_misses": [
+            1,
+            13,
+            37,
+            24
+          ]
+        }
+      },
+      "wall_s": 848.7,
+      "runaway": 0,
+      "peak_dn_hz": 23.29,
+      "scroll_speed": 34.0
+    },
+    "dan_zeta": {
+      "slug": "dan_zeta",
+      "version": "~ EXTRA-ZETA ~ (Marathon)",
+      "notes": 11056,
+      "targets": 11390,
+      "accuracy": 0.949667,
+      "dan_cleared": false,
+      "exact_keys": 0.853426,
+      "misses": 483,
+      "miss_rate": 0.042406,
+      "judgments": [
+        9339,
+        1456,
+        42,
+        40,
+        30,
+        483
+      ],
+      "share_300_plus": 0.947761,
+      "max_combo": 808,
+      "presses": 10748,
+      "excess": 116,
+      "excess_per_note": 0.010492,
+      "mean_dt_ms": 6.42,
+      "std_dt_ms": 11.56,
+      "per_key_misses": [
+        72,
+        38,
+        235,
+        138
+      ],
+      "rotated_acc": 0.420562,
+      "delta_rotated_pp": 52.911,
+      "segment_integrity": {
+        "targets_match": true,
+        "misses_match": true,
+        "seg_target_sum": 11390,
+        "seg_miss_sum": 483
+      },
+      "archetypes": {
+        "Jack": {
+          "archetype": "Jack",
+          "notes": 2895,
+          "targets": 3164,
+          "nps": 12.52,
+          "gaps_lt75": 131,
+          "accuracy": 0.92554,
+          "exact_keys": 0.873356,
+          "misses": 216,
+          "miss_rate": 0.068268,
+          "judgments": [
+            2453,
+            475,
+            7,
+            9,
+            4,
+            216
+          ],
+          "excess": 64,
+          "excess_per_note": 0.022107,
+          "mean_dt_ms": 7.26,
+          "std_dt_ms": 10.22,
+          "per_key_misses": [
+            33,
+            1,
+            145,
+            37
+          ]
+        },
+        "Tech": {
+          "archetype": "Tech",
+          "notes": 1292,
+          "targets": 1328,
+          "nps": 24.54,
+          "gaps_lt75": 156,
+          "accuracy": 0.842262,
+          "exact_keys": 0.45694,
+          "misses": 193,
+          "miss_rate": 0.145331,
+          "judgments": [
+            830,
+            285,
+            8,
+            6,
+            6,
+            193
+          ],
+          "excess": 8,
+          "excess_per_note": 0.006192,
+          "mean_dt_ms": 7.83,
+          "std_dt_ms": 14.97,
+          "per_key_misses": [
+            39,
+            35,
+            52,
+            67
+          ]
+        },
+        "Speed": {
+          "archetype": "Speed",
+          "notes": 1958,
+          "targets": 1958,
+          "nps": 23.36,
+          "gaps_lt75": 2,
+          "accuracy": 0.980894,
+          "exact_keys": 0.911631,
+          "misses": 23,
+          "miss_rate": 0.011747,
+          "judgments": [
+            1796,
+            119,
+            6,
+            8,
+            6,
+            23
+          ],
+          "excess": 12,
+          "excess_per_note": 0.006129,
+          "mean_dt_ms": 4.79,
+          "std_dt_ms": 11.4,
+          "per_key_misses": [
+            0,
+            1,
+            8,
+            14
+          ]
+        },
+        "Stamina": {
+          "archetype": "Stamina",
+          "notes": 4911,
+          "targets": 4940,
+          "nps": 21.59,
+          "gaps_lt75": 5,
+          "accuracy": 0.981615,
+          "exact_keys": 0.929204,
+          "misses": 51,
+          "miss_rate": 0.010324,
+          "judgments": [
+            4260,
+            577,
+            21,
+            17,
+            14,
+            51
+          ],
+          "excess": 32,
+          "excess_per_note": 0.006516,
+          "mean_dt_ms": 6.28,
+          "std_dt_ms": 11.36,
+          "per_key_misses": [
+            0,
+            1,
+            30,
+            20
+          ]
+        }
+      },
+      "wall_s": 1143.7,
+      "runaway": 0,
+      "peak_dn_hz": 23.16,
+      "scroll_speed": 34.0
+    }
+  },
+  "partB_comp_da_push": {
+    "train_log": [
+      {
+        "step": 1,
+        "slug": "30_zpd_tech_bursts_175",
+        "spd": 30.0,
+        "acc": 95.78,
+        "misses": 12,
+        "pk": [
+          0,
+          0,
+          3,
+          9
+        ],
+        "kc_w_mean": 0.9434,
+        "kc_w_max": 1.4241
+      },
+      {
+        "step": 2,
+        "slug": "32_zpd_chordjack_185",
+        "spd": 30.0,
+        "acc": 89.33,
+        "misses": 40,
+        "pk": [
+          0,
+          4,
+          14,
+          22
+        ],
+        "kc_w_mean": 0.9707,
+        "kc_w_max": 1.4459
+      },
+      {
+        "step": 3,
+        "slug": "33_zpd_handstream_190",
+        "spd": 30.0,
+        "acc": 95.78,
+        "misses": 14,
+        "pk": [
+          0,
+          0,
+          8,
+          6
+        ],
+        "kc_w_mean": 0.9708,
+        "kc_w_max": 1.4498
+      },
+      {
+        "step": 4,
+        "slug": "34_zpd_tech_shields_190",
+        "spd": 30.0,
+        "acc": 95.74,
+        "misses": 11,
+        "pk": [
+          0,
+          0,
+          5,
+          6
+        ],
+        "kc_w_mean": 0.9723,
+        "kc_w_max": 1.4464
+      },
+      {
+        "step": 5,
+        "slug": "35_zpd_peak_jacks_200",
+        "spd": 30.0,
+        "acc": 79.24,
+        "misses": 80,
+        "pk": [
+          2,
+          22,
+          20,
+          36
+        ],
+        "kc_w_mean": 0.9865,
+        "kc_w_max": 1.4476
+      },
+      {
+        "step": 6,
+        "slug": "04_cc_omega",
+        "spd": 28.0,
+        "acc": 97.88,
+        "misses": 15,
+        "pk": [
+          3,
+          2,
+          5,
+          5
+        ],
+        "kc_w_mean": 0.9501,
+        "kc_w_max": 1.4323
+      },
+      {
+        "step": 7,
+        "slug": "32_zpd_chordjack_185",
+        "spd": 28.0,
+        "acc": 86.07,
+        "misses": 55,
+        "pk": [
+          1,
+          10,
+          11,
+          33
+        ],
+        "kc_w_mean": 0.9746,
+        "kc_w_max": 1.452
+      },
+      {
+        "step": 8,
+        "slug": "30_zpd_tech_bursts_175",
+        "spd": 28.0,
+        "acc": 95.41,
+        "misses": 13,
+        "pk": [
+          0,
+          0,
+          4,
+          9
+        ],
+        "kc_w_mean": 0.9738,
+        "kc_w_max": 1.4465
+      },
+      {
+        "step": 9,
+        "slug": "35_zpd_peak_jacks_200",
+        "spd": 28.0,
+        "acc": 85.96,
+        "misses": 54,
+        "pk": [
+          2,
+          10,
+          16,
+          26
+        ],
+        "kc_w_mean": 0.9803,
+        "kc_w_max": 1.4498
+      },
+      {
+        "step": 10,
+        "slug": "04_cc_omega",
+        "spd": 28.0,
+        "acc": 98.09,
+        "misses": 11,
+        "pk": [
+          5,
+          0,
+          6,
+          0
+        ],
+        "kc_w_mean": 0.9456,
+        "kc_w_max": 1.4354
+      }
+    ],
+    "live_rest_5s": {
+      "downs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total_downs": 0,
+      "runaway": 0,
+      "peak_hz": 23.0
+    },
+    "dan_evals": {
+      "dan_epsilon_S34": {
+        "slug": "dan_epsilon",
+        "version": "~ EXTRA-EPSILON ~ (Marathon)",
+        "notes": 9703,
+        "targets": 9706,
+        "accuracy": 0.948237,
+        "dan_cleared": false,
+        "exact_keys": 0.589854,
+        "misses": 386,
+        "miss_rate": 0.039769,
+        "judgments": [
+          6349,
+          2834,
+          77,
+          41,
+          19,
+          386
+        ],
+        "share_300_plus": 0.946116,
+        "max_combo": 314,
+        "presses": 9408,
+        "excess": 60,
+        "excess_per_note": 0.006184,
+        "mean_dt_ms": 9.51,
+        "std_dt_ms": 13.31,
+        "per_key_misses": [
+          15,
+          49,
+          150,
+          172
+        ],
+        "rotated_acc": 0.516439,
+        "delta_rotated_pp": 43.18,
+        "segment_integrity": {
+          "targets_match": true,
+          "misses_match": true,
+          "seg_target_sum": 9706,
+          "seg_miss_sum": 386
+        },
+        "archetypes": {
+          "Jack": {
+            "archetype": "Jack",
+            "notes": 2128,
+            "targets": 2128,
+            "nps": 23.96,
+            "gaps_lt75": 0,
+            "accuracy": 0.909305,
+            "exact_keys": 0.820296,
+            "misses": 165,
+            "miss_rate": 0.077538,
+            "judgments": [
+              1245,
+              683,
+              22,
+              10,
+              3,
+              165
+            ],
+            "excess": 15,
+            "excess_per_note": 0.007049,
+            "mean_dt_ms": 9.86,
+            "std_dt_ms": 14.36,
+            "per_key_misses": [
+              7,
+              27,
+              76,
+              55
+            ]
+          },
+          "Tech": {
+            "archetype": "Tech",
+            "notes": 2552,
+            "targets": 2554,
+            "nps": 25.1,
+            "gaps_lt75": 73,
+            "accuracy": 0.932834,
+            "exact_keys": 0.552827,
+            "misses": 126,
+            "miss_rate": 0.049334,
+            "judgments": [
+              1500,
+              868,
+              32,
+              19,
+              9,
+              126
+            ],
+            "excess": 22,
+            "excess_per_note": 0.008621,
+            "mean_dt_ms": 9.69,
+            "std_dt_ms": 16.17,
+            "per_key_misses": [
+              8,
+              10,
+              35,
+              73
+            ]
+          },
+          "Speed": {
+            "archetype": "Speed",
+            "notes": 2194,
+            "targets": 2194,
+            "nps": 25.3,
+            "gaps_lt75": 0,
+            "accuracy": 0.982568,
+            "exact_keys": 0.391663,
+            "misses": 23,
+            "miss_rate": 0.010483,
+            "judgments": [
+              1711,
+              445,
+              8,
+              4,
+              3,
+              23
+            ],
+            "excess": 8,
+            "excess_per_note": 0.003646,
+            "mean_dt_ms": 8.26,
+            "std_dt_ms": 10.14,
+            "per_key_misses": [
+              0,
+              0,
+              12,
+              11
+            ]
+          },
+          "Stamina": {
+            "archetype": "Stamina",
+            "notes": 2829,
+            "targets": 2830,
+            "nps": 25.11,
+            "gaps_lt75": 49,
+            "accuracy": 0.964798,
+            "exact_keys": 0.717641,
+            "misses": 72,
+            "miss_rate": 0.025442,
+            "judgments": [
+              1893,
+              838,
+              15,
+              8,
+              4,
+              72
+            ],
+            "excess": 15,
+            "excess_per_note": 0.005302,
+            "mean_dt_ms": 10.06,
+            "std_dt_ms": 11.76,
+            "per_key_misses": [
+              0,
+              12,
+              27,
+              33
+            ]
+          }
+        },
+        "wall_s": 753.7,
+        "runaway": 0,
+        "peak_dn_hz": 23.26,
+        "scroll_speed": 34.0
+      },
+      "dan_zeta_S34": {
+        "slug": "dan_zeta",
+        "version": "~ EXTRA-ZETA ~ (Marathon)",
+        "notes": 11056,
+        "targets": 11390,
+        "accuracy": 0.951418,
+        "dan_cleared": false,
+        "exact_keys": 0.856028,
+        "misses": 454,
+        "miss_rate": 0.03986,
+        "judgments": [
+          9336,
+          1470,
+          54,
+          42,
+          34,
+          454
+        ],
+        "share_300_plus": 0.948727,
+        "max_combo": 553,
+        "presses": 10785,
+        "excess": 133,
+        "excess_per_note": 0.01203,
+        "mean_dt_ms": 6.29,
+        "std_dt_ms": 11.91,
+        "per_key_misses": [
+          64,
+          38,
+          220,
+          132
+        ],
+        "rotated_acc": 0.419435,
+        "delta_rotated_pp": 53.198,
+        "segment_integrity": {
+          "targets_match": true,
+          "misses_match": true,
+          "seg_target_sum": 11390,
+          "seg_miss_sum": 454
+        },
+        "archetypes": {
+          "Jack": {
+            "archetype": "Jack",
+            "notes": 2895,
+            "targets": 3164,
+            "nps": 12.52,
+            "gaps_lt75": 131,
+            "accuracy": 0.936084,
+            "exact_keys": 0.879688,
+            "misses": 185,
+            "miss_rate": 0.05847,
+            "judgments": [
+              2478,
+              486,
+              4,
+              8,
+              3,
+              185
+            ],
+            "excess": 65,
+            "excess_per_note": 0.022453,
+            "mean_dt_ms": 7.51,
+            "std_dt_ms": 9.87,
+            "per_key_misses": [
+              30,
+              1,
+              122,
+              32
+            ]
+          },
+          "Tech": {
+            "archetype": "Tech",
+            "notes": 1292,
+            "targets": 1328,
+            "nps": 24.54,
+            "gaps_lt75": 156,
+            "accuracy": 0.843596,
+            "exact_keys": 0.471125,
+            "misses": 188,
+            "miss_rate": 0.141566,
+            "judgments": [
+              838,
+              278,
+              7,
+              9,
+              8,
+              188
+            ],
+            "excess": 12,
+            "excess_per_note": 0.009288,
+            "mean_dt_ms": 7.96,
+            "std_dt_ms": 16.36,
+            "per_key_misses": [
+              34,
+              31,
+              57,
+              66
+            ]
+          },
+          "Speed": {
+            "archetype": "Speed",
+            "notes": 1958,
+            "targets": 1958,
+            "nps": 23.36,
+            "gaps_lt75": 2,
+            "accuracy": 0.976666,
+            "exact_keys": 0.90764,
+            "misses": 28,
+            "miss_rate": 0.0143,
+            "judgments": [
+              1781,
+              123,
+              8,
+              13,
+              5,
+              28
+            ],
+            "excess": 19,
+            "excess_per_note": 0.009704,
+            "mean_dt_ms": 4.18,
+            "std_dt_ms": 12.0,
+            "per_key_misses": [
+              0,
+              4,
+              11,
+              13
+            ]
+          },
+          "Stamina": {
+            "archetype": "Stamina",
+            "notes": 4911,
+            "targets": 4940,
+            "nps": 21.59,
+            "gaps_lt75": 5,
+            "accuracy": 0.980218,
+            "exact_keys": 0.929509,
+            "misses": 53,
+            "miss_rate": 0.010729,
+            "judgments": [
+              4239,
+              583,
+              35,
+              12,
+              18,
+              53
+            ],
+            "excess": 37,
+            "excess_per_note": 0.007534,
+            "mean_dt_ms": 6.07,
+            "std_dt_ms": 11.6,
+            "per_key_misses": [
+              0,
+              2,
+              30,
+              21
+            ]
+          }
+        },
+        "wall_s": 1137.1,
+        "runaway": 0,
+        "peak_dn_hz": 23.18,
+        "scroll_speed": 34.0
+      },
+      "dan_epsilon_S28": {
+        "slug": "dan_epsilon",
+        "version": "~ EXTRA-EPSILON ~ (Marathon)",
+        "notes": 9703,
+        "targets": 9706,
+        "accuracy": 0.928858,
+        "dan_cleared": false,
+        "exact_keys": 0.581127,
+        "misses": 588,
+        "miss_rate": 0.060581,
+        "judgments": [
+          6395,
+          2600,
+          74,
+          40,
+          9,
+          588
+        ],
+        "share_300_plus": 0.926746,
+        "max_combo": 151,
+        "presses": 9185,
+        "excess": 44,
+        "excess_per_note": 0.004535,
+        "mean_dt_ms": 8.16,
+        "std_dt_ms": 13.45,
+        "per_key_misses": [
+          45,
+          61,
+          229,
+          253
+        ],
+        "rotated_acc": 0.511051,
+        "delta_rotated_pp": 41.781,
+        "segment_integrity": {
+          "targets_match": true,
+          "misses_match": true,
+          "seg_target_sum": 9706,
+          "seg_miss_sum": 588
+        },
+        "archetypes": {
+          "Jack": {
+            "archetype": "Jack",
+            "notes": 2128,
+            "targets": 2128,
+            "nps": 23.96,
+            "gaps_lt75": 0,
+            "accuracy": 0.901917,
+            "exact_keys": 0.789641,
+            "misses": 191,
+            "miss_rate": 0.089756,
+            "judgments": [
+              1306,
+              612,
+              16,
+              2,
+              1,
+              191
+            ],
+            "excess": 6,
+            "excess_per_note": 0.00282,
+            "mean_dt_ms": 10.69,
+            "std_dt_ms": 11.43,
+            "per_key_misses": [
+              9,
+              21,
+              87,
+              74
+            ]
+          },
+          "Tech": {
+            "archetype": "Tech",
+            "notes": 2552,
+            "targets": 2554,
+            "nps": 25.1,
+            "gaps_lt75": 73,
+            "accuracy": 0.909515,
+            "exact_keys": 0.542547,
+            "misses": 198,
+            "miss_rate": 0.077525,
+            "judgments": [
+              1517,
+              796,
+              29,
+              10,
+              4,
+              198
+            ],
+            "excess": 20,
+            "excess_per_note": 0.007837,
+            "mean_dt_ms": 9.11,
+            "std_dt_ms": 15.01,
+            "per_key_misses": [
+              23,
+              22,
+              53,
+              100
+            ]
+          },
+          "Speed": {
+            "archetype": "Speed",
+            "notes": 2194,
+            "targets": 2194,
+            "nps": 25.3,
+            "gaps_lt75": 0,
+            "accuracy": 0.96734,
+            "exact_keys": 0.355793,
+            "misses": 49,
+            "miss_rate": 0.022334,
+            "judgments": [
+              1563,
+              558,
+              9,
+              13,
+              2,
+              49
+            ],
+            "excess": 9,
+            "excess_per_note": 0.004102,
+            "mean_dt_ms": 8.89,
+            "std_dt_ms": 12.29,
+            "per_key_misses": [
+              0,
+              1,
+              22,
+              26
+            ]
+          },
+          "Stamina": {
+            "archetype": "Stamina",
+            "notes": 2829,
+            "targets": 2830,
+            "nps": 25.11,
+            "gaps_lt75": 49,
+            "accuracy": 0.936738,
+            "exact_keys": 0.748626,
+            "misses": 150,
+            "miss_rate": 0.053004,
+            "judgments": [
+              2009,
+              634,
+              20,
+              15,
+              2,
+              150
+            ],
+            "excess": 9,
+            "excess_per_note": 0.003181,
+            "mean_dt_ms": 4.93,
+            "std_dt_ms": 13.71,
+            "per_key_misses": [
+              13,
+              17,
+              67,
+              53
+            ]
+          }
+        },
+        "wall_s": 765.2,
+        "runaway": 0,
+        "peak_dn_hz": 23.2,
+        "scroll_speed": 28.0
+      }
+    }
+  },
+  "partC_diagnostics": {
+    "00_ref_S34": {
+      "eps_jack": {
+        "label": "00_ref_S34",
+        "hit_pct": 92.86,
+        "misses": 152,
+        "per_key_misses": [
+          6,
+          9,
+          82,
+          55
+        ],
+        "excess": 7,
+        "runaway": 0,
+        "peak_hz": 21.92,
+        "wall_s": 173.9
+      },
+      "zeta_tech": {
+        "label": "00_ref_S34",
+        "hit_pct": 85.67,
+        "misses": 187,
+        "per_key_misses": [
+          40,
+          37,
+          46,
+          64
+        ],
+        "excess": 5,
+        "runaway": 0,
+        "peak_hz": 22.24,
+        "wall_s": 132.7
+      }
+    },
+    "01_dsk_0.70x": {
+      "live_rest_5s": {
+        "downs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total_downs": 0,
+        "runaway": 0,
+        "peak_hz": 23.4
+      },
+      "eps_jack": {
+        "label": "01_dsk_0.70x",
+        "hit_pct": 94.17,
+        "misses": 124,
+        "per_key_misses": [
+          3,
+          14,
+          67,
+          40
+        ],
+        "excess": 9,
+        "runaway": 0,
+        "peak_hz": 22.03,
+        "wall_s": 174.5
+      },
+      "zeta_tech": {
+        "label": "01_dsk_0.70x",
+        "hit_pct": 86.13,
+        "misses": 181,
+        "per_key_misses": [
+          34,
+          36,
+          50,
+          61
+        ],
+        "excess": 5,
+        "runaway": 0,
+        "peak_hz": 22.21,
+        "wall_s": 132.3
+      }
+    },
+    "02_right_vnc_flex_1.25x": {
+      "live_rest_5s": {
+        "downs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total_downs": 0,
+        "runaway": 0,
+        "peak_hz": 23.4
+      },
+      "eps_jack": {
+        "label": "02_right_vnc_flex_1.25x",
+        "hit_pct": 94.36,
+        "misses": 120,
+        "per_key_misses": [
+          8,
+          13,
+          69,
+          30
+        ],
+        "excess": 11,
+        "runaway": 0,
+        "peak_hz": 21.96,
+        "wall_s": 173.7
+      },
+      "zeta_tech": {
+        "label": "02_right_vnc_flex_1.25x",
+        "hit_pct": 86.82,
+        "misses": 172,
+        "per_key_misses": [
+          36,
+          35,
+          42,
+          59
+        ],
+        "excess": 8,
+        "runaway": 0,
+        "peak_hz": 22.12,
+        "wall_s": 132.4
+      }
+    }
+  },
+  "wall_s": 6614.6
+}
