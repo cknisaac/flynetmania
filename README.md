@@ -2,7 +2,7 @@
 
 Rhythm Swarm investigates whether a biologically grounded simulation of a fruit fly’s nervous system can learn to play a four-key rhythm game through sensory input, motor control and dopamine-dependent synaptic plasticity.
 
-[Watch Level 5 clear Emik Zeta Dan (S=34)](https://cknisaac.github.io/rhythm-swarm/#dan-zeta-emik-l5-s34) · [Watch Level 1 clear Delta Dan](https://cknisaac.github.io/rhythm-swarm/#dan-delta-l1) · [Explore the interactive demo](https://cknisaac.github.io/rhythm-swarm/demo.html) · [Browse Dan replays](https://cknisaac.github.io/rhythm-swarm/) · [Read the project state](PROJECT_STATE.md)
+[Watch Level 5 clear Emik Zeta Dan (S=34)](https://cknisaac.github.io/rhythm-swarm/#dan-zeta-emik-l5-s34-minimal) · [Watch Level 1 clear Delta Dan](https://cknisaac.github.io/rhythm-swarm/#dan-delta-l1) · [Explore the interactive demo](https://cknisaac.github.io/rhythm-swarm/demo.html) · [Browse Dan replays](https://cknisaac.github.io/rhythm-swarm/) · [Read the project state](PROJECT_STATE.md)
 
 ---
 
