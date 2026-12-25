@@ -8,10 +8,33 @@
 >
 > \*Or rise up!
 
-The fly is able to play any o!m 4K chart you give it. In fact, you can even play against it here: [Human vs Fly](#)  
-(as of 25/12/26, the website isnt done yet)
-
 For this experiment, we also test 5 levels of biological complexity — starting from the full living fly (entire brain, spinal cord, 6 muscle legs, and all senses) and stripping pieces away one by one down to a minimal core circuit to see how each part affects performance and where the fly's true neural speed limit lies.
+
+---
+
+## Play Against the Fly (Human vs. Fly)
+
+The fly is able to play any o!m 4K chart you give it. In fact, you can even play against it here: [Human vs Fly](#)  
+*(as of 25/12/26, the website isn't done yet)*
+
+**Want to play locally right now?** You can launch the local Human vs. Fly 4K arena in your browser (supports uploading your own 4K `.osu` beatmaps):
+
+```bash
+# 1. Clone the repo (Python 3.12 recommended)
+git clone https://github.com/cknisaac/flynetmania.git
+cd flynetmania
+
+# 2. Create a virtual environment and install dependencies
+python -m venv .venv
+# Windows (PowerShell): .\.venv\Scripts\Activate.ps1
+# macOS / Linux:        source .venv/bin/activate
+pip install -r requirements-vision.txt
+
+# 3. Launch the Human vs. Fly local arena (opens http://127.0.0.1:8765)
+python -m synapses.fly_vs_human_match
+```
+
+Use **`D` `F` `J` `K`** (customizable in the UI) to play head-to-head against the simulated fly brain in real time!
 
 ---
 
