@@ -122,18 +122,17 @@
       <div class="brand">FlyNet - Mania · Live Drosophila Brain Demo</div>
     </div>
     <div class="links">
-      <a href="index.html">← Dan 3D Replays</a>
-      <a href="https://github.com/cknisaac/flynetmania/tree/main/results/dan-reform-alpha-epsilon-001">Dan Alpha→Epsilon Study</a>
-      <a href="https://github.com/cknisaac/flynetmania/tree/main/results/stage3-motor-global-da-001">Stage 3 Living Fly</a>
+      <a href="index.html">← Levels 5 → 1 Replays</a>
+      <a href="https://github.com/cknisaac/flynetmania/tree/main/results/v2-global-da-alpha-zeta-001">v2 Study Report</a>
       <a href="https://github.com/cknisaac/flynetmania">GitHub ↗</a>
     </div>
   </header>
 
-  <h1>163,194-Slot Living <em>Drosophila</em> CNS &amp; 5-Level Pure-Bio Sight-Read Inspector</h1>
+  <h1>FlyNet - Mania v2 · 5-Level Live Sight-Read Inspector (Alpha → Zeta)</h1>
   <p class="sub">
-    Inspect the actual blind-recorded <strong>4K Dan ~ REFORM ~ (Alpha → Epsilon)</strong> sight-reads across all <strong>5 Pure-Bio biological levels</strong>
-    (<code>139,248</code> FlyWire brain + <code>23,665</code> MANC cord + 6 Hill-muscle legs + <code>359</code> vibrating arista + <code>4,056</code> DoOR 2.0 afferents, strict 1-ch <code>global_da</code>),
-    inspect bilateral <strong>COBA-2C V<sub>m</sub> &amp; VNC traces</strong>, or jump into the <strong>Interactive Sandbox</strong> and press <code>J / D / K / F</code> to watch the fly react live.
+    Inspect actual blind-recorded <strong>4K Dan (Alpha → Zeta, S=34)</strong> sight-reads across all <strong>5 v2 levels</strong>
+    (strict 1-ch <code>global_da</code>, symmetric bilateral <code>DNg13_L/R + DNa01_L/R</code>),
+    explore neural membrane &amp; muscle traces, or jump into the <strong>Interactive Sandbox</strong> and press <code>J / D / K / F</code> to watch the fly react live.
   </p>
 
   <div class="toolbar">
@@ -177,7 +176,7 @@
 
   <div class="grid">
     <div class="panel">
-      <h2 id="leftTitle">4-Lane Visual Highway (Seen by Fly Compound Eyes · S=28)</h2>
+      <h2 id="leftTitle">4-Lane Visual Highway (Seen by Fly Compound Eyes · S=34)</h2>
       <canvas id="highway" width="420" height="460"></canvas>
       <div class="scrub" id="scrubRow">
         <span id="timeNow">00.00s</span>
@@ -217,7 +216,7 @@
       <div class="legend" id="traceLegend"></div>
 
       <div id="danScoreboardWrap">
-        <h2 style="margin-top:16px">Blind 4K Dan ~ REFORM ~ (Alpha → Epsilon) · Click Any Row to Switch Level Live</h2>
+        <h2 style="margin-top:16px">Blind 4K Dans (Alpha → Zeta · v2 Strict 1-Ch global_da) · Click Any Row to Switch Level Live</h2>
         <div style="overflow-x:auto">
           <table class="sb-table" id="sbTable"></table>
         </div>
@@ -241,8 +240,8 @@ const STRIKE_Y = 396;
 let DAN = null;
 let TRACE_DATA = null;
 let tab = "dan"; // "dan" | "traces" | "sandbox"
-let excerptId = "delta_speed";
-let danLevelId = "L1_stage3_living_fly";
+let excerptId = "zeta_tech";
+let danLevelId = "L1_v2_motor";
 let modeKey = "coba_compartment_da";
 let playing = false;
 let tMs = 0;
@@ -348,9 +347,9 @@ function selectDanLevel(lid) {
 
 function renderScoreboard() {
   if (!DAN) return;
-  const dans = [["dan_alpha","Alpha α"],["dan_beta","Beta β"],["dan_gamma","Gamma γ"],["dan_delta","Delta δ"],["dan_epsilon","Epsilon ε"]];
+  const dans = [["dan_alpha","Alpha α"],["dan_beta","Beta β"],["dan_gamma","Gamma γ"],["dan_delta","Delta δ"],["dan_epsilon","Epsilon ε"],["dan_zeta_emik","Zeta ζ"]];
   const tbl = document.getElementById("sbTable");
-  tbl.innerHTML = `<thead><tr><th>Pure-Bio Biological Level</th>${dans.map(d => `<th>${d[1]}</th>`).join("")}<th>5-Dan Mean</th></tr></thead><tbody>` +
+  tbl.innerHTML = `<thead><tr><th>FlyNet v2 Level</th>${dans.map(d => `<th>${d[1]}</th>`).join("")}<th>Clears</th></tr></thead><tbody>` +
     DAN.scoreboard.map(r => {
       const cells = dans.map(([dk]) => {
         const sc = r.dans[dk];
@@ -358,7 +357,7 @@ function renderScoreboard() {
       }).join("");
       return `<tr class="${r.id === danLevelId ? 'sel' : ''}" onclick="selectDanLevel('${r.id}')">
         <td><span style="color:${r.color};font-weight:700">●</span> <b>${r.title}</b></td>${cells}
-        <td><b>${r.mean_acc.toFixed(2)}%</b> (${r.clears}/5)</td>
+        <td><b>${r.clears}/6</b></td>
       </tr>`;
     }).join("") + `</tbody>`;
 }
@@ -708,7 +707,7 @@ function renderFrame() {
       jel.textContent = jTxt;
       jel.style.color = pressed[ln] ? "#07131a" : jCol;
     }
-    drawHighway(tMs, ex.notes, pressed, 520);
+    drawHighway(tMs, ex.notes, pressed, 404);
     drawDanTimingPlot(lv, tMs);
     document.getElementById("timeNow").textContent = (tMs / 1000).toFixed(2) + "s";
     document.getElementById("scrubber").value = Math.floor(tMs);

@@ -140,7 +140,7 @@ To see what each biological piece actually contributes, we test a clean 5-level 
 To evaluate the 5 levels, we test the fly against Dans: 7–8 minute endurance marathons that test the fly on most normal note patterns.  
 (as of 25/12/26, i plan to expand the eval set for more long note dense maps, the fly is trained to handle those!)
 
-| Level | Alpha | Beta | Gamma | Delta | Epsilon | Emik Zeta | Clears (`≥96%`) |
+| Level | Alpha | Beta | Gamma | Delta | Epsilon | Zeta | Clears (`≥96%`) |
 |---|---:|---:|---:|---:|---:|---:|:---:|
 | **Level 1** *(Full Living Fly)* | **99.77%** | **99.67%** | **99.25%** | **99.02%** | **97.56%** | 95.64% | **5 / 6** |
 | **Level 2** *(Vision + Hearing)* | **99.78%** | **99.59%** | **99.18%** | **99.09%** | **97.52%** | 95.61% | **5 / 6** |
@@ -181,7 +181,7 @@ To prove real biological learning, we run two modes on the exact same Level 1 Li
 | Benchmark | Per-Region Dopamine (`compartment_da`) | Strict 1-Signal Global Dopamine (`global_da`) | Difference |
 |---|---:|---:|---:|
 | **Level 1 Learning-Required (`mb_necessity`, 6 songs)** | **`90.28%`** *(+18.90% gain)* | **`88.20%`** *(+16.93% gain)* | `-2.08%` |
-| **Level 5 Blind 6-Dan (`Alpha → Emik Zeta`)** | **`98.39%`** *(6/6 Clears · Zeta `96.89%`)* | **`97.75%`** *(5/6 Clears · Zeta `95.25%`)* | `-0.64%` |
+| **Level 5 Blind 6-Dan (`Alpha → Zeta`)** | **`98.39%`** *(6/6 Clears · Zeta `96.89%`)* | **`97.75%`** *(5/6 Clears · Zeta `95.25%`)* | `-0.64%` |
 
 Dropping from multi-channel dopamine to one single global broadcast leads to minimal accuracy loss while keeping the learning much more biologically honest — which is why we went with keeping 1-channel dopamine across the 5 levels.
 
@@ -221,7 +221,7 @@ Every connectome, biological dataset, and physics/scoring reference used to buil
 
 ## Replays, Local Play & Technical Docs
 
-- **Watch online (3D Replays & Interactive Demo):** [Level 5 Emik Zeta CLEAR](https://cknisaac.github.io/flynetmania/#dan-zeta-emik-l5-s34-minimal) · [Level 1 Delta CLEAR](https://cknisaac.github.io/flynetmania/#dan-delta-l1) · [Interactive Brain Demo](https://cknisaac.github.io/flynetmania/demo.html) · [All Replays](https://cknisaac.github.io/flynetmania/)
+- **Watch online (3D Neural Telemetry Replays & Interactive Demo):** [Level 1 Zeta (95.64%)](https://cknisaac.github.io/flynetmania/#watch-l1-zeta) · [Level 1 Epsilon CLEAR (97.56%)](https://cknisaac.github.io/flynetmania/#watch-l1-epsilon) · [Level 5 Zeta (95.25%)](https://cknisaac.github.io/flynetmania/#watch-l5-zeta) · [Interactive Brain Demo](https://cknisaac.github.io/flynetmania/demo.html) · [All Levels (5 → 1)](https://cknisaac.github.io/flynetmania/)
 - **Play head-to-head against the fly locally:** `python -m synapses.fly_vs_human_match`
 - **Technical deep-dives:** [Technical Paper / Full Spec](research/TECHNICAL_README.md) · [v2 Study Report](results/v2-global-da-alpha-zeta-001/README.md) · [Project state](PROJECT_STATE.md) · [Model assumptions](research/ASSUMPTIONS.md) · [Comparison with a living fly](research/BIOLOGICAL_COMPARISON.md) · [Detailed Level 1 architecture](research/LEVEL1_COMPLETE_FLY_DETAILED.md)
 
