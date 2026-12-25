@@ -125,7 +125,6 @@
   <header>
     <div>
       <div class="brand">FlyNet - Mania · Latest v2 Replays (Levels 5 → 1)</div>
-      <div class="sub-brand">Strict 1-Channel Global Dopamine · 100% Blind Alpha → Zeta (4 × 10 s Full Neural Telemetry + Real MP3 Audio) · by @cknisaac</div>
     </div>
     <div class="nav-links">
       <a href="demo.html" style="color:var(--mint);font-weight:700">Live Interactive Brain Demo ↗</a>
@@ -141,17 +140,9 @@
         <h1 id="title">Level 1 · Zeta Dan (ζ)</h1>
         <span id="badge" class="badge wall">95.64%</span>
       </div>
-      <p id="desc" class="desc"></p>
-      <div id="jumps" class="jump-row"></div>
+      <div id="jumps" class="jump-row" style="margin-top:12px"></div>
       <div id="compareRow" class="jump-row"></div>
       <div id="stats" class="stats"></div>
-      <footer>
-        <span>Tip: unmute for real song MP3 audio (0.45 s smooth fades between each 10 s Dan map).</span>
-        <span style="display:flex;gap:16px">
-          <a href="https://github.com/cknisaac/flynetmania/tree/main/results">Archive (Earlier v1 Studies) ↗</a>
-          <a id="file" href="#">Open MP4</a>
-        </span>
-      </footer>
     </section>
 
     <nav aria-label="FlyNet v2 Replays by Level">
@@ -1921,8 +1912,6 @@ function selectClip() {
   const badge = document.getElementById("badge");
   badge.textContent = clip.cleared ? `${clip.acc} CLEAR` : `${clip.acc}`;
   badge.className = "badge " + (clip.cleared ? "clear" : "wall");
-  document.getElementById("desc").textContent = clip.desc;
-  document.getElementById("file").href = clip.path;
 
   // 4 x 10s map jump buttons
   const jumps = document.getElementById("jumps");
