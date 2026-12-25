@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Fly-vs-Human 4K osu!mania Arena</title>
+<title>FlyNet - Mania · Fly-vs-Human 4K osu!mania Arena</title>
 <style>
   :root {
     --bg: #070a12;
@@ -259,7 +259,7 @@
     border-radius: 14px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     width: 100%;
-    max-width: 860px;
+    max-width: 920px;
     max-height: 92vh;
     overflow-y: auto;
     padding: 20px 24px;
@@ -272,10 +272,10 @@
   }
   .modal-hdr h2 { font-size: 19px; font-weight: 800; }
   .tabs {
-    display: flex; gap: 8px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
   }
   .tab-btn {
-    flex: 1; padding: 9px 12px; font-size: 13px; border-radius: 8px;
+    flex: 1 1 auto; padding: 8px 10px; font-size: 12px; border-radius: 8px;
     background: #10192b; color: var(--dim);
   }
   .tab-btn.active {
@@ -455,10 +455,10 @@
 
 <header class="topbar">
   <div class="brand">
-    <span class="brand-badge">FLY vs HUMAN</span>
+    <span class="brand-badge">FLYNET - MANIA</span>
     <div>
       <div class="song-title" id="hdrSongTitle">Select a Beatmap</div>
-      <div class="song-meta" id="hdrSongMeta">4K osu!mania OD9 · Phase 8 Pinnacle Optic v7 Ready</div>
+      <div class="song-meta" id="hdrSongMeta">4K osu!mania OD9 · FlyNet v2 Level 1 (163k) &amp; Level 5 (1-Ch global_da) Ready</div>
     </div>
   </div>
   <div class="top-progress">
@@ -557,14 +557,16 @@
   <div class="modal">
     <div class="modal-hdr">
       <div>
-        <h2>4K osu!mania Arena — Match Lobby</h2>
-        <div style="font-size:11px;color:var(--dim);margin-top:2px;">Phase 8 Pinnacle · 98.8% 4-spd · 99.83% FD / 99.94% CC FC MANC 3D · 100% unseen</div>
+        <h2>FlyNet - Mania · 4K osu!mania Arena</h2>
+        <div style="font-size:11px;color:var(--dim);margin-top:2px;">v2 Level 1 Living Fly (163k · 5/6 Dans · 95.64% Zeta) &amp; v2 Level 5 Pure-Bio · Strict 1-Ch global_da</div>
       </div>
       <button id="btnCloseLobby" class="hidden">Return to Arena</button>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" id="tabPool">Practiced Pool (7 Maps)</button>
+      <button class="tab-btn active" id="tabDans">Reform Dans (Alpha → Zeta)</button>
+      <button class="tab-btn" id="tabPool">Practiced Pool (7 Maps)</button>
+      <button class="tab-btn hidden" id="tabExtra">More Songs (8 Maps)</button>
       <button class="tab-btn boss hidden" id="tabBoss">Boss Gauntlet (Blind 8★–10★!)</button>
       <button class="tab-btn" id="tabUnseen">Unseen Human-Pick (Drop .osu)</button>
     </div>
@@ -578,7 +580,7 @@
         <div id="dropzoneWrap" class="hidden">
           <div class="dropzone" id="dropzone">
             <strong>Drop ANY 4K <code>.osu</code> file here or click to browse</strong>
-            <p>Sight-read causally at your chosen scroll speed (20–30).</p>
+            <p>Sight-read causally at your chosen scroll speed (20–34).</p>
             <input type="file" id="osuFileInput" accept=".osu,.txt" class="hidden" />
           </div>
         </div>
@@ -588,22 +590,31 @@
       <div class="cfg-box">
         <div class="field">
           <label>
-            <span>Scroll Speed (<span id="lblSpeed">28</span>)</span>
-            <span id="lblApproach" style="color:var(--cyan);">490 ms approach</span>
+            <span>Scroll Speed (<span id="lblSpeed">34</span>)</span>
+            <span id="lblApproach" style="color:var(--cyan);">404 ms approach</span>
           </label>
-          <input type="range" id="speedSlider" min="20" max="30" step="1" value="28" />
+          <input type="range" id="speedSlider" min="20" max="34" step="1" value="34" />
           <div class="speed-pills" id="speedPills"></div>
         </div>
 
         <div class="field">
-          <label><span>Biological Fly Engine</span></label>
+          <label><span>FlyNet v2 Opponent (Strict 1-Ch global_da)</span><span style="color:var(--emerald);font-weight:700;text-transform:none;">Latest v2</span></label>
+          <div class="seg-toggle" style="grid-template-columns:repeat(3,1fr);">
+            <button class="seg-btn active" data-engine="v2_level1_motor" id="engV2L1Motor">Level 1 v2<br><span style="color:var(--dim);font-weight:400;">163k Living Fly (5/6)</span></button>
+            <button class="seg-btn" data-engine="v2_level1_mb_necessity" id="engV2L1Mb">Level 1 Beatable<br><span style="color:var(--dim);font-weight:400;">mb_necessity (~75%)</span></button>
+            <button class="seg-btn" data-engine="v2_level5_pure_bio" id="engV2L5">Level 5 v2<br><span style="color:var(--dim);font-weight:400;">Pure-Bio 1D (5/6)</span></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label><span>Legacy v1 Engines</span><span style="color:var(--dim);font-weight:400;text-transform:none;">Fast CPU / Pre-v2</span></label>
           <div class="seg-toggle">
-            <button class="seg-btn active" data-engine="level5_v2_fast" id="engFast">Level 5 v2 COBA<br><span style="color:var(--dim);font-weight:400;">Fast CPU (~2–10s)</span></button>
+            <button class="seg-btn" data-engine="level5_v2_fast" id="engFast">Level 5 v2 COBA<br><span style="color:var(--dim);font-weight:400;">Fast CPU (~2–10s)</span></button>
             <button class="seg-btn" data-engine="manc_3d" id="engManc">MANC v1.2.3 + 3D<br><span style="color:var(--dim);font-weight:400;">1,394 VNC + MuJoCo · LN Hold</span></button>
           </div>
         </div>
 
-        <div class="field" id="opticModeField">
+        <div class="field hidden" id="opticModeField">
           <label><span>Optic Lobe</span><span style="color:var(--dim);font-weight:400;text-transform:none;">Frontier 3A</span></label>
           <div class="seg-toggle">
             <button class="seg-btn active" data-optic="v7" id="optV7">Optic v7 (Fast)<br><span style="color:var(--dim);font-weight:400;">4-Strip Causal</span></button>
@@ -619,7 +630,7 @@
           </div>
         </div>
 
-        <div class="field">
+        <div class="field hidden" id="weightsField">
           <label><span>Brain Weights (.npz)</span><span style="color:var(--cyan);font-weight:600;text-transform:none;">Phase 8 Default</span></label>
           <select id="weightsSelect"></select>
         </div>
@@ -707,10 +718,10 @@
   // App state
   const state = {
     catalog: null,
-    mode: "pool", // "pool" | "boss" | "unseen"
-    selectedMapId: "01_aiae_nm",
-    scrollSpeed: 28,
-    engine: "level5_v2_fast",
+    mode: "dan", // "dan" | "pool" | "extra_pool" | "boss" | "unseen"
+    selectedMapId: "dan:dan_alpha",
+    scrollSpeed: 34,
+    engine: "v2_level1_motor",
     opticMode: "v7",
     thoraxMode: "tethered",
     weightsPath: null,
@@ -824,6 +835,18 @@
       if (!state.weightsPath && data.default_weights) {
         state.weightsPath = data.default_weights;
       }
+      // Graceful fallback on fresh clones without v2 study checkpoints/replays
+      const hasV2Avail = (data.v2_engines || []).some((e) => e.available);
+      const hasV2Replay = [
+        ...(data.dan_maps || []),
+        ...(data.pool_maps || []),
+        ...(data.extra_pool_maps || []),
+        ...(data.boss_maps || []),
+      ].some((m) => m.v2_ready && Object.keys(m.v2_ready).length > 0);
+      if (isV2Engine(state.engine) && !hasV2Avail && !hasV2Replay) {
+        state.engine = "level5_v2_fast";
+        state.scrollSpeed = 28;
+      }
       renderLobby();
       $("lobbyStatus").textContent = "Ready. Pick a map and click START MATCH.";
       $("lobbyStatus").classList.remove("err");
@@ -833,16 +856,32 @@
     }
   }
 
+  function isV2Engine(eng) {
+    return eng === "v2_level1_motor" || eng === "v2_level1_mb_necessity" || eng === "v2_level5_pure_bio";
+  }
+
+  function engineDisplayName(eng) {
+    if (eng === "v2_level1_motor") return "Level 1 v2 · Living Fly (163k)";
+    if (eng === "v2_level1_mb_necessity") return "Level 1 v2 · Beatable (mb_necessity)";
+    if (eng === "v2_level5_pure_bio") return "Level 5 v2 · Pure-Bio 1D";
+    if (eng === "manc_3d") return "MANC v1.2.3 + 3D";
+    return "Level 5 v2 COBA";
+  }
+
   function currentMapList() {
     if (!state.catalog) return [];
+    if (state.mode === "dan") return state.catalog.dan_maps || [];
     if (state.mode === "pool") return state.catalog.pool_maps || [];
+    if (state.mode === "extra_pool") return state.catalog.extra_pool_maps || [];
     if (state.mode === "boss") return state.catalog.boss_maps || [];
     return state.catalog.unseen_maps || [];
   }
 
   function selectedMapObj() {
     const all = [
+      ...(state.catalog?.dan_maps || []),
       ...(state.catalog?.pool_maps || []),
+      ...(state.catalog?.extra_pool_maps || []),
       ...(state.catalog?.boss_maps || []),
       ...(state.catalog?.unseen_maps || []),
     ];
@@ -851,16 +890,24 @@
 
   function renderLobby() {
     if (!state.catalog) return;
+    const danMaps = state.catalog.dan_maps || [];
     const poolMaps = state.catalog.pool_maps || [];
+    const extraMaps = state.catalog.extra_pool_maps || [];
     const bossMaps = state.catalog.boss_maps || [];
     const unseenMaps = state.catalog.unseen_maps || [];
     const sightReadMaps = unseenMaps.filter((m) => m.category !== "uploaded");
     const uploadedMaps = unseenMaps.filter((m) => m.category === "uploaded");
 
+    $("tabDans").classList.toggle("hidden", danMaps.length === 0);
+    $("tabExtra").classList.toggle("hidden", extraMaps.length === 0);
     $("tabBoss").classList.toggle("hidden", bossMaps.length === 0);
+    if (state.mode === "dan" && danMaps.length === 0) state.mode = "pool";
+    if (state.mode === "extra_pool" && extraMaps.length === 0) state.mode = "pool";
     if (state.mode === "boss" && bossMaps.length === 0) state.mode = "pool";
 
+    $("tabDans").classList.toggle("active", state.mode === "dan");
     $("tabPool").classList.toggle("active", state.mode === "pool");
+    $("tabExtra").classList.toggle("active", state.mode === "extra_pool");
     $("tabBoss").classList.toggle("active", state.mode === "boss");
     $("tabUnseen").classList.toggle("active", state.mode === "unseen");
     $("dropzoneWrap").classList.toggle("hidden", state.mode !== "unseen");
@@ -868,6 +915,7 @@
     const list = currentMapList();
     if (!list.some((m) => m.id === state.selectedMapId) && list.length > 0) {
       state.selectedMapId = list[0].id;
+      if (list[0].default_speed) state.scrollSpeed = list[0].default_speed;
     }
 
     // Grouped map dropdown with optgroups
@@ -875,30 +923,38 @@
     const optGroupHtml = (label, items) => {
       if (!items.length) return "";
       const opts = items.map((m) => {
-        const starTxt = m.stars != null ? ` (${m.stars.toFixed(2)}★)` : (m.category === "boss" ? " [BOSS]" : "");
+        const starTxt = m.stars != null
+          ? ` (${m.stars.toFixed(2)}★)`
+          : (m.category === "dan" ? " [DAN]" : (m.category === "boss" ? " [BOSS]" : ""));
         return `<option value="${escapeHtml(m.id)}">${escapeHtml(m.artist)} - ${escapeHtml(m.title)} [${escapeHtml(m.version)}]${starTxt}</option>`;
       }).join("");
       return `<optgroup label="${escapeHtml(label)}">${opts}</optgroup>`;
     };
     mapSel.innerHTML = [
+      optGroupHtml("Reform Dans (Alpha → Zeta · v2 Instant!)", danMaps),
       optGroupHtml("Practiced Pool (7 Maps)", poolMaps),
+      optGroupHtml("More Real Songs (8 Maps)", extraMaps),
       optGroupHtml("Boss Gauntlet (Blind 8★–10★!)", bossMaps),
       optGroupHtml("Unseen Sight-Read", sightReadMaps),
       optGroupHtml("Uploaded Charts", uploadedMaps),
     ].join("");
     if (state.selectedMapId) mapSel.value = state.selectedMapId;
-    $("lblMapCount").textContent = `${poolMaps.length + bossMaps.length + unseenMaps.length} maps`;
+    $("lblMapCount").textContent = `${danMaps.length + poolMaps.length + extraMaps.length + bossMaps.length + unseenMaps.length} maps`;
 
     $("mapList").innerHTML = list.map((m) => {
       const sel = m.id === state.selectedMapId ? "selected" : "";
       const isBoss = m.category === "boss";
+      const isDan = m.category === "dan";
       const stars = m.stars != null
         ? `${m.stars.toFixed(2)}★`
-        : (isBoss ? "BOSS 8★–10★" : (m.category === "uploaded" ? "CUSTOM" : "UNSEEN"));
-      const starCls = isBoss ? "star-pill boss" : "star-pill";
+        : (isDan ? "REFORM DAN" : (isBoss ? "BOSS 8★–10★" : (m.category === "uploaded" ? "CUSTOM" : (m.category === "extra_pool" ? "REAL SONG" : "UNSEEN"))));
+      const starCls = (isBoss || isDan) ? "star-pill boss" : "star-pill";
       const durS = Math.round(m.duration_ms / 1000);
       const durStr = `${Math.floor(durS / 60)}:${String(durS % 60).padStart(2, "0")}`;
-      const spdStr = m.available_speeds.length ? `Cached S=${m.available_speeds.join(",")}` : "GPU encode on start";
+      const v2Spds = (m.v2_ready && m.v2_ready[state.engine]) ? m.v2_ready[state.engine] : [];
+      const spdStr = isV2Engine(state.engine)
+        ? (v2Spds.length ? `Instant v2 @ S=${v2Spds.join(",")}` : "Live GPU Sight-Read")
+        : (m.available_speeds.length ? `Cached S=${m.available_speeds.join(",")}` : "GPU encode on start");
       return `
         <div class="map-item ${sel}" data-map-id="${m.id}">
           <div class="map-item-top">
@@ -917,8 +973,15 @@
       el.addEventListener("click", () => {
         state.selectedMapId = el.dataset.mapId;
         const m = selectedMapObj();
-        if (m && m.available_speeds.length && !m.available_speeds.includes(state.scrollSpeed)) {
-          state.scrollSpeed = m.default_speed;
+        if (m) {
+          const v2Spds = (isV2Engine(state.engine) && m.v2_ready && m.v2_ready[state.engine]) ? m.v2_ready[state.engine] : [];
+          if (v2Spds.length && !v2Spds.includes(Number(state.scrollSpeed))) {
+            state.scrollSpeed = v2Spds[0];
+          } else if (m.category === "dan") {
+            state.scrollSpeed = 34;
+          } else if (m.available_speeds.length && !m.available_speeds.includes(Number(state.scrollSpeed))) {
+            state.scrollSpeed = m.default_speed;
+          }
         }
         renderLobby();
       });
@@ -936,11 +999,14 @@
     $("lblSpeed").textContent = state.scrollSpeed;
     const approachMs = Math.round(13720 / state.scrollSpeed);
     const m = selectedMapObj();
-    const cachedSet = new Set(m ? m.available_speeds : []);
+    const v2Spds = (m && isV2Engine(state.engine) && m.v2_ready && m.v2_ready[state.engine]) ? m.v2_ready[state.engine] : [];
+    const cachedSet = new Set(isV2Engine(state.engine) ? v2Spds : (m ? m.available_speeds : []));
     const isCached = cachedSet.has(Number(state.scrollSpeed));
-    $("lblApproach").textContent = `${approachMs} ms · ${isCached ? "Cached CPU" : "GPU Sight-Read"}`;
+    $("lblApproach").textContent = isV2Engine(state.engine)
+      ? `${approachMs} ms · ${isCached ? "Instant 1 ms v2 Replay" : "Live GPU Sight-Read"}`
+      : `${approachMs} ms · ${isCached ? "Cached CPU" : "GPU Sight-Read"}`;
 
-    const speeds = state.catalog.known_speeds || [20, 22, 25, 27, 28, 30];
+    const speeds = state.catalog.known_speeds || [20, 22, 25, 27, 28, 30, 34];
     $("speedPills").innerHTML = speeds.map((s) => {
       const c = cachedSet.has(s) ? "cached" : "";
       const a = Number(state.scrollSpeed) === s ? "active" : "";
@@ -970,10 +1036,17 @@
       });
     });
 
+    const isV2 = isV2Engine(state.engine);
+    $("engV2L1Motor").classList.toggle("active", state.engine === "v2_level1_motor");
+    $("engV2L1Mb").classList.toggle("active", state.engine === "v2_level1_mb_necessity");
+    $("engV2L5").classList.toggle("active", state.engine === "v2_level5_pure_bio");
     $("engFast").classList.toggle("active", state.engine === "level5_v2_fast");
     $("engManc").classList.toggle("active", state.engine === "manc_3d");
     $("optV7").classList.toggle("active", state.opticMode === "v7");
     $("optCoba").classList.toggle("active", state.opticMode === "coba");
+
+    $("opticModeField").classList.toggle("hidden", isV2);
+    $("weightsField").classList.toggle("hidden", isV2);
 
     const isManc = state.engine === "manc_3d";
     $("thoraxModeField").classList.toggle("hidden", !isManc);
@@ -990,7 +1063,9 @@
   }
 
   // Lobby event listeners
+  $("tabDans").addEventListener("click", () => { state.mode = "dan"; state.scrollSpeed = 34; renderLobby(); });
   $("tabPool").addEventListener("click", () => { state.mode = "pool"; renderLobby(); });
+  $("tabExtra").addEventListener("click", () => { state.mode = "extra_pool"; renderLobby(); });
   $("tabBoss").addEventListener("click", () => { state.mode = "boss"; renderLobby(); });
   $("tabUnseen").addEventListener("click", () => { state.mode = "unseen"; renderLobby(); });
   $("mapSelect").addEventListener("change", (e) => {
@@ -998,10 +1073,17 @@
     state.selectedMapId = id;
     const m = selectedMapObj();
     if (m) {
-      if (m.category === "pool") state.mode = "pool";
+      if (m.category === "dan") state.mode = "dan";
+      else if (m.category === "pool") state.mode = "pool";
+      else if (m.category === "extra_pool") state.mode = "extra_pool";
       else if (m.category === "boss") state.mode = "boss";
       else state.mode = "unseen";
-      if (m.available_speeds.length && !m.available_speeds.includes(state.scrollSpeed)) {
+      const v2Spds = (isV2Engine(state.engine) && m.v2_ready && m.v2_ready[state.engine]) ? m.v2_ready[state.engine] : [];
+      if (v2Spds.length && !v2Spds.includes(Number(state.scrollSpeed))) {
+        state.scrollSpeed = v2Spds[0];
+      } else if (m.category === "dan") {
+        state.scrollSpeed = 34;
+      } else if (m.available_speeds.length && !m.available_speeds.includes(Number(state.scrollSpeed))) {
         state.scrollSpeed = m.default_speed;
       }
     }
@@ -1018,6 +1100,9 @@
     $("lblOffset").textContent = (state.audioOffsetMs >= 0 ? "+" : "") + state.audioOffsetMs;
   });
   $("chkAutoDemo").addEventListener("change", (e) => { state.autoDemo = e.target.checked; });
+  $("engV2L1Motor").addEventListener("click", () => { state.engine = "v2_level1_motor"; renderLobby(); });
+  $("engV2L1Mb").addEventListener("click", () => { state.engine = "v2_level1_mb_necessity"; renderLobby(); });
+  $("engV2L5").addEventListener("click", () => { state.engine = "v2_level5_pure_bio"; renderLobby(); });
   $("engFast").addEventListener("click", () => { state.engine = "level5_v2_fast"; renderLobby(); });
   $("engManc").addEventListener("click", () => { state.engine = "manc_3d"; renderLobby(); });
   $("optV7").addEventListener("click", () => { state.opticMode = "v7"; renderLobby(); });
@@ -1091,8 +1176,8 @@
   async function startPreparedFlow() {
     const btn = $("btnStartMatch");
     btn.disabled = true;
-    const engName = state.engine === "manc_3d" ? "MANC v1.2.3 + 3D MuJoCo" : "Level 5 v2 COBA";
-    $("lobbyStatus").textContent = `Simulating ${engName} brain causally...`;
+    const engName = engineDisplayName(state.engine);
+    $("lobbyStatus").textContent = `Preparing ${engName} (instant if cached, live GPU if unseen)...`;
     $("lobbyStatus").classList.remove("err");
 
     try {
@@ -1399,18 +1484,29 @@
     state.maxLnDurMs = maxLnDurMs;
     const starsStr = m.stars != null ? ` · ${m.stars.toFixed(2)}★` : "";
     const audioBadge = m.audio_source === "real_song" ? "Real Audio" : "Synth Audio";
-    const opticLabel = m.optic_mode === "coba" ? "185-Cell COBA" : (m.optic_mode === "legacy" ? "Legacy Optic" : "Optic v7");
-    const thoraxLabel = m.engine === "manc_3d" ? (m.thorax_mode === "compliant" ? "Compliant 2-DoF" : "Tethered") : null;
-    const opticPillCls = m.optic_mode === "coba" ? "arena-pill coba" : "arena-pill";
+    const opticLabel = m.optic_mode === "coba_v2_281"
+      ? "281-Cell COBA v2"
+      : (m.optic_mode === "coba_201"
+        ? "201-Cell COBA"
+        : (m.optic_mode === "coba" ? "185-Cell COBA" : (m.optic_mode === "legacy" ? "Legacy Optic" : "Optic v7")));
+    const thoraxLabel = m.engine === "manc_3d"
+      ? (m.thorax_mode === "compliant" ? "Compliant 2-DoF" : "Tethered")
+      : (m.thorax_mode === "sixlegs_hill_3d" ? "6 Hill-Muscle Legs" : null);
+    const opticPillCls = (m.optic_mode === "coba" || m.optic_mode === "coba_v2_281" || m.optic_mode === "coba_201") ? "arena-pill coba" : "arena-pill";
     const thoraxPillHtml = thoraxLabel ? `<span class="arena-pill ${m.thorax_mode === "compliant" ? "compliant" : ""}">${escapeHtml(thoraxLabel)}</span>` : "";
     $("hdrSongTitle").innerHTML = `${escapeHtml(m.artist)} - ${escapeHtml(m.title)} [${escapeHtml(m.version)}]${escapeHtml(starsStr)} <span class="${opticPillCls}">${escapeHtml(opticLabel)}</span>${thoraxPillHtml}`;
     $("hdrSongMeta").textContent = `${m.bpm} BPM · OD${m.od} · S=${m.scroll_speed} (${m.approach_ms}ms) · ${audioBadge}`;
     $("humanLabel").textContent = state.autoDemo ? "HUMAN (AUTO-DEMO)" : "HUMAN";
-    const engName = m.engine === "manc_3d" ? "MANC v1.2.3 + 3D" : "Level 5 v2 COBA";
-    $("vsEngineBadge").textContent = m.brain_profile ? `${engName} · ${opticLabel} · ${m.brain_profile}` : `${engName} · ${opticLabel}`;
-    $("forceModeBadge").textContent = m.telemetry.contact_force_mode === "mujoco_3d"
-      ? (m.thorax_mode === "compliant" ? "50 Hz · MuJoCo 3D Compliant" : "50 Hz · MuJoCo 3D (N)")
-      : "50 Hz · 1D VNC Force";
+    const engName = engineDisplayName(m.engine);
+    $("flyLabel").textContent = isV2Engine(m.engine) ? engName.toUpperCase() : "BIOLOGICAL FLY";
+    $("vsEngineBadge").textContent = m.brain_profile ? `${engName} · ${m.brain_profile}` : `${engName} · ${opticLabel}`;
+    $("forceModeBadge").textContent = m.telemetry.contact_force_mode === "recorded_1ms_v2_events"
+      ? "50 Hz · Recorded 1 ms v2 Events"
+      : (m.telemetry.contact_force_mode === "live_v2_gpu_events"
+        ? "50 Hz · Live v2 GPU Sight-Read"
+        : (m.telemetry.contact_force_mode === "mujoco_3d"
+          ? (m.thorax_mode === "compliant" ? "50 Hz · MuJoCo 3D Compliant" : "50 Hz · MuJoCo 3D (N)")
+          : "50 Hz · 1D VNC Force"));
 
     state.humanDownKeys = [false, false, false, false];
     state.humanActivePressStart = [null, null, null, null];
@@ -2009,9 +2105,15 @@
     const h = scored.human_score;
     const f = scored.fly_score;
     const m = state.match;
-    const opticTag = m.optic_mode === "coba" ? "185-Cell COBA" : (m.optic_mode === "legacy" ? "Legacy Optic" : "Optic v7");
-    const thoraxTag = m.engine === "manc_3d" ? ` · ${m.thorax_mode === "compliant" ? "Compliant 2-DoF" : "Tethered"}` : "";
-    $("summaryMapMeta").textContent = `${m.title} [${m.version}] · S=${m.scroll_speed} · ${opticTag}${thoraxTag}`;
+    const opticTag = m.optic_mode === "coba_v2_281"
+      ? "281-Cell COBA v2"
+      : (m.optic_mode === "coba_201"
+        ? "201-Cell COBA"
+        : (m.optic_mode === "coba" ? "185-Cell COBA" : (m.optic_mode === "legacy" ? "Legacy Optic" : "Optic v7")));
+    const thoraxTag = m.engine === "manc_3d"
+      ? ` · ${m.thorax_mode === "compliant" ? "Compliant 2-DoF" : "Tethered"}`
+      : (m.thorax_mode === "sixlegs_hill_3d" ? " · 6 Hill-Muscle Legs" : "");
+    $("summaryMapMeta").textContent = `${m.title} [${m.version}] · ${engineDisplayName(m.engine)} · S=${m.scroll_speed} · ${opticTag}${thoraxTag}`;
 
     const banner = $("winnerBanner");
     if (scored.winner === "human") {

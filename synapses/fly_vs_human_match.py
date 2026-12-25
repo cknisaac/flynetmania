@@ -153,7 +153,78 @@ BOSS_SLUGS: tuple[str, ...] = (
     "sendan_170",
 )
 
-KNOWN_SPEEDS: tuple[int, ...] = (20, 22, 25, 27, 28, 30)
+DAN_MAPS_ROOT = Path("runs/osu-dan-maps")
+DAN_CHARTS_DIR = DAN_MAPS_ROOT / "charts"
+DAN_AUDIO_DIR = DAN_MAPS_ROOT / "audio"
+DAN_STREAMS_S34_DIR = DAN_MAPS_ROOT / "streams_s34"
+DAN_OPTIC_V7_S34_DIR = DAN_MAPS_ROOT / "optic_v7_s34"
+DAN_SLUGS: tuple[str, ...] = (
+    "dan_alpha",
+    "dan_beta",
+    "dan_gamma",
+    "dan_delta",
+    "dan_epsilon",
+    "dan_zeta_emik",
+)
+
+EXTRA_POOL_CHARTS_DIR = USER_MAPS_ROOT / "charts"
+EXTRA_POOL_SLUGS: tuple[str, ...] = (
+    "08_archive_zip_novice",
+    "09_archive_zip_adv",
+    "10_archive_zip_grav",
+    "11_shiawase_3",
+    "12_lagtrain_cs_insane",
+    "13_lagtrain_delayed",
+    "14_cyber_inductance_nb4",
+    "15_cyber_inductance_nb4_11x",
+)
+
+V2_STUDY_ROOT = Path("runs/final-global-da-alpha-zeta-001")
+V2_EVENTS_DIR = V2_STUDY_ROOT / "events"
+V2_ARENA_CACHE_DIR = V2_STUDY_ROOT / "arena_cache"
+V2_L1_MOTOR_NPZ = V2_STUDY_ROOT / "l1_v2_motor" / "trained_l1_v2_motor_global_da.npz"
+V2_L1_MB_NEC_NPZ = V2_STUDY_ROOT / "l1_v2_mb_necessity" / "trained_l1_v2_mb_necessity_global_da.npz"
+V2_L5_PURE_BIO_NPZ = V2_STUDY_ROOT / "l5_v2_option_b_motor" / "l5_v2_option_b_global_da.npz"
+
+V2_PLAYING_DN_NAMES: tuple[str, ...] = ("DNg13_L", "DNa01_L", "DNg13_R", "DNa01_R")
+V2_DN_HUD_CHANNELS: tuple[dict[str, Any], ...] = tuple(
+    {
+        "key_idx": int(k),
+        "dn_name": V2_PLAYING_DN_NAMES[k],
+        "lane": int(KEY_TO_LANE[k]),
+        "arena_key": KEY_LABELS[k],
+    }
+    for k in (2, 0, 3, 1)  # Screen Lane 0..3: DNg13_R, DNg13_L, DNa01_R, DNa01_L
+)
+
+V2_ENGINE_SPECS: dict[str, dict[str, Any]] = {
+    "v2_level1_motor": {
+        "label": "Level 1 v2 · Living Fly (163k, motor)",
+        "profile": "FlyNet v2 Level 1 · 139k Brain + 23.6k MANC + 6 Legs + Arista + World (1-Ch global_da)",
+        "event_prefix": "L1_v2_motor_global_da",
+        "weights_path": V2_L1_MOTOR_NPZ,
+        "optic_mode": "coba_v2_281",
+        "thorax_mode": "sixlegs_hill_3d",
+    },
+    "v2_level1_mb_necessity": {
+        "label": "Level 1 v2 · Living Fly (Beatable, mb_necessity)",
+        "profile": "FlyNet v2 Level 1 · Learning-Required Mode (0.70x vision, 1-Ch global_da)",
+        "event_prefix": "L1_v2_mb_necessity_global_da",
+        "weights_path": V2_L1_MB_NEC_NPZ,
+        "optic_mode": "coba_v2_281",
+        "thorax_mode": "sixlegs_hill_3d",
+    },
+    "v2_level5_pure_bio": {
+        "label": "Level 5 v2 · Pure-Bio 1D (global_da)",
+        "profile": "FlyNet v2 Level 5 · ~1,030-Cell COBA-2C + 201-COBA Optic + Strict Dale (1-Ch global_da)",
+        "event_prefix": "L5_v2_option_b_global_da",
+        "weights_path": V2_L5_PURE_BIO_NPZ,
+        "optic_mode": "coba_201",
+        "thorax_mode": "1d_switch",
+    },
+}
+
+KNOWN_SPEEDS: tuple[int, ...] = (20, 22, 25, 27, 28, 30, 34)
 TELEMETRY_BIN_MS: int = 20  # 50 Hz downsampled 4-DN firing + contact force HUD
 MAX_CACHED_MATCHES: int = 12
 MAX_CACHED_AUDIO_PCM: int = 8
@@ -441,6 +512,8 @@ def _candidate_stream_dirs(scroll_speed: float) -> list[Path]:
         dirs.append(_repo_path(STREAMS_S25_DIR))
     elif s_int == 30:
         dirs.append(_repo_path(STREAMS_S30_DIR))
+    elif s_int == 34:
+        dirs.append(_repo_path(DAN_STREAMS_S34_DIR))
     dirs.append(_repo_path(STREAMS_INTERP_DIR))
     dirs.append(_repo_path(STREAMS_CUSTOM_DIR))
     return dirs
@@ -631,7 +704,7 @@ def _find_extracted_chart_audio(chart: OsuChart, slug: str | None = None, osu_te
     """Locate real song audio in `runs/osu-user-maps/audio` or `runs/osu-boss-maps/audio` or chart headers."""
     valid_exts = (".mp3", ".ogg", ".wav", ".flac")
     if slug and _is_safe_relative_audio_name(slug) and Path(slug).name == slug:
-        for audio_dir in (_repo_path(AUDIO_DIR), _repo_path(BOSS_AUDIO_DIR)):
+        for audio_dir in (_repo_path(AUDIO_DIR), _repo_path(BOSS_AUDIO_DIR), _repo_path(DAN_AUDIO_DIR)):
             if audio_dir.exists():
                 audio_root = audio_dir.resolve()
                 for ext in valid_exts:
@@ -983,11 +1056,65 @@ def _surrogate_contact_force_5ms(
     return force
 
 
+def _surrogate_dn_hz_from_events(
+    downs_per_key: list[np.ndarray],
+    n_frames: int,
+) -> np.ndarray:
+    """Build causal 5 ms DN burst envelopes (Hz) aligned ~15 ms before recorded 1 ms key downs."""
+    hz = np.zeros((n_frames, 4), dtype=np.float32)
+    for k in range(4):
+        dk = downs_per_key[k]
+        for d_val in dk:
+            f0 = max(0, int(round((float(d_val) - 15.0) / 5.0)))
+            f1 = min(n_frames, f0 + 9)
+            if f1 > f0:
+                t_rel = np.arange(f1 - f0, dtype=np.float32) * 5.0
+                pulse = 115.0 * np.exp(-t_rel / 18.0)
+                hz[f0:f1, k] = np.maximum(hz[f0:f1, k], pulse)
+    return hz
+
+
+def _find_v2_recorded_events_npz(
+    engine: str,
+    slug: str,
+    chart_digest: str,
+    scroll_speed: float,
+) -> Path | None:
+    """Locate an exact 1 ms recorded `v2` event `.npz` (study archive or arena cache)."""
+    spec = V2_ENGINE_SPECS.get(engine)
+    if spec is None:
+        return None
+    s_int = int(round(float(scroll_speed)))
+    ev_dir = _repo_path(V2_EVENTS_DIR)
+    cand_study = ev_dir / f"{spec['event_prefix']}_{slug}_S{s_int}.npz"
+    if cand_study.is_file():
+        return cand_study
+    cache_dir = _repo_path(V2_ARENA_CACHE_DIR)
+    cand_cache = cache_dir / f"{engine}_{slug}_{chart_digest[:10]}_S{s_int}.npz"
+    if cand_cache.is_file():
+        return cand_cache
+    return None
+
+
+def _available_v2_recorded_speeds(slug: str, chart_digest: str) -> dict[str, list[int]]:
+    """Return speeds per `v2` engine that have instant pre-recorded 1 ms event `.npz` logs."""
+    out: dict[str, list[int]] = {}
+    for eng in V2_ENGINE_SPECS:
+        spds = [
+            s for s in KNOWN_SPEEDS
+            if _find_v2_recorded_events_npz(eng, slug, chart_digest, float(s)) is not None
+        ]
+        if spds:
+            out[eng] = spds
+    return out
+
+
 def _downsample_telemetry(
     dn_rate_hz_5ms: np.ndarray,
     contact_n_5ms: np.ndarray,
     *,
     bin_ms: int = TELEMETRY_BIN_MS,
+    channels: tuple[dict[str, Any], ...] | list[dict[str, Any]] = DN_HUD_CHANNELS,
 ) -> dict[str, Any]:
     """Downsample 5 ms `(200 Hz)` neural & contact force arrays to `50 Hz` (`20 ms`)."""
     frames_per_bin = max(1, bin_ms // 5)
@@ -1007,7 +1134,7 @@ def _downsample_telemetry(
         "dt_ms": int(frames_per_bin * 5),
         "hz": float(1000.0 / (frames_per_bin * 5)),
         "n_samples": int(n_bins),
-        "channels": list(DN_HUD_CHANNELS),
+        "channels": list(channels),
         "dn_hz_by_key": [
             [round(float(v), 1) for v in dn_out[:, k]]
             for k in range(4)
@@ -1040,6 +1167,8 @@ class MatchBackend:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._pool_charts: dict[str, tuple[OsuChart, float]] = {}
+        self._extra_pool_charts: dict[str, OsuChart] = {}
+        self._dan_charts: dict[str, OsuChart] = {}
         self._boss_charts: dict[str, OsuChart] = {}
         self._unseen_chart: OsuChart | None = None
         self._uploaded_charts: OrderedDict[str, dict[str, Any]] = OrderedDict()
@@ -1060,6 +1189,26 @@ class MatchBackend:
                     p = pool_dir / fname
                     if p.exists():
                         self._pool_charts[slug] = (parse_osu_4k(p), float(stars))
+            if not self._extra_pool_charts:
+                extra_dir = _repo_path(EXTRA_POOL_CHARTS_DIR)
+                if extra_dir.exists():
+                    for slug in EXTRA_POOL_SLUGS:
+                        p = extra_dir / f"{slug}.osu"
+                        if p.exists():
+                            try:
+                                self._extra_pool_charts[slug] = parse_osu_4k(p)
+                            except Exception:
+                                continue
+            if not self._dan_charts:
+                dan_dir = _repo_path(DAN_CHARTS_DIR)
+                if dan_dir.exists():
+                    for slug in DAN_SLUGS:
+                        p = dan_dir / f"{slug}.osu"
+                        if p.exists():
+                            try:
+                                self._dan_charts[slug] = parse_osu_4k(p)
+                            except Exception:
+                                continue
             if not self._boss_charts:
                 boss_charts_dir = _repo_path(BOSS_CHARTS_DIR)
                 if boss_charts_dir.exists():
@@ -1110,6 +1259,8 @@ class MatchBackend:
         optic_dirs = [_repo_path(OPTIC_V7_DIR)]
         if abs(float(scroll_speed) - 28.0) < 1e-6:
             optic_dirs.append(_repo_path(BOSS_OPTIC_V7_S28_DIR))
+        elif abs(float(scroll_speed) - 34.0) < 1e-6:
+            optic_dirs.append(_repo_path(DAN_OPTIC_V7_S34_DIR))
         raw_v7 = None
         for odir in optic_dirs:
             if not odir.exists():
@@ -1152,9 +1303,13 @@ class MatchBackend:
             spd for spd in KNOWN_SPEEDS
             if _find_cached_stream_files(chart, slug_for_streams, float(spd)) is not None
         ]
+        v2_ready = _available_v2_recorded_speeds(slug_for_streams, chart.digest())
         n_lns = sum(1 for n in chart.notes if n.is_ln)
         n_taps = len(chart.notes) - n_lns
-        default_speed = 28 if 28 in avail_speeds else (avail_speeds[0] if avail_speeds else 28)
+        if category == "dan":
+            default_speed = 34
+        else:
+            default_speed = 28 if 28 in avail_speeds else (avail_speeds[0] if avail_speeds else 28)
         return {
             "id": map_id,
             "slug": slug_for_streams,
@@ -1172,6 +1327,7 @@ class MatchBackend:
             "duration_ms": int(chart.duration_ms + chart.lead_in_ms),
             "lead_in_ms": int(chart.lead_in_ms),
             "available_speeds": avail_speeds,
+            "v2_ready": v2_ready,
             "default_speed": default_speed,
         }
 
@@ -1179,6 +1335,8 @@ class MatchBackend:
         self._ensure_pool_loaded()
         with self._lock:
             pool_snapshot = list(self._pool_charts.items())
+            extra_pool_snapshot = list(self._extra_pool_charts.items())
+            dan_snapshot = list(self._dan_charts.items())
             boss_snapshot = list(self._boss_charts.items())
             unseen_chart = self._unseen_chart
             uploaded_snapshot = list(self._uploaded_charts.items())
@@ -1192,6 +1350,26 @@ class MatchBackend:
                 slug_for_streams=slug,
             )
             for slug, (chart, stars) in pool_snapshot
+        ]
+        extra_pool_items = [
+            self._chart_summary(
+                f"extra:{slug}",
+                chart,
+                stars=None,
+                category="extra_pool",
+                slug_for_streams=slug,
+            )
+            for slug, chart in extra_pool_snapshot
+        ]
+        dan_items = [
+            self._chart_summary(
+                f"dan:{slug}",
+                chart,
+                stars=None,
+                category="dan",
+                slug_for_streams=slug,
+            )
+            for slug, chart in dan_snapshot
         ]
         boss_items = [
             self._chart_summary(
@@ -1226,13 +1404,25 @@ class MatchBackend:
             )
 
         weights = discover_weight_files()
+        v2_engines = [
+            {
+                "id": eng_id,
+                "label": spec["label"],
+                "profile": spec["profile"],
+                "available": _repo_path(spec["weights_path"]).is_file(),
+            }
+            for eng_id, spec in V2_ENGINE_SPECS.items()
+        ]
         return {
             "ok": True,
             "pool_maps": pool_items,
+            "extra_pool_maps": extra_pool_items,
+            "dan_maps": dan_items,
             "boss_maps": boss_items,
             "unseen_maps": unseen_items,
             "weights": weights,
             "default_weights": weights[0]["path"] if weights else None,
+            "v2_engines": v2_engines,
             "known_speeds": list(KNOWN_SPEEDS),
             "lane_to_key": list(LANE_TO_KEY),
             "key_to_lane": list(KEY_TO_LANE),
@@ -1241,6 +1431,7 @@ class MatchBackend:
             "ln_tail_windows": list(LN_TAIL_WINDOWS),
             "lazer_weights": [float(x) for x in LAZER_WEIGHTS],
             "dn_hud_channels": list(DN_HUD_CHANNELS),
+            "v2_dn_hud_channels": list(V2_DN_HUD_CHANNELS),
         }
 
     def upload_osu(self, osu_text: str, filename: str = "custom.osu", scroll_speed: float = 28.0) -> dict[str, Any]:
@@ -1276,6 +1467,18 @@ class MatchBackend:
             if map_id in self._pool_charts:
                 ch, st = self._pool_charts[map_id]
                 return map_id, ch, st, None
+            if map_id.startswith("extra:"):
+                eslug = map_id[len("extra:") :]
+                if eslug in self._extra_pool_charts:
+                    return eslug, self._extra_pool_charts[eslug], None, None
+            if map_id in self._extra_pool_charts:
+                return map_id, self._extra_pool_charts[map_id], None, None
+            if map_id.startswith("dan:"):
+                dslug = map_id[len("dan:") :]
+                if dslug in self._dan_charts:
+                    return dslug, self._dan_charts[dslug], None, None
+            if map_id in self._dan_charts:
+                return map_id, self._dan_charts[map_id], None, None
             if map_id.startswith("boss:"):
                 bslug = map_id[len("boss:") :]
                 if bslug in self._boss_charts:
@@ -1308,6 +1511,273 @@ class MatchBackend:
             raise FileNotFoundError("No trained .npz weight files found under results/")
         return _repo_path(Path(weights[0]["path"]))
 
+    def _prepare_v2_match(
+        self,
+        *,
+        map_id: str,
+        slug: str,
+        chart: OsuChart,
+        stars: float | None,
+        osu_text: str | None,
+        scroll_speed: float,
+        engine: str,
+        max_sim_ms: int | None,
+        t0: float,
+    ) -> dict[str, Any]:
+        """Prepare a FlyNet - Mania `v2` Level 1 or Level 5 match (instant replay or isolated GPU run)."""
+        spec = V2_ENGINE_SPECS[engine]
+        spd = float(scroll_speed)
+        approach_ms, _v_px_per_ms = scroll_speed_geometry(spd)
+        digest = chart.digest()
+
+        ev_npz = _find_v2_recorded_events_npz(engine, slug, digest, spd)
+        used_recorded = ev_npz is not None
+        tmp_ev_npz: Path | None = None
+        if ev_npz is None:
+            w_req = _repo_path(spec["weights_path"])
+            if not w_req.is_file():
+                raise FileNotFoundError(
+                    f"Missing FlyNet v2 checkpoint for {engine}: {spec['weights_path']}"
+                )
+            if max_sim_ms is not None and int(max_sim_ms) > 0:
+                # Never pollute the full-song disk cache with a partial clipped run
+                fd, tmp_name = tempfile.mkstemp(suffix=".npz", prefix=f"fly_v2_{engine}_")
+                os.close(fd)
+                tmp_ev_npz = Path(tmp_name)
+                ev_npz = tmp_ev_npz
+            else:
+                cache_dir = _repo_path(V2_ARENA_CACHE_DIR)
+                cache_dir.mkdir(parents=True, exist_ok=True)
+                s_int = int(round(spd))
+                ev_npz = cache_dir / f"{engine}_{slug}_{digest[:10]}_S{s_int}.npz"
+            self._run_v2_engine_subprocess(
+                engine=engine,
+                chart=chart,
+                slug=slug,
+                scroll_speed=spd,
+                out_npz=ev_npz,
+                osu_text=osu_text,
+                max_sim_ms=max_sim_ms,
+            )
+
+        try:
+            with np.load(ev_npz) as z:
+                lead_in_ms = int(z["lead_in_ms"])
+                downs_raw = [np.asarray(z[f"downs_{k}"], dtype=np.float64) for k in range(4)]
+                ups_raw = [np.asarray(z[f"ups_{k}"], dtype=np.float64) for k in range(4)]
+        finally:
+            if tmp_ev_npz is not None and tmp_ev_npz.exists():
+                tmp_ev_npz.unlink(missing_ok=True)
+
+        full_duration_ms = int(chart.duration_ms + lead_in_ms)
+        if max_sim_ms is not None and int(max_sim_ms) > 0:
+            duration_ms = min(full_duration_ms, max(5, int(max_sim_ms)))
+        else:
+            max_ev_ms = max(
+                (int(math.ceil(float(u[-1]))) for u in ups_raw if len(u)),
+                default=full_duration_ms,
+            )
+            duration_ms = max(full_duration_ms, max_ev_ms + 50)
+        sim_frames = max(1, int(math.ceil(duration_ms / 5.0)))
+        duration_ms = sim_frames * 5
+
+        downs_per_key = [d[d <= duration_ms] for d in downs_raw]
+        ups_per_key = [
+            np.minimum(u[: len(d)], float(duration_ms)) if len(u) >= len(d) else np.minimum(d + 40.0, float(duration_ms))
+            for d, u in zip(downs_per_key, ups_raw)
+        ]
+
+        chart_eval = chart
+        if max_sim_ms is not None and int(max_sim_ms) > 0:
+            cutoff = float(duration_ms - lead_in_ms)
+            clipped_notes = tuple(n for n in chart.notes if (n.start_ms + lead_in_ms) <= duration_ms)
+            chart_eval = OsuChart(
+                title=chart.title,
+                artist=chart.artist,
+                creator=chart.creator,
+                version=chart.version,
+                circle_size=chart.circle_size,
+                overall_difficulty=chart.overall_difficulty,
+                timing_points=chart.timing_points,
+                notes=clipped_notes,
+                duration_ms=max(1, int(round(cutoff))),
+                source_path=chart.source_path,
+            )
+
+        fly_score = score_osu_4k(chart_eval, downs_per_key, ups_per_key, lead_in_ms=lead_in_ms)
+        fly_judgments = compute_detailed_judgment_timeline(
+            chart_eval,
+            downs_per_key,
+            ups_per_key,
+            lead_in_ms=lead_in_ms,
+            duration_ms=duration_ms,
+        )
+        dn_rate_hz_5ms = _surrogate_dn_hz_from_events(downs_per_key, sim_frames)
+        contact_n_5ms = _surrogate_contact_force_5ms(downs_per_key, ups_per_key, sim_frames)
+        telemetry = _downsample_telemetry(
+            dn_rate_hz_5ms,
+            contact_n_5ms,
+            bin_ms=TELEMETRY_BIN_MS,
+            channels=V2_DN_HUD_CHANNELS,
+        )
+        telemetry["contact_force_mode"] = (
+            "recorded_1ms_v2_events" if used_recorded else "live_v2_gpu_events"
+        )
+        telemetry["optic_mode"] = spec["optic_mode"]
+        telemetry["thorax_mode"] = spec["thorax_mode"]
+
+        fly_events_by_lane: list[dict[str, list[int]]] = []
+        for lane in range(4):
+            k = LANE_TO_KEY[lane]
+            fly_events_by_lane.append(
+                {
+                    "lane": lane,
+                    "key": int(k),
+                    "downs_ms": [int(round(float(x))) for x in downs_per_key[k]],
+                    "ups_ms": [int(round(float(x))) for x in ups_per_key[k]],
+                }
+            )
+
+        notes_payload = [
+            {
+                "id": idx,
+                "lane": int(n.lane),
+                "start_ms": round(float(n.start_ms), 2),
+                "end_ms": round(float(n.end_ms), 2),
+                "hit_ms": round(float(n.start_ms + lead_in_ms), 2),
+                "end_hit_ms": round(float(n.end_ms + lead_in_ms), 2),
+                "is_ln": bool(n.is_ln),
+            }
+            for idx, n in enumerate(chart_eval.notes)
+        ]
+
+        r_seed = 8500 + (sum(ord(c) for c in slug) + int(round(spd))) % 100
+        wav_bytes, audio_source = build_synced_wav_bytes(
+            chart_eval,
+            duration_ms,
+            lead_in_ms=lead_in_ms,
+            slug=slug,
+            osu_text=osu_text,
+            seed=r_seed,
+        )
+
+        w_rel = _rel_str(_repo_path(spec["weights_path"]))
+        match_id = uuid.uuid4().hex[:12]
+        with self._lock:
+            self._matches[match_id] = {
+                "chart": chart_eval,
+                "lead_in_ms": lead_in_ms,
+                "duration_ms": duration_ms,
+                "scroll_speed": spd,
+                "engine": engine,
+                "optic_mode": spec["optic_mode"],
+                "thorax_mode": spec["thorax_mode"],
+                "weights_path": w_rel,
+                "brain_profile": spec["profile"],
+                "fly_score": fly_score,
+                "wav_bytes": wav_bytes,
+            }
+            while len(self._matches) > MAX_CACHED_MATCHES:
+                self._matches.popitem(last=False)
+
+        prep_wall_s = round(time.perf_counter() - t0, 3)
+        return {
+            "ok": True,
+            "match_id": match_id,
+            "map_id": map_id,
+            "slug": slug,
+            "title": chart_eval.title,
+            "artist": chart_eval.artist,
+            "version": chart_eval.version,
+            "stars": stars,
+            "bpm": round(float(chart_eval.bpm), 1),
+            "od": round(float(chart_eval.overall_difficulty), 1),
+            "engine": engine,
+            "optic_mode": spec["optic_mode"],
+            "thorax_mode": spec["thorax_mode"],
+            "weights_path": w_rel,
+            "brain_profile": spec["profile"],
+            "cached_stream": used_recorded,
+            "recorded_replay": used_recorded,
+            "audio_source": audio_source,
+            "audio_url": f"/api/audio/{match_id}",
+            "prep_wall_s": prep_wall_s,
+            "lead_in_ms": lead_in_ms,
+            "scroll_speed": spd,
+            "approach_ms": round(float(approach_ms), 2),
+            "duration_ms": int(duration_ms),
+            "lane_to_key": list(LANE_TO_KEY),
+            "od9_windows": list(OD9_WINDOWS),
+            "ln_tail_windows": list(LN_TAIL_WINDOWS),
+            "lazer_weights": [float(x) for x in LAZER_WEIGHTS],
+            "notes": notes_payload,
+            "fly_events_by_lane": fly_events_by_lane,
+            "fly_judgments": fly_judgments,
+            "fly_score": fly_score,
+            "telemetry": telemetry,
+        }
+
+    def _run_v2_engine_subprocess(
+        self,
+        *,
+        engine: str,
+        chart: OsuChart,
+        slug: str,
+        scroll_speed: float,
+        out_npz: Path,
+        osu_text: str | None = None,
+        max_sim_ms: int | None = None,
+    ) -> None:
+        """Run a FlyNet `v2` Level 1 or Level 5 engine in a clean isolated GPU subprocess."""
+        tmp_osu: Path | None = None
+        src_path = Path(chart.source_path) if chart.source_path and Path(chart.source_path).exists() else None
+        if src_path is None:
+            if osu_text is None:
+                raise RuntimeError("Cannot sight-read in-memory chart without osu_text or source_path")
+            fd, tmp_name = tempfile.mkstemp(suffix=".osu", prefix="fly_v2_")
+            os.close(fd)
+            tmp_osu = Path(tmp_name)
+            tmp_osu.write_text(osu_text, encoding="utf8")
+            src_path = tmp_osu
+        try:
+            env = dict(os.environ)
+            env.pop("CUDA_VISIBLE_DEVICES", None)
+            env.setdefault("VISUAL_KC_CACHE", ".cache/visual-002")
+            env.setdefault("PYTHONPATH", str(REPO_ROOT))
+            cmd = [
+                sys.executable,
+                "-m",
+                "synapses.fly_vs_human_match",
+                "--run-v2-engine",
+                engine,
+                "--osu-path",
+                str(src_path),
+                "--slug",
+                slug,
+                "--scroll-speed",
+                f"{float(scroll_speed):.4f}",
+                "--out-npz",
+                str(out_npz),
+            ]
+            if max_sim_ms is not None and int(max_sim_ms) > 0:
+                cmd.extend(["--max-sim-ms", str(int(max_sim_ms))])
+            proc = subprocess.run(
+                cmd,
+                cwd=str(REPO_ROOT),
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if proc.returncode != 0:
+                err_msg = (proc.stderr or proc.stdout or "Unknown v2 GPU error").strip()
+                raise RuntimeError(f"FlyNet v2 ({engine}) live run failed: {err_msg[-700:]}")
+        finally:
+            if tmp_osu is not None and tmp_osu.exists():
+                tmp_osu.unlink(missing_ok=True)
+        if not out_npz.is_file():
+            raise RuntimeError(f"FlyNet v2 ({engine}) subprocess did not produce {out_npz}")
+
     def prepare_match(
         self,
         *,
@@ -1320,8 +1790,22 @@ class MatchBackend:
         thorax_mode: str = "tethered",
     ) -> dict[str, Any]:
         t0 = time.perf_counter()
-        if engine not in ("level5_v2_fast", "manc_3d"):
-            raise ValueError(f"Invalid engine {engine!r}; expected 'level5_v2_fast' or 'manc_3d'")
+        valid_engines = ("level5_v2_fast", "manc_3d", *V2_ENGINE_SPECS.keys())
+        if engine not in valid_engines:
+            raise ValueError(f"Invalid engine {engine!r}; expected one of {valid_engines}")
+        if engine in V2_ENGINE_SPECS:
+            slug, chart, stars, osu_text = self._resolve_chart_entry(map_id)
+            return self._prepare_v2_match(
+                map_id=map_id,
+                slug=slug,
+                chart=chart,
+                stars=stars,
+                osu_text=osu_text,
+                scroll_speed=scroll_speed,
+                engine=engine,
+                max_sim_ms=max_sim_ms,
+                t0=t0,
+            )
         if optic_mode not in ("v7", "coba"):
             raise ValueError(f"Invalid optic_mode {optic_mode!r}; expected 'v7' or 'coba'")
         if thorax_mode not in ("tethered", "compliant"):
@@ -1855,17 +2339,240 @@ def _run_encode_only(osu_path: Path, scroll_speed: float, cache_dir: Path, tag: 
     )
 
 
+def _run_v2_engine_cli(
+    engine: str,
+    osu_path: Path,
+    slug: str,
+    scroll_speed: float,
+    out_npz: Path,
+    *,
+    max_sim_ms: int | None = None,
+) -> None:
+    """Isolated GPU worker executing frozen FlyNet `v2` Level 1 or Level 5 on any 4K `.osu` chart."""
+    import torch
+
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA GPU is required to run uncached FlyNet v2 models live.")
+
+    for extra_dir in (
+        REPO_ROOT / "runs" / "v2-bilateral-option-b",
+        REPO_ROOT / "runs" / "final-global-da-alpha-zeta-001",
+        REPO_ROOT / "runs" / "osu-dan-maps",
+    ):
+        if extra_dir.exists() and str(extra_dir) not in sys.path:
+            sys.path.insert(0, str(extra_dir))
+
+    chart = parse_osu_4k(osu_path)
+    spd = float(scroll_speed)
+    enc = _load_cached_stream(chart, slug, spd, verify_sha=False)
+    if enc is None:
+        enc = _encode_uncached_chart_gpu(chart, slug, spd)
+
+    lead_in_ms = int(enc["lead_in_ms"])
+    total_frames = int(enc["frames"]) if int(enc["frames"]) > 0 else len(enc["kc_l"])
+    sim_frames = (
+        min(total_frames, max(1, int(math.ceil(int(max_sim_ms) / 5.0))))
+        if (max_sim_ms is not None and int(max_sim_ms) > 0)
+        else total_frames
+    )
+    duration_ms = sim_frames * 5
+    kc_l = np.asarray(enc["kc_l"][:sim_frames], dtype=np.float32)
+    kc_r = np.asarray(enc["kc_r"][:sim_frames], dtype=np.float32)
+    dn4 = np.asarray(enc["dn4"][:sim_frames], dtype=np.float32)
+
+    # Load or extract Optic v7 4-strip features
+    optic_dirs = [_repo_path(OPTIC_V7_DIR)]
+    if abs(spd - 28.0) < 1e-6:
+        optic_dirs.append(_repo_path(BOSS_OPTIC_V7_S28_DIR))
+    elif abs(spd - 34.0) < 1e-6:
+        optic_dirs.append(_repo_path(DAN_OPTIC_V7_S34_DIR))
+    v7 = None
+    for odir in optic_dirs:
+        if not odir.exists():
+            continue
+        try:
+            v7 = load_cached_optic_v7_stream(chart, slug, spd, cache_dir=odir, verify_sha=False)
+            break
+        except (FileNotFoundError, ValueError, OSError, KeyError):
+            continue
+    if v7 is None:
+        eye, _yx, _dev = get_boxeye(device="cuda")
+        v7 = extract_multistrip_from_chart(chart, scroll_speed=spd, boxeye=eye)
+    s_hit = _align_strip_frames(v7["s_hit"], sim_frames)
+    s_pre = _align_strip_frames(v7["s_pre"], sim_frames)
+    s_mid = _align_strip_frames(v7["s_mid"], sim_frames)
+    s_hi = _align_strip_frames(v7["s_hi"], sim_frames)
+
+    if engine == "v2_level5_pure_bio":
+        from phase7a_v2_level5_level4_global_da import (
+            V2OptionBLevel5GPU,
+            make_v2_option_b_fast_conn,
+        )
+        from synapses.coba_optic_lobe import COBA_OPTIC_DEFAULT_CFG
+        from synapses.level5_pure_bio_v2 import (
+            build_pure_bio_cfg,
+            load_pure_bio_weights_npz,
+        )
+
+        w_state, meta = load_pure_bio_weights_npz(_repo_path(V2_L5_PURE_BIO_NPZ))
+        cfg = build_pure_bio_cfg(meta["cfg"])
+        cb = compute_coba_optic_streams(dn4, s_hit, s_pre, s_mid, s_hi, COBA_OPTIC_DEFAULT_CFG)
+        d4_eff = np.ascontiguousarray(cb["dn4_eff"], dtype=np.float32)
+        t4_eff = np.ascontiguousarray(cb["tonic4_signed"], dtype=np.float32)
+        aud = synthesize_chart_audio_1ms(chart, duration_ms, lead_in_ms=lead_in_ms, seed=7201).astype(np.float32)
+
+        conns = load_v2_connectomes()
+        v2_fc = make_v2_option_b_fast_conn(prepare_fast_connectomes(conns))
+        eng = V2OptionBLevel5GPU(1, connectomes=conns, v2_fast_conn=v2_fc)
+        ep = {
+            "targets_per_key": [np.zeros(0, dtype=np.int64)] * 4,
+            "ln_intervals_per_key": [np.zeros((0, 2), dtype=np.int64)] * 4,
+            "seed": 7201,
+            "rng_seed": 720134,
+            "regime": "global_da",
+            "training": False,
+            "init_state": w_state,
+            "cfg": cfg,
+            "visual_off": False,
+        }
+        res = eng.run_shared_batch(
+            [ep],
+            kc_l=kc_l,
+            kc_r=kc_r,
+            aud_band=aud,
+            dn4_shared=d4_eff,
+            tonic4_shared=t4_eff,
+        )[0]
+        downs = [np.asarray(d, dtype=np.float64) for d in res["downs"]]
+        ups = [np.asarray(u, dtype=np.float64) for u in res["ups"]]
+    else:
+        from v2_option_b_fly import create_v2_option_b_fly
+        from synapses.arista_audition import SAMPLE_RATE as ARISTA_SR, transduce_audio_arista
+        from synapses.stage3_train import finalize_key_events
+        from synapses.wave2_gates import world as build_world_senses
+        from synapses.wave2_streams import _prepare_visual, parse_osu_audio_lead_in_ms, probe_audio_start_time_s
+        from synapses.wave2_study import load_weight_state
+        import imageio_ffmpeg
+
+        is_mb = engine == "v2_level1_mb_necessity"
+        vg = (0.336, 0.252, 0.336, 0.252) if is_mb else (0.48, 0.36, 0.48, 0.36)
+        w_npz = _repo_path(V2_L1_MB_NEC_NPZ if is_mb else V2_L1_MOTOR_NPZ)
+        w_dict = load_weight_state(w_npz)
+
+        cns, w_sh, fly = create_v2_option_b_fly(
+            mode="global_da",
+            gk=(7.0, 4.5, 7.0, 4.5),
+            visual_gain=vg,
+            equalize_vnc_right=True,
+        )
+        strips = {"s_hit": s_hit, "s_pre": s_pre, "s_mid": s_mid, "s_hi": s_hi}
+        enc_clip = {
+            "kc_l": kc_l,
+            "kc_r": kc_r,
+            "dn4": dn4,
+            "tonic4": np.asarray(enc["tonic4"][:sim_frames], dtype=np.float32),
+            "lead_in_ms": lead_in_ms,
+        }
+        vis = _prepare_visual(
+            cns.brain_anatomy, w_sh, fly.brain, slug, chart, enc_clip, strips=strips, scroll_speed=spd
+        )
+        n_frames_vis = int(vis["n_frames"])
+        n_ms_vis = n_frames_vis * 5
+
+        # Real MP3/OGG mechanical arista audio if available, else None
+        audio_sp = None
+        src_audio = _find_extracted_chart_audio(chart, slug=slug)
+        if src_audio is not None:
+            try:
+                ff = imageio_ffmpeg.get_ffmpeg_exe()
+                st = probe_audio_start_time_s(src_audio, ffmpeg_exe=ff)
+                lead_extra = parse_osu_audio_lead_in_ms(chart)
+                skew = 5
+                n_ms_raw = n_ms_vis + skew
+                total_samples = int(round((n_ms_raw / 1000.0) * ARISTA_SR))
+                proc = subprocess.run(
+                    [ff, "-v", "error", "-i", str(src_audio), "-ac", "1", "-ar", str(ARISTA_SR), "-f", "f32le", "pipe:1"],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    check=True,
+                )
+                raw = np.frombuffer(proc.stdout, dtype=np.float32)
+                trim = int(round(st * ARISTA_SR))
+                if 0 < trim < len(raw):
+                    raw = raw[trim:]
+                pcm = np.zeros(total_samples, dtype=np.float32)
+                off = int(round(((lead_in_ms + int(lead_extra)) / 1000.0) * ARISTA_SR))
+                if off < total_samples:
+                    avail = min(len(raw), total_samples - off)
+                    if avail > 0:
+                        pcm[off : off + avail] = raw[:avail]
+                jo = transduce_audio_arista(pcm, seed=8100)
+                audio_sp = np.asarray(jo["spikes"][skew : skew + n_ms_vis], dtype=bool)
+            except Exception:
+                audio_sp = None
+
+        sen_cpu = build_world_senses(cns, n_ms_vis, 8100 + 5000)
+        fly.reset(rng_seed=8100)
+        fly.set_plastic_state(w_dict)
+        vis_gpu = vis["vis_gpu"]
+        ton_signed = vis["tonic4_signed"]
+        aud_chunk = None
+        wld_chunk = None
+        for f in range(n_frames_vis):
+            j = 5 * (f % 2000)
+            if j == 0:
+                if audio_sp is not None:
+                    aud_chunk = torch.from_numpy(audio_sp[5 * f : 5 * (f + 2000)]).cuda()
+                wld_chunk = torch.from_numpy(sen_cpu[5 * f : 5 * (f + 2000)]).cuda()
+            fly.step_5ms(
+                vis_gpu[f],
+                optic_tonic4=ton_signed[f],
+                audio_5ms=aud_chunk[j : j + 5] if audio_sp is not None else None,
+                world_senses_5ms=wld_chunk[j : j + 5],
+                reward_us_5ms=None,
+                learn=False,
+            )
+        downs, ups = finalize_key_events(fly, n_frames_vis)
+
+    out_npz.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"lead_in_ms": np.array(int(lead_in_ms), dtype=np.int64)}
+    for k in range(4):
+        payload[f"downs_{k}"] = np.asarray(downs[k], dtype=np.float64)
+        payload[f"ups_{k}"] = np.asarray(ups[k], dtype=np.float64)
+    tmp_npz = out_npz.with_name(out_npz.stem + ".tmp.npz")
+    np.savez_compressed(tmp_npz, **payload)
+    os.replace(tmp_npz, out_npz)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Live Playable Fly-vs-Human 4K osu!mania Match Server")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
-    # Internal helper flags for isolated GPU stream encoding of uncached .osu maps
+    # Internal helper flags for isolated GPU stream encoding & v2 engine sight-reads
     parser.add_argument("--encode-only", type=str, default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--run-v2-engine", type=str, default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--osu-path", type=str, default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--slug", type=str, default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--out-npz", type=str, default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--max-sim-ms", type=int, default=None, help=argparse.SUPPRESS)
     parser.add_argument("--scroll-speed", type=float, default=28.0, help=argparse.SUPPRESS)
     parser.add_argument("--cache-dir", type=str, default=None, help=argparse.SUPPRESS)
     parser.add_argument("--tag", type=str, default=None, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+
+    if args.run_v2_engine:
+        if not args.osu_path or not args.out_npz:
+            raise ValueError("--run-v2-engine requires --osu-path and --out-npz")
+        _run_v2_engine_cli(
+            args.run_v2_engine,
+            Path(args.osu_path),
+            args.slug or Path(args.osu_path).stem,
+            args.scroll_speed,
+            Path(args.out_npz),
+            max_sim_ms=args.max_sim_ms,
+        )
+        return
 
     if args.encode_only:
         cdir = Path(args.cache_dir) if args.cache_dir else _repo_path(STREAMS_CUSTOM_DIR)

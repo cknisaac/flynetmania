@@ -881,3 +881,53 @@ def test_p1_17_p1_18_ui_html_fixes_present(match_server):
     assert 'window.addEventListener("blur"' in html
     assert 'm.optic_mode === "legacy" ? "Legacy Optic"' in html
     assert "state.audioOffsetMs || 0" in html
+
+
+def test_v2_level1_and_level5_dan_replays_cpu_only(match_server):
+    """Verify FlyNet - Mania v2 Level 1 (motor & mb_necessity) and Level 5 Dan catalog + instant replays (CPU-only)."""
+    dan_alpha = Path("runs/osu-dan-maps/charts/dan_alpha.osu")
+    ev_l1 = Path("runs/final-global-da-alpha-zeta-001/events/L1_v2_motor_global_da_dan_alpha_S34.npz")
+    if not (dan_alpha.exists() and ev_l1.exists()):
+        pytest.skip("v2 Dan charts/events not present locally")
+
+    base_url, _ = match_server
+    cuda_was_init = torch.cuda.is_initialized()
+
+    st_cat, _hdrs, c_body = _http_get(f"{base_url}/api/catalog")
+    assert st_cat == 200
+    cat = json.loads(c_body.decode("utf8"))
+    dan_ids = [m["id"] for m in cat["dan_maps"]]
+    assert dan_ids == [
+        "dan:dan_alpha",
+        "dan:dan_beta",
+        "dan:dan_gamma",
+        "dan:dan_delta",
+        "dan:dan_epsilon",
+        "dan:dan_zeta_emik",
+    ]
+    v2_ids = [e["id"] for e in cat["v2_engines"]]
+    assert v2_ids == ["v2_level1_motor", "v2_level1_mb_necessity", "v2_level5_pure_bio"]
+    assert [c["dn_name"] for c in cat["v2_dn_hud_channels"]] == [
+        "DNg13_R",
+        "DNg13_L",
+        "DNa01_R",
+        "DNa01_L",
+    ]
+
+    for eng, exp_acc, exp_misses in (
+        ("v2_level1_motor", 0.9977, 6),
+        ("v2_level1_mb_necessity", 0.7985, 1867),
+        ("v2_level5_pure_bio", 0.9900, 81),
+    ):
+        st, match = _http_post_json(
+            f"{base_url}/api/prepare_match",
+            {"map_id": "dan:dan_alpha", "scroll_speed": 34, "engine": eng},
+        )
+        assert st == 200
+        assert match["ok"] is True
+        assert match["recorded_replay"] is True
+        assert match["audio_source"] == "real_song"
+        assert abs(match["fly_score"]["combined_lazer_acc"] - exp_acc) <= 0.0002
+        assert int(match["fly_score"]["misses"]) == exp_misses
+
+    _assert_no_new_cuda(cuda_was_init)
