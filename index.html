@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FlyNet - Mania · 4K Dan ~ REFORM ~ (Alpha → Zeta) 3D Replays</title>
+<title>FlyNet - Mania · Levels 5 → 1 Neural Telemetry Replays</title>
 <style>
   :root {
     color-scheme: dark;
@@ -22,88 +22,114 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); }
-  .wrap { max-width: 1500px; margin: auto; padding: clamp(14px, 2.6vw, 38px); }
+  .wrap { max-width: 1520px; margin: auto; padding: clamp(14px, 2.4vw, 34px); }
   header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px;
+    border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px;
   }
   .brand { font-weight: 800; text-transform: uppercase; letter-spacing: .13em; color: var(--mint); font-size: 14px; }
   .sub-brand { font-size: 12.5px; color: var(--dim); margin-top: 2px; }
   .nav-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 14px; }
   a { color: #a9cfff; text-underline-offset: 4px; text-decoration: none; }
   a:hover { text-decoration: underline; }
-  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 31%); gap: clamp(20px, 2.5vw, 36px); align-items: start; }
-  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 33%); gap: clamp(18px, 2.4vw, 32px); align-items: start; }
+  @media (max-width: 1020px) { main { grid-template-columns: 1fr; } }
 
   video {
     display: block; width: 100%; aspect-ratio: 16 / 9;
     background: #040911; border-radius: 12px; border: 1px solid var(--border);
   }
   .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 6px; }
-  h1 { font-size: clamp(20px, 2.1vw, 30px); line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(20px, 2.1vw, 28px); line-height: 1.2; margin: 0; }
   .badge {
     font-size: 11.5px; font-weight: 800; letter-spacing: .06em; padding: 3px 9px;
     border-radius: 6px; text-transform: uppercase;
   }
-  .badge.clear { background: rgba(52, 211, 153, 0.2); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.5); }
+  .badge.clear { background: rgba(52, 211, 153, 0.18); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.5); }
   .badge.wall { background: rgba(251, 191, 36, 0.16); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.45); }
   .desc { color: var(--dim); margin: 0 0 14px; font-size: 14px; }
 
-  .jump-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; }
-  .jump-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin-right: 2px; }
+  .jump-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+  .jump-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin-right: 2px; font-weight: 700; }
   .jump-btn {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 6px 11px; font: inherit; font-size: 12.5px; cursor: pointer;
+    border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 12.5px; cursor: pointer;
     transition: border-color .12s, background .12s;
   }
   .jump-btn:hover { border-color: var(--cyan); background: #1c314d; }
+  .jump-btn.active { border-color: var(--mint); background: #14363a; color: var(--mint); font-weight: 700; }
 
   .stats {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px;
-    margin-bottom: 14px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 8px;
+    margin: 14px 0;
   }
   .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
   .stat .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); }
-  .stat .v { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .stat .v { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
 
   footer {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    color: var(--dim); font-size: 13.5px; padding-top: 10px; border-top: 1px solid var(--border);
+    color: var(--dim); font-size: 13px; padding-top: 10px; border-top: 1px solid var(--border);
   }
 
   nav {
     background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    max-height: calc(100vh - 120px); overflow-y: auto;
   }
-  nav h2 {
-    font-size: 11.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--dim);
-    margin: 0 0 8px; padding: 0 6px;
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
   }
-  nav h2.sec { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .filt-btn {
+    flex: 1 1 auto; background: var(--card); color: var(--dim); border: 1px solid var(--border);
+    border-radius: 7px; padding: 5px 8px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .filt-btn:hover { color: var(--text); border-color: #3d5d85; }
+  .filt-btn.active { background: #14363a; border-color: var(--mint); color: var(--mint); }
+
+  .lvl-group {
+    border: 1px solid #1e314b; border-radius: 10px; background: #0c1524;
+    margin-bottom: 10px; overflow: hidden;
+  }
+  .lvl-group:last-child { margin-bottom: 0; }
+  .lvl-hdr {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 9px 11px; background: #122036; border-bottom: 1px solid #1e314b;
+    cursor: pointer; user-select: none;
+  }
+  .lvl-hdr-left { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; }
+  .lvl-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .lvl-clears { font-size: 11px; color: var(--dim); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .lvl-list { padding: 4px; }
+  .lvl-group.collapsed .lvl-list { display: none; }
+  .lvl-group.collapsed .lvl-hdr { border-bottom: none; }
+
   nav a {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 9px 10px; color: inherit; text-decoration: none; border-radius: 8px;
-    font-size: 13.5px; margin-bottom: 2px; transition: background .12s;
+    padding: 7px 9px; color: inherit; text-decoration: none; border-radius: 7px;
+    font-size: 13px; margin-bottom: 2px; transition: background .12s;
   }
   nav a:hover { background: #1b2d44; text-decoration: none; }
-  nav a[aria-current] { color: var(--mint); background: #14363a; font-weight: 600; }
+  nav a[aria-current="true"] { color: var(--mint); background: #14363a; font-weight: 600; }
   .clip-meta { display: flex; flex-direction: column; min-width: 0; }
-  .clip-sub { font-size: 11.5px; color: var(--dim); font-weight: 400; }
-  nav a[aria-current] .clip-sub { color: #a7e9da; }
+  .clip-sub { font-size: 11px; color: var(--dim); font-weight: 400; }
+  nav a[aria-current="true"] .clip-sub { color: #a7e9da; }
   .clip-right { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
   .clip-acc { font-size: 12.5px; font-weight: 700; display: block; }
-  time { color: var(--dim); font-size: 11.5px; display: block; }
+  time { color: var(--dim); font-size: 11px; display: block; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <div class="brand">FlyNet - Mania · 4K Dan ~ REFORM ~ (Alpha → Zeta)</div>
-      <div class="sub-brand">163,194-slot Stage 3 Living Fly (139,248 FlyWire Brain + 23,665 MANC VNC + 6 MuJoCo Legs + 359 Arista + 4,056 World) · Strict 1-Ch global_da · 100% Blind Sight-Read · by @cknisaac</div>
+      <div class="brand">FlyNet - Mania · Latest v2 Replays (Levels 5 → 1)</div>
+      <div class="sub-brand">Strict 1-Channel Global Dopamine · 100% Blind Alpha → Zeta (4 × 10 s Full Neural Telemetry + Real MP3 Audio) · by @cknisaac</div>
     </div>
     <div class="nav-links">
       <a href="demo.html" style="color:var(--mint);font-weight:700">Live Interactive Brain Demo ↗</a>
-      <a href="https://github.com/cknisaac/flynetmania/tree/main/results/dan-reform-alpha-epsilon-001">Dan Benchmark Study ↗</a>
+      <a href="https://github.com/cknisaac/flynetmania/tree/main/results/v2-global-da-alpha-zeta-001">v2 Study Report ↗</a>
       <a href="https://github.com/cknisaac/flynetmania">GitHub ↗</a>
     </div>
   </header>
@@ -112,221 +138,1710 @@
     <section>
       <video id="player" controls playsinline muted autoplay preload="metadata" aria-labelledby="title"></video>
       <div class="title-row">
-        <h1 id="title">Delta Dan (δ) · Level 1 Living Fly</h1>
-        <span id="badge" class="badge clear">96.44% CLEAR</span>
+        <h1 id="title">Level 1 · Zeta Dan (ζ)</h1>
+        <span id="badge" class="badge wall">95.64%</span>
       </div>
       <p id="desc" class="desc"></p>
-      <div id="jumps" class="jump-row" hidden></div>
+      <div id="jumps" class="jump-row"></div>
+      <div id="compareRow" class="jump-row"></div>
       <div id="stats" class="stats"></div>
       <footer>
-        <span>Tip: unmute for real song MP3 audio (starts at 50% volume).</span>
+        <span>Tip: unmute for real song MP3 audio (0.45 s smooth fades between each 10 s Dan map).</span>
         <span style="display:flex;gap:16px">
-          <a id="report" href="https://github.com/cknisaac/flynetmania/tree/main/results/dan-reform-alpha-epsilon-001">View Dan Study</a>
+          <a href="https://github.com/cknisaac/flynetmania/tree/main/results">Archive (Earlier v1 Studies) ↗</a>
           <a id="file" href="#">Open MP4</a>
         </span>
       </footer>
     </section>
 
-    <nav aria-label="4K Dan ~ REFORM ~ recordings">
-      <h2>Full 7–8 Min Blind Dan Marathons (Alpha → Zeta)</h2>
-      <div id="navFull"></div>
-      <h2 class="sec">Cross-Level Showcases (L5 · L4 · L2 · Side-by-Side)</h2>
-      <div id="navHighlights"></div>
+    <nav aria-label="FlyNet v2 Replays by Level">
+      <div class="filter-bar" id="filterBar">
+        <button class="filt-btn active" data-filter="all">All</button>
+        <button class="filt-btn" data-filter="5">L5</button>
+        <button class="filt-btn" data-filter="4">L4</button>
+        <button class="filt-btn" data-filter="3">L3</button>
+        <button class="filt-btn" data-filter="2">L2</button>
+        <button class="filt-btn" data-filter="1">L1</button>
+      </div>
+      <div id="navLevels"></div>
     </nav>
   </main>
 </div>
 
 <script>
+const LEVELS = [
+  {
+    "num": 5,
+    "key": "L5",
+    "title": "Level 5 · Compact Brain + 1D Switch",
+    "short": "Level 5 (1D Switch)",
+    "color": "#a78bfa",
+    "blurb": "Tiny ~1,030-neuron core circuit with 1D switches directly (no spinal cord or 3D legs).",
+    "clears": 5
+  },
+  {
+    "num": 4,
+    "key": "L4",
+    "title": "Level 4 · Compact Brain + Same 6 Legs",
+    "short": "Level 4 (Compact + 6 Legs)",
+    "color": "#fbbf24",
+    "blurb": "Tiny ~1,030-neuron core circuit driving the exact same 23.6k MANC spinal cord & 6 Hill-muscle 3D legs.",
+    "clears": 3
+  },
+  {
+    "num": 3,
+    "key": "L3",
+    "title": "Level 3 · Vision-Only Full Brain + 6 Legs",
+    "short": "Level 3 (Vision Only)",
+    "color": "#6fb5ff",
+    "blurb": "Full 139k FlyWire brain + 23.6k MANC spinal cord + 6 muscle legs with compound-eye vision only.",
+    "clears": 5
+  },
+  {
+    "num": 2,
+    "key": "L2",
+    "title": "Level 2 · Audiovisual (Vision + Hearing)",
+    "short": "Level 2 (Vision + Hearing)",
+    "color": "#38bdf8",
+    "blurb": "Full 139k brain + 23.6k spinal cord + 6 muscle legs + real MP3 mechanical arista hearing (359 neurons).",
+    "clears": 5
+  },
+  {
+    "num": 1,
+    "key": "L1",
+    "title": "Level 1 · Full Living Fly",
+    "short": "Level 1 (Full Living Fly)",
+    "color": "#76efd3",
+    "blurb": "Complete 163k CNS: 139k FlyWire brain + 23.6k MANC cord + 6 muscle legs + vision + real MP3 hearing + 4,056 ambient room senses.",
+    "clears": 5
+  }
+];
 const CLIPS = [
   {
-    id: "dan-zeta-emik-l5-s34-minimal",
-    group: "full",
-    title: "Reform Zeta Dan (ζ · Emik Pack 4) · Minimalist Pro View (96.89% CLEAR)",
-    navTitle: "Zeta Dan (ζ · Emik) · Minimalist 3D CLEAR",
-    navSub: "Fly webcam + centered 4K chart · Vertex BETA / Weird Autumn / Finixe / Angel dust",
-    acc: "96.89%",
-    cleared: true,
-    dur: "7:47",
-    path: "replays/dan/dan_zeta_emik_L5_S34_minimalist_FULL.mp4",
-    desc: "Clean minimalist streamer-view cut of the full 7:47 OD9 blind sight-read of modern Dan ~ REFORM ~ SAMPLE Pack 4 Zeta (Vertex BETA / Weird Autumn 1.4x / Finixe 1.1x / Angel dust — 10,824 notes, 50 peak NPS, 4,014 <100ms gaps) by Level 5 Pure-Bio v2 at S=34. Centered 4K chart, 3D MuJoCo fly webcam on the left, osu! pie timer & judgments on the right. Full neural/VNC telemetry version right below.",
-    stats: { "OD9 Acc": "96.89% CLEAR", "300+ Share": "97.09%", "Misses": "306 / 11,186", "Excess": "14 (0.0013/n)", "Timing": "+7.98 ± 8.25 ms", "Scroll / Peak": "S=34 (50 NPS)" },
-    archs: [
-      { name: "Jack (Vertex BETA)", s: 0.0, acc: "96.06%", m: 91, nps: 24.8 },
-      { name: "Tech (Weird Autumn)", s: 102.2, acc: "94.80%", m: 89, nps: 26.3 },
-      { name: "Speed (Finixe)", s: 181.6, acc: "97.81%", m: 60, nps: 21.1 },
-      { name: "Stamina (Angel dust)", s: 326.0, acc: "97.81%", m: 66, nps: 25.5 }
+    "id": "l5-alpha",
+    "level": 5,
+    "dan": "alpha",
+    "danName": "Alpha",
+    "greek": "α",
+    "title": "Level 5 · Alpha Dan (α)",
+    "navTitle": "Alpha (α)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 81 misses",
+    "acc": "99.00%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L5_alpha_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 5 · Compact Brain + 1D Switch's 100% blind Alpha Dan marathon (9,487 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit with 1D switches directly (no spinal cord or 3D legs).",
+    "stats": {
+      "Full Dan Acc": "99.00% CLEAR",
+      "Exact Keys": "97.09%",
+      "Misses": "81 / 9,487",
+      "Excess": "2",
+      "Max Combo": "1,168",
+      "Timing": "+8.08 ± 5.25 ms",
+      "Density": "19.2 NPS (peak 30)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "97.59%",
+        "m": 50,
+        "nps": 19.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.03%",
+        "m": 12,
+        "nps": 20.1
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.68%",
+        "m": 5,
+        "nps": 18.4
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.47%",
+        "m": 14,
+        "nps": 21.9
+      }
     ]
   },
   {
-    id: "dan-zeta-emik-l5-s34",
-    group: "full",
-    title: "Reform Zeta Dan (ζ · Emik Pack 4) · Full Neural Telemetry (S=34)",
-    navTitle: "Zeta Dan (ζ · Emik) · Full Telemetry (S=34)",
-    navSub: "423 KC Strict Dale + live DN/MANC/Force traces · Full 7:46 blind",
-    acc: "96.89%",
-    cleared: true,
-    dur: "7:46",
-    path: "replays/dan/dan_zeta_emik_L5_pure_bio_S34_FULL.mp4",
-    desc: "Full neural & VNC telemetry view of the 7:46 continuous OD9 blind sight-read of modern Dan ~ REFORM ~ SAMPLE Pack 4 Zeta (Vertex BETA / Weird Autumn 1.4x / Finixe 1.1x / Angel dust — 10,824 notes, 23.21 mean NPS, 50 peak NPS, 4,014 <100ms gaps) by Level 5 Pure-Bio v2 at S=34. Clears Zeta at 96.89% (Jack 96.06%, Tech 94.80%, Speed 97.81%, Stamina 97.81%, only 14 excess presses, ΔRot +44.59 pp).",
-    stats: { "OD9 Acc": "96.89% CLEAR", "300+ Share": "97.09%", "Misses": "306 / 11,186", "Excess": "14 (0.0013/n)", "Timing": "+7.98 ± 8.25 ms", "Scroll / Peak": "S=34 (50 NPS)" },
-    archs: [
-      { name: "Jack (Vertex BETA)", s: 0.0, acc: "96.06%", m: 91, nps: 24.8 },
-      { name: "Tech (Weird Autumn)", s: 102.2, acc: "94.80%", m: 89, nps: 26.3 },
-      { name: "Speed (Finixe)", s: 181.6, acc: "97.81%", m: 60, nps: 21.1 },
-      { name: "Stamina (Angel dust)", s: 326.0, acc: "97.81%", m: 66, nps: 25.5 }
+    "id": "l5-beta",
+    "level": 5,
+    "dan": "beta",
+    "danName": "Beta",
+    "greek": "β",
+    "title": "Level 5 · Beta Dan (β)",
+    "navTitle": "Beta (β)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 97 misses",
+    "acc": "98.71%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L5_beta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 5 · Compact Brain + 1D Switch's 100% blind Beta Dan marathon (8,700 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit with 1D switches directly (no spinal cord or 3D legs).",
+    "stats": {
+      "Full Dan Acc": "98.71% CLEAR",
+      "Exact Keys": "93.76%",
+      "Misses": "97 / 8,700",
+      "Excess": "0",
+      "Max Combo": "622",
+      "Timing": "+8.29 ± 5.27 ms",
+      "Density": "18.9 NPS (peak 38)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "98.31%",
+        "m": 35,
+        "nps": 20.6
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "98.55%",
+        "m": 30,
+        "nps": 18.9
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.01%",
+        "m": 15,
+        "nps": 19.8
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.04%",
+        "m": 17,
+        "nps": 19.6
+      }
     ]
   },
   {
-    id: "dan-delta-l1",
-    group: "full",
-    title: "Delta Dan (δ) · Level 1 Living Fly",
-    navTitle: "Delta Dan (δ) · 4th Marathon",
-    navSub: "163k Living Fly · Full 7:33 blind sight-read",
-    acc: "96.44%",
-    cleared: true,
-    dur: "7:33",
-    path: "replays/dan/dan_delta_L1_living_fly.mp4",
-    desc: "Full 7:33 continuous OD9 blind sight-read by the 163,194-slot Stage 3 Living Fly (strict 1-channel global_da). Clears Delta Dan at 96.44% (Speed 98.75%, Stamina 98.63%, 0 / 1,303 runaway DNs).",
-    stats: { "OD9 Acc": "96.44% CLEAR", "Exact Keys": "85.55%", "Misses": "319 / 10,517", "Max Combo": "637", "Timing": "+6.13 ± 10.23 ms", "Density": "23.3 NPS (peak 40)" },
-    archs: [
-      { name: "Jack", s: 0.8, acc: "91.80%", m: 146, nps: 22.0 },
-      { name: "Tech", s: 95.15, acc: "95.10%", m: 112, nps: 24.6 },
-      { name: "Speed", s: 210.31, acc: "98.75%", m: 34, nps: 23.6 },
-      { name: "Stamina", s: 348.37, acc: "98.63%", m: 27, nps: 26.2 }
+    "id": "l5-gamma",
+    "level": 5,
+    "dan": "gamma",
+    "danName": "Gamma",
+    "greek": "γ",
+    "title": "Level 5 · Gamma Dan (γ)",
+    "navTitle": "Gamma (γ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 104 misses",
+    "acc": "98.71%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L5_gamma_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 5 · Compact Brain + 1D Switch's 100% blind Gamma Dan marathon (9,392 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit with 1D switches directly (no spinal cord or 3D legs).",
+    "stats": {
+      "Full Dan Acc": "98.71% CLEAR",
+      "Exact Keys": "91.53%",
+      "Misses": "104 / 9,392",
+      "Excess": "0",
+      "Max Combo": "430",
+      "Timing": "+8.94 ± 5.29 ms",
+      "Density": "20.9 NPS (peak 35)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "97.29%",
+        "m": 50,
+        "nps": 23.1
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.00%",
+        "m": 16,
+        "nps": 19.7
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.00%",
+        "m": 12,
+        "nps": 17.4
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.19%",
+        "m": 26,
+        "nps": 24.7
+      }
     ]
   },
   {
-    id: "dan-alpha-l1",
-    group: "full",
-    title: "Alpha Dan (α) · Level 1 Living Fly",
-    navTitle: "Alpha Dan (α) · 1st Marathon",
-    navSub: "163k Living Fly · Full 8:15 blind sight-read",
-    acc: "98.11%",
-    cleared: true,
-    dur: "8:15",
-    path: "replays/dan/dan_alpha_L1_living_fly.mp4",
-    desc: "Full 8:15 blind sight-read of 4K Dan ~ REFORM ~ Alpha by the complete Level 1 Living Fly. Clears all four archetypes above 97.3% with only 85 misses out of 9,487 targets.",
-    stats: { "OD9 Acc": "98.11% CLEAR", "Exact Keys": "95.18%", "Misses": "85 / 9,487", "Max Combo": "473", "Timing": "+4.78 ± 12.74 ms", "Density": "19.2 NPS (peak 30)" },
-    archs: [
-      { name: "Jack", s: 0.0, acc: "97.38%", m: 19, nps: 19.0 },
-      { name: "Tech", s: 125.03, acc: "97.96%", m: 17, nps: 20.1 },
-      { name: "Speed", s: 206.55, acc: "98.30%", m: 26, nps: 18.4 },
-      { name: "Stamina", s: 338.29, acc: "98.56%", m: 23, nps: 21.9 }
+    "id": "l5-delta",
+    "level": 5,
+    "dan": "delta",
+    "danName": "Delta",
+    "greek": "δ",
+    "title": "Level 5 · Delta Dan (δ)",
+    "navTitle": "Delta (δ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 129 misses",
+    "acc": "98.54%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L5_delta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 5 · Compact Brain + 1D Switch's 100% blind Delta Dan marathon (10,517 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit with 1D switches directly (no spinal cord or 3D legs).",
+    "stats": {
+      "Full Dan Acc": "98.54% CLEAR",
+      "Exact Keys": "85.80%",
+      "Misses": "129 / 10,517",
+      "Excess": "0",
+      "Max Combo": "502",
+      "Timing": "+9.66 ± 5.62 ms",
+      "Density": "23.3 NPS (peak 40)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "98.14%",
+        "m": 33,
+        "nps": 22.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "98.67%",
+        "m": 30,
+        "nps": 24.6
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.12%",
+        "m": 21,
+        "nps": 23.6
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "98.01%",
+        "m": 45,
+        "nps": 26.2
+      }
     ]
   },
   {
-    id: "dan-beta-l1",
-    group: "full",
-    title: "Beta Dan (β) · Level 1 Living Fly",
-    navTitle: "Beta Dan (β) · 2nd Marathon",
-    navSub: "163k Living Fly · Full 7:39 blind sight-read",
-    acc: "97.55%",
-    cleared: true,
-    dur: "7:39",
-    path: "replays/dan/dan_beta_L1_living_fly.mp4",
-    desc: "Full 7:39 blind sight-read of Beta Dan by the Level 1 Living Fly. Peak 38 NPS bursts handled cleanly across 8,700 targets with a 559 max combo.",
-    stats: { "OD9 Acc": "97.55% CLEAR", "Exact Keys": "92.99%", "Misses": "124 / 8,700", "Max Combo": "559", "Timing": "+4.80 ± 12.90 ms", "Density": "18.9 NPS (peak 38)" },
-    archs: [
-      { name: "Jack", s: 0.0, acc: "97.33%", m: 27, nps: 20.6 },
-      { name: "Tech", s: 114.14, acc: "97.69%", m: 29, nps: 18.9 },
-      { name: "Speed", s: 242.63, acc: "96.87%", m: 50, nps: 19.8 },
-      { name: "Stamina", s: 337.27, acc: "98.14%", m: 18, nps: 19.6 }
+    "id": "l5-epsilon",
+    "level": 5,
+    "dan": "epsilon",
+    "danName": "Epsilon",
+    "greek": "ε",
+    "title": "Level 5 · Epsilon Dan (ε)",
+    "navTitle": "Epsilon (ε)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 328 misses",
+    "acc": "96.29%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L5_epsilon_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 5 · Compact Brain + 1D Switch's 100% blind Epsilon Dan marathon (9,706 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit with 1D switches directly (no spinal cord or 3D legs).",
+    "stats": {
+      "Full Dan Acc": "96.29% CLEAR",
+      "Exact Keys": "62.12%",
+      "Misses": "328 / 9,706",
+      "Excess": "0",
+      "Max Combo": "296",
+      "Timing": "+10.66 ± 6.06 ms",
+      "Density": "23.9 NPS (peak 44)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "95.91%",
+        "m": 80,
+        "nps": 24.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "95.04%",
+        "m": 118,
+        "nps": 25.1
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "97.15%",
+        "m": 55,
+        "nps": 25.3
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "97.03%",
+        "m": 75,
+        "nps": 25.1
+      }
     ]
   },
   {
-    id: "dan-gamma-l1",
-    group: "full",
-    title: "Gamma Dan (γ) · Level 1 Living Fly",
-    navTitle: "Gamma Dan (γ) · 3rd Marathon",
-    navSub: "163k Living Fly · Full 7:27 blind sight-read",
-    acc: "96.75%",
-    cleared: true,
-    dur: "7:27",
-    path: "replays/dan/dan_gamma_L1_living_fly.mp4",
-    desc: "Full 7:27 blind sight-read of Gamma Dan (20.9 mean NPS, 302 <100ms gaps). Stamina climbs to 98.38% and Speed clears at 97.39%.",
-    stats: { "OD9 Acc": "96.75% CLEAR", "Exact Keys": "91.91%", "Misses": "220 / 9,392", "Max Combo": "353", "Timing": "+6.12 ± 12.09 ms", "Density": "20.9 NPS (peak 35)" },
-    archs: [
-      { name: "Jack", s: 0.0, acc: "96.41%", m: 32, nps: 23.1 },
-      { name: "Tech", s: 88.25, acc: "93.40%", m: 123, nps: 19.7 },
-      { name: "Speed", s: 193.96, acc: "97.39%", m: 34, nps: 17.4 },
-      { name: "Stamina", s: 282.78, acc: "98.38%", m: 31, nps: 24.7 }
+    "id": "l5-zeta",
+    "level": 5,
+    "dan": "zeta",
+    "danName": "Zeta",
+    "greek": "ζ",
+    "title": "Level 5 · Zeta Dan (ζ)",
+    "navTitle": "Zeta (ζ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 486 misses",
+    "acc": "95.25%",
+    "cleared": false,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L5_zeta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 5 · Compact Brain + 1D Switch's 100% blind Zeta Dan marathon (11,186 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit with 1D switches directly (no spinal cord or 3D legs).",
+    "stats": {
+      "Full Dan Acc": "95.25%",
+      "Exact Keys": "61.80%",
+      "Misses": "486 / 11,186",
+      "Excess": "1",
+      "Max Combo": "470",
+      "Timing": "+10.98 ± 6.39 ms",
+      "Density": "23.2 NPS (peak 50)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "94.96%",
+        "m": 116,
+        "nps": 24.8
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "94.77%",
+        "m": 95,
+        "nps": 26.3
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "96.21%",
+        "m": 109,
+        "nps": 21.1
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "94.84%",
+        "m": 166,
+        "nps": 25.5
+      }
     ]
   },
   {
-    id: "dan-epsilon-l1",
-    group: "full",
-    title: "Epsilon Dan (ε) · Level 1 Living Fly",
-    navTitle: "Epsilon Dan (ε) · 5th Marathon",
-    navSub: "163k Living Fly · Biophysical wall (3,563 <100ms gaps)",
-    acc: "92.63%",
-    cleared: false,
-    dur: "6:49",
-    path: "replays/dan/dan_epsilon_L1_living_fly.mp4",
-    desc: "Full 6:49 blind sight-read of Epsilon Dan (23.9 mean NPS, peak 44 NPS, 3,563 same-lane <100ms gaps). Clears Epsilon Speed at 96.87%, while Epsilon Jack (89.19%) exposes the physical 16 Hz Hill-muscle twitch fusion wall.",
-    stats: { "OD9 Acc": "92.63% (Wall)", "Speed Arch": "96.87% CLEAR", "Misses": "628 / 9,706", "Max Combo": "198", "Timing": "+8.81 ± 12.46 ms", "Density": "23.9 NPS (peak 44)" },
-    archs: [
-      { name: "Jack", s: 0.0, acc: "89.19%", m: 212, nps: 24.0 },
-      { name: "Tech", s: 93.84, acc: "90.46%", m: 211, nps: 25.1 },
-      { name: "Speed", s: 201.07, acc: "96.87%", m: 45, nps: 25.3 },
-      { name: "Stamina", s: 292.54, acc: "93.88%", m: 160, nps: 25.1 }
+    "id": "l4-alpha",
+    "level": 4,
+    "dan": "alpha",
+    "danName": "Alpha",
+    "greek": "α",
+    "title": "Level 4 · Alpha Dan (α)",
+    "navTitle": "Alpha (α)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 129 misses",
+    "acc": "97.90%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L4_alpha_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 4 · Compact Brain + Same 6 Legs's 100% blind Alpha Dan marathon (9,487 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit driving the exact same 23.6k MANC spinal cord & 6 Hill-muscle 3D legs.",
+    "stats": {
+      "Full Dan Acc": "97.90% CLEAR",
+      "Exact Keys": "87.36%",
+      "Misses": "129 / 9,487",
+      "Excess": "0",
+      "Max Combo": "825",
+      "Timing": "+14.91 ± 7.87 ms",
+      "Density": "19.2 NPS (peak 30)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "96.45%",
+        "m": 60,
+        "nps": 19.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "96.88%",
+        "m": 37,
+        "nps": 20.1
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "98.66%",
+        "m": 17,
+        "nps": 18.4
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "98.82%",
+        "m": 15,
+        "nps": 21.9
+      }
     ]
   },
   {
-    id: "dan-l1-vs-l5-epsilon",
-    group: "highlight",
-    title: "Side-by-Side · L1 Living Fly vs L5 Pure-Bio (Epsilon Speed)",
-    navTitle: "L1 vs L5 Side-by-Side · Epsilon Speed",
-    navSub: "163k Living Fly (96.87%) vs Pure-Bio v2 (98.11%)",
-    acc: "VS 60fps",
-    cleared: true,
-    dur: "0:45",
-    path: "replays/dan/dan_l1_vs_l5_epsilon_speed_45s.mp4",
-    desc: "Synchronized 45-second 60 fps comparison of Level 1 (full 163,194-slot embodied Living Fly) vs Level 5 (Pure-Bio v2 423-KC learning core) sight-reading Epsilon Speed at 25.3 NPS.",
-    stats: { "Level 1 Speed": "96.87% (45m)", "Level 5 Speed": "98.11% (38m)", "Density": "25.3 NPS", "Peak 1s": "44 NPS", "Runaway DNs": "0 / 1,303", "Format": "60 fps Sync" }
+    "id": "l4-beta",
+    "level": 4,
+    "dan": "beta",
+    "danName": "Beta",
+    "greek": "β",
+    "title": "Level 4 · Beta Dan (β)",
+    "navTitle": "Beta (β)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 171 misses",
+    "acc": "97.25%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L4_beta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 4 · Compact Brain + Same 6 Legs's 100% blind Beta Dan marathon (8,700 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit driving the exact same 23.6k MANC spinal cord & 6 Hill-muscle 3D legs.",
+    "stats": {
+      "Full Dan Acc": "97.25% CLEAR",
+      "Exact Keys": "74.39%",
+      "Misses": "171 / 8,700",
+      "Excess": "0",
+      "Max Combo": "491",
+      "Timing": "+15.25 ± 8.37 ms",
+      "Density": "18.9 NPS (peak 38)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "96.99%",
+        "m": 49,
+        "nps": 20.6
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "97.69%",
+        "m": 36,
+        "nps": 18.9
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "95.67%",
+        "m": 64,
+        "nps": 19.8
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "98.25%",
+        "m": 22,
+        "nps": 19.6
+      }
+    ]
   },
   {
-    id: "dan-delta-l5",
-    group: "highlight",
-    title: "Level 5 Pure-Bio v2 · Delta Dan CLEAR (60s Showcase)",
-    navTitle: "Level 5 Pure-Bio v2 · Delta Speed",
-    navSub: "423 KC Strict Dale + Handler 2019 · 98.15% CLEAR",
-    acc: "98.15%",
-    cleared: true,
-    dur: "1:00",
-    path: "replays/dan/dan_delta_L5_pure_bio_60s.mp4",
-    desc: "60-second showcase from Level 5 Pure-Bio v2's blind 98.15% Delta Dan clear (Speed 98.66%, 177 misses across 10,517 targets, +3.88 ± 8.09 ms timing).",
-    stats: { "Full Dan Acc": "98.15% CLEAR", "Delta Speed": "98.66%", "Exact Keys": "90.58%", "Misses": "177 / 10,517", "Timing": "+3.88 ± 8.09 ms", "Architecture": "423 KC Strict Dale" }
+    "id": "l4-gamma",
+    "level": 4,
+    "dan": "gamma",
+    "danName": "Gamma",
+    "greek": "γ",
+    "title": "Level 4 · Gamma Dan (γ)",
+    "navTitle": "Gamma (γ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 254 misses",
+    "acc": "96.39%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L4_gamma_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 4 · Compact Brain + Same 6 Legs's 100% blind Gamma Dan marathon (9,392 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit driving the exact same 23.6k MANC spinal cord & 6 Hill-muscle 3D legs.",
+    "stats": {
+      "Full Dan Acc": "96.39% CLEAR",
+      "Exact Keys": "77.06%",
+      "Misses": "254 / 9,392",
+      "Excess": "0",
+      "Max Combo": "573",
+      "Timing": "+16.35 ± 7.82 ms",
+      "Density": "20.9 NPS (peak 35)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "95.83%",
+        "m": 62,
+        "nps": 23.1
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "93.02%",
+        "m": 127,
+        "nps": 19.7
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "96.77%",
+        "m": 36,
+        "nps": 17.4
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "98.25%",
+        "m": 29,
+        "nps": 24.7
+      }
+    ]
   },
   {
-    id: "dan-gamma-l4",
-    group: "highlight",
-    title: "Level 4 Pure-Bio Trained · Gamma Dan CLEAR (60s Showcase)",
-    navTitle: "Level 4 Pure-Bio 3D · Gamma Stamina",
-    navSub: "Closed-loop 5ms neck + MN-only NMJ · 96.23% CLEAR",
-    acc: "96.23%",
-    cleared: true,
-    dur: "1:00",
-    path: "replays/dan/dan_gamma_L4_pure_bio_trained_60s.mp4",
-    desc: "60-second Stamina showcase from Pure-Bio Level 4 (natively trained in closed-loop 5 ms cervical posture DNs + 1,394 MANC 100% MN-only NMJ + compliant 3D legs), lifting blind Dan clears from 0/5 to 3/5.",
-    stats: { "Full Dan Acc": "96.23% CLEAR", "Gamma Stamina": "98.28%", "Exact Keys": "80.26%", "Misses": "270 / 9,392", "Neck Delay": "5 ms Cervical", "NMJ Purity": "100% MN-Only" }
+    "id": "l4-delta",
+    "level": 4,
+    "dan": "delta",
+    "danName": "Delta",
+    "greek": "δ",
+    "title": "Level 4 · Delta Dan (δ)",
+    "navTitle": "Delta (δ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 570 misses",
+    "acc": "93.57%",
+    "cleared": false,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L4_delta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 4 · Compact Brain + Same 6 Legs's 100% blind Delta Dan marathon (10,517 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit driving the exact same 23.6k MANC spinal cord & 6 Hill-muscle 3D legs.",
+    "stats": {
+      "Full Dan Acc": "93.57%",
+      "Exact Keys": "48.20%",
+      "Misses": "570 / 10,517",
+      "Excess": "0",
+      "Max Combo": "491",
+      "Timing": "+17.29 ± 8.40 ms",
+      "Density": "23.3 NPS (peak 40)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "83.38%",
+        "m": 319,
+        "nps": 22.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "92.35%",
+        "m": 180,
+        "nps": 24.6
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "98.23%",
+        "m": 26,
+        "nps": 23.6
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "97.05%",
+        "m": 45,
+        "nps": 26.2
+      }
+    ]
   },
   {
-    id: "dan-epsilon-l2",
-    group: "highlight",
-    title: "Level 2 Audiovisual (+Arista) · Epsilon Speed (60s Showcase)",
-    navTitle: "Level 2 Audiovisual · Epsilon (+0.48 pp)",
-    navSub: "359 Mechanical Arista JO-A/B · 93.00% (-49 misses vs L3)",
-    acc: "93.00%",
-    cleared: false,
-    dur: "1:00",
-    path: "replays/dan/dan_epsilon_L2_audiovisual_60s.mp4",
-    desc: "60-second Epsilon Speed showcase from Level 2 (139k Brain + 23.6k MANC + 6 Legs + 359 Mechanical Arista JO-A/B). Real song MP3 audio boosted Epsilon by +0.48 pp and cut 49 misses vs vision-only Level 3.",
-    stats: { "Full Dan Acc": "93.00% (+0.48 pp)", "Epsilon Speed": "97.55% (38m)", "Misses Cut": "-49 vs L3 Vision", "Max Combo": "326", "Timing": "+8.72 ± 12.58 ms", "Audition": "359 Arista JO-A/B" }
+    "id": "l4-epsilon",
+    "level": 4,
+    "dan": "epsilon",
+    "danName": "Epsilon",
+    "greek": "ε",
+    "title": "Level 4 · Epsilon Dan (ε)",
+    "navTitle": "Epsilon (ε)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 1,493 misses",
+    "acc": "83.31%",
+    "cleared": false,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L4_epsilon_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 4 · Compact Brain + Same 6 Legs's 100% blind Epsilon Dan marathon (9,706 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit driving the exact same 23.6k MANC spinal cord & 6 Hill-muscle 3D legs.",
+    "stats": {
+      "Full Dan Acc": "83.31%",
+      "Exact Keys": "29.27%",
+      "Misses": "1,493 / 9,706",
+      "Excess": "2",
+      "Max Combo": "140",
+      "Timing": "+18.43 ± 10.39 ms",
+      "Density": "23.9 NPS (peak 44)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "70.65%",
+        "m": 589,
+        "nps": 24.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "77.29%",
+        "m": 550,
+        "nps": 25.1
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "94.47%",
+        "m": 94,
+        "nps": 25.3
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "89.62%",
+        "m": 260,
+        "nps": 25.1
+      }
+    ]
+  },
+  {
+    "id": "l4-zeta",
+    "level": 4,
+    "dan": "zeta",
+    "danName": "Zeta",
+    "greek": "ζ",
+    "title": "Level 4 · Zeta Dan (ζ)",
+    "navTitle": "Zeta (ζ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 2,029 misses",
+    "acc": "80.49%",
+    "cleared": false,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L4_zeta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 4 · Compact Brain + Same 6 Legs's 100% blind Zeta Dan marathon (11,186 targets, S=34, strict 1-channel global_da). Tiny ~1,030-neuron core circuit driving the exact same 23.6k MANC spinal cord & 6 Hill-muscle 3D legs.",
+    "stats": {
+      "Full Dan Acc": "80.49%",
+      "Exact Keys": "32.53%",
+      "Misses": "2,029 / 11,186",
+      "Excess": "2",
+      "Max Combo": "359",
+      "Timing": "+18.54 ± 9.80 ms",
+      "Density": "23.2 NPS (peak 50)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "70.89%",
+        "m": 696,
+        "nps": 24.8
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "78.28%",
+        "m": 407,
+        "nps": 26.3
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "89.66%",
+        "m": 291,
+        "nps": 21.1
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "79.96%",
+        "m": 635,
+        "nps": 25.5
+      }
+    ]
+  },
+  {
+    "id": "l3-alpha",
+    "level": 3,
+    "dan": "alpha",
+    "danName": "Alpha",
+    "greek": "α",
+    "title": "Level 3 · Alpha Dan (α)",
+    "navTitle": "Alpha (α)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 3 misses",
+    "acc": "99.81%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L3_alpha_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 3 · Vision-Only Full Brain + 6 Legs's 100% blind Alpha Dan marathon (9,487 targets, S=34, strict 1-channel global_da). Full 139k FlyWire brain + 23.6k MANC spinal cord + 6 muscle legs with compound-eye vision only.",
+    "stats": {
+      "Full Dan Acc": "99.81% CLEAR",
+      "Exact Keys": "99.09%",
+      "Misses": "3 / 9,487",
+      "Excess": "1",
+      "Max Combo": "3,509",
+      "Timing": "+6.51 ± 6.12 ms",
+      "Density": "19.2 NPS (peak 30)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "99.63%",
+        "m": 1,
+        "nps": 19.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.66%",
+        "m": 1,
+        "nps": 20.1
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.93%",
+        "m": 1,
+        "nps": 18.4
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.91%",
+        "m": 0,
+        "nps": 21.9
+      }
+    ]
+  },
+  {
+    "id": "l3-beta",
+    "level": 3,
+    "dan": "beta",
+    "danName": "Beta",
+    "greek": "β",
+    "title": "Level 3 · Beta Dan (β)",
+    "navTitle": "Beta (β)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 7 misses",
+    "acc": "99.68%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L3_beta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 3 · Vision-Only Full Brain + 6 Legs's 100% blind Beta Dan marathon (8,700 targets, S=34, strict 1-channel global_da). Full 139k FlyWire brain + 23.6k MANC spinal cord + 6 muscle legs with compound-eye vision only.",
+    "stats": {
+      "Full Dan Acc": "99.68% CLEAR",
+      "Exact Keys": "97.44%",
+      "Misses": "7 / 8,700",
+      "Excess": "1",
+      "Max Combo": "3,357",
+      "Timing": "+6.73 ± 6.45 ms",
+      "Density": "18.9 NPS (peak 38)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "99.59%",
+        "m": 1,
+        "nps": 20.6
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.71%",
+        "m": 1,
+        "nps": 18.9
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.82%",
+        "m": 0,
+        "nps": 19.8
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.63%",
+        "m": 5,
+        "nps": 19.6
+      }
+    ]
+  },
+  {
+    "id": "l3-gamma",
+    "level": 3,
+    "dan": "gamma",
+    "danName": "Gamma",
+    "greek": "γ",
+    "title": "Level 3 · Gamma Dan (γ)",
+    "navTitle": "Gamma (γ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 45 misses",
+    "acc": "99.26%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L3_gamma_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 3 · Vision-Only Full Brain + 6 Legs's 100% blind Gamma Dan marathon (9,392 targets, S=34, strict 1-channel global_da). Full 139k FlyWire brain + 23.6k MANC spinal cord + 6 muscle legs with compound-eye vision only.",
+    "stats": {
+      "Full Dan Acc": "99.26% CLEAR",
+      "Exact Keys": "95.07%",
+      "Misses": "45 / 9,392",
+      "Excess": "0",
+      "Max Combo": "2,140",
+      "Timing": "+7.75 ± 6.38 ms",
+      "Density": "20.9 NPS (peak 35)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "98.94%",
+        "m": 11,
+        "nps": 23.1
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "98.66%",
+        "m": 21,
+        "nps": 19.7
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.08%",
+        "m": 10,
+        "nps": 17.4
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.81%",
+        "m": 3,
+        "nps": 24.7
+      }
+    ]
+  },
+  {
+    "id": "l3-delta",
+    "level": 3,
+    "dan": "delta",
+    "danName": "Delta",
+    "greek": "δ",
+    "title": "Level 3 · Delta Dan (δ)",
+    "navTitle": "Delta (δ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 41 misses",
+    "acc": "99.30%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L3_delta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 3 · Vision-Only Full Brain + 6 Legs's 100% blind Delta Dan marathon (10,517 targets, S=34, strict 1-channel global_da). Full 139k FlyWire brain + 23.6k MANC spinal cord + 6 muscle legs with compound-eye vision only.",
+    "stats": {
+      "Full Dan Acc": "99.30% CLEAR",
+      "Exact Keys": "89.63%",
+      "Misses": "41 / 10,517",
+      "Excess": "2",
+      "Max Combo": "1,776",
+      "Timing": "+8.50 ± 7.35 ms",
+      "Density": "23.3 NPS (peak 40)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "98.43%",
+        "m": 20,
+        "nps": 22.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.42%",
+        "m": 8,
+        "nps": 24.6
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.81%",
+        "m": 3,
+        "nps": 23.6
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.22%",
+        "m": 10,
+        "nps": 26.2
+      }
+    ]
+  },
+  {
+    "id": "l3-epsilon",
+    "level": 3,
+    "dan": "epsilon",
+    "danName": "Epsilon",
+    "greek": "ε",
+    "title": "Level 3 · Epsilon Dan (ε)",
+    "navTitle": "Epsilon (ε)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 135 misses",
+    "acc": "98.00%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L3_epsilon_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 3 · Vision-Only Full Brain + 6 Legs's 100% blind Epsilon Dan marathon (9,706 targets, S=34, strict 1-channel global_da). Full 139k FlyWire brain + 23.6k MANC spinal cord + 6 muscle legs with compound-eye vision only.",
+    "stats": {
+      "Full Dan Acc": "98.00% CLEAR",
+      "Exact Keys": "62.30%",
+      "Misses": "135 / 9,706",
+      "Excess": "0",
+      "Max Combo": "1,275",
+      "Timing": "+11.04 ± 9.06 ms",
+      "Density": "23.9 NPS (peak 44)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "96.89%",
+        "m": 48,
+        "nps": 24.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "97.38%",
+        "m": 47,
+        "nps": 25.1
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.65%",
+        "m": 1,
+        "nps": 25.3
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "98.10%",
+        "m": 39,
+        "nps": 25.1
+      }
+    ]
+  },
+  {
+    "id": "l3-zeta",
+    "level": 3,
+    "dan": "zeta",
+    "danName": "Zeta",
+    "greek": "ζ",
+    "title": "Level 3 · Zeta Dan (ζ)",
+    "navTitle": "Zeta (ζ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 406 misses",
+    "acc": "95.12%",
+    "cleared": false,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L3_zeta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 3 · Vision-Only Full Brain + 6 Legs's 100% blind Zeta Dan marathon (11,186 targets, S=34, strict 1-channel global_da). Full 139k FlyWire brain + 23.6k MANC spinal cord + 6 muscle legs with compound-eye vision only.",
+    "stats": {
+      "Full Dan Acc": "95.12%",
+      "Exact Keys": "54.78%",
+      "Misses": "406 / 11,186",
+      "Excess": "18",
+      "Max Combo": "394",
+      "Timing": "+9.47 ± 14.02 ms",
+      "Density": "23.2 NPS (peak 50)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "89.23%",
+        "m": 183,
+        "nps": 24.8
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "93.65%",
+        "m": 114,
+        "nps": 26.3
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "97.44%",
+        "m": 62,
+        "nps": 21.1
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "97.91%",
+        "m": 47,
+        "nps": 25.5
+      }
+    ]
+  },
+  {
+    "id": "l2-alpha",
+    "level": 2,
+    "dan": "alpha",
+    "danName": "Alpha",
+    "greek": "α",
+    "title": "Level 2 · Alpha Dan (α)",
+    "navTitle": "Alpha (α)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 6 misses",
+    "acc": "99.78%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L2_alpha_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 2 · Audiovisual (Vision + Hearing)'s 100% blind Alpha Dan marathon (9,487 targets, S=34, strict 1-channel global_da). Full 139k brain + 23.6k spinal cord + 6 muscle legs + real MP3 mechanical arista hearing (359 neurons).",
+    "stats": {
+      "Full Dan Acc": "99.78% CLEAR",
+      "Exact Keys": "99.16%",
+      "Misses": "6 / 9,487",
+      "Excess": "0",
+      "Max Combo": "5,995",
+      "Timing": "+6.52 ± 6.07 ms",
+      "Density": "19.2 NPS (peak 30)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "99.53%",
+        "m": 4,
+        "nps": 19.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.61%",
+        "m": 2,
+        "nps": 20.1
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.96%",
+        "m": 0,
+        "nps": 18.4
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.92%",
+        "m": 0,
+        "nps": 21.9
+      }
+    ]
+  },
+  {
+    "id": "l2-beta",
+    "level": 2,
+    "dan": "beta",
+    "danName": "Beta",
+    "greek": "β",
+    "title": "Level 2 · Beta Dan (β)",
+    "navTitle": "Beta (β)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 15 misses",
+    "acc": "99.59%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L2_beta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 2 · Audiovisual (Vision + Hearing)'s 100% blind Beta Dan marathon (8,700 targets, S=34, strict 1-channel global_da). Full 139k brain + 23.6k spinal cord + 6 muscle legs + real MP3 mechanical arista hearing (359 neurons).",
+    "stats": {
+      "Full Dan Acc": "99.59% CLEAR",
+      "Exact Keys": "96.97%",
+      "Misses": "15 / 8,700",
+      "Excess": "0",
+      "Max Combo": "2,507",
+      "Timing": "+6.72 ± 6.43 ms",
+      "Density": "18.9 NPS (peak 38)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "99.57%",
+        "m": 2,
+        "nps": 20.6
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.67%",
+        "m": 2,
+        "nps": 18.9
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.67%",
+        "m": 3,
+        "nps": 19.8
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.48%",
+        "m": 8,
+        "nps": 19.6
+      }
+    ]
+  },
+  {
+    "id": "l2-gamma",
+    "level": 2,
+    "dan": "gamma",
+    "danName": "Gamma",
+    "greek": "γ",
+    "title": "Level 2 · Gamma Dan (γ)",
+    "navTitle": "Gamma (γ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 52 misses",
+    "acc": "99.18%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L2_gamma_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 2 · Audiovisual (Vision + Hearing)'s 100% blind Gamma Dan marathon (9,392 targets, S=34, strict 1-channel global_da). Full 139k brain + 23.6k spinal cord + 6 muscle legs + real MP3 mechanical arista hearing (359 neurons).",
+    "stats": {
+      "Full Dan Acc": "99.18% CLEAR",
+      "Exact Keys": "94.99%",
+      "Misses": "52 / 9,392",
+      "Excess": "1",
+      "Max Combo": "1,852",
+      "Timing": "+7.70 ± 6.48 ms",
+      "Density": "20.9 NPS (peak 35)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "99.00%",
+        "m": 10,
+        "nps": 23.1
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "98.36%",
+        "m": 26,
+        "nps": 19.7
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.08%",
+        "m": 10,
+        "nps": 17.4
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.73%",
+        "m": 6,
+        "nps": 24.7
+      }
+    ]
+  },
+  {
+    "id": "l2-delta",
+    "level": 2,
+    "dan": "delta",
+    "danName": "Delta",
+    "greek": "δ",
+    "title": "Level 2 · Delta Dan (δ)",
+    "navTitle": "Delta (δ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 57 misses",
+    "acc": "99.09%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L2_delta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 2 · Audiovisual (Vision + Hearing)'s 100% blind Delta Dan marathon (10,517 targets, S=34, strict 1-channel global_da). Full 139k brain + 23.6k spinal cord + 6 muscle legs + real MP3 mechanical arista hearing (359 neurons).",
+    "stats": {
+      "Full Dan Acc": "99.09% CLEAR",
+      "Exact Keys": "89.60%",
+      "Misses": "57 / 10,517",
+      "Excess": "2",
+      "Max Combo": "1,362",
+      "Timing": "+8.37 ± 7.51 ms",
+      "Density": "23.3 NPS (peak 40)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "97.72%",
+        "m": 32,
+        "nps": 22.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.09%",
+        "m": 13,
+        "nps": 24.6
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.80%",
+        "m": 3,
+        "nps": 23.6
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.27%",
+        "m": 9,
+        "nps": 26.2
+      }
+    ]
+  },
+  {
+    "id": "l2-epsilon",
+    "level": 2,
+    "dan": "epsilon",
+    "danName": "Epsilon",
+    "greek": "ε",
+    "title": "Level 2 · Epsilon Dan (ε)",
+    "navTitle": "Epsilon (ε)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 170 misses",
+    "acc": "97.52%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L2_epsilon_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 2 · Audiovisual (Vision + Hearing)'s 100% blind Epsilon Dan marathon (9,706 targets, S=34, strict 1-channel global_da). Full 139k brain + 23.6k spinal cord + 6 muscle legs + real MP3 mechanical arista hearing (359 neurons).",
+    "stats": {
+      "Full Dan Acc": "97.52% CLEAR",
+      "Exact Keys": "62.02%",
+      "Misses": "170 / 9,706",
+      "Excess": "6",
+      "Max Combo": "1,116",
+      "Timing": "+10.69 ± 10.02 ms",
+      "Density": "23.9 NPS (peak 44)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "96.33%",
+        "m": 59,
+        "nps": 24.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "96.68%",
+        "m": 57,
+        "nps": 25.1
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.46%",
+        "m": 5,
+        "nps": 25.3
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "97.66%",
+        "m": 49,
+        "nps": 25.1
+      }
+    ]
+  },
+  {
+    "id": "l2-zeta",
+    "level": 2,
+    "dan": "zeta",
+    "danName": "Zeta",
+    "greek": "ζ",
+    "title": "Level 2 · Zeta Dan (ζ)",
+    "navTitle": "Zeta (ζ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 405 misses",
+    "acc": "95.61%",
+    "cleared": false,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L2_zeta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 2 · Audiovisual (Vision + Hearing)'s 100% blind Zeta Dan marathon (11,186 targets, S=34, strict 1-channel global_da). Full 139k brain + 23.6k spinal cord + 6 muscle legs + real MP3 mechanical arista hearing (359 neurons).",
+    "stats": {
+      "Full Dan Acc": "95.61%",
+      "Exact Keys": "55.14%",
+      "Misses": "405 / 11,186",
+      "Excess": "15",
+      "Max Combo": "442",
+      "Timing": "+10.92 ± 10.47 ms",
+      "Density": "23.2 NPS (peak 50)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "92.28%",
+        "m": 162,
+        "nps": 24.8
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "93.25%",
+        "m": 121,
+        "nps": 26.3
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "97.33%",
+        "m": 66,
+        "nps": 21.1
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "97.67%",
+        "m": 56,
+        "nps": 25.5
+      }
+    ]
+  },
+  {
+    "id": "l1-alpha",
+    "level": 1,
+    "dan": "alpha",
+    "danName": "Alpha",
+    "greek": "α",
+    "title": "Level 1 · Alpha Dan (α)",
+    "navTitle": "Alpha (α)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 6 misses",
+    "acc": "99.77%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L1_alpha_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 1 · Full Living Fly's 100% blind Alpha Dan marathon (9,487 targets, S=34, strict 1-channel global_da). Complete 163k CNS: 139k FlyWire brain + 23.6k MANC cord + 6 muscle legs + vision + real MP3 hearing + 4,056 ambient room senses.",
+    "stats": {
+      "Full Dan Acc": "99.77% CLEAR",
+      "Exact Keys": "99.16%",
+      "Misses": "6 / 9,487",
+      "Excess": "0",
+      "Max Combo": "5,253",
+      "Timing": "+6.52 ± 6.03 ms",
+      "Density": "19.2 NPS (peak 30)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "99.43%",
+        "m": 5,
+        "nps": 19.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.73%",
+        "m": 0,
+        "nps": 20.1
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.91%",
+        "m": 1,
+        "nps": 18.4
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.93%",
+        "m": 0,
+        "nps": 21.9
+      }
+    ]
+  },
+  {
+    "id": "l1-beta",
+    "level": 1,
+    "dan": "beta",
+    "danName": "Beta",
+    "greek": "β",
+    "title": "Level 1 · Beta Dan (β)",
+    "navTitle": "Beta (β)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 9 misses",
+    "acc": "99.67%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L1_beta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 1 · Full Living Fly's 100% blind Beta Dan marathon (8,700 targets, S=34, strict 1-channel global_da). Complete 163k CNS: 139k FlyWire brain + 23.6k MANC cord + 6 muscle legs + vision + real MP3 hearing + 4,056 ambient room senses.",
+    "stats": {
+      "Full Dan Acc": "99.67% CLEAR",
+      "Exact Keys": "97.17%",
+      "Misses": "9 / 8,700",
+      "Excess": "1",
+      "Max Combo": "3,250",
+      "Timing": "+6.73 ± 6.44 ms",
+      "Density": "18.9 NPS (peak 38)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "99.64%",
+        "m": 0,
+        "nps": 20.6
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.65%",
+        "m": 3,
+        "nps": 18.9
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.82%",
+        "m": 1,
+        "nps": 19.8
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.59%",
+        "m": 5,
+        "nps": 19.6
+      }
+    ]
+  },
+  {
+    "id": "l1-gamma",
+    "level": 1,
+    "dan": "gamma",
+    "danName": "Gamma",
+    "greek": "γ",
+    "title": "Level 1 · Gamma Dan (γ)",
+    "navTitle": "Gamma (γ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 49 misses",
+    "acc": "99.25%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L1_gamma_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 1 · Full Living Fly's 100% blind Gamma Dan marathon (9,392 targets, S=34, strict 1-channel global_da). Complete 163k CNS: 139k FlyWire brain + 23.6k MANC cord + 6 muscle legs + vision + real MP3 hearing + 4,056 ambient room senses.",
+    "stats": {
+      "Full Dan Acc": "99.25% CLEAR",
+      "Exact Keys": "94.99%",
+      "Misses": "49 / 9,392",
+      "Excess": "0",
+      "Max Combo": "2,887",
+      "Timing": "+7.80 ± 6.42 ms",
+      "Density": "20.9 NPS (peak 35)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "99.04%",
+        "m": 9,
+        "nps": 23.1
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "98.62%",
+        "m": 22,
+        "nps": 19.7
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "98.89%",
+        "m": 15,
+        "nps": 17.4
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.80%",
+        "m": 3,
+        "nps": 24.7
+      }
+    ]
+  },
+  {
+    "id": "l1-delta",
+    "level": 1,
+    "dan": "delta",
+    "danName": "Delta",
+    "greek": "δ",
+    "title": "Level 1 · Delta Dan (δ)",
+    "navTitle": "Delta (δ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 66 misses",
+    "acc": "99.02%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L1_delta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 1 · Full Living Fly's 100% blind Delta Dan marathon (10,517 targets, S=34, strict 1-channel global_da). Complete 163k CNS: 139k FlyWire brain + 23.6k MANC cord + 6 muscle legs + vision + real MP3 hearing + 4,056 ambient room senses.",
+    "stats": {
+      "Full Dan Acc": "99.02% CLEAR",
+      "Exact Keys": "89.32%",
+      "Misses": "66 / 10,517",
+      "Excess": "3",
+      "Max Combo": "1,231",
+      "Timing": "+8.30 ± 7.50 ms",
+      "Density": "23.3 NPS (peak 40)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "97.43%",
+        "m": 37,
+        "nps": 22.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "99.30%",
+        "m": 10,
+        "nps": 24.6
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.78%",
+        "m": 4,
+        "nps": 23.6
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "99.06%",
+        "m": 15,
+        "nps": 26.2
+      }
+    ]
+  },
+  {
+    "id": "l1-epsilon",
+    "level": 1,
+    "dan": "epsilon",
+    "danName": "Epsilon",
+    "greek": "ε",
+    "title": "Level 1 · Epsilon Dan (ε)",
+    "navTitle": "Epsilon (ε)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 172 misses",
+    "acc": "97.56%",
+    "cleared": true,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L1_epsilon_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 1 · Full Living Fly's 100% blind Epsilon Dan marathon (9,706 targets, S=34, strict 1-channel global_da). Complete 163k CNS: 139k FlyWire brain + 23.6k MANC cord + 6 muscle legs + vision + real MP3 hearing + 4,056 ambient room senses.",
+    "stats": {
+      "Full Dan Acc": "97.56% CLEAR",
+      "Exact Keys": "62.86%",
+      "Misses": "172 / 9,706",
+      "Excess": "2",
+      "Max Combo": "1,631",
+      "Timing": "+10.64 ± 9.56 ms",
+      "Density": "23.9 NPS (peak 44)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "95.56%",
+        "m": 70,
+        "nps": 24.0
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "97.19%",
+        "m": 53,
+        "nps": 25.1
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "99.66%",
+        "m": 1,
+        "nps": 25.3
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "97.78%",
+        "m": 48,
+        "nps": 25.1
+      }
+    ]
+  },
+  {
+    "id": "l1-zeta",
+    "level": 1,
+    "dan": "zeta",
+    "danName": "Zeta",
+    "greek": "ζ",
+    "title": "Level 1 · Zeta Dan (ζ)",
+    "navTitle": "Zeta (ζ)",
+    "navSub": "4 × 10s (Jack / Tech / Speed / Stamina) · 392 misses",
+    "acc": "95.64%",
+    "cleared": false,
+    "dur": "0:40",
+    "path": "replays/v2/v2_L1_zeta_4x10s.mp4",
+    "desc": "40-second Full Neural Telemetry showcase (10 s peak highlight from each of the 4 Dan maps with fade transitions) from Level 1 · Full Living Fly's 100% blind Zeta Dan marathon (11,186 targets, S=34, strict 1-channel global_da). Complete 163k CNS: 139k FlyWire brain + 23.6k MANC cord + 6 muscle legs + vision + real MP3 hearing + 4,056 ambient room senses.",
+    "stats": {
+      "Full Dan Acc": "95.64%",
+      "Exact Keys": "54.72%",
+      "Misses": "392 / 11,186",
+      "Excess": "13",
+      "Max Combo": "452",
+      "Timing": "+10.86 ± 10.94 ms",
+      "Density": "23.2 NPS (peak 50)"
+    },
+    "archs": [
+      {
+        "name": "Jack",
+        "s": 0.0,
+        "acc": "91.99%",
+        "m": 159,
+        "nps": 24.8
+      },
+      {
+        "name": "Tech",
+        "s": 10.0,
+        "acc": "93.75%",
+        "m": 112,
+        "nps": 26.3
+      },
+      {
+        "name": "Speed",
+        "s": 20.0,
+        "acc": "97.31%",
+        "m": 68,
+        "nps": 21.1
+      },
+      {
+        "name": "Stamina",
+        "s": 30.0,
+        "acc": "97.72%",
+        "m": 53,
+        "nps": 25.5
+      }
+    ]
   }
 ];
 
 const player = document.getElementById("player");
 player.volume = 0.5;
+let activeFilter = "all";
 
 function fmtDur(s) {
   const m = Math.floor(s / 60), r = Math.floor(s % 60);
@@ -334,23 +1849,45 @@ function fmtDur(s) {
 }
 
 function buildNav() {
-  const navFull = document.getElementById("navFull");
-  const navHl = document.getElementById("navHighlights");
-  for (const c of CLIPS) {
-    const a = document.createElement("a");
-    a.id = c.id;
-    a.href = "#watch-" + c.id;
-    const accColor = c.cleared ? "var(--green)" : "var(--gold)";
-    a.innerHTML = `
-      <span class="clip-meta">
-        <span>${c.navTitle}</span>
-        <span class="clip-sub">${c.navSub}</span>
+  const root = document.getElementById("navLevels");
+  root.innerHTML = "";
+  for (const lv of LEVELS) {
+    if (activeFilter !== "all" && String(lv.num) !== activeFilter) continue;
+    const grp = document.createElement("div");
+    grp.className = "lvl-group";
+    grp.dataset.level = String(lv.num);
+
+    const hdr = document.createElement("div");
+    hdr.className = "lvl-hdr";
+    hdr.innerHTML = `
+      <span class="lvl-hdr-left">
+        <span class="lvl-dot" style="background:${lv.color}"></span>
+        <span>${lv.title}</span>
       </span>
-      <span class="clip-right">
-        <span class="clip-acc" style="color:${accColor}">${c.acc}</span>
-        <time>${c.dur}</time>
-      </span>`;
-    (c.group === "full" ? navFull : navHl).appendChild(a);
+      <span class="lvl-clears">${lv.clears}/6 Clears</span>`;
+    hdr.onclick = () => grp.classList.toggle("collapsed");
+
+    const list = document.createElement("div");
+    list.className = "lvl-list";
+    for (const c of CLIPS.filter(x => x.level === lv.num)) {
+      const a = document.createElement("a");
+      a.id = c.id;
+      a.href = "#watch-" + c.id;
+      const accColor = c.cleared ? "var(--green)" : "var(--gold)";
+      a.innerHTML = `
+        <span class="clip-meta">
+          <span>${c.navTitle}</span>
+          <span class="clip-sub">${c.navSub}</span>
+        </span>
+        <span class="clip-right">
+          <span class="clip-acc" style="color:${accColor}">${c.acc}</span>
+          <time>${c.dur}</time>
+        </span>`;
+      list.appendChild(a);
+    }
+    grp.appendChild(hdr);
+    grp.appendChild(list);
+    root.appendChild(grp);
   }
 }
 
@@ -361,30 +1898,44 @@ function seekTo(sec) {
 
 function selectClip() {
   const hash = location.hash;
-  const clip = CLIPS.find(c => "#watch-" + c.id === hash) || CLIPS[0];
+  const clip = CLIPS.find(c => "#watch-" + c.id === hash) || CLIPS.find(c => c.id === "l1-zeta") || CLIPS[0];
+
+  if (activeFilter !== "all" && String(clip.level) !== activeFilter) {
+    activeFilter = "all";
+    document.querySelectorAll("#filterBar button").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+    buildNav();
+  }
+
   document.querySelectorAll("nav a").forEach(a => {
     const active = a.id === clip.id;
-    a.toggleAttribute("aria-current", active);
-    if (active) a.setAttribute("aria-current", "true");
+    if (active) {
+      a.setAttribute("aria-current", "true");
+      a.closest(".lvl-group")?.classList.remove("collapsed");
+    } else {
+      a.removeAttribute("aria-current");
+    }
   });
-  document.title = clip.title + " · FlyNet - Mania";
+
+  document.title = `${clip.title} · FlyNet - Mania`;
   document.getElementById("title").textContent = clip.title;
   const badge = document.getElementById("badge");
-  badge.textContent = clip.cleared ? (clip.acc === "VS 60fps" ? "60 FPS SIDE-BY-SIDE" : clip.acc + " CLEAR") : (clip.acc + " BIOPHYSICAL WALL");
+  badge.textContent = clip.cleared ? `${clip.acc} CLEAR` : `${clip.acc}`;
   badge.className = "badge " + (clip.cleared ? "clear" : "wall");
   document.getElementById("desc").textContent = clip.desc;
   document.getElementById("file").href = clip.path;
 
+  // 4 x 10s map jump buttons
   const jumps = document.getElementById("jumps");
-  if (clip.archs && clip.archs.length) {
-    jumps.hidden = false;
-    jumps.innerHTML = `<span class="jump-lbl">Jump to Archetype:</span>` + clip.archs.map(a =>
-      `<button class="jump-btn" onclick="seekTo(${a.s})">${a.name} (${fmtDur(a.s)}) · <b>${a.acc}</b> (${a.m}m, ${a.nps} NPS)</button>`
-    ).join("");
-  } else {
-    jumps.hidden = true;
-    jumps.innerHTML = "";
-  }
+  jumps.innerHTML = `<span class="jump-lbl">Jump to 10s Map:</span>` + clip.archs.map((a, idx) =>
+    `<button class="jump-btn" onclick="seekTo(${a.s})">${idx + 1}. ${a.name} (${fmtDur(a.s)}) · <b>${a.acc}</b></button>`
+  ).join("");
+
+  // Compare same Dan across Levels 5 -> 1
+  const cmp = document.getElementById("compareRow");
+  const sameDan = CLIPS.filter(c => c.dan === clip.dan);
+  cmp.innerHTML = `<span class="jump-lbl">Compare ${clip.danName} across Levels:</span>` + sameDan.map(c =>
+    `<button class="jump-btn ${c.id === clip.id ? 'active' : ''}" onclick="location.hash='#watch-${c.id}'">L${c.level} · <b>${c.acc}</b></button>`
+  ).join("");
 
   document.getElementById("stats").innerHTML = Object.entries(clip.stats).map(([k, v]) =>
     `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`
@@ -394,8 +1945,16 @@ function selectClip() {
     player.src = clip.path;
   }
   player.play().catch(() => {});
-  window.scrollTo(0, 0);
 }
+
+document.querySelectorAll("#filterBar button").forEach(btn => {
+  btn.onclick = () => {
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll("#filterBar button").forEach(b => b.classList.toggle("active", b === btn));
+    buildNav();
+    selectClip();
+  };
+});
 
 buildNav();
 window.addEventListener("hashchange", selectClip);
