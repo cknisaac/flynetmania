@@ -104,7 +104,7 @@ Now it's ready for testing!
 
 The tests below are all 100% blind. The fly was never trained/tuned on any of these maps and each level passed the sanity checks above before testing.
 
-### 1. The 5 Levels (`Alpha → Emik Zeta`)
+### 1. 5 Levels of biological complexity
 
 To see what each biological piece actually contributes, we test a clean 5-level ladder, slowly removing parts until we reach the (hypothetical) neural limit.
 
