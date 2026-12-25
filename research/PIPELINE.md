@@ -1,4 +1,4 @@
-# Rhythm Swarm | Recommended experiment
+# FlyNet - Mania | Recommended experiment
 
 See [Assumptions and stop rules](ASSUMPTIONS.md) for the proposed finite validation study, including controls for repeated presses and noncontingent learning.
 
@@ -10,7 +10,7 @@ Show the same simulated individual before and after experience, including all fa
 
 ## The executable path to build
 
-| Stage | Reuse | Work specific to Rhythm Swarm |
+| Stage | Reuse | Work specific to FlyNet - Mania |
 |---|---|---|
 | Display | Deterministic Python array renderer, with optional live display | Draw a stationary target stripe and high-contrast moving bars. Present only the raster. Separate scoring, chart generation and documentary layers. |
 | Eye | [FlyVis 1.2.0 BoxEye](https://github.com/TuragaLab/flyvis/blob/v1.2.0/flyvis/datasets/rendering/eye.py) | Fix the viewing pose, field of view, luminance scale and pixel footprint across trials. No crop following a note. |

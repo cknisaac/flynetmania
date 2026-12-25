@@ -1,6 +1,6 @@
 # How closely does the four-key player resemble a fruit fly?
 
-[Watch the featured player](https://cknisaac.github.io/rhythm-swarm/#watch-sequence) · [Watch the regression](https://cknisaac.github.io/rhythm-swarm/#watch-regression) · [Recorded judgments](../results/sequence-001/measurements.json)
+[Watch the featured player](https://cknisaac.github.io/flynetmania/#watch-sequence) · [Watch the regression](https://cknisaac.github.io/flynetmania/#watch-regression) · [Recorded judgments](../results/sequence-001/measurements.json)
 
 **Run 5201 reached 28.60% weighted game accuracy.** That measures its performance against the OD9 judge. I found no live *Drosophila* experiment that reports an equivalent four-key score. A search for visual conditioning, conditioned rhythms, interval timing and fly osu!mania performance found animal experiments with different endpoints and other [simulated players](https://github.com/yaebk/flyosu). A numerical percentage of biological fidelity would be misleading.
 
@@ -10,7 +10,7 @@ The left column sketches one route involved in fly visual learning. It omits par
 
 ```mermaid
 flowchart TB
-  subgraph S["RHYTHM SWARM · RUN 5201"]
+  subgraph S["FLYNET - MANIA · RUN 5201"]
     direction TB
     S1["Grayscale screen<br/>416 × 416 at 200 Hz"]
     S2["FlyVis model 000<br/>Fixed visual processing"]
@@ -75,7 +75,7 @@ In the song player, a pattern indexes a learned number that directly affects the
 We tested two links in that chain separately, without the player's visual dictionary.
 
 * In the [synchronous probe](../results/transmission-001/README.md), presenting identical spikes to MBON05 produced a spike, then silence after forward conditioning, then a spike after reverse conditioning. The effect farther downstream depended on an unresolved neurotransmitter sign.
-* In the [moving-note replay](../results/visual-delay-001/README.md), the activity of 40 visual cells differed substantially 200 ms apart. Their accumulated histories already looked very similar to the learning rule. The transmitted signal changed, but shifting the dopamine pulse consistently shifted the peak in zero of 18 conditions. [Watch the change](https://cknisaac.github.io/rhythm-swarm/#watch-delay).
+* In the [moving-note replay](../results/visual-delay-001/README.md), the activity of 40 visual cells differed substantially 200 ms apart. Their accumulated histories already looked very similar to the learning rule. The transmitted signal changed, but shifting the dopamine pulse consistently shifted the peak in zero of 18 conditions. [Watch the change](https://cknisaac.github.io/flynetmania/#watch-delay).
 
 Neither test drives the four keys. Connecting these observations to a learned press requires evidence about the visual firing rates, reinforcement pathway and motor output.
 

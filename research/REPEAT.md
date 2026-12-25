@@ -2,7 +2,7 @@
 
 ## Prior evidence
 
-The [wiring audit](https://github.com/cknisaac/rhythm-swarm/blob/1a36ef3e3c241de127a6b428e44517b7e3e6aebd/research/WIRING_RESULTS.md) and its [implementation](https://github.com/cknisaac/rhythm-swarm/blob/1a36ef3e3c241de127a6b428e44517b7e3e6aebd/research/wiring_audit.py) used [saved histories](../results/local-001/README.md). On new rhythms, 2,352 of 4,800 notes had no press. The audit removed a set of updates identified with privileged note boundaries while holding later behavior fixed. That is a useful diagnostic, never an observation for training.
+The [wiring audit](https://github.com/cknisaac/flynetmania/blob/1a36ef3e3c241de127a6b428e44517b7e3e6aebd/research/WIRING_RESULTS.md) and its [implementation](https://github.com/cknisaac/flynetmania/blob/1a36ef3e3c241de127a6b428e44517b7e3e6aebd/research/wiring_audit.py) used [saved histories](../results/local-001/README.md). On new rhythms, 2,352 of 4,800 notes had no press. The audit removed a set of updates identified with privileged note boundaries while holding later behavior fixed. That is a useful diagnostic, never an observation for training.
 
 [Reward omission in flies](https://doi.org/10.1038/nature21716), [timing of dopamine and sensory input](https://doi.org/10.1016/j.cell.2019.05.040) and the [Springer and Nawrot code and data](https://github.com/NawrotLab/ExtinctionLearningModelDrosophila) motivate keeping omission learning and testing temporal sensitivity. These olfactory studies give no validated keyboard rule. The new intervention below is an engineering diagnostic. The working [local memory](LOCAL.md), projection, and motor remain available unchanged.
 

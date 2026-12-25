@@ -1,4 +1,4 @@
-# Rhythm Swarm | Assumptions and stop rules
+# FlyNet - Mania | Assumptions and stop rules
 
 **Proposed before implementation.** No training results yet. This is a bounded first study of one virtual key, with the full [project rules](../AGENTS.md) intact. The choices below constrain what we can claim about the [proposed model](PIPELINE.md). All numerical budgets and acceptance thresholds here are engineering choices, open to revision before data collection. None are measured fly constants.
 

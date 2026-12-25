@@ -1,4 +1,4 @@
-# Rhythm Swarm
+# FlyNet - Mania
 
 ## Hard rule for every Codex session
 

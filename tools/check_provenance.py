@@ -1,9 +1,9 @@
-"""Scan a repository or directory for Rhythm Swarm provenance and fingerprints.
+"""Scan a repository or directory for FlyNet - Mania (formerly Rhythm Swarm) provenance and fingerprints.
 
 Checks three independent layers:
   1. Explicit Layer 1 attribution to @cknisaac.
   2. Discreet Layer 2 provenance metadata (RS-CKNISAAC-FAFB783-MANC123).
-  3. Structural Layer 3 code/architecture fingerprints unique to Rhythm Swarm
+  3. Structural Layer 3 code/architecture fingerprints unique to FlyNet - Mania
      (detects copied code even if comments, docstrings, and README are stripped).
 
 Usage:
@@ -59,6 +59,8 @@ MAX_FILE_BYTES = 2 * 1024 * 1024  # 2 MiB per file
 
 LAYER1_MARKERS = (
     "@cknisaac",
+    "github.com/cknisaac/flynetmania",
+    "cknisaac.github.io/flynetmania",
     "github.com/cknisaac/rhythm-swarm",
     "cknisaac.github.io/rhythm-swarm",
 )
@@ -68,7 +70,7 @@ LAYER2_MARKERS = (
     "__provenance__",
 )
 
-# Distinctive Rhythm Swarm classes, constants, and biophysical signatures.
+# Distinctive FlyNet - Mania classes, constants, and biophysical signatures.
 # These remain intact even if docstrings/comments/README are stripped.
 LAYER3_FINGERPRINTS = (
     "MotorEligibleBrain",
@@ -172,7 +174,7 @@ def scan_repository(target: Path, *, exclude_self: bool = True) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Check a directory for Rhythm Swarm (@cknisaac) provenance and fingerprints."
+        description="Check a directory for FlyNet - Mania (@cknisaac) provenance and fingerprints."
     )
     parser.add_argument(
         "target",

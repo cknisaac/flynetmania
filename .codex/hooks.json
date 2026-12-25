@@ -1,5 +1,5 @@
 {
-  "description": "Save an ignored, local Rhythm Swarm checkpoint before automatic compaction.",
+  "description": "Save an ignored, local FlyNet - Mania checkpoint before automatic compaction.",
   "hooks": {
     "PreCompact": [
       {

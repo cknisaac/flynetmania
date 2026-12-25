@@ -55,7 +55,7 @@ def main():
         return
     try:
         path=snapshot(root)
-        status=f"Rhythm Swarm recovery note saved at {path.relative_to(root)}. See research/CONTINUITY.md."
+        status=f"FlyNet - Mania recovery note saved at {path.relative_to(root)}. See research/CONTINUITY.md."
     except (OSError,ValueError,subprocess.SubprocessError) as e:
         status=f"Local recovery note unavailable ({type(e).__name__}). Read PROJECT_STATE.md on recovery."
     print(json.dumps({"continue":True,"systemMessage":status}))

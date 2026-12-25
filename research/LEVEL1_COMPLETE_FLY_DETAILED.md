@@ -1,4 +1,4 @@
-# From Living World to Embodied Movement: Full-Organism Processing in *Drosophila* vs. Rhythm Swarm Level 1
+# From Living World to Embodied Movement: Full-Organism Processing in *Drosophila* vs. FlyNet - Mania Level 1
 
 ---
 
@@ -77,9 +77,9 @@ Multi-Sensory Environment
 
 ---
 
-## Part 2: How Rhythm Swarm Level 1 Does It
+## Part 2: How FlyNet - Mania Level 1 Does It
 
-Rhythm Swarm **Level 1** unifies all five biological layers into a single strictly causal, pixels-and-audio-only, `100%` conductance-based (`COBA`) whole-nervous-system simulation running at **1 ms** neural resolution (`5 ms` / `200 Hz` visual frames) on a CUDA GPU (`use_cuda_graph = True`, bit-exact across all `139,248` brain neurons). Note timestamps, target keys, and lookahead are strictly absent from all sensory inputs.
+FlyNet - Mania **Level 1** unifies all five biological layers into a single strictly causal, pixels-and-audio-only, `100%` conductance-based (`COBA`) whole-nervous-system simulation running at **1 ms** neural resolution (`5 ms` / `200 Hz` visual frames) on a CUDA GPU (`use_cuda_graph = True`, bit-exact across all `139,248` brain neurons). Note timestamps, target keys, and lookahead are strictly absent from all sensory inputs.
 
 > **Architecture Note (Wave 2 `140,923` + Stage 3 `163,194` & Post-Sweep Hardening `2026-12-22`):**
 > The verified **Wave 2 Level 1 fly** ([pure_bio_complete_fly.py](../synapses/pure_bio_complete_fly.py), [wave2_study.py](../synapses/wave2_study.py)) integrates **`140,923` neurons** (`281` COBA v2 optic + `139,248` FlyWire brain + `1,394` `MANC` VNC), while opt-in **Stage 3** ([stage3_cord.py](../synapses/stage3_cord.py), [stage3_legs.py](../synapses/stage3_legs.py)) expands the VNC to all **`23,665` `MANC v1.2.3` records + 6 actuated compliant Hill-muscle legs** (`163,194` model slots). Following [CAVEAT_SWEEP_2026_12_22.md](CAVEAT_SWEEP_2026_12_22.md), all 7 Tier-1 and 5 Tier-2 caveats are resolved and verified (`124/124` CPU + `17/17` GPU `pytest` PASS):
@@ -189,7 +189,7 @@ Running live in parallel with vision and audition ([level1_full_world.py](../syn
 
 ### Quick Side-by-Side Mapping (Level 1 Complete Digital Fly)
 
-| Stage | Real *Drosophila melanogaster* | Rhythm Swarm Level 1 Implementation |
+| Stage | Real *Drosophila melanogaster* | FlyNet - Mania Level 1 Implementation |
 |---|---|---|
 | **Retina & Microsaccades** | ~750–800 ommatidia/eye (`R1–R6` tonic dark histamine + `PIP2` `~1–2 µm` microsaccades; `R7–R8` color) | `416×416` 5 ms grayscale → `BoxEye` 4-strip luminance → `16` `R1–R6` (`r_hist_dark = 0.0601`) + causal `PIP2` microsaccades (`0..1.8 µm`, `tau = 6/25 ms`; `coba_optic_v2.py`) |
 | **Optic Lobe** | `Ort` (`HisCl2`) `L1–L3` → `L1` `GluClα` disinhibition (`Mi1/Tm3/Mi4`) & `L3` OFF (`Mi9/Tm9`) → 3-arm `T4` + `T5` → `10–30 ms` `VS` + `LC/LPLC` | **`281` core COBA cells (`285` comp.)** (`coba_optic_v2.py`, up from `201` v1): `Ort` Cl⁻, `L1` `GluClα` (`12.67→0 nS`), 3-arm `T4` (`Mi9` `-58%` abl.) + `T5` OFF → `20.0 ms` `VS` → `7.5 s` central speed env → `LC4`/`LC10` |
