@@ -113,9 +113,7 @@ OUT_DIR = Path("results/osu-mi1-bandpass-goal-001")
 WEIGHTS_OUT_NPZ = OUT_DIR / "mi1_bandpass_20_30_weights.npz"
 PRIOR_LAMINA_SUMMARY_JSON = Path("results/osu-lamina-miss-goal-001/summary.json")
 PRIOR_LAMINA_WEIGHTS_NPZ = Path("results/osu-lamina-miss-goal-001/lamina_goal_20_30_weights.npz")
-DEFAULT_SCRATCH_DIR = Path(
-    r"C:\Users\spaceseal\.gemini\antigravity\brain\0d2918f6-e1b1-4559-862a-310aabb76731\scratch"
-)
+DEFAULT_SCRATCH_DIR = Path("runs/scratch/osu-mi1-bandpass-goal-001")
 
 DENSE_PRIORITY_SLUGS: tuple[str, ...] = (
     "05_fd_another",

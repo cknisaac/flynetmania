@@ -129,9 +129,7 @@ from .osu_user_pool_trainer import (
 OUT_DIR = Path("results/osu-accuracy-limit-001")
 WEIGHTS_OUT_NPZ = OUT_DIR / "accuracy_limit_20_30_weights.npz"
 PRIOR_MISS_LIMIT_SUMMARY_JSON = PRIOR_MISS_LIMIT_OUT_DIR / "summary.json"
-DEFAULT_SCRATCH_DIR = Path(
-    r"C:\Users\spaceseal\.gemini\antigravity\brain\e7e65cf1-8055-4153-9c7b-3a96f7488ca1\scratch"
-)
+DEFAULT_SCRATCH_DIR = Path("runs/scratch/osu-accuracy-limit-001")
 
 # Hard Miss-Lock Guardrail: <= +0.50 pp vs Phase 6A's 14.06% (0.14063)
 MISS_LOCK_MAX_RATE: float = 0.1456

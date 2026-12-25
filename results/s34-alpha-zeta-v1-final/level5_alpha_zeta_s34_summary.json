@@ -1,5 +1,5 @@
 {
-  "weights": "C:\\Users\\spaceseal\\Downloads\\rhythm-swarm\\results\\overnight-pinnacle-alpha-zeta-001\\pure_bio_l5_zpd_weights.npz",
+  "weights": "results/overnight-pinnacle-alpha-zeta-001/pure_bio_l5_zpd_weights.npz",
   "scroll_speed": 34.0,
   "mean_5dan_pct": 98.68,
   "mean_6dan_pct": 98.36,

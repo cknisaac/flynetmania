@@ -1,6 +1,6 @@
 {
   "slug": "dan_zeta_emik",
-  "checkpoint": "C:\\Users\\spaceseal\\Downloads\\rhythm-swarm\\results\\overnight-pinnacle-alpha-zeta-001\\pure_bio_l5_zpd_weights.npz",
+  "checkpoint": "results/overnight-pinnacle-alpha-zeta-001/pure_bio_l5_zpd_weights.npz",
   "regime": "compartment_da",
   "results": {
     "S28": {

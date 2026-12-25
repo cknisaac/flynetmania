@@ -160,9 +160,7 @@ from .osu_user_pool_trainer import (
 OUT_DIR = Path("results/osu-5k-challenger-001")
 WEIGHTS_OUT_NPZ = OUT_DIR / "challenger_v7_20_30_weights.npz"
 PRIOR_6B_SUMMARY_JSON = PRIOR_6B_OUT_DIR / "summary.json"
-DEFAULT_SCRATCH_DIR = Path(
-    r"C:\Users\spaceseal\.gemini\antigravity\brain\92cc53f7-88cc-4bc8-939a-f4d5b5d8642a\scratch"
-)
+DEFAULT_SCRATCH_DIR = Path("runs/scratch/osu-5k-challenger-001")
 
 STAGE_A_V7_SPEEDS: tuple[float, ...] = (20.0, 28.0, 30.0)
 CHALLENGER_MANC_TARGETS: tuple[tuple[str, float], ...] = (

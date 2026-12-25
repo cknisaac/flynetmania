@@ -118,9 +118,7 @@ OUT_DIR = Path("results/osu-sub10-miss-goal-001")
 WEIGHTS_OUT_NPZ = OUT_DIR / "sub10_miss_20_30_weights.npz"
 PRIOR_MI1_SUMMARY_JSON = Path("results/osu-mi1-bandpass-goal-001/summary.json")
 PRIOR_MI1_WEIGHTS_NPZ = Path("results/osu-mi1-bandpass-goal-001/mi1_bandpass_20_30_weights.npz")
-DEFAULT_SCRATCH_DIR = Path(
-    r"C:\Users\spaceseal\.gemini\antigravity\brain\440803b6-41dc-4ece-a9a7-90490accb1d7\scratch"
-)
+DEFAULT_SCRATCH_DIR = Path("runs/scratch/osu-sub10-miss-goal-001")
 
 # Locked winning config matching Stage C winner `c_s5_10_tr28_th32_mi16_lc15_s26_mbA_naive_16p`
 SUB10_MISS_PATCH: dict = {

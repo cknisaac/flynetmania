@@ -327,7 +327,7 @@
 
 ### P2-7. Hardcoded User Scratch Path, Hardcoded `.to("cuda")`, and Boss Gauntlet Resume Metadata Drift
 - **File & Lines:** `synapses/osu_pinnacle.py:147-149`; `synapses/global_da_pinnacle.py:828-830`; `synapses/complete_cns_boss_gauntlet.py:673`, `871`, `879`
-- **Trace:** `osu_pinnacle.py` hardcodes `C:\Users\spaceseal\.gemini\antigravity\brain\...\scratch`; `global_da_pinnacle.py:828-830` hardcodes `.to("cuda")`; `complete_cns_boss_gauntlet.py` overwrites `total_wall_s` with only the resumed process's runtime and hardcodes `"7-Boss Mean / Pooled Total"` even on `--maps` subset runs.
+- **Trace:** `osu_pinnacle.py` hardcodes `<local-user>\.gemini\antigravity\brain\...\scratch`; `global_da_pinnacle.py:828-830` hardcodes `.to("cuda")`; `complete_cns_boss_gauntlet.py` overwrites `total_wall_s` with only the resumed process's runtime and hardcodes `"7-Boss Mean / Pooled Total"` even on `--maps` subset runs.
 - **Benchmark Impact:** None.
 - **Recommended Fix:** Use repo-relative `.cache/osu-pinnacle-scratch`, pass `device`, sum per-map wall times on resume, and interpolate `agg['n_maps']`.
 

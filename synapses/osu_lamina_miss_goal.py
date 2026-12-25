@@ -119,9 +119,7 @@ OUT_DIR = Path("results/osu-lamina-miss-goal-001")
 WEIGHTS_OUT_NPZ = OUT_DIR / "lamina_goal_20_30_weights.npz"
 PRIOR_MULTISPEED_SUMMARY_JSON = Path("results/osu-user-pool-multispeed-001/summary.json")
 PRIOR_MISS_RED_SUMMARY_JSON = Path("results/osu-miss-reduction-001/summary.json")
-DEFAULT_SCRATCH_DIR = Path(
-    r"C:\Users\spaceseal\.gemini\antigravity\brain\185c789e-1ee0-4975-86cb-cdcf5466b6c3\scratch"
-)
+DEFAULT_SCRATCH_DIR = Path("runs/scratch/osu-lamina-miss-goal-001")
 
 STAGE_A_SLUGS: tuple[str, ...] = (
     "01_aiae_nm",

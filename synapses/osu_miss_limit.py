@@ -115,9 +115,7 @@ WEIGHTS_OUT_NPZ = OUT_DIR / "miss_limit_20_30_weights.npz"
 PRIOR_SUB10_SUMMARY_JSON = Path("results/osu-sub10-miss-goal-001/summary.json")
 PRIOR_SUB10_WEIGHTS_NPZ = Path("results/osu-sub10-miss-goal-001/sub10_miss_20_30_weights.npz")
 PRIOR_MI1_WEIGHTS_NPZ = Path("results/osu-mi1-bandpass-goal-001/mi1_bandpass_20_30_weights.npz")
-DEFAULT_SCRATCH_DIR = Path(
-    r"C:\Users\spaceseal\.gemini\antigravity\brain\31d880f8-8c26-4add-a794-dc3f5a02197d\scratch"
-)
+DEFAULT_SCRATCH_DIR = Path("runs/scratch/osu-miss-limit-001")
 
 # Strictly OD9-bounded shaping windows (<= 124.5 ms!): [-161.5, -124.5 ms] ALWAYS gets PPL1 (-1.0)
 LIMIT_STAGE1_W5: tuple[float, ...] = (18.0, 42.0, 74.0, 100.0, 120.0)
