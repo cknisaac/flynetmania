@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rhythm Swarm · 4K Dan ~ REFORM ~ (Alpha → Zeta) 3D Replays</title>
+<title>FlyNet - Mania · 4K Dan ~ REFORM ~ (Alpha → Zeta) 3D Replays</title>
 <style>
   :root {
     color-scheme: dark;
@@ -98,13 +98,13 @@
 <div class="wrap">
   <header>
     <div>
-      <div class="brand">Rhythm Swarm · 4K Dan ~ REFORM ~ (Alpha → Zeta)</div>
+      <div class="brand">FlyNet - Mania · 4K Dan ~ REFORM ~ (Alpha → Zeta)</div>
       <div class="sub-brand">163,194-slot Stage 3 Living Fly (139,248 FlyWire Brain + 23,665 MANC VNC + 6 MuJoCo Legs + 359 Arista + 4,056 World) · Strict 1-Ch global_da · 100% Blind Sight-Read · by @cknisaac</div>
     </div>
     <div class="nav-links">
       <a href="demo.html" style="color:var(--mint);font-weight:700">Live Interactive Brain Demo ↗</a>
-      <a href="https://github.com/cknisaac/rhythm-swarm/tree/main/results/dan-reform-alpha-epsilon-001">Dan Benchmark Study ↗</a>
-      <a href="https://github.com/cknisaac/rhythm-swarm">GitHub ↗</a>
+      <a href="https://github.com/cknisaac/flynetmania/tree/main/results/dan-reform-alpha-epsilon-001">Dan Benchmark Study ↗</a>
+      <a href="https://github.com/cknisaac/flynetmania">GitHub ↗</a>
     </div>
   </header>
 
@@ -121,7 +121,7 @@
       <footer>
         <span>Tip: unmute for real song MP3 audio (starts at 50% volume).</span>
         <span style="display:flex;gap:16px">
-          <a id="report" href="https://github.com/cknisaac/rhythm-swarm/tree/main/results/dan-reform-alpha-epsilon-001">View Dan Study</a>
+          <a id="report" href="https://github.com/cknisaac/flynetmania/tree/main/results/dan-reform-alpha-epsilon-001">View Dan Study</a>
           <a id="file" href="#">Open MP4</a>
         </span>
       </footer>
@@ -367,7 +367,7 @@ function selectClip() {
     a.toggleAttribute("aria-current", active);
     if (active) a.setAttribute("aria-current", "true");
   });
-  document.title = clip.title + " · Rhythm Swarm";
+  document.title = clip.title + " · FlyNet - Mania";
   document.getElementById("title").textContent = clip.title;
   const badge = document.getElementById("badge");
   badge.textContent = clip.cleared ? (clip.acc === "VS 60fps" ? "60 FPS SIDE-BY-SIDE" : clip.acc + " CLEAR") : (clip.acc + " BIOPHYSICAL WALL");
