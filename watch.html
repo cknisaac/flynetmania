@@ -24,8 +24,8 @@
   body { margin: 0; background: var(--bg); color: var(--text); }
   .wrap { max-width: 1520px; margin: auto; padding: clamp(14px, 2.4vw, 34px); }
   header {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 14px;
+    border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 20px;
   }
   .brand { font-weight: 800; text-transform: uppercase; letter-spacing: .13em; color: var(--mint); font-size: 14px; }
   .sub-brand { font-size: 12.5px; color: var(--dim); margin-top: 2px; }
@@ -123,9 +123,6 @@
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <div class="brand">FlyNet - Mania · Latest v2 Replays (Levels 5 → 1)</div>
-    </div>
     <div class="nav-links">
       <a href="demo.html" style="color:var(--mint);font-weight:700">Live Interactive Brain Demo ↗</a>
       <a href="https://github.com/cknisaac/flynetmania/tree/main/results/v2-global-da-alpha-zeta-001">v2 Study Report ↗</a>
