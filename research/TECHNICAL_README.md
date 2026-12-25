@@ -1,6 +1,8 @@
 # FlyNet - Mania (`v2`): Technical Architecture, Biophysics & Experimental Specification
 
-**Author:** `@cknisaac` · **Repository:** [`github.com/cknisaac/flynetmania`](https://github.com/cknisaac/flynetmania) · **Frozen Core Biology Baseline:** `3b80878` · **Latest Study Archive:** [`results/v2-global-da-alpha-zeta-001/`](../results/v2-global-da-alpha-zeta-001/README.md)
+**Author:** `@cknisaac` · **Repository:** [`github.com/cknisaac/flynetmania`](https://github.com/cknisaac/flynetmania) · **Frozen Core Biology Baseline:** `3b80878` · **Latest Study Archive:** [`results/v2-global-da-alpha-zeta-001/`](../results/v2-global-da-alpha-zeta-001/README.md) 
+
+special thanks to my close friend Neon :) 
 
 ---
 

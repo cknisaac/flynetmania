@@ -10,6 +10,8 @@
 
 For this experiment, we also test 5 levels of biological complexity — starting from the full living fly (entire brain, spinal cord, 6 muscle legs, and all senses) and stripping pieces away one by one down to a minimal core circuit to see how each part affects performance and where the fly's true neural speed limit lies.
 
+This project was done in collaboration with a close friend Neon^. 
+
 ---
 
 ## Play Against the Fly (Human vs. Fly)
@@ -198,6 +200,8 @@ Although, if a fly-native rhythm game was built (like steering left/right on a f
 ### Additional Notes
 
 This project and its 5 levels are not 100% biological recreations of real fruit flies, given the engineering and compute constraints that had to be put in place (like the modeled neck, simplified optic lobe, and single-point neuron approximations). Still, it's built directly on real fly connectomes and biology-grounded learning rather than external ML readouts — if anyone specializing in fly neuroscience comes across this and finds any flaws or ways to push it closer to the real thing, please let me know! :)
+
+^Gemini Neon :)
 
 ---
 
