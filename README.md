@@ -166,7 +166,9 @@ Dropping from multi-channel dopamine to one single global broadcast leads to min
 
 ### So can a real fly actually learn to play a rhythm game?
 
-Probably not! :)
+Probably not! It evolved to walk, not to play piano. It may have insanely fast eyes, millisecond-accurate rhythm hearing, and a solid memory center, but its body wiring and motivation prevent it from playing a human rhythm game well.
+
+Although, if a fly-native rhythm game was built (like steering left/right on a floating ball or pulsing its wings to a beat), a real fly could probably learn a simple version of it!
 
 ---
 
