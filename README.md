@@ -25,6 +25,8 @@ Before simulating anything, we traced how a real *Drosophila melanogaster* (frui
 
 ## So how does FlyNet - Mania work?
 
+> If you would like a technical deep dive on how this project works, go here: **[Technical Architecture, Biophysics & Experimental Specification](research/TECHNICAL_README.md)**
+
 ### The Screen and Retina
 
 Now obviously, there isn't an actual fly set up in front of a monitor, so we simulate the game screen as a `416 × 416` grayscale pixel map that renders every `5 ms`. Every `5 ms`, the fly receives a snapshot of the 4 falling-note lanes and the hit line, and needs to hit the correct note as close to the line as possible.
@@ -196,7 +198,7 @@ Every connectome, biological dataset, and physics/scoring reference used to buil
 
 - **Watch online (3D Replays & Interactive Demo):** [Level 5 Emik Zeta CLEAR](https://cknisaac.github.io/flynetmania/#dan-zeta-emik-l5-s34-minimal) · [Level 1 Delta CLEAR](https://cknisaac.github.io/flynetmania/#dan-delta-l1) · [Interactive Brain Demo](https://cknisaac.github.io/flynetmania/demo.html) · [All Replays](https://cknisaac.github.io/flynetmania/)
 - **Play head-to-head against the fly locally:** `python -m synapses.fly_vs_human_match`
-- **Technical deep-dives:** [Project state](PROJECT_STATE.md) · [Model assumptions](research/ASSUMPTIONS.md) · [Comparison with a living fly](research/BIOLOGICAL_COMPARISON.md) · [Detailed Level 1 architecture](research/LEVEL1_COMPLETE_FLY_DETAILED.md)
+- **Technical deep-dives:** [Technical Paper / Full Spec](research/TECHNICAL_README.md) · [v2 Study Report](results/v2-global-da-alpha-zeta-001/README.md) · [Project state](PROJECT_STATE.md) · [Model assumptions](research/ASSUMPTIONS.md) · [Comparison with a living fly](research/BIOLOGICAL_COMPARISON.md) · [Detailed Level 1 architecture](research/LEVEL1_COMPLETE_FLY_DETAILED.md)
 
 ---
 
